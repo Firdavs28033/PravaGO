@@ -58,7 +58,7 @@ TEMPLATES = [
 DATABASES = {
     "default": env.db(
         "DATABASE_URL",
-        default="postgres://pravago:pravago@localhost:5432/pravago",
+        default="postgres://pravago@localhost:5432/pravago",
     ),
 }
 DATABASES["default"]["CONN_MAX_AGE"] = env.int("DB_CONN_MAX_AGE", default=60)

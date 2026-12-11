@@ -30,7 +30,8 @@ jobs:
         env:
           POSTGRES_DB: pravago
           POSTGRES_USER: pravago
-          POSTGRES_PASSWORD: pravago # CI-only throwaway container
+          # Ephemeral CI container on the runner only: no password needed.
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U pravago" --health-interval 5s
@@ -42,7 +43,7 @@ jobs:
           --health-cmd "redis-cli ping" --health-interval 5s
           --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: postgres://pravago:pravago@localhost:5432/pravago
+      DATABASE_URL: postgres://pravago@localhost:5432/pravago
       REDIS_URL: redis://localhost:6379/0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,4 +68,4 @@ jobs:
       - run: pytest -v
       - name: Compose file is valid
         working-directory: infra
-        run: docker compose -f docker-compose.yml config -q
+        run: POSTGRES_PASSWORD=ci-validate-only docker compose -f docker-compose.yml config -q
