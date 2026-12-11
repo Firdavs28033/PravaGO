@@ -38,17 +38,17 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "PravaGO Dev")
+            manifestPlaceholders["appLabel"] = "PravaGO Dev"
         }
         create("staging") {
             dimension = "env"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            resValue("string", "app_name", "PravaGO Staging")
+            manifestPlaceholders["appLabel"] = "PravaGO Staging"
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "PravaGO")
+            manifestPlaceholders["appLabel"] = "PravaGO"
         }
     }
 
