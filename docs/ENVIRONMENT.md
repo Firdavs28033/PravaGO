@@ -18,12 +18,12 @@ Inspected on 2026-12-11. Only what was actually checked is listed.
 | Node.js / npm | ✅ | 22.23.5 / 10.9.9 | Tooling only |
 | Java (OpenJDK) | ✅ | 21.0.13 | Android Gradle builds |
 | Gradle | ✅ | 8.14.3 in /opt | Android |
-| **Flutter / Dart SDK** | ❌ **missing** | — | Mobile. Flutter stable **3.38.x** is downloadable from `storage.googleapis.com` (reachable). Will be installed in Phase 1. |
-| **Android SDK** | ❌ missing (`ANDROID_HOME` unset) | — | Android builds/emulator. Installation route from this container must be verified in Phase 1 (`dl.google.com` may be blocked by the network allow-list). |
+| **Flutter / Dart SDK** | ✅ installed in Phase 1 | **3.50.3 / Dart 3.14.3** (stable) in `/opt/flutter` | Mobile. Pinned in CI (`FLUTTER_VERSION`). |
+| **Android SDK** | ❌ not installable here | — | `dl.google.com` is blocked by the container's network allow-list (verified in Phase 1). APKs are built on GitHub Actions Linux runners instead. |
 | Xcode / iOS toolchain | ❌ not possible (Linux) | — | iOS builds require macOS (GitHub macOS runners or a Mac). |
 | Hardware | 4 vCPU, 15 GB RAM | — | — |
 
-> Correction note: the Flutter version above was read from Google's official `releases_linux.json` on 2026-12-11 (`current_release.stable`), not assumed.
+> Correction (Phase 1): Phase 0 wrongly stated Flutter stable "3.38.x". The SDK actually downloaded from Google's official `releases_linux.json` (`current_release.stable`) on 2026-12-11 is **3.50.3**. In this version Material lives in the separate `material_ui` package.
 
 ## 2. Product Owner's Windows computer (desktop-n420m1q)
 Seen only at folder-name level (no commands were run there):
@@ -39,8 +39,8 @@ Seen only at folder-name level (no commands were run there):
 ## 4. Missing items / blockers summary
 | # | Item | Blocks | Owner |
 |---|---|---|---|
-| E1 | Flutter SDK in cloud container | Phase 1 mobile CI locally | Claude (Phase 1) |
-| E2 | Android SDK + emulator | Android builds/integration tests | Claude (Phase 1) / CI |
+| E1 | Flutter SDK in cloud container | — | ✅ Resolved in Phase 1 (3.50.3) |
+| E2 | Android SDK + emulator | Local APK builds, emulator tests | CI builds the APK; emulator/device testing on the PO's machine (Galaxy S25 Ultra) |
 | E3 | macOS build environment | iOS builds | PO decision (GitHub macOS runners cost / own Mac) |
 | E4 | Real low-end Android test device | Performance acceptance criteria | PO |
 | E5 | Original/partner question content (D-02); official rules text is available on lex.uz | Beta content, AI (Phase 6) | PO / content team |

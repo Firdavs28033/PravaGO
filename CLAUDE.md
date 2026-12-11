@@ -42,7 +42,20 @@ PravaGO (working name): AI-powered driving theory education platform for Uzbekis
 - `infra/`: Docker Compose, Dockerfiles. CI in `.github/workflows/`.
 
 ## Commands
-None yet — added in Phase 1 (Flutter and Django projects do not exist yet).
+Mobile (`mobile/`, Flutter 3.50.3):
+```bash
+flutter pub get && flutter analyze && flutter test
+flutter test --update-goldens --tags golden     # only after an approved visual change
+dart run build_runner build --delete-conflicting-outputs && flutter gen-l10n
+flutter build apk --debug --flavor dev -t lib/main_dev.dart
+```
+Backend (`backend/`, Python 3.13; needs PostgreSQL + Redis, e.g. `docker compose -f infra/docker-compose.yml up db redis`):
+```bash
+pip install -r requirements/dev.txt
+ruff check . && ruff format --check . && pytest
+python manage.py runserver   # dev settings
+```
+In the Claude cloud container the Android SDK cannot be installed (dl.google.com blocked): APKs are built by `.github/workflows/mobile.yml`.
 
 ## Key documents
 `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/API_SPECIFICATION.md`, `docs/SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/MONETIZATION.md`, `docs/ROADMAP.md`, `docs/TEST_PLAN.md`, `docs/CONTENT_POLICY.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/LEGAL_REFERENCES.md`, `docs/COMPETITOR_ANALYSIS.md`, `docs/FEATURE_MATRIX.md`, `docs/COMPETITIVE_ADVANTAGES.md`, `docs/SMART_LEARNING_ENGINE.md`, `docs/INTERACTIVE_SIMULATOR.md`, `docs/PRODUCT_DIFFERENTIATION.md`, `docs/BUDGET.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`.

@@ -4,8 +4,8 @@ Last updated: 2026-12-11.
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Product requirements and architecture | 🟡 **Final: all decisions and corrections applied in PR #1 — awaiting PO merge approval** |
-| 1 | Project foundation and design system | ⏸ Not started (waits for Phase 0 approval) |
+| 0 | Product requirements and architecture | ✅ Merged (PR #1, `bda65eb`) |
+| 1 | Project foundation and design system | 🟡 **Implemented on `phase-1-foundation` — awaiting PO review and merge approval** |
 | 2 | Question database and offline test engine | ⏸ Not started |
 | 3 | Examination simulator and progress analytics | ⏸ Not started |
 | 4 | Adaptive learning and personalized study plans | ⏸ Not started |
@@ -33,11 +33,27 @@ Last updated: 2026-12-11.
 | Final product decisions O-09…O-12, lean budget, 8 final corrections | ✅ Applied 2026-12-11 |
 | Budget | $0 spent of $200 target (`BUDGET.md`) |
 
+## Phase 1 detail (2026-12-11)
+
+| Item | Status |
+|---|---|
+| Flutter 3.50.3 app `uz.pravago.app`, flavours dev/staging/prod | ✅ |
+| Riverpod, GoRouter, Drift (settings), Dio (HTTPS-only outside dev), secure storage | ✅ (Dio and secure storage wired, not yet used: no API calls in Phase 1) |
+| Design tokens + light/dark/system themes, Inter, original illustrations and icon | ✅ |
+| Splash, language, onboarding, category, Home, Oʻqish, Statistika, Profil | ✅ (learning features shown as "Tez kunda") |
+| uz Latin / uz Cyrillic / ru with runtime switching | ✅ |
+| Dev component gallery with `[SYNTHETIC]` data (dev flavour only) | ✅ |
+| Tests: unit, widget, accessibility, 22 goldens | ✅ 90 passed locally |
+| Django + DRF, PostgreSQL, Redis, health live/ready, structlog, Docker Compose | ✅ 13 backend tests passed locally |
+| CI: format, analyze, tests, ruff, pytest, gitleaks, OSV, pip-audit, debug APK artifact | ✅ workflows added; results in the PR |
+
 ## What exists in code
-**Nothing yet.** No Flutter or Django project has been created. No application tests exist or have been run.
+- `mobile/` Flutter foundation (no exam content, no learning engine yet).
+- `backend/` Django foundation with health endpoints only.
+- `infra/docker-compose.yml` local stack; `.github/workflows/` CI.
 
 ## Open blockers
-- Application ID (O-07) and a low-end Android test device (O-08) — needed at Phase 1 start.
+- Application ID `uz.pravago.app` approved (O-07); availability on Google Play to be checked before public release. Physical device: Galaxy S25 Ultra; low-end testing on an emulator first (O-08).
 - Original/partner content and starter-pack approval (O-05) — critical path for the closed beta.
 - Legal (O-06a), store payouts (O-06b), beta infrastructure and vendors (O-06c, O-01), Play account (O-13) — see `PRD.md §8.1`.
-- Flutter/Android SDK not installed in the cloud container (Phase 1 will install or use GitHub Actions).
+- Android SDK cannot be installed in the cloud container (`dl.google.com` blocked); APKs are built in GitHub Actions.
