@@ -1,0 +1,834 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ru.dart';
+import 'app_localizations_uz.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ru'),
+    Locale('uz'),
+    Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In uz, this message translates to:
+  /// **'PravaGO'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI yordamida haydovchilik imtihoniga tayyorlaning'**
+  String get appTagline;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom etish'**
+  String get continueAction;
+
+  /// No description provided for @nextAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi'**
+  String get nextAction;
+
+  /// No description provided for @backAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Orqaga'**
+  String get backAction;
+
+  /// No description provided for @skipAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻtkazib yuborish'**
+  String get skipAction;
+
+  /// No description provided for @startAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlash'**
+  String get startAction;
+
+  /// No description provided for @soonBadge.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tez kunda'**
+  String get soonBadge;
+
+  /// No description provided for @syntheticBadge.
+  ///
+  /// In uz, this message translates to:
+  /// **'SINTETIK'**
+  String get syntheticBadge;
+
+  /// No description provided for @featureSoonSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{feature}. Tez kunda mavjud boʻladi'**
+  String featureSoonSemantics(String feature);
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tilni tanlang'**
+  String get languageTitle;
+
+  /// No description provided for @languageSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilova tilini keyinroq Profil boʻlimida oʻzgartirishingiz mumkin.'**
+  String get languageSubtitle;
+
+  /// No description provided for @languageUzLatin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻzbekcha (lotin)'**
+  String get languageUzLatin;
+
+  /// No description provided for @languageUzCyrillic.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ўзбекча (кирилл)'**
+  String get languageUzCyrillic;
+
+  /// No description provided for @languageRussian.
+  ///
+  /// In uz, this message translates to:
+  /// **'Русский'**
+  String get languageRussian;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haydovchilik sari birinchi qadam!'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingBody1.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl harakati qoidalarini oʻrganing, testlar ishlang va imtihonga ishonch bilan tayyorlaning.'**
+  String get onboardingBody1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vaziyatni koʻrib tushuning'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingBody2.
+  ///
+  /// In uz, this message translates to:
+  /// **'Interaktiv chorrahalar murakkab qoidalarni chizma va harakat orqali tushuntiradi.'**
+  String get onboardingBody2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizga moslashgan reja'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingBody3.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolaringiz tahlil qilinadi va mashgʻulotlar zaif mavzularingizga yoʻnaltiriladi.'**
+  String get onboardingBody3;
+
+  /// No description provided for @onboardingSoonNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu imkoniyat keyingi bosqichlarda qoʻshiladi.'**
+  String get onboardingSoonNote;
+
+  /// No description provided for @onboardingPageSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{current}-sahifa, jami {total}'**
+  String onboardingPageSemantics(int current, int total);
+
+  /// No description provided for @categoryTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toifani tanlang'**
+  String get categoryTitle;
+
+  /// No description provided for @categorySubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyorgarlik rejasi tanlangan haydovchilik guvohnomasi toifasiga moslanadi.'**
+  String get categorySubtitle;
+
+  /// No description provided for @categoryB.
+  ///
+  /// In uz, this message translates to:
+  /// **'B toifasi'**
+  String get categoryB;
+
+  /// No description provided for @categoryBDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yengil avtomobil'**
+  String get categoryBDesc;
+
+  /// No description provided for @categoryA1.
+  ///
+  /// In uz, this message translates to:
+  /// **'A1 toifasi'**
+  String get categoryA1;
+
+  /// No description provided for @categoryA1Desc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yengil mototsikl'**
+  String get categoryA1Desc;
+
+  /// No description provided for @categoryMoreSoon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa toifalar imtihon parametrlari tasdiqlangach qoʻshiladi.'**
+  String get categoryMoreSoon;
+
+  /// No description provided for @navHome.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosh sahifa'**
+  String get navHome;
+
+  /// No description provided for @navLearn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqish'**
+  String get navLearn;
+
+  /// No description provided for @navStats.
+  ///
+  /// In uz, this message translates to:
+  /// **'Statistika'**
+  String get navStats;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profil'**
+  String get navProfile;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xush kelibsiz!'**
+  String get homeGreeting;
+
+  /// No description provided for @homeCategoryLine.
+  ///
+  /// In uz, this message translates to:
+  /// **'{category} toifasi boʻyicha tayyorgarlik'**
+  String homeCategoryLine(String category);
+
+  /// No description provided for @homeNoCategory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toifa tanlanmagan'**
+  String get homeNoCategory;
+
+  /// No description provided for @readinessTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonga tayyorgarlik'**
+  String get readinessTitle;
+
+  /// No description provided for @readinessNotYet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali baholanmagan'**
+  String get readinessNotYet;
+
+  /// No description provided for @readinessExplain.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu oʻquv koʻrsatkichi testlarni ishlaganingizdan soʻng hisoblanadi. U rasmiy imtihon natijasini kafolatlamaydi.'**
+  String get readinessExplain;
+
+  /// No description provided for @featureTests.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testlar'**
+  String get featureTests;
+
+  /// No description provided for @featureTestsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular boʻyicha'**
+  String get featureTestsDesc;
+
+  /// No description provided for @featureTickets.
+  ///
+  /// In uz, this message translates to:
+  /// **'Biletlar'**
+  String get featureTickets;
+
+  /// No description provided for @featureTicketsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bilet boʻyicha mashq'**
+  String get featureTicketsDesc;
+
+  /// No description provided for @featureExam.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon'**
+  String get featureExam;
+
+  /// No description provided for @featureExamDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Simulyator'**
+  String get featureExamDesc;
+
+  /// No description provided for @featureMentor.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI instruktor'**
+  String get featureMentor;
+
+  /// No description provided for @featureMentorDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol va tushuntirish'**
+  String get featureMentorDesc;
+
+  /// No description provided for @dailyTaskTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi vazifa'**
+  String get dailyTaskTitle;
+
+  /// No description provided for @dailyTaskEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.'**
+  String get dailyTaskEmpty;
+
+  /// No description provided for @foundationNoticeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilova ishlab chiqilmoqda'**
+  String get foundationNoticeTitle;
+
+  /// No description provided for @foundationNoticeBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.'**
+  String get foundationNoticeBody;
+
+  /// No description provided for @learnTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqish'**
+  String get learnTitle;
+
+  /// No description provided for @learnSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular, yoʻl belgilari va interaktiv mashqlar'**
+  String get learnSubtitle;
+
+  /// No description provided for @learnTopics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular boʻyicha testlar'**
+  String get learnTopics;
+
+  /// No description provided for @learnTopicsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har bir qoida boʻlimi alohida'**
+  String get learnTopicsDesc;
+
+  /// No description provided for @learnSigns.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl belgilari'**
+  String get learnSigns;
+
+  /// No description provided for @learnSignsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilar ensiklopediyasi'**
+  String get learnSignsDesc;
+
+  /// No description provided for @learnTrafficLab.
+  ///
+  /// In uz, this message translates to:
+  /// **'Interaktiv chorrahalar'**
+  String get learnTrafficLab;
+
+  /// No description provided for @learnTrafficLabDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Traffic Lab: navbatni oʻzingiz aniqlang'**
+  String get learnTrafficLabDesc;
+
+  /// No description provided for @learnJourney.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv yoʻli'**
+  String get learnJourney;
+
+  /// No description provided for @learnJourneyDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosqichma-bosqich reja'**
+  String get learnJourneyDesc;
+
+  /// No description provided for @learnMistakes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolar ustida ishlash'**
+  String get learnMistakes;
+
+  /// No description provided for @learnMistakesDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlash aqlli jadval asosida'**
+  String get learnMistakesDesc;
+
+  /// No description provided for @learnExam.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon simulyatori'**
+  String get learnExam;
+
+  /// No description provided for @learnExamDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon formatidagi mashq'**
+  String get learnExamDesc;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening natijalarim'**
+  String get statsTitle;
+
+  /// No description provided for @statsEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali natijalar yoʻq'**
+  String get statsEmptyTitle;
+
+  /// No description provided for @statsEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Birinchi testni ishlaganingizdan soʻng statistikangiz shu yerda koʻrinadi.'**
+  String get statsEmptyBody;
+
+  /// No description provided for @statsAnswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jami savol'**
+  String get statsAnswered;
+
+  /// No description provided for @statsCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri'**
+  String get statsCorrect;
+
+  /// No description provided for @statsWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xato'**
+  String get statsWrong;
+
+  /// No description provided for @statsWeekly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haftalik faollik'**
+  String get statsWeekly;
+
+  /// No description provided for @statsReadiness.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyorgarlik darajasi'**
+  String get statsReadiness;
+
+  /// No description provided for @dayMon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Du'**
+  String get dayMon;
+
+  /// No description provided for @dayTue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Se'**
+  String get dayTue;
+
+  /// No description provided for @dayWed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ch'**
+  String get dayWed;
+
+  /// No description provided for @dayThu.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pa'**
+  String get dayThu;
+
+  /// No description provided for @dayFri.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ju'**
+  String get dayFri;
+
+  /// No description provided for @daySat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sh'**
+  String get daySat;
+
+  /// No description provided for @daySun.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ya'**
+  String get daySun;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profil'**
+  String get profileTitle;
+
+  /// No description provided for @profileGuest.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mehmon'**
+  String get profileGuest;
+
+  /// No description provided for @profileGuestHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.'**
+  String get profileGuestHint;
+
+  /// No description provided for @settingsSection.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sozlamalar'**
+  String get settingsSection;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Til'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In uz, this message translates to:
+  /// **'Koʻrinish'**
+  String get settingsTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tizim boʻyicha'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yorugʻ'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qorongʻi'**
+  String get themeDark;
+
+  /// No description provided for @settingsReducedMotion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Animatsiyalarni kamaytirish'**
+  String get settingsReducedMotion;
+
+  /// No description provided for @settingsReducedMotionHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuchsiz qurilmalar va qulaylik uchun'**
+  String get settingsReducedMotionHint;
+
+  /// No description provided for @settingsCategory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toifa'**
+  String get settingsCategory;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'PravaGO Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻliq imkoniyatlar keyingi bosqichlarda'**
+  String get premiumBody;
+
+  /// No description provided for @aboutSection.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilova haqida'**
+  String get aboutSection;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Versiya {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @environmentLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muhit: {flavor}'**
+  String environmentLabel(String flavor);
+
+  /// No description provided for @devGalleryEntry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Komponentlar galereyasi'**
+  String get devGalleryEntry;
+
+  /// No description provided for @devGalleryEntryHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faqat ishlab chiquvchilar uchun'**
+  String get devGalleryEntryHint;
+
+  /// No description provided for @devGalleryBanner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu sahifadagi barcha maʼlumotlar sintetik va faqat dizaynni koʻrish uchun.'**
+  String get devGalleryBanner;
+
+  /// No description provided for @galleryQuestion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol kartasi'**
+  String get galleryQuestion;
+
+  /// No description provided for @galleryReadiness.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyorgarlik indikatori'**
+  String get galleryReadiness;
+
+  /// No description provided for @galleryDailyTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kunlik vazifa'**
+  String get galleryDailyTask;
+
+  /// No description provided for @galleryTopics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzu kartalari'**
+  String get galleryTopics;
+
+  /// No description provided for @galleryChart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Progress grafigi'**
+  String get galleryChart;
+
+  /// No description provided for @galleryPremium.
+  ///
+  /// In uz, this message translates to:
+  /// **'Premium karta'**
+  String get galleryPremium;
+
+  /// No description provided for @galleryMentor.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI Mentor'**
+  String get galleryMentor;
+
+  /// No description provided for @galleryTrafficLab.
+  ///
+  /// In uz, this message translates to:
+  /// **'Traffic Lab'**
+  String get galleryTrafficLab;
+
+  /// No description provided for @galleryJourney.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv yoʻli (Journey)'**
+  String get galleryJourney;
+
+  /// No description provided for @checkAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirish'**
+  String get checkAction;
+
+  /// No description provided for @answerCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri javob'**
+  String get answerCorrect;
+
+  /// No description provided for @answerWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Notoʻgʻri javob'**
+  String get answerWrong;
+
+  /// No description provided for @premiumCta.
+  ///
+  /// In uz, this message translates to:
+  /// **'Premiumga oʻtish'**
+  String get premiumCta;
+
+  /// No description provided for @mentorInputHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savolingizni yozing…'**
+  String get mentorInputHint;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ru', 'uz'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'uz':
+      {
+        switch (locale.scriptCode) {
+          case 'Cyrl':
+            return AppLocalizationsUzCyrl();
+        }
+        break;
+      }
+  }
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'uz':
+      return AppLocalizationsUz();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
