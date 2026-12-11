@@ -1,0 +1,56 @@
+# Local development stack only. No paid services; nothing here is deployed.
+#   docker compose -f infra/docker-compose.yml up --build
+# API: http://localhost:8000/api/v1/health/ready  (emulator: http://10.0.2.2:8000)
+name: pravago
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pravago
+      POSTGRES_USER: pravago
+      # Local-only placeholder; override via infra/.env (never committed).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pravago}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pravago -d pravago"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ../backend
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,10.0.2.2
+      DATABASE_URL: postgres://pravago:${POSTGRES_PASSWORD:-pravago}@db:5432/pravago
+      REDIS_URL: redis://redis:6379/0
+      LOG_JSON: "false"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:
