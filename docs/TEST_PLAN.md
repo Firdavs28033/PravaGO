@@ -1,6 +1,6 @@
 # PravaGO — Test Plan
 
-Status: **Draft — Phase 0.** No application code exists yet, so **no application tests have been run.** This plan defines how quality will be verified from Phase 1 onward.
+Status: **Phase 0, v0.2** (2026-12-11). No application code exists yet, so **no application tests have been run.** This plan defines how quality will be verified from Phase 1 onward.
 
 ## 1. Test pyramid
 
@@ -19,6 +19,14 @@ Status: **Draft — Phase 0.** No application code exists yet, so **no applicati
 
 ## 2. Shared golden vectors
 The adaptive learning engine is implemented in Dart (offline) and Python (server). `content/test-vectors/learning/*.json` holds inputs and expected outputs; both test suites load the same files.
+
+## 2a. Mandatory test cases added by the architecture review
+- Exam configs: B pass at 18/20 and fail at 17/20; A1 pass at 16/20 and fail at 15/20; unanswered = incorrect; time-out at 1500 s; no config → simulator unavailable.
+- Sync idempotency: replayed batch = no-op; same `client_event_id` + different payload/user → 409; partial failure rolls back the batch.
+- Historical consistency: attempts render with their original revision after the question is revised/archived.
+- Content packs: tamper, rollback (lower version), expired, revoked key, wrong channel, synthetic in beta/prod, `minimum_app_version`.
+- AI caches: user-specific cache never served to another user; `kb_version`/`prompt_version` change invalidates; unreviewed AI output always labelled.
+- Release builds: no cleartext exception outside `dev`; `check --deploy` clean.
 
 ## 3. Test data
 - Synthetic fixtures only (`content/fixtures/synthetic/`), never production data.
@@ -41,5 +49,6 @@ Every FR/NFR ID in `PRD.md` maps to at least one automated test or a documented 
 - Never mark a feature complete if it relies on mocks, placeholders or unfinished integrations; such items are listed explicitly as limitations.
 
 ## 8. Phase 0 verification actually performed
-- Markdown link/anchor check of all documents in this PR (local script, results in the PR description).
+- Markdown link check of all documents in this PR (local script, results in the PR description).
+- Legal sources read on lex.uz on 2026-12-11 (see `LEGAL_REFERENCES.md`).
 - WCAG contrast ratios of design tokens computed with the WCAG 2.x formula (results in `DESIGN_SYSTEM.md §2.3`).

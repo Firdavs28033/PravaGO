@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — Phase 0, awaiting Product Owner approval** |
-| Version | 0.1.0 |
+| Status | **Phase 0 — architecture approved by PO 2026-12-11 with corrections (v0.2)** |
+| Version | 0.2.0 |
 | Date | 2026-12-11 |
 | Owner | Product Owner (Fedya) |
 | Working name | PravaGO (temporary) |
@@ -38,44 +38,57 @@ Positioning: a premium, trustworthy, AI-assisted learning product that combines 
 
 We do **not** use "exam pass rate" as a marketing claim. Readiness scores are always labelled as learning estimates.
 
-## 4. Scope
+## 4. Scope and release stages
 
-### 4.1 MVP (Phases 1–6) — the first public release
+PO decision D-07 (2026-12-11): **free closed beta first, Premium before the commercial release.** The same three stages are used in `ROADMAP.md` and `MONETIZATION.md`.
+
+| Stage | Audience | Requires phases | Price | Release gate |
+|---|---|---|---|---|
+| **Internal alpha** | Team only | 1–4 | — | none (synthetic content allowed, dev/staging flavours only) |
+| **Closed beta (= MVP)** | Invited testers, free | 1–6 | Free, no ads | **Gate G1** (`SECURITY.md §15`) — minimum security & privacy, licensed/original content only |
+| **Commercial release** | Public on Google Play / App Store | 1–8 and 10 | Free + Premium; no ads (not planned, D-M3) | **Gate G2** (`SECURITY.md §15`) |
+| Post-launch | Driving schools | 9 (deferred, D-10) | B2B | G2 + B2B-specific review |
+
+### 4.1 MVP = closed beta (Phases 1–6)
 
 | # | Feature | Phase | Notes |
 |---|---|---|---|
-| 1 | Onboarding + short knowledge assessment | 2/4 | 10–15 question placement quiz, language choice, goal date. |
-| 2 | Guest access + optional registration | 2/5 | Guest progress stored locally, migrated to an account on sign-up. |
+| 1 | Onboarding + short knowledge assessment | 2/4 | 10–15 question placement quiz, licence category (B / A1 at start), language choice, goal date. |
+| 2 | **Offline guest access** (priority, D-05) + optional registration | 2/5 | Guest progress stored locally, migrated to an account on sign-up (SMS OTP in Phase 5). |
 | 3 | Topic-based tests | 2 | |
-| 4 | Examination tickets | 2 | Ticket sets defined by content team; only licensed content. |
-| 5 | Configurable examination simulator | 3 | Question count, time limit, mistake threshold are **server-configurable**, not hard-coded. |
-| 6 | Offline question database | 2 | Drift/SQLite, delta sync of content packs. |
+| 4 | Tickets ("Biletlar") | 2 | Ticket sets built from original/licensed content; never labelled "official" (D-DS-4). |
+| 5 | Examination simulator | 3 | Per-category, versioned `ExamConfig` (B and A1 verified — see `LEGAL_REFERENCES.md`). |
+| 6 | Offline question database | 2 | Drift/SQLite, signed content packs. |
 | 7 | Incorrect-answer review | 2 | |
 | 8 | Personalized learning roadmap (14-day plan) | 4 | Explainable rules engine. |
 | 9 | Spaced repetition | 4 | SM-2-style scheduler (see ARCHITECTURE §6). |
 | 10 | Adaptive question selection | 4 | |
-| 11 | AI question explanations | 6 | RAG over verified knowledge base, cached, limited per plan. |
+| 11 | AI question explanations | 6 | RAG over verified knowledge base, cached, quota-limited. |
 | 12 | Traffic signs encyclopedia | 2 | Original vector artwork only. |
 | 14 | Progress analytics (basic) | 3 | |
-| 15 | Exam-readiness estimate | 3/4 | Labelled as an estimate. |
+| 15 | Exam-readiness **learning estimate** | 3/4 | Never worded as a guarantee (D-DS-3). |
 | 21 | Push notifications (study reminders) | 5 | FCM; opt-in. |
-| 23 | Content management dashboard (minimal) | 2/5 | Customized Django Admin with review workflow. |
-| 24 | Question import and validation | 2 | CSV/JSON import with schema + editorial validation. |
-| 25 | Application analytics (privacy-preserving) | 3/5 | Self-hosted event table first; no third-party ad trackers in MVP. |
-| 19 | Premium subscription (one plan) | 8 | **MVP release may ship Phase 8 before launch — see decision D-07.** |
+| 23 | Content management (Django Admin) | 2/5 | D-10. |
+| 24 | Question import and validation | 2 | |
+| 25 | Application analytics (privacy-preserving) | 3/5 | Self-hosted; no ad trackers. |
 
-### 4.2 Post-MVP (Phases 7–10)
+### 4.2 Required before commercial release (Phases 7, 8, 10)
 
 | # | Feature | Phase |
 |---|---|---|
-| 13 | Interactive 2D traffic scenarios | 7 |
-| 16 | Daily challenges | 7 |
-| 17 | XP, levels, achievements | 7 |
-| 18 | Regional leaderboards | 7 |
-| 19 | Full monetization (plans, trials, promo codes, ads for Free) | 8 |
+| 13 | **Interactive traffic scenarios / intersections** — must ship before commercial launch (D-DS-6) | 7 |
+| 16–18 | Daily challenges, XP/levels/achievements, regional leaderboards | 7 |
+| 19 | Premium subscriptions (1/3/6 months, proposed prices D-12) | 8 |
 | 20 | Referral system | 8 |
-| 22 | Driving school dashboard (B2B) | 9 |
-| — | Advanced analytics, security hardening, store release | 10 |
+| — | Security, performance, accessibility hardening; store release | 10 |
+
+### 4.2a Deferred (after commercial release)
+| # | Feature | Phase |
+|---|---|---|
+| 22 | Driving school dashboard (B2B) — deferred by D-10 | 9 |
+| — | Advertising — not in MVP (D-M3); not planned for the first commercial version | — |
+
+Until a feature is implemented it is **hidden or shown as disabled "Tez kunda" (coming soon)** — never presented as available (D-DS-6).
 
 ### 4.3 Explicitly out of scope
 
@@ -93,20 +106,25 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 - **FR-ONB-2** User can start as a guest with no personal data collected.
 - **FR-ONB-3** Optional placement quiz (≤ 15 questions) seeds topic mastery.
 - **FR-ONB-4** User may set a target exam date; the 14-day plan adapts to it.
-- **FR-AUTH-1** Registration by phone number + OTP (SMS) — **provider to be decided (D-05)**. Email/password is not offered in MVP.
+- **FR-AUTH-1** Registration by phone number + SMS OTP, implemented in Phase 5 (D-05); the app is fully usable as an offline guest before that. SMS vendor still to be chosen. Email/password is not offered in MVP.
 - **FR-AUTH-2** Guest data is merged into the new account on first sign-in, idempotently.
 - **FR-AUTH-3** User can delete their account and all personal data from inside the app (store requirement).
 
 ### 5.2 Learning content
 - **FR-Q-1** Each question is shown in the chosen script/language; if a translation is missing, the question is hidden in that language (never machine-translated on the fly without review).
 - **FR-Q-2** Questions show image/video assets when present; assets are cached offline.
-- **FR-Q-3** After answering, the user sees the verified explanation and the traffic-rule reference.
+- **FR-Q-3** After answering, the user sees the **editorially reviewed** explanation and the traffic-rule reference. AI-generated text is visually separated and labelled (FR-AI-7).
 - **FR-Q-4** Every question displays its content source label in a details sheet (e.g., "Synthetic — development only" in non-production builds).
 
 ### 5.3 Practice and exams
 - **FR-T-1** Topic tests with configurable length (10/20/all).
 - **FR-T-2** Ticket mode: fixed question sets as defined by the content team.
-- **FR-T-3** Exam simulator: question count, time limit, allowed mistakes and penalty rules are loaded from a server-side `ExamConfig` (cached offline). **The real exam parameters must be verified by the PO from an official source before release (D-03).**
+- **FR-T-3** Exam simulator: parameters come from a **per-licence-category, versioned** `ExamConfig` (bundled in the content pack, updatable without an app release). Verified values (`LEGAL_REFERENCES.md`, L2 items 24–31):
+  - **B:** 20 questions, 1500 s, pass ≥ 18 correct, max 2 incorrect.
+  - **A1:** 20 questions, 1500 s, pass ≥ 16 correct, max 4 incorrect.
+  - Unanswered questions at time-out count as not correct. Free answer order (item 28) and optional answer confirmation (item 29) are supported.
+  - A category without its own approved config cannot start a simulation; parameters are never copied from another category.
+- **FR-T-3a** Each simulator session records the `ExamConfig` code + version it used, so history stays interpretable after the rules change.
 - **FR-T-4** Wrong answers go to a "Mistakes" collection and into the spaced-repetition queue.
 - **FR-T-5** All test modes work fully offline once content is downloaded.
 
@@ -122,6 +140,7 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 - **FR-AI-4** Per-plan daily limits; the remaining quota is visible.
 - **FR-AI-5** Users can flag an explanation; flagged items enter an editorial review queue.
 - **FR-AI-6** No AI provider key ever ships in the app; all calls go through the backend.
+- **FR-AI-7** Reviewed educational explanations and unreviewed AI output are stored separately and labelled differently in the UI ("Tasdiqlangan izoh" vs "AI izohi — tekshirilmagan").
 
 ### 5.6 Signs encyclopedia
 - **FR-S-1** Browse by category, search by name/number in all three languages, offline.
@@ -145,28 +164,45 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 | NFR-A11Y-1 | WCAG 2.2 AA contrast; touch targets ≥ 48 dp; supports system font scale up to 200 %; screen-reader labels. |
 | NFR-I18N-1 | 100 % of UI strings localized in uz-Latn, uz-Cyrl, ru before release; CI fails on missing keys. |
 | NFR-SEC-1 | Meets OWASP MASVS-L1 (mobile) and OWASP API Top 10 controls in `docs/SECURITY.md`. |
-| NFR-PRIV-1 | Compliance with the Law of the Republic of Uzbekistan "On Personal Data" incl. localization requirements — **legal review required (D-06).** |
+| NFR-PRIV-1 | Compliance with the Law of the Republic of Uzbekistan "On Personal Data" incl. localization; production personal data hosted in Uzbekistan (D-06, legal verification pending). |
 | NFR-REL-1 | Backend availability ≥ 99.5 % monthly; RPO ≤ 24 h, RTO ≤ 4 h. |
 
-Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-A53, 720p screen. **PO to confirm minimum Android/iOS versions (D-09).**
+Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-A53, 720p screen. Minimum OS approved: Android 8.1 / iOS 15, subject to dependency compatibility (D-09).
 
 ## 7. Content principles (summary — see `CONTENT_POLICY.md`)
 - No copying of competitor content. No invented "official" exam questions.
-- Until licensed content is supplied, the app uses **synthetic fixtures** clearly labelled `SYNTHETIC — NOT FOR PRODUCTION`. Production builds refuse to load synthetic packs.
+- Production content = **original, independently authored questions + licensed partner content** (D-02). Synthetic fixtures only in development; production and beta builds refuse synthetic packs.
+- Official legislation (`LEGAL_REFERENCES.md`) is cited and explained, but it is not a licence to copy any third-party or official examination question bank.
 
-## 8. Decisions requiring Product Owner approval
+## 8. Product Owner decisions (recorded 2026-12-11)
 
-| ID | Decision | Recommendation |
+| ID | Decision |
+|---|---|
+| D-01 | ✅ Modular monolith, offline-first architecture, feature-first Flutter structure approved. |
+| D-02 | ✅ Original, independently authored questions + licensed partner content. Synthetic fixtures only in development. |
+| D-03 | ✅ Verified official exam parameters: B 20/1500 s/≥18; A1 20/1500 s/≥16 — configurable and versioned (`LEGAL_REFERENCES.md`). |
+| D-04 | ✅ Preserve the approved design reference. |
+| D-05 | ✅ Offline guest access first; SMS OTP in the authentication phase (Phase 5). |
+| D-06 | ✅ Plan production personal-data hosting in Uzbekistan, subject to legal verification. |
+| D-07 | ✅ Free closed beta; Premium before the commercial release. |
+| D-08 | ✅ Provider-independent AI gateway; one provider initially, configurable quotas and budget limits. |
+| D-09 | ✅ Android 8.1 (API 27) and iOS 15, subject to dependency compatibility. |
+| D-10 | ✅ Django Admin for content management; driving school dashboard deferred. |
+| D-11 | ✅ PravaGO stays the working brand. |
+| D-12 | ✅ Proposed Premium prices 29 900 / 59 900 / 89 900 UZS for 1 / 3 / 6 months (final before Phase 8). |
+| D-M3 | ✅ No advertising in MVP. |
+| D-M4, D-M5 | ⏸ Deferred until beta metrics are available. |
+
+### 8.1 Still open
+
+| ID | Question | Needed by |
 |---|---|---|
-| D-01 | Approve this PRD, MVP/post-MVP split and phase order. | Approve as written. |
-| D-02 | **Source of licensed question content** (official bank, partner school, or in-house authored). | Partner with a driving school or authored-in-house + legal review; see CONTENT_POLICY §3. |
-| D-03 | Real exam parameters (question count, time, pass threshold). | PO provides an official, citable source; simulator stays configurable. |
-| D-04 | UI/UX design reference — **received and approved 2026-12-11** (`docs/design/pravago-ui-reference-v1.png`). Open design questions D-DS-1…7. | Answer the questions in `DESIGN_SYSTEM.md §10`. |
-| D-05 | SMS/OTP provider (e.g., Eskiz, Play Mobile) and auth methods. | Phone + OTP, plus Sign in with Apple/Google later. |
-| D-06 | Hosting region given personal-data localization law. | Personal data on servers in Uzbekistan; legal counsel to confirm. |
-| D-07 | Whether paid Premium is required at first launch. | Launch free MVP first, Premium in Phase 8 before marketing push. |
-| D-08 | LLM provider(s) and monthly AI budget. | Provider-agnostic gateway; start with one provider, budget cap in config. |
-| D-09 | Minimum OS versions. | Android 8.1 (API 27), iOS 15. |
-| D-10 | Web administration tech. | Content CMS = customized Django Admin (MVP); school dashboard = Flutter Web (Phase 9). |
-| D-11 | Final product name and trademark check. | Run a trademark search before store listing. |
-| D-12 | Pricing (UZS) and plan structure. | Reference shows 29 900 / 59 900 / 89 900 soʻm for 1 / 3 / 6 months; see MONETIZATION.md. |
+| O-01 | Which SMS OTP vendor; which LLM vendor and monthly AI budget figure. | Phase 5 / Phase 6 |
+| O-02 | Exam configs for categories other than B and A1 (e.g., A shown in the design's category screen). Until approved, only B and A1 are selectable. | Phase 3 |
+| O-03 | Karakalpak language (the exam may be taken in it — L2 item 25). | Before commercial release |
+| O-04 | Re-examination mode (50 q / 45 min / ≥ 46, L2 item 31¹). | Post-MVP |
+| O-05 | Content partner(s) and licence terms; content authoring team. | Phase 2 (for beta content) |
+| O-06 | Legal verification: personal-data localization, ToS/privacy policy, store payouts for an Uzbek entity (D-M2). | Gate G1 / Phase 8 |
+| O-07 | Android application ID / iOS bundle ID (proposal: `uz.pravago.app`). | Phase 1 start |
+| O-08 | iOS build environment (macOS runner or Mac) and a real low-end Android test device. | Phase 1 (Android), Phase 5 (iOS) |
+| O-09 | Discount badge display (computed ≈ 33 % vs "−32 %" in the reference) — D-M1. | Phase 8 |

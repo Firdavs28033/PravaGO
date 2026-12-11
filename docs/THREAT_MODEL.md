@@ -1,6 +1,6 @@
 # PravaGO — Threat Model
 
-Status: **Draft — Phase 0.** Method: STRIDE per data-flow element, scored Likelihood × Impact (1–3 each). Re-reviewed at the end of every phase.
+Status: **Phase 0, v0.2** (2026-12-11). Method: STRIDE per data-flow element, scored Likelihood × Impact (1–3 each). Re-reviewed at the end of every phase.
 
 ## 1. Assets
 | Asset | Why it matters |
@@ -28,11 +28,16 @@ Status: **Draft — Phase 0.** Method: STRIDE per data-flow element, scored Like
 |---|---|---|---|---|---|---|
 | T1 | S | OTP brute force / SIM-swap style account takeover | 2 | 3 | 5 attempts/challenge, per-phone/IP limits, short TTL, device binding, notify on new device login | 5 |
 | T2 | S | Stolen refresh token reused | 2 | 3 | Rotation + reuse detection revokes family; Keystore/Keychain storage | 5 |
-| T3 | T | Modified content pack (wrong answers, malicious media) | 1 | 3 | Ed25519 signature + SHA-256, HTTPS, public key pinned in app | 2/5 |
+| T3 | T | Modified content pack (wrong answers, malicious media) | 1 | 3 | Root-certified Ed25519 signing keys, signature over manifest, SHA-256 of file, HTTPS | 2/5 |
+| T3a | T | **Rollback/replay**: serving an older valid pack or an old revocation list (e.g., before a rule change or a fix) | 2 | 3 | Monotonic `pack_version` and `list_version` stored in secure storage; device rejects lower versions; fixes are published as higher versions | 2/5 |
+| T3b | T/E | Pack-signing key compromise | 1 | 3 | Keys in KMS, short validity (6 months), root-signed revocation list, immediate rotation; root key offline with two custodians | 2/5 |
+| T3c | T | Outdated content kept forever offline | 2 | 2 | `expires_at` with visible "may be outdated" banner; revocation when online | 2/5 |
 | T4 | T | Client fakes XP / scores for leaderboards | 3 | 2 | Server-computed XP from validated attempts, plausibility checks (response_ms floors), Play Integrity/App Attest | 7/10 |
 | T5 | T | Fake purchase receipts / replay | 2 | 3 | Server-side store verification, unique original_transaction_id, webhook signature checks | 8 |
 | T6 | R | Editor denies publishing incorrect content | 2 | 2 | Audit log, revision history with author/reviewer | 2 |
 | T7 | I | IDOR: reading other users' progress or school reports | 2 | 3 | Object-level permission checks, UUIDs, automated authz matrix tests | 5/9 |
+| T7a | T | Replayed or forged sync events (duplicate XP, other user's `client_event_id`) | 2 | 2 | Global unique `client_event_id`, payload hash, transactional ingest, conflict → 409, correctness computed server-side | 5 |
+| T7b | I | One user's AI chat leaking to another via shared cache | 1 | 2 | Separate user-scoped cache key including `user_id`; only option/universal explanations (no user data) are shared | 6 |
 | T8 | I | PII leaks in logs, Sentry, analytics | 2 | 2 | Redaction processors, Sentry `send_default_pii=False`, allow-listed analytics props | 1+ |
 | T9 | I | Scraping of licensed question bank via API or APK | 3 | 2 | Content delivered as signed pack (cannot fully prevent offline extraction — accepted residual risk); per-user rate limits; watermarking pack per channel; licence terms with partner must acknowledge offline distribution | 2/5 |
 | T10 | D | OTP SMS pumping (toll fraud) | 3 | 2 | Phone prefix allow-list (+998 at launch), per-IP/day caps, spend alerts, CAPTCHA fallback | 5 |
@@ -41,6 +46,7 @@ Status: **Draft — Phase 0.** Method: STRIDE per data-flow element, scored Like
 | T13 | E | Staff account compromise → mass content tampering | 1 | 3 | 2FA, least privilege, four-eyes publish, audit alerts, IP allow-list for admin (optional) | 2/10 |
 | T14 | E | Vulnerable dependency / CI supply chain | 2 | 3 | Lockfiles with hashes, scanners, SHA-pinned actions, minimal token permissions | 1 |
 | T15 | I | Secrets committed to Git | 2 | 3 | gitleaks pre-commit + CI, `.env` ignored, rotation runbook | 1 |
+| T15a | I | Dev cleartext exception leaking into a release build | 2 | 3 | Flavour-only network config, CI cleartext check, `check --deploy` | 1 |
 | T16 | I | Personal data stored outside allowed jurisdiction | 2 | 3 | Hosting decision D-06, data-flow inventory, legal review | 5 |
 | T17 | T | Incorrect legal content after rules change (outdated questions) | 2 | 3 | `effective_from/until`, kb_version, editorial re-review job when a rule document is superseded | 2/6 |
 

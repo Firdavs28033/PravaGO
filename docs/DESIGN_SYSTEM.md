@@ -1,6 +1,6 @@
 # PravaGO — Design System
 
-Status: **Draft — Phase 0.** Version 0.2.0 (2026-12-11).
+Status: **Phase 0, v0.3** (2026-12-11) — design decisions D-DS-1…7 recorded.
 Source of truth: the **approved UI/UX reference** [`docs/design/pravago-ui-reference-v1.png`](design/pravago-ui-reference-v1.png) (approved by the Product Owner on 2026-12-11). For visual questions this reference has priority over any other text, including the master prompt. **No change to the design concept without Product Owner approval** (see §10).
 
 Implementation target: Flutter **Material 3** `ThemeData` built from the tokens below (Phase 1), in `mobile/lib/app/theme/`. Tokens are defined once (Dart `ThemeExtension` + JSON export for web admin) and never hard-coded in widgets.
@@ -31,7 +31,7 @@ Implementation target: Flutter **Material 3** `ThemeData` built from the tokens 
 | `background` | Fon | `#F8FAFC` | Light app background |
 | `backgroundDark` | Qorong'i fon | `#0F172A` | Dark app background |
 
-> ⚠️ **Conflict to resolve (D-DS-1):** the project settings list *Warning `#F59E0B`*, while the approved reference shows *Accent `#F59E0B`* and *Warning `#FBBF24`*. Per the PO's rule that the reference wins on visual questions, this document follows the reference. PO to confirm.
+> ✅ **D-DS-1 (PO, 2026-12-11):** Accent = `#F59E0B`, Warning = `#FBBF24`, as in the reference. (The project settings' "Warning #F59E0B" is superseded for visual purposes.)
 
 ### 2.2 Neutrals (derived; Tailwind "slate" scale, consistent with `#F8FAFC` / `#0F172A`)
 `slate50 #F8FAFC`, `slate100 #F1F5F9`, `slate200 #E2E8F0` (borders/dividers), `slate400 #94A3B8` (disabled, dark-mode secondary text), `slate500 #64748B` (secondary text on light), `slate700 #334155`, `slate900 #0F172A` (primary text on light), `surface #FFFFFF` (cards), `surfaceDark #1E293B` (cards in dark mode).
@@ -49,9 +49,9 @@ Measured WCAG contrast ratios (computed with the WCAG 2.x formula on 2026-12-11)
 | `#F59E0B` text on white | 2.15 : 1 | ❌ icons/decoration only |
 | `#0EA5E9` text on white | 2.77 : 1 | ❌ icons/decoration only |
 
-Therefore the brand colours stay exactly as approved for fills, icons, rings and bars, and **text-only variants** are used where small text sits on white: `successText #047857` (5.48:1), `errorText #DC2626` (4.83:1), `accentText #B45309` (5.02:1), `infoText #0369A1` (5.93:1). Green filled buttons with white text are avoided (none appear in the reference); if needed they use `#0F172A` text. **PO approval requested (D-DS-2).**
+Therefore the brand colours stay exactly as approved for fills, icons, rings and bars, and **text-only variants** are used where small text sits on white: `successText #047857` (5.48:1), `errorText #DC2626` (4.83:1), `accentText #B45309` (5.02:1), `infoText #0369A1` (5.93:1). Green filled buttons with white text are avoided (none appear in the reference); if needed they use `#0F172A` text. ✅ **Approved by PO (D-DS-2, 2026-12-11).**
 
-### 2.4 Gradients (estimated from the reference — to be confirmed in Phase 1)
+### 2.4 Gradients (estimated from the reference — to be confirmed through golden screenshots in Phase 1, D-DS-7)
 
 | Token | Stops | Angle | Use |
 |---|---|---|---|
@@ -96,8 +96,8 @@ Uzbek Latin apostrophes: use `ʻ` (U+02BB) for oʻ/gʻ and `ʼ` (U+02BC) for the
 | **Icon button (back/bookmark)** | 48×48 touch target, outlined rounded square. |
 | **Answer option tile** | White, 1 px `slate200`, radius 12, leading radio; selected-correct: `secondary` border 2 px + 10 % green fill + check icon; selected-wrong: `error` border + 8 % red fill + cross icon. Never rely on colour alone (icons + screen-reader text). |
 | **Selection card** (category choice) | Leading coloured icon, title 16/600 + caption, trailing check in `secondary` when selected. |
-| **Home tile** | 2×2 grid, white card radius 16, coloured rounded-square icon (primary/violet/amber/purple), title 16/600 + caption. |
-| **Readiness card** | Title "Imtihonga tayyorgarlik", large percentage (display), trophy illustration, `gradientSuccess` bar, helper text. **Helper text must be an estimate label (see D-DS-3).** |
+| **Home tile** | 2×2 grid, white card radius 16, coloured rounded-square icon (primary/violet/amber/purple), title 16/600 + caption. Tiles: Testlar · **Biletlar** (caption without "Rasmiy", D-DS-4) · Imtihon · AI instruktor. A tile whose feature is not implemented yet uses the **disabled state**: 60 % opacity, "Tez kunda" badge, not tappable to a fake screen (D-DS-6). |
+| **Readiness card** | Title "Imtihonga tayyorgarlik", large percentage (display), trophy illustration, `gradientSuccess` bar. Helper text is a **labelled learning estimate** (D-DS-3), e.g. uz-Latn "Taxminiy baho · yana 4–6 kun mashq qilish tavsiya etiladi" with caption "Bu oʻquv bahosi, imtihondan oʻtish kafolati emas". Never "siz tayyorsiz" or any guarantee. |
 | **Progress ring** | 8–10 px stroke `secondary` on `slate200` track, centred % label. |
 | **Daily task card** ("Bugungi vazifa") | Icon + title + caption ("12 ta savol") + round green play button. |
 | **Chips / tabs** | Pill chips; selected = `primary` fill + white label; segmented tabs on Results screen. |
@@ -113,7 +113,7 @@ Uzbek Latin apostrophes: use `ʻ` (U+02BB) for oʻ/gʻ and `ʼ` (U+02BC) for the
 
 - Icons: rounded, filled-tonal style as in the reference ("Ilova ikonkalari"); one consistent set (Material Symbols Rounded, Apache 2.0) plus custom icons where needed.
 - **Feature icon tiles** use rounded squares with brand fills: play (primary), book (secondary), graduation cap (info), robot (violet), trophy (accent), crown (premium gradient).
-- **3D car illustrations and scenes must be original or properly licensed.** The reference vehicles are style guidance; final artwork must not reproduce identifiable manufacturer designs, logos or badges, and needs a licence record in `content_media_asset` (see CONTENT_POLICY).
+- **3D car illustrations and scenes must be original or properly licensed (D-DS-5).** Phase 1 uses simple original placeholder illustrations (clearly marked as placeholders) until commissioned art arrives. The reference vehicles are style guidance; final artwork must not reproduce identifiable manufacturer designs, logos or badges, and needs a licence record in `content_media_asset` (see CONTENT_POLICY).
 - Traffic signs are drawn as clean vector artwork following the official sign shapes and colours (sign shapes themselves are regulatory and public; artwork is ours).
 - Illustrations ship as WebP (2 densities) with lazy loading; Lottie/Rive only for short, optional animations, disabled in Reduced effects mode.
 
@@ -135,17 +135,20 @@ Uzbek Latin apostrophes: use `ʻ` (U+02BB) for oʻ/gʻ and `ʼ` (U+02BC) for the
 - Default locale uz-Latn; uz-Cyrl and ru selectable. Strings in ARB files; no concatenated sentences; ICU plurals ("12 ta savol" / "12 вопросов").
 - Labels taken from the reference become the uz-Latn source strings (e.g. "Bosh sahifa", "Oʻqish", "Statistika", "Profil", "Davom etish", "Testni boshlash", "Keyingi", "Tekshirish", "Premium'ga oʻtish").
 - Mock values in the reference (names, 72 %, 1 240 questions, prices) are illustrative and are not product data.
+- Copy that differs from the reference only because of D-DS-3/D-DS-4 (readiness wording, "Biletlar" caption) is an approved text change, not a layout change.
 
-## 10. Design decisions requiring Product Owner approval
+## 10. Design decisions (recorded 2026-12-11)
 
-These are **questions, not changes**. Nothing here is implemented until approved.
+Preserved without change: the approved reference image, Inter typography, four-tab bottom navigation, blue-violet gradients, green accents.
 
-| ID | Topic | Observation in reference | Proposal |
-|---|---|---|---|
-| D-DS-1 | Warning colour | Settings: Warning `#F59E0B`; reference: Accent `#F59E0B`, Warning `#FBBF24`. | Follow the reference (current doc). |
-| D-DS-2 | Text contrast | Green/red/amber/sky text on white fails WCAG AA. | Keep approved colours for fills/icons; add darker text-only variants (§2.3). |
-| D-DS-3 | Readiness wording | Home shows "Yana 4–6 kun, siz tayyorsiz!" — reads as a promise. Requirements say readiness must be labelled as an estimate. | Keep layout; wording e.g. "Taxminiy baho: yana 4–6 kun mashq qiling" + small "Bu oʻquv bahosi, imtihon kafolati emas". |
-| D-DS-4 | "Rasmiy biletlar" label | Tile caption says "Official tickets". | Use "Biletlar" with a neutral caption until licensed official content exists (CONTENT_POLICY). |
-| D-DS-5 | Car artwork | Reference cars resemble real production models. | Commission original 3D vehicles in the same style. |
-| D-DS-6 | Interactive intersections | Shown as core design; scheduled for Phase 7 (post-MVP). | Keep design; home tile can show "Tez kunda" until Phase 7, or move scenarios into MVP (cost/time impact). |
-| D-DS-7 | Gradient stops / exact radii | Not specified numerically in the reference. | Use §2.4/§4 values; confirm with screenshots in Phase 1. |
+| ID | Decision (PO) | Applied in |
+|---|---|---|
+| D-DS-1 | ✅ Accent `#F59E0B`; Warning `#FBBF24`. | §2.1 |
+| D-DS-2 | ✅ Accessible darker **text-only** colour variants approved. | §2.3 |
+| D-DS-3 | ✅ No guaranteed-readiness wording; readiness is a clearly labelled learning estimate. | §5 Readiness card, §9 |
+| D-DS-4 | ✅ "Biletlar" instead of "Rasmiy biletlar" until official status is verified. | §5 Home tile |
+| D-DS-5 | ✅ Original or properly licensed 3D vehicle illustrations only. | §6 |
+| D-DS-6 | ✅ Interactive intersections must ship before the commercial launch; non-functional features are never shown as available. | §5 Home tile (disabled "Tez kunda" state), PRD §4 |
+| D-DS-7 | ✅ Gradients and component radii to be confirmed via golden screenshots (Phase 1). | §2.4, §4 |
+
+Any further change to the design concept requires a new entry here and PO approval before implementation.

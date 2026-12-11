@@ -1,6 +1,6 @@
 # PravaGO — Security Requirements
 
-Status: **Draft — Phase 0.** Baselines: OWASP **MASVS v2 (L1, with selected L2 controls)**, OWASP **API Security Top 10 (2023)**, OWASP ASVS 4.0 L2 for the web admin. Threats are analysed in `THREAT_MODEL.md`.
+Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with selected L2 controls)**, OWASP **API Security Top 10 (2023)**, OWASP ASVS 4.0 L2 for the web admin. Threats are analysed in `THREAT_MODEL.md`.
 
 ## 1. Golden rules
 1. No secrets, credentials, private keys, API tokens or production data in Git — ever. Enforced by `gitleaks` pre-commit + CI.
@@ -37,7 +37,7 @@ Status: **Draft — Phase 0.** Baselines: OWASP **MASVS v2 (L1, with selected L2
 - Leaderboards accept only server-computed XP; client-submitted scores are never trusted.
 
 ## 6. Data protection and privacy
-- TLS 1.2+ everywhere; HSTS; no cleartext traffic (`usesCleartextTraffic=false`, ATS on).
+- TLS 1.2+ everywhere; HSTS; no cleartext traffic in `staging`/`beta`/`production` builds (Android cleartext disabled, iOS ATS on). The only exception is local development — see §16.
 - PostgreSQL and object storage encrypted at rest; backups encrypted.
 - Personal data inventory: phone number, display name (optional), region (optional), device info, learning history, purchase records. **No** location tracking, contacts, or advertising ID in MVP.
 - Personal data hosted per Uzbek personal-data law (localization) — **legal confirmation required (PRD D-06).**
@@ -49,11 +49,11 @@ Status: **Draft — Phase 0.** Baselines: OWASP **MASVS v2 (L1, with selected L2
 - Local: `.env` files (git-ignored) generated from `.env.example`.
 - CI: GitHub Actions encrypted secrets / OIDC to the cloud provider, environment protection rules for `production`.
 - Production: provider secret manager or Docker/K8s secrets; never baked into images. Rotation runbook per secret (JWT keys 90 days, DB passwords 180 days, provider keys on staff change).
-- Content-pack signing key (Ed25519) stored offline/HSM-backed; only the public key ships in the app.
+- Content-pack keys: offline **root key** (two custodians, hardware token/air-gapped) certifies online **pack-signing keys** held in the cloud KMS/secret manager; only root **public** keys ship in the app. Rotation every 6 months, revocation lists, rollback protection — `ARCHITECTURE.md §4.3.2`.
 
 ## 8. Mobile-specific (MASVS)
 - Release builds: R8/ProGuard obfuscation, `debuggable=false`, no logging of sensitive data, `android:allowBackup` restricted for token storage.
-- Content pack signature + SHA-256 verified before use.
+- Content pack: certificate chain, signature, SHA-256, channel, `minimum_app_version`, monotonic `pack_version` (rollback protection), expiry and revocation checked before use.
 - No WebViews loading remote content in MVP.
 - Root/jailbreak detection: informational only (do not block learning), but disables purchases restore anomalies flags server-side.
 - Certificate pinning: evaluated in Phase 10 (risk: bricking on rotation; mitigate with backup pins).
@@ -82,5 +82,33 @@ Status: **Draft — Phase 0.** Baselines: OWASP **MASVS v2 (L1, with selected L2
 - Automated: authz matrix tests (every role × endpoint), IDOR tests, rate-limit tests, JWT tamper/expiry/reuse tests, input fuzzing on importers, OWASP ZAP baseline scan against staging in CI (Phase 5+).
 - Manual: security review checklist per phase; external penetration test before public launch (Phase 10).
 
-## 15. Vulnerability reporting
+## 15. Release gates (correction 10)
+
+Minimum security and privacy controls are **moved before any external release**, not left to Phase 10.
+
+### Gate G1 — before the closed beta (any build given to people outside the team)
+- [ ] No secrets in repo/history (gitleaks clean); secrets in a secret manager; release keystore outside Git.
+- [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
+- [ ] Auth: OTP limits, JWT expiry, refresh rotation + reuse detection tested.
+- [ ] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass.
+- [ ] Rate limits on OTP, AI and sync endpoints active; SMS and AI spend caps configured.
+- [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs.
+- [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed.
+- [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end.
+- [ ] Personal data hosted per D-06 (or legal sign-off for the beta hosting arrangement).
+- [ ] Dependency and container scans: no unresolved High/Critical.
+- [ ] Encrypted backups configured and one restore test performed.
+- [ ] OWASP ZAP baseline on staging: no High findings.
+- [ ] AI: no provider key in the APK (automated scan); unreviewed AI output labelled.
+
+### Gate G2 — before the commercial release
+Everything in G1, plus: external penetration test with all High/Critical fixed; Play Integrity / App Attest enforced on sensitive endpoints; server-side purchase verification and webhook tests; WCAG 2.2 AA audit; incident-response and key-compromise runbooks rehearsed; data-processing agreements with SMS, AI, Sentry and FCM providers; quarterly restore drill on schedule.
+
+## 16. Local development HTTP exceptions (correction 8)
+- Allowed only in the `dev` flavour / `settings/dev.py`, only to `localhost`, `127.0.0.1`, `10.0.2.2` (Android emulator) and the iOS simulator's local network.
+- Implemented through flavour-specific resources (`android/app/src/dev/…/network_security_config.xml`, Debug-dev Info.plist) — never by relaxing the shared/main configuration.
+- CI fails if a non-dev build contains a cleartext exception, `NSAllowsArbitraryLoads`, an `http://` API base URL, or if `check --deploy` reports warnings for production settings.
+- Dev settings must not be importable in staging/production containers (`DJANGO_SETTINGS_MODULE` is validated at start-up).
+
+## 17. Vulnerability reporting
 Report privately to the project owner (contact to be added in `SECURITY` policy on GitHub before public release). Do not open public issues for vulnerabilities.

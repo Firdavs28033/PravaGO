@@ -1,6 +1,6 @@
 # PravaGO — Database Schema
 
-Status: **Draft — Phase 0**. Version 0.1.0 (2026-12-11).
+Status: **Phase 0, v0.2** (2026-12-11) — includes PO architecture corrections 1, 2, 3, 4, 6, 7.
 
 Server: PostgreSQL 16 (+ `pgvector`, `pg_trgm`, `citext`). Device: SQLite via Drift (content pack DB + user DB).
 Conventions: primary keys are `uuid` (UUIDv7, time-ordered) unless noted; all tables have `created_at`, `updated_at` (timestamptz, UTC). Soft delete only where stated. Enum-like columns use `text` + `CHECK` constraints. Migrations are managed by Django (server) and Drift schema versions (device); every migration is reversible or documented as irreversible.
@@ -32,7 +32,10 @@ erDiagram
   USER ||--o{ TOPIC_MASTERY : has
   USER ||--o{ PLAN_TASK : assigned
   USER ||--o{ AI_REQUEST : sends
-  QUESTION ||--o{ AI_EXPLANATION : explained_by
+  QUESTION_REVISION ||--o{ AI_UNIVERSAL_EXPLANATION : explained_by
+  ANSWER_OPTION ||--o{ AI_OPTION_EXPLANATION : explained_by
+  ATTEMPT }o--|| QUESTION_REVISION : "answered exactly"
+  CONTENT_PACK }o--|| CONTENT_SIGNING_KEY : "signed by"
   USER ||--o{ ENTITLEMENT : holds
   ORGANIZATION ||--o{ STUDENT_GROUP : has
   STUDENT_GROUP }o--o{ USER : members
@@ -107,8 +110,13 @@ erDiagram
 | revision_id | FK | PK (revision_id, lang) |
 | lang | text CHECK in (`uz_latn`,`uz_cyrl`,`ru`) | |
 | stem | text NOT NULL | |
-| explanation | text NOT NULL | verified explanation |
+| explanation | text NOT NULL | **reviewed educational explanation** (editorial, never AI output that has not been reviewed) |
 | translation_status | text CHECK in (`machine_draft`,`human_reviewed`) | only `human_reviewed` is publishable |
+
+### Revision immutability (correction 6)
+- A revision becomes **immutable** when it leaves `draft` (DB trigger rejects UPDATE of stem/options/correctness on non-draft revisions; corrections create a new revision).
+- Revisions, their options and translations are **never deleted** while any attempt references them (`ON DELETE PROTECT`); archiving a question only hides it from new packs.
+- Historical attempts therefore always resolve to the exact text, options and correct answer the learner saw.
 
 ### `content_answer_option` / `content_answer_option_translation`
 | Column | Type | Notes |
@@ -116,7 +124,8 @@ erDiagram
 | id | uuid PK | |
 | revision_id | FK | |
 | position | smallint | display order; shuffling is a client setting |
-| is_correct | bool | exactly one TRUE per revision (deferred constraint trigger) |
+| is_correct | bool | exactly one TRUE per revision (deferred constraint trigger); **2–5 options per revision** (matches the exam format, L2 item 24) |
+| UNIQUE | (revision_id, id) | target of the composite FK from `learning_attempt` |
 | (translation) option_id, lang, text, why_incorrect | | `why_incorrect` optional verified text |
 
 ### `content_media_asset`
@@ -162,8 +171,15 @@ revision_id, clause_id. Links questions to exact clauses.
 ### `content_ticket` / `content_ticket_item`
 ticket: id, code, name_*, status, kind CHECK in (`exam_ticket`,`custom_set`). item: ticket_id, question_id, position. UNIQUE(ticket_id, position).
 
-### `content_pack` / `content_pack_item`
-pack: id, version (int, monotonic), channel CHECK in (`dev`,`staging`,`production`), languages, sha256, signature (Ed25519), storage_key, built_at, contains_synthetic bool (**production channel requires FALSE — CHECK constraint**). item: pack_id, revision_id.
+### `content_pack` / `content_pack_item` (correction 4)
+pack: id, **pack_version** (bigint, strictly increasing per channel), **schema_version** (int, device DB schema the pack targets), channel CHECK in (`dev`,`staging`,`beta`,`production`), languages text[], **sha256** (of the SQLite file), **signing_key_id** → `content_signing_key`, **signature** (Ed25519 over the canonical manifest), **minimum_app_version** (semver), **issued_at**, **expires_at**, storage_key, contains_synthetic bool (**`beta` and `production` channels require FALSE — CHECK constraint**), status CHECK in (`building`,`published`,`revoked`). UNIQUE(channel, pack_version).
+item: pack_id, revision_id.
+
+### `content_signing_key` (correction 5)
+key_id (text PK, e.g. `cpk-2027-01`), algorithm (`ed25519`), public_key, key_certificate (root-signed statement: key_id, public key, valid_from, valid_until), status CHECK in (`next`,`active`,`retiring`,`revoked`), valid_from, valid_until, revoked_at, revocation_reason. **Private keys are never stored in the database** (see ARCHITECTURE §4.3.2).
+
+### `content_pack_revocation`
+id, channel, revoked_pack_version NULL, revoked_key_id NULL, reason, revoked_at, published_in_list_version. The revocation list is published as a root-signed document with its own monotonic `list_version`.
 
 ## 3. Identity and access (`accounts`)
 
@@ -193,14 +209,55 @@ id, phone_hash, code_hash, attempts, expires_at, consumed_at, ip_hash. Short TTL
 
 ## 4. Learning (`learning`)
 
-### `learning_exam_config`
-id, code (`default`), question_count, time_limit_sec, max_mistakes, extra_questions_per_mistake, blueprint (jsonb topic → count), version, is_active. **Values to be filled from an official source (PRD D-03).**
+### `learning_exam_config` (versioned, per licence category)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| code | text | e.g. `theory_b`, `theory_a1` |
+| license_category | text | `B`, `A1`, … — one config per category, never shared |
+| version | int | UNIQUE (code, version) |
+| question_count | smallint | B: 20, A1: 20 |
+| time_limit_sec | int | B: 1500, A1: 1500 |
+| min_correct | smallint | B: 18, A1: 16 |
+| max_incorrect | smallint | B: 2, A1: 4; CHECK `question_count - min_correct = max_incorrect` |
+| unanswered_counts_as_incorrect | bool | TRUE (L2 item 31) |
+| free_answer_order | bool | TRUE (L2 item 28) |
+| confirm_answer | bool | optional double-confirm (L2 item 29) |
+| options_min / options_max | smallint | 2 / 5 (L2 item 24) |
+| blueprint | jsonb | topic → count; NULL until a sourced blueprint exists (random sampling across topics otherwise) |
+| legal_reference | text | e.g. `VM 408/2018, Annex 21, items 24, 27, 31 (ed. 01.04.2026, 09/26/125/0297)` |
+| effective_from / effective_until | date | |
+| status | text CHECK in (`draft`,`approved`,`active`,`retired`) | approved = PO sign-off |
+
+Seed data: `theory_b` v1 and `theory_a1` v1 as in `LEGAL_REFERENCES.md`.
 
 ### `learning_study_session`
-id (client UUIDv7), user_id, mode CHECK in (`topic`,`ticket`,`exam`,`review`,`placement`,`daily`), exam_config_version NULL, content_pack_version, started_at, finished_at, score, passed NULL.
+id (client UUIDv7), user_id, mode CHECK in (`topic`,`ticket`,`exam`,`review`,`placement`,`daily`), exam_config_id NULL (FK to the exact config version used), content_pack_version, started_at, finished_at, correct_count, incorrect_count, unanswered_count, passed NULL.
 
-### `learning_attempt` (append-only; partitioned monthly by `answered_at`)
-id (client UUIDv7), user_id, session_id, question_id, revision_id, selected_option_id, is_correct, response_ms, answered_at, client_event_id UNIQUE (idempotency).
+### `learning_attempt` (append-only; **not partitioned in MVP** — correction 1)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | server-generated |
+| client_event_id | uuid **UNIQUE (global)** | UUIDv7 generated on the device; unique across all users, not per user (correction 2) |
+| user_id | FK | |
+| session_id | FK | |
+| question_id | FK | |
+| revision_id | FK → content_question_revision (PROTECT) | the exact revision shown (correction 6) |
+| selected_option_id | uuid NULL | NULL = unanswered; composite FK (revision_id, selected_option_id) → content_answer_option(revision_id, id) guarantees the option belongs to that revision |
+| is_correct | bool | computed **server-side** from the revision at ingest time, never trusted from the client |
+| response_ms | int | |
+| answered_at | timestamptz | client time, clamped to server receive time |
+| payload_sha256 | char(64) | hash of the canonical event payload, for idempotency conflict detection |
+
+Partitioning is revisited when the table exceeds ~100 M rows or VACUUM/index maintenance becomes a measured problem.
+
+### `sync_ingested_event` (correction 2 — transactional idempotency for all event types)
+client_event_id uuid **PK**, user_id, event_type, payload_sha256, ingested_at, result_ref. 
+Ingest algorithm per batch, in **one database transaction**:
+1. `INSERT … ON CONFLICT (client_event_id) DO NOTHING RETURNING` into `sync_ingested_event`.
+2. If the row already existed: same `user_id` and `payload_sha256` → treat as duplicate (success, no side effects); different → reject that event with `409 idempotency_conflict`.
+3. Only newly inserted events apply side effects (attempt row, SRS update, XP ledger) in the same transaction; the batch commits or rolls back atomically.
+The batch request itself also carries an `Idempotency-Key`; its response is cached for 24 h.
 
 ### `learning_srs_card`
 PK (user_id, question_id); ease_factor numeric(4,2), interval_days int, repetitions int, due_at timestamptz, last_quality smallint, lapses int.
@@ -217,19 +274,36 @@ id, user_id, score, lower, upper, computed_at, inputs_hash.
 ### `learning_config`
 version, params jsonb (weights, thresholds), is_active.
 
-## 5. AI (`ai_tutor`)
+## 5. AI (`ai_tutor`) — corrections 3 and 7
 
-### `ai_explanation`
+Three kinds of explanation text are stored **in separate tables** so unreviewed AI output can never be mistaken for reviewed educational content:
+
+| Kind | Table | Reviewed? | Shown as |
+|---|---|---|---|
+| Educational explanation | `content_question_translation.explanation` (+ `content_answer_option_translation.why_incorrect`) | Always (editorial workflow) | "Tasdiqlangan izoh" |
+| Universal AI explanation | `ai_universal_explanation` | No, unless promoted | "AI izohi — tekshirilmagan" |
+| Option-specific AI explanation | `ai_option_explanation` | No, unless promoted | "AI izohi — tekshirilmagan" |
+| User-specific AI chat answer | `ai_user_message` | Never | "AI izohi — tekshirilmagan" |
+
+Promotion: an editor may copy AI text into the editorial workflow; it then becomes a new **revision** of the educational explanation (author = editor, reviewer ≠ author). The AI row keeps `promoted_to_revision_id` for traceability.
+
+### `ai_universal_explanation` — same answer for every user
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| question_revision_id | FK | |
-| lang | text | |
-| kb_version / prompt_version / model_id | text | cache key parts |
+| cache_key | char(64) UNIQUE | SHA-256 of `u1|{question_revision_id}|{lang}|{kb_version}|{prompt_version}` |
+| question_revision_id, lang, kb_version, prompt_version | | key parts, stored as columns too |
+| model_id | text | informational, not part of the key |
 | payload | jsonb | structured response |
-| cited_clause_ids | uuid[] | |
-| review_status | text CHECK in (`unreviewed`,`approved`,`rejected`) | |
-| UNIQUE | (question_revision_id, lang, kb_version, prompt_version) | |
+| cited_clause_ids | uuid[] | must ⊆ retrieved chunks |
+| review_status | text CHECK in (`unreviewed`,`rejected`,`promoted`) | |
+| promoted_to_revision_id | FK NULL | |
+
+### `ai_option_explanation` — "why is my chosen option wrong", shared by all users who chose that option
+Same columns plus `selected_option_id`; `cache_key = SHA-256("o1|{question_revision_id}|{selected_option_id}|{lang}|{kb_version}|{prompt_version}")`. Contains no user data, so it is safe to share.
+
+### `ai_user_message` — personalised/free-text follow-ups (never shared across users)
+id, user_id, question_revision_id NULL, selected_option_id NULL, lang, kb_version, prompt_version, `user_cache_key = SHA-256("p1|{user_id}|{question_revision_id}|{selected_option_id}|{lang}|{kb_version}|{prompt_version}|{normalized_message_sha256}")`, payload, created_at. Retention 30 days; deleted with the account.
 
 ### `ai_request`
 id, user_id, kind, question_revision_id NULL, cache_hit bool, provider, model_id, input_tokens, output_tokens, cost_micro_usd, latency_ms, status, created_at. **No raw free-text user prompts stored beyond 30 days.**
@@ -238,7 +312,7 @@ id, user_id, kind, question_revision_id NULL, cache_hit bool, provider, model_id
 PK (user_id, date); used int. Redis is the fast path; this table is the durable ledger.
 
 ### `ai_flag`
-id, explanation_id, user_id, reason, comment, status.
+id, target_type CHECK in (`educational`,`ai_universal`,`ai_option`,`ai_user`), target_id, user_id, reason, comment, status.
 
 ## 6. Gamification (Phase 7), Billing (Phase 8), Organizations (Phase 9)
 
@@ -249,14 +323,14 @@ id, explanation_id, user_id, reason, comment, status.
 ## 7. Cross-cutting
 
 - `audit_event` (append-only; actor_id, actor_role, action, target_type, target_id, ip_hash, user_agent_hash, metadata jsonb, created_at). DB role used by the app has INSERT-only privilege on this table.
-- `analytics_event` (anonymous_id, user_id NULL, name, props jsonb with allow-listed keys, app_version, occurred_at) — partitioned monthly, retention 13 months.
+- `analytics_event` (anonymous_id, user_id NULL, name, props jsonb with allow-listed keys, app_version, occurred_at) — not partitioned in MVP; retention 13 months enforced by a nightly batched delete.
 - `notifications_reminder`, `notifications_campaign`.
 
 ## 8. Device schemas (Drift / SQLite)
 
-**content.db (read-only, replaced atomically per pack):** `meta(pack_version, kb_version, channel, contains_synthetic, signature)`, `categories`, `topics`, `questions`(id, public_code, topic_id, revision_id, difficulty, source_kind), `question_texts`(revision_id, lang, stem, explanation), `options`, `option_texts`, `media`(id, path, sha256), `question_media`, `rule_clauses`, `question_rules`, `tickets`, `ticket_items`, `signs`, `sign_texts`, `exam_configs`, `learning_config`. FTS5 virtual table for sign/question search.
+**content.db (read-only, replaced atomically per pack):** `meta(pack_version, schema_version, kb_version, channel, contains_synthetic, signing_key_id, expires_at)`; previous pack kept until the new one verifies. **Revision history on device:** a pack contains current revisions plus any older revisions still referenced by the user's local attempts (the server includes them via a per-user `revisions` endpoint when needed), so local history renders correctly., `categories`, `topics`, `questions`(id, public_code, topic_id, revision_id, difficulty, source_kind), `question_texts`(revision_id, lang, stem, explanation), `options`, `option_texts`, `media`(id, path, sha256), `question_media`, `rule_clauses`, `question_rules`, `tickets`, `ticket_items`, `signs`, `sign_texts`, `exam_configs`, `learning_config`. FTS5 virtual table for sign/question search.
 
-**user.db (read/write):** `sessions`, `attempts`, `srs_cards`, `topic_mastery`, `plan`, `plan_tasks`, `readiness_snapshots`, `ai_cache`(question_revision_id, lang, kb_version, payload, fetched_at), `outbox`(id, event_type, payload, created_at, sent_at, retry_count), `settings`, `kv`.
+**user.db (read/write):** `sessions`, `attempts`, `srs_cards`, `topic_mastery`, `plan`, `plan_tasks`, `readiness_snapshots`, `ai_cache`(cache_key, kind, payload, review_status, fetched_at), `outbox`(client_event_id UUIDv7 PK, event_type, payload, payload_sha256, created_at, sent_at, retry_count); `attempts` store `revision_id` and `selected_option_id`, `settings`, `kv`.
 
 Tokens are stored in **flutter_secure_storage** (Android Keystore / iOS Keychain), never in SQLite.
 
@@ -264,7 +338,8 @@ Tokens are stored in **flutter_secure_storage** (Android Keystore / iOS Keychain
 
 | Table | Key indexes | Retention |
 |---|---|---|
-| learning_attempt | (user_id, answered_at DESC), (question_id) | life of account; deleted on account deletion |
+| learning_attempt | UNIQUE(client_event_id), (user_id, answered_at DESC), (question_id) | life of account; deleted on account deletion |
+| sync_ingested_event | PK(client_event_id) | 90 days after ingest (attempt rows keep their own unique key) |
 | knowledge_chunk | HNSW(embedding), GIN(tsv) | per kb_version |
 | ai_request | (user_id, created_at) | 13 months, then aggregated |
 | accounts_otp_challenge | (phone_hash, created_at) | 24 h |

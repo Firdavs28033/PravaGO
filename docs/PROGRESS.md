@@ -4,7 +4,7 @@ Last updated: 2026-12-11.
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Product requirements and architecture | 🟡 **Documentation delivered in PR — awaiting PO review and approval** |
+| 0 | Product requirements and architecture | 🟡 **Architecture approved with corrections; corrections applied in PR #1 — awaiting merge approval** |
 | 1 | Project foundation and design system | ⏸ Not started (waits for Phase 0 approval) |
 | 2 | Question database and offline test engine | ⏸ Not started |
 | 3 | Examination simulator and progress analytics | ⏸ Not started |
@@ -13,7 +13,7 @@ Last updated: 2026-12-11.
 | 6 | AI instructor and verified knowledge base | ⏸ Not started |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
-| 9 | Driving school administration | ⏸ Not started |
+| 9 | Driving school administration | ⏸ Deferred (D-10) |
 | 10 | Security, performance and release preparation | ⏸ Not started |
 
 ## Phase 0 detail
@@ -26,13 +26,15 @@ Last updated: 2026-12-11.
 | Security requirements, threat model | ✅ Drafted |
 | Design system from approved reference | ✅ Drafted; 7 open design questions (`DESIGN_SYSTEM.md §10`) |
 | Monetization, content policy, deployment, test plan, roadmap | ✅ Drafted |
-| PO decisions | ⏳ Open — see `PHASE0_XULOSA.md` |
+| PO decisions | ✅ D-01…D-12, D-M3, D-DS-1…7 recorded; D-M4/M5 deferred; O-01…O-09 open (`PRD.md §8.1`) |
+| Architecture corrections 1–10 | ✅ Applied (2026-12-11) |
+| Legal sources verified on lex.uz | ✅ `LEGAL_REFERENCES.md` |
 
 ## What exists in code
 **Nothing yet.** No Flutter or Django project has been created. No application tests exist or have been run.
 
 ## Open blockers
-- Licensed question content and the official traffic rules text (D-02) — critical path for MVP.
-- Official exam parameters (D-03).
-- Hosting jurisdiction / legal review for personal data (D-06).
-- Store payout availability for an Uzbek entity (D-M2).
+- Original/partner question content and authors (O-05) — critical path for the closed beta.
+- Legal verification: personal-data hosting, privacy policy, store payouts (O-06).
+- Application ID (O-07) needed at Phase 1 start; iOS build environment and low-end test device (O-08).
+- Flutter/Android SDK not installed in the cloud container (Phase 1 will install or use GitHub Actions).

@@ -1,59 +1,31 @@
 # Phase 0 xulosasi (Product Owner uchun)
 
-Sana: 2026-12-11. Holat: **koʻrib chiqish va tasdiqlash kutilmoqda.** Phase 1 sizning yozma ruxsatingizsiz boshlanmaydi.
+Sana: 2026-12-11. Versiya: 0.2 (arxitektura koʻrib chiqilgandan keyingi tuzatishlar bilan).
+Holat: **tuzatishlar PR №1 ga kiritildi; PR ochiq, `main` ga birlashtirish uchun ruxsatingiz kutilmoqda.** Phase 1 ruxsatsiz boshlanmaydi.
 
-## 1. Nima tayyor
-- Barcha talab qilingan hujjatlar `docs/` papkasida (texnik hujjatlar ingliz tilida, bu xulosa — oʻzbekcha).
-- Tasdiqlangan dizayn `docs/design/pravago-ui-reference-v1.png` sifatida saqlandi; undan ranglar, shriftlar, komponentlar va navigatsiya `DESIGN_SYSTEM.md` ga koʻchirildi. Dizayn konsepsiyasi oʻzgartirilmadi.
-- **Ilova kodi yozilmadi.** Hech qanday test ishga tushirilmadi, chunki hali kod yoʻq. Faqat hujjatlardagi havolalar tekshirildi va ranglarning kontrasti hisoblandi.
+## 1. Qabul qilingan qarorlar
+- **Arxitektura:** modular monolit, offline-first, feature-first Flutter — tasdiqlangan (D-01).
+- **Kontent:** oʻzimiz mustaqil yozgan savollar + litsenziyalangan hamkor kontenti; synthetic maʼlumotlar faqat dev'da (D-02).
+- **Imtihon parametrlari** (rasmiy manbadan tekshirildi, `LEGAL_REFERENCES.md`):
+  - B toifa: 20 savol, 25 daqiqa (1500 s), kamida 18 toʻgʻri, koʻpi bilan 2 xato.
+  - A1 toifa: 20 savol, 25 daqiqa, kamida 16 toʻgʻri, koʻpi bilan 4 xato.
+  - Har bir toifa uchun alohida, versiyalangan sozlama. Bir toifa parametrlari boshqasiga qoʻllanmaydi.
+- **Bosqichlar:** ichki alfa → bepul yopiq beta (MVP, reklamasiz) → tijoriy reliz (Premium + interaktiv chorrahalar + xavfsizlik). Avtomaktab paneli keyinga qoldirildi.
+- **Dizayn:** D-DS-1…7 qabul qilindi (Aktsent `#F59E0B`, Ogohlantirish `#FBBF24`, matn uchun toʻq ranglar, "taxminiy baho", "Biletlar", original 3D mashinalar, ishlamaydigan funksiya "Tez kunda" deb koʻrsatiladi).
 
-## 2. MVP va keyingi funksiyalar
-- **MVP (Phase 1–6):** onboarding, mehmon rejimi, mavzu testlari, biletlar, imtihon simulyatori, offline baza, xatolar ustida ishlash, 14 kunlik reja, spaced repetition, AI tushuntirish, yoʻl belgilari, statistika, tayyorgarlik bahosi, kontent boshqaruvi.
-- **Keyin (Phase 7–10):** interaktiv chorrahalar, XP va reytinglar, Premium toʻlovlar, referal, avtomaktab paneli, yakuniy xavfsizlik va relizga tayyorgarlik.
-
-## 3. Sizning qaroringiz kerak boʻlgan savollar
-
-| # | Savol | Tavsiyamiz |
+## 2. Hali ochiq savollar
+| # | Savol | Qachongacha kerak |
 |---|---|---|
-| D-01 | PRD, MVP chegarasi va bosqichlar tartibini tasdiqlaysizmi? | Ha |
-| D-02 | Savollar bazasi qayerdan olinadi (rasmiy baza, avtomaktab bilan litsenziya, oʻzimiz yozamiz)? | Oʻzimiz yozamiz + hamkor avtomaktab, yuristlar tekshiruvi bilan |
-| D-03 | Haqiqiy imtihon parametrlari (savollar soni, vaqt, ruxsat etilgan xatolar) — rasmiy manba | Siz rasmiy manbani berasiz; simulyator sozlanadigan boʻladi |
-| D-05 | SMS/OTP provayderi | Telefon + SMS kod |
-| D-06 | Server qayerda turadi (shaxsiy maʼlumotlar qonuni boʻyicha) | Shaxsiy maʼlumotlar Oʻzbekistondagi serverda; yurist tasdiqlasin |
-| D-07 | Premium birinchi relizda boʻlishi shartmi? | Avval bepul MVP, Premium Phase 8 da |
-| D-08 | AI provayderi va oylik AI byudjeti | Bir provayder bilan boshlaymiz, byudjet limiti bilan |
-| D-09 | Minimal OS: Android 8.1, iOS 15 | Ha |
-| D-10 | Web panel texnologiyasi | Kontent uchun Django Admin, avtomaktab uchun Flutter Web |
-| D-11 | Yakuniy nom va savdo belgisi tekshiruvi | Store'ga chiqishdan oldin tekshirish |
-| D-12 / D-M1 | Narxlar: 29 900 / 59 900 / 89 900 soʻm (1/3/6 oy) | Dizayndagidek; chegirma foizi narxdan avtomatik hisoblanadi (3 oy ≈ 33 %, dizaynda −32 %) |
-| D-M2 | Google Play / App Store toʻlovlarini Oʻzbekiston yuridik shaxsi qabul qila oladimi? | Phase 8 dan oldin tekshirish shart |
-| D-M3 | Bepul rejada reklama boʻladimi? | MVP da reklamasiz |
+| O-01 | SMS provayder; AI provayder va oylik AI byudjeti summasi | Phase 5 / 6 |
+| O-02 | B va A1 dan boshqa toifalar (masalan, dizayndagi "A toifa") uchun imtihon sozlamasi. Hozircha faqat B va A1 tanlanadi | Phase 3 |
+| O-03 | Qoraqalpoq tili (imtihonni shu tilda ham topshirish mumkin — Nizom 25-band) | Tijoriy relizdan oldin |
+| O-04 | Huquqdan mahrum qilinganlar uchun qayta imtihon rejimi (50 savol / 45 daqiqa / ≥46) | MVP dan keyin |
+| O-05 | Kontent hamkori va savollar mualliflari jamoasi | Phase 2 (beta kontenti) |
+| O-06 | Yuridik tekshiruv: shaxsiy maʼlumotlar lokalizatsiyasi, maxfiylik siyosati, store toʻlovlari | G1 gate / Phase 8 |
+| O-07 | Android application ID (taklif: `uz.pravago.app`) | Phase 1 boshida |
+| O-08 | iOS build muhiti (macOS) va haqiqiy arzon Android test qurilmasi | Phase 1 / 5 |
+| O-09 | Chegirma belgisi: hisob boʻyicha ≈33 %, dizaynda −32 % | Phase 8 |
+| — | D-M4, D-M5 (bepul tarif limitlari, B2B narxlari) | Beta natijalaridan keyin |
 
-### Dizayn boʻyicha savollar (dizayn oʻzgartirilmaydi, faqat tasdiq soʻraymiz)
-
-| # | Savol | Tavsiyamiz |
-|---|---|---|
-| D-DS-1 | Loyiha sozlamalarida Warning = `#F59E0B`, dizayn rasmida esa Aktsent = `#F59E0B`, Ogohlantirish = `#FBBF24`. Qaysi biri toʻgʻri? | Dizayndagidek (siz dizaynga ustuvorlik bergansiz) |
-| D-DS-2 | Yashil/qizil/sariq rangli **kichik matn** oq fonda yaxshi oʻqilmaydi (WCAG AA dan past). Faqat matn uchun toʻqroq variantlar qoʻshamizmi? | Ha; tugma, ikonka, progress ranglari oʻzgarmaydi |
-| D-DS-3 | Bosh sahifadagi "Yana 4–6 kun, siz tayyorsiz!" vaʼda kabi oʻqiladi. Talab boʻyicha bu taxminiy baho deb belgilanishi kerak. | Joylashuv oʻsha, matn: "Taxminiy baho…" + "imtihon kafolati emas" |
-| D-DS-4 | "Rasmiy biletlar" yozuvi — litsenziyalangan rasmiy kontent boʻlmaguncha ishlatib boʻlmaydi | Hozircha faqat "Biletlar" |
-| D-DS-5 | Dizayndagi mashinalar real brendlarga oʻxshaydi | Xuddi shu uslubda original 3D mashinalar chizdiramiz |
-| D-DS-6 | Interaktiv chorrahalar Phase 7 da (MVP dan keyin) | Plitkada "Tez kunda" yoki MVP ga koʻchirish (vaqt qoʻshiladi) |
-| D-DS-7 | Gradient va radiuslarning aniq qiymatlari rasmdan taxminan olingan | Phase 1 da skrinshotlar bilan solishtirib tasdiqlaysiz |
-
-## 4. Asosiy xavflar va blokerlar
-1. **Litsenziyalangan savollar va rasmiy YHQ matni yoʻq** — MVP uchun eng muhim yoʻl. Ungacha faqat `[SYNTHETIC]` belgili sinov maʼlumotlari ishlatiladi.
-2. **Rasmiy imtihon parametrlari** tasdiqlanmagan — taxmin qilmaymiz.
-3. **Shaxsiy maʼlumotlarni lokalizatsiya qilish** talabi hosting tanloviga taʼsir qiladi.
-4. **Store toʻlovlari** Oʻzbekiston uchun mavjudligi tekshirilmagan.
-5. **AI xarajati** — kesh, limitlar va oldindan tekshirilgan tushuntirishlar bilan nazorat qilinadi.
-6. Offline kontentni root qilingan qurilmadan chiqarib olish mumkin — texnik jihatdan toʻliq toʻsib boʻlmaydi (qabul qilinadigan xavf).
-
-## 5. Muhit (qisqacha)
-- Bulutli muhitda: Python 3.13, PostgreSQL 16, Redis 7, Docker, Java 21, Gradle bor. **Flutter va Android SDK yoʻq** — Phase 1 da oʻrnatiladi.
-- iOS build uchun macOS kerak (GitHub macOS runner yoki Mac).
-- Sizning kompyuteringizda `~/develop/flutter` papkasi bor. Iltimos, `flutter doctor -v` natijasini yuboring.
-- Kerak boʻladigan akkauntlar: Google Play Console, Apple Developer, Firebase, Sentry, SMS provayder, AI provayder.
-
-## 6. Keyingi qadam
-Siz hujjatlarni koʻrib chiqasiz va yuqoridagi savollarga javob berasiz yoki "Phase 1 ni boshla" deb yozasiz. Tasdiqlanmaguncha PR `main` ga birlashtirilmaydi.
+## 3. Keyingi qadam
+PR №1 ni koʻrib chiqing. "PR №1 ni main ga birlashtir" deb yozsangiz, birlashtiraman. Phase 1 ni faqat alohida ruxsatingizdan keyin, alohida branch'da boshlayman.

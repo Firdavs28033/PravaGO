@@ -43,5 +43,5 @@ Seen only at folder-name level (no commands were run there):
 | E2 | Android SDK + emulator | Android builds/integration tests | Claude (Phase 1) / CI |
 | E3 | macOS build environment | iOS builds | PO decision (GitHub macOS runners cost / own Mac) |
 | E4 | Real low-end Android test device | Performance acceptance criteria | PO |
-| E5 | Licensed question content + official rules text | Production content, AI (Phase 6) | PO (D-02) |
+| E5 | Original/partner question content (D-02); official rules text is available on lex.uz | Beta content, AI (Phase 6) | PO / content team |
 | E6 | Accounts: Google Play Console, Apple Developer, Firebase, Sentry, SMS provider, LLM provider | Phases 5–8 | PO |

@@ -1,6 +1,6 @@
 # PravaGO — System Architecture
 
-Status: **Draft — Phase 0**. Version 0.1.0 (2026-12-11).
+Status: **Phase 0, v0.2** (2026-12-11). Approved by the PO (D-01) with corrections, which are applied in this version.
 
 ## 1. Principles
 
@@ -41,7 +41,7 @@ PravaGO/
 ├── docs/                    # this documentation
 ├── mobile/                  # Flutter app (Android, iOS)
 ├── backend/                 # Django modular monolith
-├── admin_web/               # Flutter Web school dashboard (Phase 9)
+├── admin_web/               # Flutter Web school dashboard (Phase 9, deferred — D-10)
 ├── content/
 │   └── fixtures/synthetic/  # clearly labelled synthetic dev data only
 ├── infra/                   # docker-compose, Dockerfiles, nginx
@@ -73,9 +73,55 @@ Rules (enforced by `import_lint`/custom lint in Phase 1):
 - Errors cross layers as typed `Failure` values (`Result<T, Failure>`), not raw exceptions.
 
 ### 4.3 Offline data and sync
-- **Content DB (read-only on device):** a versioned *content pack* (SQLite file produced by the backend, signed with Ed25519, downloaded via CDN). Mobile verifies the signature and `pack_version` before swapping it in atomically.
-- **User DB (read/write on device):** answers, sessions, SRS cards, plan tasks, settings. Each row has a client-generated UUIDv7 and `updated_at`.
-- **Sync (Phase 5):** outbox pattern. Events (`answer_recorded`, `session_finished`, …) are appended locally and pushed in batches with an idempotency key; server returns aggregated state. Answer events are append-only, so conflicts are resolved by union; settings use last-writer-wins by `updated_at`.
+
+#### 4.3.1 Signed content packs (correction 4)
+The content DB on the device is a read-only SQLite **content pack** built by the backend and served via CDN. Each pack has a **manifest** (canonical JSON, keys sorted, UTF-8, no insignificant whitespace):
+
+```json
+{
+  "format": "pravago-content-pack/1",
+  "channel": "production",
+  "pack_version": 42,
+  "schema_version": 3,
+  "kb_version": 7,
+  "languages": ["uz_latn", "uz_cyrl", "ru"],
+  "sha256": "<hex of the SQLite file>",
+  "size_bytes": 18234567,
+  "url": "https://cdn.<domain>/packs/production/42.sqlite",
+  "minimum_app_version": "1.2.0",
+  "issued_at": "2027-03-01T10:00:00Z",
+  "expires_at": "2027-06-01T10:00:00Z",
+  "contains_synthetic": false,
+  "signing_key_id": "cpk-2027-01",
+  "key_certificate": "<root-signed certificate for cpk-2027-01>"
+}
+```
+The detached `signature` (Ed25519 by `signing_key_id`) covers the canonical manifest bytes; the manifest's `sha256` covers the file. The device accepts a pack only if **all** of the following hold:
+1. `key_certificate` verifies against a **root public key embedded in the app**, is within its validity window, and `signing_key_id` is not in the revocation list.
+2. `signature` verifies over the manifest; the downloaded file's SHA-256 equals `sha256`.
+3. `channel` matches the build flavour; `contains_synthetic` is false for `beta`/`production` builds.
+4. `schema_version` is supported by this app; app version ≥ `minimum_app_version` (otherwise the app keeps the current pack and asks the user to update).
+5. **Rollback protection:** `pack_version` > the highest version previously accepted (stored in secure storage, not in the replaceable DB).
+
+The new pack is written to a temporary file, verified, then swapped in atomically; the previous pack is kept until the swap succeeds.
+
+**Expiry policy.** `expires_at` (default: 90 days after issue) limits how long a pack is trusted as current. Offline learning is never blocked: after expiry the app keeps working but shows a non-dismissable "Content may be outdated — connect to update" banner and labels readiness estimates as based on possibly outdated content. When online, an expired pack triggers an immediate update check.
+
+**Revocation policy.** A root-signed **revocation list** (`list_version` monotonic, `issued_at`, revoked `pack_version`s and `signing_key_id`s) is fetched with every manifest check (at least daily when online). A revoked pack is replaced as soon as a valid newer pack is available; if none is, the app falls back to the last non-revoked pack it still has, or shows a blocking "content update required" screen for test modes (signs encyclopedia stays available). A revoked key invalidates every pack it signed.
+
+#### 4.3.2 Signing-key rotation and rollback protection (correction 5)
+- **Two-tier keys.** An offline **root key** (Ed25519, generated and kept offline — hardware token or air-gapped machine, two custodians) only signs (a) certificates for online **pack-signing keys** and (b) revocation lists. The app embeds the root public key(s). Pack-signing keys live in the cloud secret manager/KMS used by the pack-builder job; their private parts never touch Git, CI logs or developer machines.
+- **Scheduled rotation** every 6 months: create the `next` key and its certificate → start signing new packs with it (`active`) → old key becomes `retiring` and stays valid only for packs it already signed until its certificate expires. No app release is needed because trust flows from the root.
+- **Compromise of a pack-signing key:** publish a revocation list entry for the key, rotate immediately, re-sign and publish a new pack with a higher `pack_version`.
+- **Root key rotation/compromise:** the app embeds the current **and** the next root public key, so a planned root rotation needs no emergency release. On root compromise, release an app update with a new root key and raise the server-side `min_supported_version` so old apps are asked to update.
+- **Rollback protection:** monotonic `pack_version` per channel enforced on the device (item 5 above) and in the DB (`UNIQUE(channel, pack_version)`, builder refuses a lower number). Revocation lists are also monotonic (`list_version`) so an attacker cannot replay an old list. To roll back bad content we **publish the previous content as a new, higher `pack_version`** — never by serving an older pack.
+- Clock tampering: expiry is checked against the later of device time and the last server time seen, so setting the clock back cannot resurrect an expired pack.
+
+#### 4.3.3 User data and sync (corrections 2 and 6)
+- **User DB (read/write on device):** answers, sessions, SRS cards, plan tasks, settings. Each event row has a device-generated **UUIDv7 `client_event_id`**, globally unique.
+- **Sync (Phase 5): outbox pattern.** Events are appended locally and pushed in batches. The server ingests each batch in **one transaction** using `sync_ingested_event` (`DATABASE_SCHEMA.md §4`): duplicates are no-ops, same id with a different payload or user is rejected with `409`, and side effects (attempt rows, SRS, XP) are applied only for newly inserted events. Retries after network failure are therefore safe.
+- Answer events are append-only, so conflicts are resolved by union; settings use last-writer-wins by `updated_at`.
+- **Historical consistency:** every attempt stores the exact `revision_id` and `selected_option_id`; correctness is recomputed on the server from that revision. Revisions are immutable and never deleted while referenced; the device keeps old revisions referenced by its local history (`DATABASE_SCHEMA.md §8`).
 - Large media are downloaded lazily and cached with a size cap (default 150 MB, user-configurable).
 
 ### 4.4 Low-end device performance
@@ -134,6 +180,7 @@ Deterministic and unit-testable; lives in `learning/domain` (server) and is mirr
 - **Readiness estimate:** weighted mean of topic mastery (weights = topic share in the exam blueprint) × recent simulator performance factor; displayed with a confidence band and the mandatory "learning estimate" label.
 - **Daily plan generator:** ranks candidate tasks (due reviews, weakest topics, new topics, simulator) with a scoring function; each task stores the human-readable `reason_code` shown in UI.
 - All weights live in a versioned `LearningConfig` so they can be tuned without app releases.
+- **Exam simulator** reads a per-category, versioned `ExamConfig` (B and A1 verified — `LEGAL_REFERENCES.md`); a category without its own approved config cannot be simulated. Sessions store the config version used.
 
 ## 7. AI instructor (RAG)
 
@@ -146,7 +193,7 @@ sequenceDiagram
   participant LLM as LLM gateway
   App->>API: POST /ai/explanations {question_id, selected_option, lang}
   API->>API: auth, entitlement, quota, rate limit
-  API->>Cache: lookup (question, lang, kb_version, prompt_version)
+  API->>Cache: lookup reviewed explanation, then AI cache by key (see below)
   alt reviewed or cached
     Cache-->>API: explanation
   else miss
@@ -164,7 +211,17 @@ sequenceDiagram
   API-->>App: structured explanation + citations
 ```
 
-- **Provider-independent gateway:** `LLMProvider` interface (`generate_structured(prompt, schema, params)`) with adapters per vendor, configured by settings; timeouts, retries, circuit breaker, cost accounting per call.
+- **Reviewed vs unreviewed (correction 7):** reviewed educational explanations come only from the editorial workflow (`content_*` tables). AI output lives in separate `ai_*` tables, is always labelled "AI izohi — tekshirilmagan" in the UI, and becomes reviewed only by being promoted into a new editorial revision.
+- **Cache keys (correction 3):**
+
+  | Kind | Shared across users? | Key (SHA-256 of) |
+  |---|---|---|
+  | Universal explanation (why the correct answer is correct, why each option is wrong) | yes | `u1 | question_revision_id | lang | kb_version | prompt_version` |
+  | Option-specific ("why is my choice wrong") | yes (no user data) | `o1 | question_revision_id | selected_option_id | lang | kb_version | prompt_version` |
+  | User-specific follow-up / free-text chat | **no** | `p1 | user_id | question_revision_id | selected_option_id | lang | kb_version | prompt_version | sha256(normalized message)` |
+
+  The model id is stored with each row but is not a key part; instead, any change of provider or model **must** bump `prompt_version` (enforced by config validation), so outputs from different models are never mixed under one key. Any `kb_version` change invalidates AI caches automatically. Only the reviewed educational explanation is bundled offline; AI caches are online-only plus a small on-device cache.
+- **Provider-independent gateway (D-08):** `LLMProvider` interface (`generate_structured(prompt, schema, params)`) with adapters per vendor, configured by settings; timeouts, retries, circuit breaker, cost accounting per call.
 - **Structured output** (JSON Schema): `correct_reasoning`, `per_option[]`, `rule_refs[]`, `simple_summary`, `confidence`, `insufficient_evidence`.
 - **Guardrails:** citations must match retrieved chunk IDs, otherwise the answer is discarded; prompts are versioned; prompt-injection text in user input is never placed in the system role; output is rendered as plain text/Markdown subset, never HTML.
 - **Cost control:** pre-generate and human-review explanations for all published questions in the background; live calls only for cache misses; per-user daily quotas per plan; global monthly budget kill-switch.
@@ -173,21 +230,28 @@ sequenceDiagram
 
 - **Local dev:** `docker compose` with `api`, `worker`, `beat`, `postgres` (pgvector image), `redis`, `minio` (S3), `mailpit`.
 - **Environments:** `dev` (local), `staging`, `production`. Same images promoted between environments.
+- **Local development HTTP exceptions (correction 8)** — allowed only in the `dev` flavour/settings, never in `staging`/`beta`/`production`:
+  - Android: `network_security_config.xml` permitting cleartext **only** for `10.0.2.2`, `localhost`, `127.0.0.1` lives in `android/app/src/dev/res/xml/`; the `main`, `staging` and `prod` source sets set `cleartextTrafficPermitted="false"`.
+  - iOS: `NSAllowsLocalNetworking = YES` only in the Debug-dev Info.plist variant; no `NSAllowsArbitraryLoads` anywhere.
+  - Dio base URL comes from the flavour config; a startup assertion rejects `http://` URLs in non-dev flavours.
+  - Django `settings/dev.py` disables `SECURE_SSL_REDIRECT`/HSTS; `settings/staging.py` and `settings/production.py` enable them, plus secure cookies. CI runs `manage.py check --deploy` with production settings and fails on warnings.
+  - CI checks the merged release `AndroidManifest`/Info.plist for cleartext exceptions and fails if any are found outside `dev`.
 - **CI (GitHub Actions):** lint (ruff, mypy, dart analyze, custom lint), tests (pytest, flutter test), OpenAPI drift check, i18n completeness, dependency + secret scanning (pip-audit, `osv-scanner`, gitleaks), container scan (Trivy), build APK/IPA artifacts.
-- **Hosting:** to be decided with D-06 (personal-data localization). Target: managed VMs/Kubernetes-lite in an Uzbek data centre for PII + S3-compatible storage; CDN for non-personal content packs.
+- **Hosting (D-06):** production personal data in Uzbekistan, subject to legal verification. Target: managed VMs/Kubernetes-lite in an Uzbek data centre for PII + S3-compatible storage; CDN for non-personal content packs.
 - **Observability:** Sentry (errors, performance) for app + API; structured JSON logs; Prometheus-compatible metrics (`django-prometheus`); uptime checks.
 
 ## 9. Key architecture decisions (ADR summary)
 
 | ADR | Decision | Status |
 |---|---|---|
-| ADR-001 | Monorepo with `mobile/`, `backend/`, `admin_web/` | Proposed |
-| ADR-002 | Modular monolith (Django) with import-linter boundaries | Proposed |
-| ADR-003 | Riverpod for state + DI on mobile | Proposed (per PO stack) |
-| ADR-004 | Signed SQLite content packs for offline content | Proposed |
-| ADR-005 | pgvector inside PostgreSQL for RAG (no separate vector DB) | Proposed |
-| ADR-006 | JWT access (15 min) + rotating refresh tokens (30 days) with reuse detection | Proposed |
-| ADR-007 | Shared golden vectors for the learning engine (Dart + Python) | Proposed |
-| ADR-008 | Customized Django Admin as MVP content CMS | Proposed (D-10) |
+| ADR-001 | Monorepo with `mobile/`, `backend/`, `admin_web/` | Accepted (PO architecture review, 2026-12-11) |
+| ADR-002 | Modular monolith (Django) with import-linter boundaries | Accepted (PO architecture review, 2026-12-11) |
+| ADR-003 | Riverpod for state + DI on mobile | Accepted (PO architecture review, 2026-12-11) |
+| ADR-004 | Signed SQLite content packs with root-certified signing keys, expiry, revocation and rollback protection | Accepted (PO architecture review, 2026-12-11) |
+| ADR-005 | pgvector inside PostgreSQL for RAG (no separate vector DB) | Accepted (PO architecture review, 2026-12-11) |
+| ADR-006 | JWT access (15 min) + rotating refresh tokens (30 days) with reuse detection | Accepted (PO architecture review, 2026-12-11) |
+| ADR-007 | Shared golden vectors for the learning engine (Dart + Python) | Accepted (PO architecture review, 2026-12-11) |
+| ADR-008 | Customized Django Admin as MVP content CMS; school dashboard deferred | Accepted (D-10) |
+| ADR-009 | No table partitioning in MVP; revisit on measured need | Accepted (correction 1) |
 
 Full ADRs will be added under `docs/adr/` as each is accepted.

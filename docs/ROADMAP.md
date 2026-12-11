@@ -1,50 +1,59 @@
 # PravaGO — Roadmap and Acceptance Criteria
 
-Status: **Draft — Phase 0.** Phases run sequentially; each phase starts only after written Product Owner approval of the previous one. Durations are rough estimates for one full-time engineer + part-time designer/content team and will be re-estimated at each phase start.
+Status: **Phase 0, v0.2** (2026-12-11). Phases run sequentially; each phase starts only after written Product Owner approval of the previous one. Durations are rough estimates for one full-time engineer + part-time designer/content team and will be re-estimated at each phase start.
 
 Every phase delivers: working source code, tests, documentation, security review, acceptance criteria results, known limitations and a git diff summary — in a PR that is **not merged without PO approval**.
 
-## Milestones
+## Release stages (same as PRD §4 and MONETIZATION §0)
 
-| Milestone | Phases | Outcome |
-|---|---|---|
-| **M0 Plan** | 0 | Approved requirements, architecture, design system |
-| **M1 Offline learning app (internal alpha)** | 1–4 | Full offline learner experience on synthetic content |
-| **M2 MVP (closed beta)** | 5–6 | Accounts, sync, AI instructor, licensed content |
-| **M3 Engagement & revenue** | 7–8 | Scenarios, gamification, Premium |
-| **M4 B2B & launch** | 9–10 | Driving schools, hardening, store release |
+| Stage | Phases required | Gate | Monetization |
+|---|---|---|---|
+| **M1 Internal alpha** | 1–4 | — | none |
+| **M2 Closed beta = MVP** | 1–6 | **G1** (minimum security & privacy, `SECURITY.md §15`) | free, no ads |
+| **M3 Commercial release** | 1–8 + 10 | **G2** | Free + Premium, no ads |
+| M4 B2B (deferred, D-10) | 9 | G2 + B2B review | school plans |
+
+Phase 9 is deferred by D-10 and is **not** required for the commercial release; it may be scheduled after Phase 10. Interactive intersections (Phase 7) and Premium (Phase 8) **are** required for the commercial release (D-DS-6, D-07).
 
 ## Phase 0 — Product requirements and architecture (est. 1 week)
-Deliverables: all docs in `docs/`, `CLAUDE.md`, `README.md`, saved design reference.
+Deliverables: all docs in `docs/`, `CLAUDE.md`, `README.md`, saved design reference, verified legal references.
 Acceptance criteria:
-- [ ] PO approves PRD scope, MVP split and phase order (D-01).
-- [ ] PO answers or defers every decision in PRD §8, DESIGN_SYSTEM §10, MONETIZATION §6.
-- [ ] Environment gaps listed in `ENVIRONMENT.md` acknowledged.
+- [x] PO approved the architecture and recorded decisions D-01…D-12, D-M3 (2026-12-11).
+- [x] Architecture corrections 1–10 and design decisions D-DS-1…7 applied (this PR).
+- [ ] PO approves merging PR #1.
 
 ## Phase 1 — Project foundation and design system (est. 2 weeks)
-Scope: monorepo skeleton; Flutter app (Riverpod, GoRouter, Dio, Drift, Freezed, secure storage, l10n uz-Latn/uz-Cyrl/ru); theme from DESIGN_SYSTEM tokens (light/dark); component library (buttons, option tile, cards, chips, readiness ring/bar, bottom nav); app shell with 4 tabs and placeholder screens explicitly marked; Django project skeleton with health endpoint, settings split, structlog; docker-compose (Postgres+pgvector, Redis, MinIO); GitHub Actions CI; pre-commit (ruff, mypy, gitleaks, dart format/analyze).
-Acceptance criteria:
-- [ ] `flutter analyze` 0 issues; `flutter test` passes incl. golden tests of every DS component in light/dark at text scale 1.0 and 1.3.
-- [ ] Golden screenshots of components visually match the approved reference (side-by-side review by PO).
-- [ ] App builds release APK (split per ABI) ≤ 20 MB arm64 for the shell.
-- [ ] Cold start of the shell ≤ 2 s on the reference low-end device (or emulator profile if no device — stated as such).
-- [ ] Locale switch works at runtime for all 3 locales; CI fails on missing ARB keys.
-- [ ] `docker compose up` starts backend; `pytest` passes; `/api/v1/health/live` returns 200.
-- [ ] CI runs lint, tests, gitleaks, dependency scan on every PR.
+Scope — mobile: Flutter project, application ID + build flavours (`dev`, `staging`, `prod`), Riverpod, GoRouter, Drift/SQLite, l10n uz-Latn/uz-Cyrl/ru, design tokens, light/dark themes, reusable components, four-tab shell (Bosh sahifa · Oʻqish · Statistika · Profil), clearly labelled development screens, original placeholder illustrations. Backend: Django + DRF, PostgreSQL + Redis, dev/staging/production settings, Docker Compose, liveness/readiness endpoints, structured logging, env-var based secret management. CI: Flutter analyze + tests, Python lint + backend tests, secret scanning, dependency scanning, Android debug APK artifact, actions pinned by commit SHA, minimal workflow permissions.
+Acceptance criteria (from the PO, 2026-12-11):
+- [ ] `flutter analyze` reports zero issues.
+- [ ] Actual Flutter tests pass (command output / CI link provided).
+- [ ] Actual backend tests pass.
+- [ ] Android debug APK builds successfully (CI artifact).
+- [ ] All four navigation tabs work.
+- [ ] All three interface languages work (runtime switch).
+- [ ] Light and dark themes work.
+- [ ] Golden screenshots provided (components + shell, light/dark); gradients and radii confirmed against the reference (D-DS-7).
+- [ ] Approved UI design preserved.
+- [ ] No production secrets committed (gitleaks clean).
+- [ ] All unimplemented functionality clearly identified in the UI ("Tez kunda" / "DEV" labels) and in the PR.
+- [ ] Dev-only cleartext exception exists only in the `dev` flavour (correction 8).
+Environment limits (e.g., no Flutter/Android SDK locally) are documented; GitHub Actions is used where feasible.
 
 ## Phase 2 — Question database and offline test engine (est. 3 weeks)
 Scope: content models + migrations; Django Admin CMS with workflow; CSV/JSON importer + validator; synthetic fixtures (≥ 200 questions across ≥ 8 topics, 3 scripts, with images); signed content-pack builder; mobile Drift content DB + pack verification; topic tests, tickets, mistakes review, signs encyclopedia (synthetic signs/art placeholders labelled), onboarding + category selection screens.
 Acceptance criteria:
 - [ ] Importer rejects every invalid case listed in CONTENT_POLICY §5 (unit test per rule).
 - [ ] Production-channel pack build with synthetic content fails (test).
-- [ ] Tampered pack (1 byte changed) is rejected by the app (test).
+- [ ] Tampered pack (1 byte changed), lower `pack_version` (rollback), expired pack, revoked key and wrong channel are each handled as specified in ARCHITECTURE §4.3.1 (tests).
+- [ ] Attempts reference immutable revisions; editing a published question creates a new revision (test).
 - [ ] All test modes work in airplane mode (integration test).
 - [ ] Question transition ≤ 100 ms p95 on reference device (profile trace attached).
 
 ## Phase 3 — Examination simulator and progress analytics (est. 2 weeks)
-Scope: configurable exam simulator (timer, mistake rules from `ExamConfig`), results screen, history, Results screen (Umumiy/Mavzular/Dinamika), home readiness card (estimate label).
+Scope: exam simulator driven by per-category versioned `ExamConfig` (B and A1 seeded from `LEGAL_REFERENCES.md`; free answer order; optional confirm; unanswered = incorrect), results screen, history, Results screen (Umumiy/Mavzular/Dinamika), home readiness card (estimate label).
 Acceptance criteria:
-- [ ] Simulator honours every ExamConfig parameter (parameterized tests); timer correct across app backgrounding.
+- [ ] Simulator honours every ExamConfig parameter (parameterized tests for B: pass at 18/20, fail at 17/20; A1: pass at 16/20, fail at 15/20; time-out at 1500 s); timer correct across app backgrounding.
+- [ ] A category without an approved config cannot start a simulation (test).
 - [ ] Statistics match a hand-computed fixture dataset exactly.
 - [ ] Readiness always shows the "learning estimate" label in all languages (widget test).
 
@@ -60,7 +69,8 @@ Scope: OTP auth, JWT + refresh rotation, guest merge, sync events/state, account
 Acceptance criteria:
 - [ ] Authz matrix test covers every endpoint × role; 0 failures.
 - [ ] Token reuse detection test passes; OTP limits enforced.
-- [ ] Offline answers made on two devices sync without loss or duplication (integration test).
+- [ ] Offline answers made on two devices sync without loss or duplication; replaying a batch is a no-op; same `client_event_id` with a different payload returns 409 (integration tests).
+- [ ] **Release gate G1 items owned by Phases 1–5 are met** (SECURITY §15).
 - [ ] P95 ≤ 300 ms at 200 RPS on staging for sync/read endpoints (k6 report).
 - [ ] OWASP ZAP baseline: no High findings.
 
@@ -71,6 +81,8 @@ Acceptance criteria:
 - [ ] Out-of-scope / no-evidence prompts return `insufficient_evidence` ≥ 95 % of the time.
 - [ ] Cache hit rate ≥ 80 % on replayed beta traffic; per-user quota enforced server-side.
 - [ ] No provider key in the app binary (automated APK string scan).
+- [ ] Unreviewed AI output is stored separately and labelled; cache keys follow ARCHITECTURE §7.
+- [ ] **Gate G1 passed → closed beta (free) may start.**
 
 ## Phase 7 — Interactive traffic scenarios and gamification (est. 3 weeks)
 Scope: 2D/3D-style top-down intersection engine (data-driven scenarios), XP ledger, levels, achievements, daily challenges, regional leaderboards (server-computed).
@@ -80,13 +92,13 @@ Acceptance criteria: scenarios run ≥ 55 fps on reference device; XP cannot be 
 Scope: plans/entitlements, Play Billing + StoreKit 2, server verification + webhooks, paywall per design, trials, promo codes, referral.
 Acceptance criteria: sandbox purchases/renewals/cancellations/refunds reflected server-side within 1 min; forged receipt rejected; entitlement never granted by client alone.
 
-## Phase 9 — Driving school administration (est. 3 weeks)
+## Phase 9 — Driving school administration (est. 3 weeks) — deferred (D-10), not required for commercial release
 Scope: Flutter Web dashboard, organisations, groups, invites, instructor views, reports (CSV/PDF), B2B billing.
 Acceptance criteria: instructors cannot access other schools' data (IDOR tests); reports match fixture data.
 
 ## Phase 10 — Security, performance and release preparation (est. 3 weeks)
 Scope: Play Integrity / App Attest, external pen test, performance tuning on low-end devices, accessibility audit, store listings, privacy policy/ToS, production deployment, backups + restore drill, monitoring/alerts.
-Acceptance criteria: crash-free ≥ 99.5 % in closed beta; WCAG AA audit passed; restore drill completed within RTO; no open High/Critical findings.
+Acceptance criteria: **Gate G2** passed (SECURITY §15); crash-free ≥ 99.5 % in closed beta; WCAG AA audit passed; restore drill completed within RTO; no open High/Critical findings. Phase 10 runs after Phases 7 and 8 and before the commercial release.
 
 ## Indicative total
-≈ 31–33 weeks of engineering effort, excluding content creation/licensing, legal work, and store review time. Content licensing (D-02) and the official rules text are on the **critical path** for M2.
+≈ 31–33 weeks of engineering effort, excluding content creation/licensing, legal work, and store review time. Original/partner content authoring (D-02) is on the **critical path** for M2 (closed beta). The official rules text is available (`LEGAL_REFERENCES.md`).

@@ -1,13 +1,14 @@
 # PravaGO — Deployment
 
-Status: **Draft — Phase 0.** Nothing is deployed yet. Hosting provider depends on PRD decision D-06 (personal-data localization).
+Status: **Phase 0, v0.2** (2026-12-11). Nothing is deployed yet. D-06: production personal data will be hosted in Uzbekistan, subject to legal verification. Releases follow the stages in PRD §4 with Gates G1/G2 (`SECURITY.md §15`).
 
 ## 1. Environments
 | Env | Purpose | Data | Deploy trigger |
 |---|---|---|---|
 | local | Development | Synthetic | `docker compose up` |
 | staging | QA, beta, store review | Synthetic / licensed-staging | Merge to `main` (after PO approval) → automatic |
-| production | Users | Real | Tagged release `vX.Y.Z` + manual approval in GitHub Environments |
+| beta | Closed-beta testers (free) | Original/licensed content only | Tagged `vX.Y.Z-beta.N` after Gate G1 + PO approval |
+| production | Users | Real | Tagged release `vX.Y.Z` after Gate G2 + manual PO approval in GitHub Environments |
 
 ## 2. Backend runtime (target)
 - Container images built in CI (multi-stage, non-root user, distroless/slim base), scanned with Trivy, pushed to GHCR with immutable digests.
@@ -18,8 +19,8 @@ Status: **Draft — Phase 0.** Nothing is deployed yet. Hosting provider depends
 ## 3. Mobile release
 - Android: App Bundle signed with Play App Signing; upload key kept outside Git (CI secret). Tracks: internal → closed → open → production with staged rollout (10 % → 50 % → 100 %).
 - iOS: Xcode Cloud or GitHub macOS runners + Fastlane; TestFlight → App Store with phased release.
-- Build flavours: `dev`, `staging`, `prod` with separate API base URLs, Firebase projects and content-pack channels. Production flavour refuses synthetic packs.
-- Minimum OS: Android 8.1 (API 27), iOS 15 — pending D-09.
+- Build flavours: `dev`, `staging`, `prod` (beta builds are `prod` flavour on the `beta` content channel) with separate API base URLs, Firebase projects and content-pack channels. Beta/production refuse synthetic packs. Only `dev` allows cleartext to localhost/emulator (`SECURITY.md §16`).
+- Minimum OS: Android 8.1 (API 27), iOS 15 — approved (D-09), subject to dependency compatibility.
 
 ## 4. CI/CD (GitHub Actions)
 1. `ci.yml` on every PR: lint, type-check, unit/widget/golden tests, backend tests with services, OpenAPI drift, i18n check, gitleaks, osv-scanner, pip-audit, Bandit.
@@ -44,4 +45,7 @@ Sentry (mobile + backend) with release tracking and PII scrubbing; JSON logs shi
 | — | none yet | — | — |
 
 ## 8. Rollback
-Backend: redeploy previous image digest (migrations are backwards-compatible). Mobile: halt staged rollout; server-side feature flags and `min_supported_version` for critical issues. Content: re-publish previous pack version.
+Backend: redeploy previous image digest (migrations are backwards-compatible). Mobile: halt staged rollout; server-side feature flags and `min_supported_version` for critical issues. Content: never serve an older pack; publish the previous content as a **new, higher** `pack_version` and revoke the bad one (`ARCHITECTURE.md §4.3.2`).
+
+## 9. Content-pack signing operations
+- Root key ceremony (two custodians), pack-signing key issuance, 6-month rotation and emergency revocation follow `ARCHITECTURE.md §4.3.2`; each ceremony is logged in the audit log with no key material.

@@ -38,6 +38,7 @@ docs/        product and engineering documentation
 | [Content policy](docs/CONTENT_POLICY.md) | Content sourcing, licensing, validation |
 | [Deployment](docs/DEPLOYMENT.md) | Environments, CI/CD, backups |
 | [Environment](docs/ENVIRONMENT.md) | Dev tooling inspection |
+| [Legal references](docs/LEGAL_REFERENCES.md) | Verified traffic-rule and exam-regulation sources, exam configs |
 | [Progress](docs/PROGRESS.md) / [Changelog](docs/CHANGELOG.md) | Status and history |
 | [Phase 0 xulosasi (UZ)](docs/PHASE0_XULOSA.md) | Summary for the Product Owner in Uzbek |
 

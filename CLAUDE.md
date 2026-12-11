@@ -29,18 +29,19 @@ PravaGO (working name): AI-powered driving theory education platform for Uzbekis
 - Server-side authorization for everything; the client is untrusted.
 
 ## Content rules
-- No copied competitor content. No invented "official" exam questions.
+- No copied competitor content. No invented "official" exam questions. Legislation (`docs/LEGAL_REFERENCES.md`) may be cited, but it does not authorise copying any exam question bank.
+- Exam simulator parameters come only from approved, versioned per-category configs (B and A1 now). Never reuse one category's parameters for another.
 - Development uses `[SYNTHETIC]` fixtures in `content/fixtures/synthetic/` only. Production builds refuse synthetic packs.
 - AI explanations must be grounded in the verified knowledge base and admit uncertainty.
 
 ## Architecture (summary — see `docs/ARCHITECTURE.md`)
 - `mobile/`: Flutter, feature-first Clean Architecture (`domain` / `data` / `presentation`), Riverpod, GoRouter, Dio, Drift, Freezed, flutter_secure_storage.
 - `backend/`: Django modular monolith, DRF, PostgreSQL (+pgvector), Redis, Celery, drf-spectacular, `/api/v1/`.
-- `admin_web/`: Flutter Web school dashboard (Phase 9). Content CMS = customized Django Admin.
+- `admin_web/`: Flutter Web school dashboard (Phase 9, deferred). Content CMS = customized Django Admin.
 - `infra/`: Docker Compose, Dockerfiles. CI in `.github/workflows/`.
 
 ## Commands
 None yet — added in Phase 1 (Flutter and Django projects do not exist yet).
 
 ## Key documents
-`docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/API_SPECIFICATION.md`, `docs/SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/MONETIZATION.md`, `docs/ROADMAP.md`, `docs/TEST_PLAN.md`, `docs/CONTENT_POLICY.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`.
+`docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/API_SPECIFICATION.md`, `docs/SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/MONETIZATION.md`, `docs/ROADMAP.md`, `docs/TEST_PLAN.md`, `docs/CONTENT_POLICY.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/LEGAL_REFERENCES.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`.
