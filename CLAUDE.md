@@ -44,4 +44,7 @@ PravaGO (working name): AI-powered driving theory education platform for Uzbekis
 None yet — added in Phase 1 (Flutter and Django projects do not exist yet).
 
 ## Key documents
-`docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/API_SPECIFICATION.md`, `docs/SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/MONETIZATION.md`, `docs/ROADMAP.md`, `docs/TEST_PLAN.md`, `docs/CONTENT_POLICY.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/LEGAL_REFERENCES.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`.
+`docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/API_SPECIFICATION.md`, `docs/SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/MONETIZATION.md`, `docs/ROADMAP.md`, `docs/TEST_PLAN.md`, `docs/CONTENT_POLICY.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/LEGAL_REFERENCES.md`, `docs/COMPETITOR_ANALYSIS.md`, `docs/FEATURE_MATRIX.md`, `docs/COMPETITIVE_ADVANTAGES.md`, `docs/SMART_LEARNING_ENGINE.md`, `docs/INTERACTIVE_SIMULATOR.md`, `docs/PRODUCT_DIFFERENTIATION.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`.
+
+## Competitor rule
+Competitor screenshots are research only: never copy their UI, images, wording, content or code, and never commit their screenshots.

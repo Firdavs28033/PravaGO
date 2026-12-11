@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | **Phase 0 — architecture approved by PO 2026-12-11 with corrections (v0.2)** |
-| Version | 0.2.0 |
+| Version | 0.3.0 (competitive upgrade) |
 | Date | 2026-12-11 |
 | Owner | Product Owner (Fedya) |
 | Working name | PravaGO (temporary) |
@@ -89,6 +89,22 @@ PO decision D-07 (2026-12-11): **free closed beta first, Premium before the comm
 | — | Advertising — not in MVP (D-M3); not planned for the first commercial version | — |
 
 Until a feature is implemented it is **hidden or shown as disabled "Tez kunda" (coming soon)** — never presented as available (D-DS-6).
+
+### 4.2b Product modules (competitive upgrade, 2026-12-11)
+Full classification with complexity, ops cost and dependencies: `FEATURE_MATRIX.md`; measurable advantages: `COMPETITIVE_ADVANTAGES.md`.
+
+| Module | P0 (closed beta) | P1 (commercial launch) | P2 (post-launch) |
+|---|---|---|---|
+| 1. AI Mentor | Option-by-option cited explanations, follow-ups, reviewed offline explanations, budgets/caching | Personalised explanations, similar practice questions from the reviewed bank | Voice (STT/TTS) |
+| 2. Smart Learning Engine (`SMART_LEARNING_ENGINE.md`) | SRS + daily review queue, mastery, adaptive selection, repeated mistakes, explainable recommendations, 14-day plan, readiness estimate | Forgetting-curve calibration, difficulty progression, mistake classification, 30-day plan | — |
+| 3. Journey | Daily objectives (inside plan) | Original road-style map, routes, checkpoints, final mock exam — **no locks** | — |
+| 4. Traffic Lab (`INTERACTIVE_SIMULATOR.md`) | — | Intersections, lights, signs, controller gestures, driving order, replay; instructor-reviewed | — |
+| 5. Drive 3D | — | — | Separate track; 2.5D drills first (O-11) |
+| 6. Arena | — | XP, achievements, leaderboards, async friend challenges, server validation | Real-time 1v1, rooms, tournaments |
+| 7. Practice modes | Topic tests, tickets, simulator, marathon, mistakes, saved, 5-minute | Difficult, confusing/trap, similar comparison, flashcards, exam replay, daily challenges | — |
+| 8. Knowledge Center | Signs, verified legislation, search, manual rule-update check | Markings, gestures, speeds, distances, dimensions, cheat sheets, automated update monitoring | Fines, first aid (medical review), original video lessons |
+| 9. Intelligence | Basic stats free, readiness | Advanced analytics (Premium) | — |
+| 10. Telegram Mini App | — | (P1-lite option, O-10) | Quick tests, daily quiz, progress, challenges, referral, sync; payments after policy review |
 
 ### 4.3 Explicitly out of scope
 
@@ -205,4 +221,7 @@ Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-
 | O-06 | Legal verification: personal-data localization, ToS/privacy policy, store payouts for an Uzbek entity (D-M2). | Gate G1 / Phase 8 |
 | O-07 | Android application ID / iOS bundle ID (proposal: `uz.pravago.app`). | Phase 1 start |
 | O-08 | iOS build environment (macOS runner or Mac) and a real low-end Android test device. | Phase 1 (Android), Phase 5 (iOS) |
-| O-09 | Discount badge display (computed ≈ 33 % vs "−32 %" in the reference) — D-M1. | Phase 8 |
+| O-09 | Pricing model: Model A (1/3/6 months) vs experimental Model B (14/30/60 days: 14 900 / 29 900 / 44 900) — MONETIZATION §2. | Phase 8 |
+| O-10 | Telegram Mini App priority: P2 (recommended) or P1-lite. | Before Phase 5 |
+| O-11 | Drive module: start with 2.5D drills (P1/P2) and run the 3D engine spike? | After Phase 7 |
+| O-12 | Approve the P0/P1/P2 classification in `FEATURE_MATRIX.md` and the 24 targets in `COMPETITIVE_ADVANTAGES.md`. | Before Phase 1 |

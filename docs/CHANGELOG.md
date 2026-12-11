@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 0 competitive upgrade (2026-12-11)
+- `COMPETITOR_ANALYSIS.md` (AvtoPilot, Yodla; 8 PO screenshots analysed; evidence levels S/L/U; screenshots not committed).
+- `FEATURE_MATRIX.md` (P0/P1/P2, complexity, ops cost, dependencies, competitor evidence).
+- `COMPETITIVE_ADVANTAGES.md` (24 measurable advantages with benefit, solution, complexity, cost, monetization, priority, acceptance criteria).
+- `SMART_LEARNING_ENGINE.md`, `INTERACTIVE_SIMULATOR.md` (Traffic Lab + Drive 3D engine evaluation), `PRODUCT_DIFFERENTIATION.md`.
+- PRD module table and open items O-09…O-12; pricing Model A vs experimental Model B; transparency rules; new modules in architecture, schema, roadmap, threat model, test plan.
+
 ### Changed — Phase 0 architecture review corrections (2026-12-11)
 - Recorded PO decisions D-01…D-12, D-M3, D-DS-1…7; open items O-01…O-09.
 - Added `docs/LEGAL_REFERENCES.md` (VM 172/2022 Traffic Rules, VM 408/2018 Annex 21, VM 125/2026), verified on lex.uz; B and A1 exam configs.

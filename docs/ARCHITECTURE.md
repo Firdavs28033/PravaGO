@@ -145,6 +145,10 @@ Python 3.12+, Django 5.2 LTS (or the then-current LTS), Django REST Framework, *
 | `learning` | Attempts, sessions, exam configs, SRS state, mastery, plans, readiness |
 | `ai_tutor` | LLM gateway, prompts (versioned), response cache, quotas, flags |
 | `gamification` | XP, levels, achievements, challenges, leaderboards (Phase 7) |
+| `arena` | Async friend challenges (P1); real-time battles via Django Channels + Redis channel layer inside the same deployable (P2) |
+| `scenarios` | Traffic Lab scenario documents, review workflow, pack export (Phase 7) |
+| `telegram` | Telegram Mini App auth (`initData` HMAC validation), account linking, bot webhooks (P2, O-10) |
+| `media` | Video lessons metadata, HLS renditions, subtitles (P2) |
 | `billing` | Plans, entitlements, store receipts, webhooks, promo/referral (Phase 8) |
 | `organizations` | Driving schools, groups, instructor roles, reports (Phase 9) |
 | `notifications` | FCM tokens, campaigns, reminders |
@@ -240,6 +244,15 @@ sequenceDiagram
 - **Hosting (D-06):** production personal data in Uzbekistan, subject to legal verification. Target: managed VMs/Kubernetes-lite in an Uzbek data centre for PII + S3-compatible storage; CDN for non-personal content packs.
 - **Observability:** Sentry (errors, performance) for app + API; structured JSON logs; Prometheus-compatible metrics (`django-prometheus`); uptime checks.
 
+## 8a. Competitive-upgrade modules (2026-12-11) — no new services
+- **Traffic Lab:** Flutter `CustomPainter` (+ Flame if needed) renderer over versioned scenario JSON shipped in content packs (`INTERACTIVE_SIMULATOR.md`).
+- **Similar-question contrast:** editor-confirmed pairs; word-level diff precomputed at pack build; contrast notes are editorial content.
+- **Search:** SQLite FTS5 in the content pack with a Latin↔Cyrillic normalised column; server uses PostgreSQL full-text + `pg_trgm` for admin.
+- **Arena:** async challenges are plain REST + DB; real-time (P2) uses Django Channels in the same codebase/container image (separate ASGI process), Redis as channel layer. Scores computed server-side only.
+- **Telegram Mini App (P2):** web client calls the same `/api/v1`; server validates `initData` HMAC with the bot token (kept in the secret manager), rejects stale `auth_date` (> 24 h), maps Telegram user → PravaGO account via explicit linking (OTP). No separate backend.
+- **Video (P2):** HLS files on object storage + CDN; app downloads lessons for offline viewing.
+- **Drive 3D (P2):** separate module/track after an engine spike; must not add weight to the core app until chosen (dynamic feature module on Android if embedded).
+
 ## 9. Key architecture decisions (ADR summary)
 
 | ADR | Decision | Status |
@@ -253,5 +266,7 @@ sequenceDiagram
 | ADR-007 | Shared golden vectors for the learning engine (Dart + Python) | Accepted (PO architecture review, 2026-12-11) |
 | ADR-008 | Customized Django Admin as MVP content CMS; school dashboard deferred | Accepted (D-10) |
 | ADR-009 | No table partitioning in MVP; revisit on measured need | Accepted (correction 1) |
+| ADR-010 | Competitive modules (Arena, Telegram, Traffic Lab, video) live inside the modular monolith; real-time via Django Channels, not a new service | Proposed |
+| ADR-011 | Drive 3D engine chosen only after a measured spike (`INTERACTIVE_SIMULATOR.md §5`) | Proposed |
 
 Full ADRs will be added under `docs/adr/` as each is accepted.

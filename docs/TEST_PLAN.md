@@ -28,6 +28,16 @@ The adaptive learning engine is implemented in Dart (offline) and Python (server
 - AI caches: user-specific cache never served to another user; `kb_version`/`prompt_version` change invalidates; unreviewed AI output always labelled.
 - Release builds: no cleartext exception outside `dev`; `check --deploy` clean.
 
+## 2b. Competitive-module tests
+- Smart Learning Engine golden vectors (≥ 200), no-lock UI test for Journey, readiness label test.
+- Similar-pair diff correctness (unit) and contrast-note presence before publish.
+- Search: transliteration set ≥ 200 queries, p95 ≤ 100 ms on reference device.
+- Traffic Lab: scenario JSON schema validation, renderer golden tests, fps budget traces, reviewer-required check.
+- Arena: server-side scoring only, response-time floor, replay/forged submission tests.
+- Telegram (P2): `initData` HMAC valid/tampered/expired tests.
+- Monetization: transparency checklist automated where possible (no countdown widgets without a server end date; badge = computed discount).
+- Each measurable target in `COMPETITIVE_ADVANTAGES.md` has an analytics event defined before closed beta.
+
 ## 3. Test data
 - Synthetic fixtures only (`content/fixtures/synthetic/`), never production data.
 - Factories for users/attempts; deterministic seeds.

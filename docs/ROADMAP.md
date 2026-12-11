@@ -1,6 +1,6 @@
 # PravaGO — Roadmap and Acceptance Criteria
 
-Status: **Phase 0, v0.2** (2026-12-11). Phases run sequentially; each phase starts only after written Product Owner approval of the previous one. Durations are rough estimates for one full-time engineer + part-time designer/content team and will be re-estimated at each phase start.
+Status: **Phase 0, v0.3** (2026-12-11) — competitive upgrade: P0/P1/P2 from `FEATURE_MATRIX.md` mapped to phases. Phases run sequentially; each phase starts only after written Product Owner approval of the previous one. Durations are rough estimates for one full-time engineer + part-time designer/content team and will be re-estimated at each phase start.
 
 Every phase delivers: working source code, tests, documentation, security review, acceptance criteria results, known limitations and a git diff summary — in a PR that is **not merged without PO approval**.
 
@@ -14,6 +14,21 @@ Every phase delivers: working source code, tests, documentation, security review
 | M4 B2B (deferred, D-10) | 9 | G2 + B2B review | school plans |
 
 Phase 9 is deferred by D-10 and is **not** required for the commercial release; it may be scheduled after Phase 10. Interactive intersections (Phase 7) and Premium (Phase 8) **are** required for the commercial release (D-DS-6, D-07).
+
+### Where the competitive modules land
+| Phase | P0 additions | P1 additions (must not delay closed beta) |
+|---|---|---|
+| 2 | Marathon, saved, signs, search (FTS5, 3 scripts), reviewed option explanations, manual rule-update check | — |
+| 3 | Basic stats free, readiness estimate | Exam replay |
+| 4 | SRS + daily queue, mastery, adaptive, repeated mistakes, 14-day plan, 5-minute practice | Journey map (no locks), 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards, readiness breakdown |
+| 5 | Accounts, sync | Knowledge Center extras (markings, gestures text, speeds, distances, cheat sheets), difficult questions (global) |
+| 6 | AI Mentor (cited, every option, follow-ups) | Personalised explanations, similar practice questions, automated rule-update monitoring |
+| 7 | — | Traffic Lab incl. controller-gesture drills; XP, achievements, leaderboards; async Arena; daily challenges |
+| 8 | — | Premium (model per O-09), referral |
+| 10 | — | Gate G2 |
+| Post-launch (P2) | — | Real-time Arena, tournaments, Telegram Mini App (O-10), voice, video lessons, fines, first aid, Drive 2.5D/3D (O-11), B2B (Phase 9) |
+
+**Scope guard:** if a phase overruns, its P1 items move to a "P1 hardening" slot before Phase 10; the closed beta is never delayed by P1/P2 work.
 
 ## Phase 0 — Product requirements and architecture (est. 1 week)
 Deliverables: all docs in `docs/`, `CLAUDE.md`, `README.md`, saved design reference, verified legal references.
@@ -58,7 +73,7 @@ Acceptance criteria:
 - [ ] Readiness always shows the "learning estimate" label in all languages (widget test).
 
 ## Phase 4 — Adaptive learning and personalized study plans (est. 3 weeks)
-Scope: SRS (SM-2 variant), topic mastery, readiness estimate, 14-day plan generator with reason codes, placement test; Dart + Python implementations with shared golden vectors.
+Scope: see `SMART_LEARNING_ENGINE.md` — P0: SRS (SM-2 variant) + daily review queue, topic mastery, adaptive selection, repeated-mistake detection, readiness estimate, 14-day plan with reason codes, placement test; Dart + Python with shared golden vectors. P1 (may slip to P1 hardening): Journey, 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards.
 Acceptance criteria:
 - [ ] Dart and Python engines produce identical outputs for 100 % of golden vectors.
 - [ ] Each plan task shows a human-readable reason.
@@ -85,7 +100,7 @@ Acceptance criteria:
 - [ ] **Gate G1 passed → closed beta (free) may start.**
 
 ## Phase 7 — Interactive traffic scenarios and gamification (est. 3 weeks)
-Scope: 2D/3D-style top-down intersection engine (data-driven scenarios), XP ledger, levels, achievements, daily challenges, regional leaderboards (server-computed).
+Scope: Traffic Lab (`INTERACTIVE_SIMULATOR.md`) incl. controller-gesture drills; XP ledger, levels, achievements, daily challenges, regional leaderboards, async Arena challenges (all server-validated).
 Acceptance criteria: scenarios run ≥ 55 fps on reference device; XP cannot be granted from client-only input (security test); leaderboard correct on fixtures.
 
 ## Phase 8 — Premium billing and monetization (est. 2–3 weeks)

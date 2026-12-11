@@ -29,6 +29,7 @@ Last updated: 2026-12-11.
 | PO decisions | ✅ D-01…D-12, D-M3, D-DS-1…7 recorded; D-M4/M5 deferred; O-01…O-09 open (`PRD.md §8.1`) |
 | Architecture corrections 1–10 | ✅ Applied (2026-12-11) |
 | Legal sources verified on lex.uz | ✅ `LEGAL_REFERENCES.md` |
+| Competitive upgrade (analysis, feature matrix, 24 advantages, new module docs) | ✅ Drafted 2026-12-11; awaiting PO review (O-12) |
 
 ## What exists in code
 **Nothing yet.** No Flutter or Django project has been created. No application tests exist or have been run.

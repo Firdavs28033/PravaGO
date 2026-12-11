@@ -181,6 +181,12 @@ key_id (text PK, e.g. `cpk-2027-01`), algorithm (`ed25519`), public_key, key_cer
 ### `content_pack_revocation`
 id, channel, revoked_pack_version NULL, revoked_key_id NULL, reason, revoked_at, published_in_list_version. The revocation list is published as a root-signed document with its own monotonic `list_version`.
 
+### Competitive-upgrade content tables (P1/P2)
+- `content_similar_pair` (id, revision_a_id, revision_b_id, similarity, diff_json, contrast_note revision via editorial workflow, status) — A6.
+- `content_distractor_tag` (option_id, misconception_code) — mistake classification, P1.
+- `scenario` / `scenario_revision` (id, code, kind, schema_version, document jsonb, rule clause refs, author_id, reviewer_id **must hold `scenario_reviewer` role**, status) — Traffic Lab, shipped in packs.
+- `media_video_lesson` (id, topic_id, misconception_codes[], duration_s, hls_storage_key, subtitles per language, license_id, status) — P2.
+
 ## 3. Identity and access (`accounts`)
 
 ### `accounts_user`
@@ -197,6 +203,9 @@ id, channel, revoked_pack_version NULL, revoked_key_id NULL, reason, revoked_at,
 
 ### `accounts_role` / `accounts_user_role`
 Roles: `learner`, `content_editor`, `content_reviewer`, `instructor`, `school_admin`, `support`, `superadmin`. Org-scoped roles carry `organization_id`.
+
+### `accounts_telegram_identity` (P2)
+telegram_user_id bigint UNIQUE, user_id FK, linked_at, last_auth_date. No Telegram profile data stored beyond the id (minimisation).
 
 ### `accounts_device`
 id, user_id, platform, app_version, fcm_token (nullable), last_seen_at, attestation_status.
@@ -319,6 +328,12 @@ id, target_type CHECK in (`educational`,`ai_universal`,`ai_option`,`ai_user`), t
 - `gam_xp_ledger` (append-only: user_id, amount, reason, ref_id), `gam_level`, `gam_achievement`, `gam_user_achievement`, `gam_daily_challenge`, `gam_leaderboard_snapshot` (period, region_code, rank rows — computed server-side only).
 - `billing_plan` (code, period, price_uzs, features jsonb), `billing_entitlement` (user_id or organization_id, plan_id, source CHECK in (`google_play`,`app_store`,`b2b_invoice`,`promo`), valid_from, valid_until, status), `billing_store_transaction` (store, original_transaction_id UNIQUE, purchase_token_hash, raw_payload_encrypted, verified_at), `billing_webhook_event` (idempotent by provider event id), `billing_promo_code`, `billing_referral`.
 - `org_organization` (name, inn/tax id, status), `org_membership` (user_id, organization_id, role), `org_student_group`, `org_group_member`, `org_seat_allocation`, `org_report_export`.
+
+### Arena (P1 async, P2 real-time)
+`arena_challenge` (id, creator_id, question_revision_ids uuid[], exam_like bool, expires_at, visibility), `arena_participant` (challenge_id, user_id, server_score, started_at, finished_at, flags), `arena_privacy` (user_id, who_can_challenge CHECK in (`everyone`,`friends`,`nobody`)). Scores are computed from `learning_attempt` rows tagged with the challenge; client scores are never stored.
+
+### `learning_user_calibration` (P1)
+user_id PK, forgetting_multiplier, fitted_on_reviews, fitted_at, config_version.
 
 ## 7. Cross-cutting
 

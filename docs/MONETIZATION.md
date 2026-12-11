@@ -14,29 +14,50 @@ Status: **Phase 0, v0.2** (2026-12-11). All limits and prices are **server-side 
 
 | Capability | Free | Premium | B2B (school seat) |
 |---|---|---|---|
-| Topic practice tests | ✅ limited (proposal: 3 topic tests/day, all topics) | ✅ unlimited | ✅ unlimited |
+| Topic practice tests | ✅ useful basic practice (limits deferred until beta metrics, D-M4) | ✅ unlimited | ✅ unlimited |
 | Exam tickets | ✅ first N tickets (proposal: 10) | ✅ all | ✅ all |
 | Exam simulator | ✅ 1/day | ✅ unlimited | ✅ unlimited |
 | Mistakes review + spaced repetition | ✅ | ✅ | ✅ |
+| AI mentor | limited explanations | advanced mentor (follow-ups, personalised) under fair use | same |
+| Traffic Lab | preview scenarios | all scenarios | all |
 | 14-day learning plan | ✅ basic (daily tasks) | ✅ advanced (adaptive, exam-date aware) | ✅ advanced + instructor assignments |
 | AI explanations | 3/day (proposal) | 30/day fair use (proposal) | 30/day |
 | Signs encyclopedia | ✅ | ✅ | ✅ |
-| Statistics | basic | advanced (topic trends, readiness history) | advanced + shared with instructor |
+| Statistics | **basic always free** (totals, accuracy, topic mastery, exam history) | advanced (weak-topic analysis, mistake patterns, recommendations) | advanced + shared with instructor |
 | Interactive traffic scenarios (ship before commercial release, D-DS-6) | preview (1–2) | ✅ all | ✅ all |
 | Offline content | core text content | full incl. media packs | full |
 | Advertisements | **none** (D-M3) | none | none |
 
-## 2. Prices (D-12: proposed by PO, 2026-12-11; final confirmation before Phase 8)
+## 2. Prices — two proposals under comparison (neither is final)
 
-| Period | Price | Shown discount |
+### 2.1 Model A — Phase 0 proposal (D-12, subscriptions)
+| Period | Price | Per day | Saving vs monthly (computed) |
+|---|---|---|---|
+| 1 month (30 d) | 29 900 soʻm | ≈ 997 | — |
+| 3 months (90 d) | 59 900 soʻm | ≈ 666 | ≈ 33 % (reference image shows "−32 %") |
+| 6 months (180 d) | 89 900 soʻm | ≈ 499 | ≈ 50 % |
+
+### 2.2 Model B — experimental proposal (PO, 2026-12-11, access passes)
+| Period | Price | Per day | Saving vs 30-day pass (computed) |
+|---|---|---|---|
+| 14 days | 14 900 soʻm | ≈ 1 064 | — (costs ≈ 7 % more per day than 30 d) |
+| 30 days | 29 900 soʻm | ≈ 997 | — |
+| 60 days | 44 900 soʻm | ≈ 748 | ≈ 25 % vs 2 × 30 d (59 800) |
+
+### 2.3 Differences
+| Aspect | Model A | Model B |
 |---|---|---|
-| 1 month | 29 900 soʻm | — |
-| 3 months | 59 900 soʻm | −32 % (as shown in reference; computed: 1 − 59 900 / 89 700 ≈ 33 %) |
-| 6 months | 89 900 soʻm | −50 % (computed: 1 − 89 900 / 179 400 ≈ 50 %) |
+| Fits typical exam-prep length (weeks, not months) | Partly | **Yes** |
+| Entry price | 29 900 | **14 900** (lower barrier) |
+| Longest option | 180 d at 89 900 | 60 d at 44 900 |
+| Revenue per long-term user | Higher | Lower; may need re-purchase for retakes |
+| Store product type | Auto-renewable subscriptions | **Non-renewing** passes (Apple non-renewing subscription; Google Play one-time product with server-tracked expiry) — no surprise renewals |
+| Shared price point | 30 d = 29 900 in both | |
+| Competitor band (`COMPETITOR_ANALYSIS.md`) | **AvtoPilot (screenshot, UZS):** regular 39 000 / 14 d, 79 000 / 1 mo, 99 000 / 2 mo; promo 19 500 / 39 500 / 49 500. Yodla: UZS prices not visible; US listing $4.99 / $11.99 / $19.99 (1/3/6 mo) | |
 
-> The 3-month badge in the reference says "−32 %" while the arithmetic gives ≈ 33 %. Badges will be **computed from prices** at runtime so they are always accurate. Open item O-09 / D-M1.
+Model B is **below AvtoPilot's regular and promo prices** for every duration (14 d: 14 900 vs 19 500 promo / 39 000 regular). Being cheapest is not the goal; the risk is under-pricing content and AI costs — check unit economics in Phase 8.
 
-Store prices must use the price tiers available in each store for UZS; final amounts may differ slightly — verify in Play Console / App Store Connect.
+**Recommendation:** run Model B in the closed beta as a *price-intent survey only* (beta is free, D-07), then pick a model before Phase 8. Model B's 14-day pass fits users close to their exam date; Model B also avoids auto-renewal complaints. Final prices still need store price-tier checks for UZS.
 
 ## 3. Payment channels
 - **In-app (consumers):** Google Play Billing and Apple In-App Purchase (auto-renewable subscriptions) — required by store policies for digital content. Server-side verification only.
@@ -44,7 +65,7 @@ Store prices must use the price tiers available in each store for UZS; final amo
 - **Risk:** availability of Google Play merchant payouts and Apple payouts for Uzbek legal entities, and local card support for store billing, **must be verified** before Phase 8 (D-M2). If unavailable, an alternative (e.g., foreign legal entity, or B2B-only monetization at launch) is needed.
 
 ## 4. Other mechanics
-- **Free trial:** 3-day trial on first subscription (configurable), store-managed.
+- **Free trial:** optional, configurable; never auto-converts without a clear, store-standard notice.
 - **Referral:** inviter and invitee each get +7 days Premium (as shown in the reference profile menu "Doʻstni taklif qilish · +7 kun Premium") after the invitee completes onboarding and 20 answered questions; fraud controls (device + phone uniqueness, caps per month).
 - **Promo codes:** server-managed, single/multi-use, expiry, audit-logged.
 - **Grace period / account hold:** honour store states; Premium features degrade gracefully, user data never deleted.
@@ -56,8 +77,26 @@ Store prices must use the price tiers available in each store for UZS; final amo
 ## 6. Decisions for PO
 | ID | Question |
 |---|---|
-| D-M1 | Prices proposed by PO (D-12); discount display still open (O-09). |
+| D-M1 | Choose Model A or Model B (or a mix) before Phase 8; discount display (O-09). |
 | D-M2 | Legal entity and store payout setup in Uzbekistan — open (O-06). |
 | D-M3 | ✅ Decided: no advertising in MVP. |
 | D-M4 | Free-tier limits above — **deferred until beta metrics** (PO, 2026-12-11). |
 | D-M5 | B2B pricing (per seat per month vs per group package) — **deferred until beta metrics**. |
+
+## 7. Transparency rules (no dark patterns)
+- No fake or resetting countdown timers; time-limited offers only with a real end date stored server-side.
+- Discounts only versus a price that was actually charged for a meaningful period, or versus the computed per-day price of another current plan; badges computed from real prices.
+- No "guaranteed pass", no "X % of users passed" without audited data.
+- Paywall shows the total price, duration, whether it renews (Model B: never), and what stays free.
+- Cancel/refund paths per store explained in Profile → Premium.
+- Free users always keep: basic practice, basic statistics, road signs, mistake review, limited AI explanations, basic offline learning.
+- Telegram Mini App payments (P2) only after reviewing Telegram's payment policy and store anti-steering rules.
+
+## 8. Operational cost drivers
+| Driver | Cost type | Control |
+|---|---|---|
+| LLM calls | per token | Reviewed offline explanations, shared caches, quotas, monthly budget cap |
+| SMS OTP | per message | Guest mode first, rate limits, +998 allow-list |
+| Hosting in Uzbekistan | monthly | Modular monolith, right-sized VMs |
+| Store fees | % of revenue (store-defined) | — |
+| Content (authors, instructors, illustrators) | people cost | Largest real cost; plan with O-05 |
