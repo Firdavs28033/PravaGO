@@ -7,11 +7,12 @@ name: pravago
 services:
   db:
     image: pgvector/pgvector:pg16
+    # The database password comes only from the untracked infra/.env
+    # (see infra/.env.example).
+    env_file: [.env]
     environment:
       POSTGRES_DB: pravago
       POSTGRES_USER: pravago
-      # No password in the repo: set it in infra/.env (see infra/.env.example).
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -39,10 +40,10 @@ services:
     command: >
       sh -c "python manage.py migrate --noinput &&
              python manage.py runserver 0.0.0.0:8000"
+    env_file: [.env]  # provides DATABASE_URL
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,10.0.2.2
-      DATABASE_URL: postgres://pravago:${POSTGRES_PASSWORD}@db:5432/pravago
       REDIS_URL: redis://redis:6379/0
       LOG_JSON: "false"
     ports:

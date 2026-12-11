@@ -68,4 +68,4 @@ jobs:
       - run: pytest -v
       - name: Compose file is valid
         working-directory: infra
-        run: POSTGRES_PASSWORD=ci-validate-only docker compose -f docker-compose.yml config -q
+        run: cp .env.example .env && docker compose -f docker-compose.yml config -q
