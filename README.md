@@ -41,6 +41,7 @@ docs/        product and engineering documentation
 | [Legal references](docs/LEGAL_REFERENCES.md) | Verified traffic-rule and exam-regulation sources, exam configs |
 | [Competitor analysis](docs/COMPETITOR_ANALYSIS.md) / [Feature matrix](docs/FEATURE_MATRIX.md) / [Competitive advantages](docs/COMPETITIVE_ADVANTAGES.md) | Research, P0/P1/P2 classification, measurable advantages |
 | [Smart Learning Engine](docs/SMART_LEARNING_ENGINE.md) / [Traffic Lab & Drive 3D](docs/INTERACTIVE_SIMULATOR.md) / [Differentiation](docs/PRODUCT_DIFFERENTIATION.md) | Module designs and positioning |
+| [Budget](docs/BUDGET.md) | Expense ledger and approvals |
 | [Progress](docs/PROGRESS.md) / [Changelog](docs/CHANGELOG.md) | Status and history |
 | [Phase 0 xulosasi (UZ)](docs/PHASE0_XULOSA.md) | Summary for the Product Owner in Uzbek |
 

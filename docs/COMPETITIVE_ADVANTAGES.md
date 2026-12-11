@@ -1,10 +1,12 @@
 # PravaGO — Measurable Competitive Advantages
 
-Status: **Phase 0, v0.1** (2026-12-11). Based on `COMPETITOR_ANALYSIS.md` (8 PO screenshots = level S; listings = L; otherwise U). We do not copy competitor UI, images, wording or content; every item below is our own solution inside the approved PravaGO design.
+Status: **Phase 0, v0.2** (2026-12-11).
+
+> **All advantages below are measurable hypotheses, not established facts.** "Better than competitors" may only be claimed (internally or in marketing) after the listed acceptance criteria are met in real user testing (closed beta), and competitor comparisons stay limited to what is evidenced (S/L). Based on `COMPETITOR_ANALYSIS.md` (8 PO screenshots = level S; listings = L; otherwise U). We do not copy competitor UI, images, wording or content; every item below is our own solution inside the approved PravaGO design.
 
 **Legend.** Complexity: S ≤ 3 d · M 1–2 wk · L 3–5 wk · XL > 5 wk. Ops cost: 0 / $ / $$ / $$$ (see FEATURE_MATRIX). Priority: P0 closed beta · P1 commercial launch · P2 post-launch. All acceptance criteria are measured in closed beta unless stated otherwise; numeric targets are proposals for PO approval.
 
-Summary: **24 advantages** — P0: 11 · P1: 10 · P2: 3.
+Summary: **24 advantages** — P0: 12 (A1, A2, A4, A5, A14, A15, A19–A24) · P1: 10 (A3, A6–A10, A12, A16, A17 lite, A18) · P2: 2 (A11, A13). A14's advanced insights and A12's real-time mode are P1/P2 extensions of the same items.
 
 | # | Advantage | Area | Pri | Competitor baseline (evidence) |
 |---|---|---|---|---|
@@ -18,13 +20,13 @@ Summary: **24 advantages** — P0: 11 · P1: 10 · P2: 3.
 | A8 | Open Journey map — recommends, never locks | Learning map | P1 | YD map with locked nodes (S) |
 | A9 | Traffic-controller gestures: interactive drill, not just viewing | 3D gestures | P1 | AP "Ishoralarni 3D da oʻrgan", Premium (S) |
 | A10 | Instructor-reviewed Traffic Lab with replay and citations | Interactive | P1 | AP 3D scenarios (L); review process U |
-| A11 | Drive 2.5D drills before full 3D | Avtodrom | P2 | YD "Avtodrom 3D" entry (S), content U |
-| A12 | Fair Arena: async challenges first, server-validated scores | Battle/Duel | P1 | AP Battle 5 players (S); YD Duel (S); anti-cheat U |
+| A11 | Drive 2.5D drills (Flame) before full 3D | Avtodrom | P2 (O-11: 2.5D first) | YD "Avtodrom 3D" entry (S), content U |
+| A12 | Fairer Arena: async challenges first, server-validated scores (reduces, does not eliminate, cheating) | Battle/Duel | P1 | AP Battle 5 players (S); YD Duel (S); anti-cheat U |
 | A13 | Micro video lessons tied to mistakes | Video | P2 | YD 45 video lessons (S) |
 | A14 | Free basic statistics + actionable insights | Statistics | P0 | AP statistics fully Premium-locked (S); YD free but counters inconsistent in screenshot (S) |
 | A15 | Full offline learning by default, signed packs | Offline | P0 | YD "Oflayn rejim" setting (S); AP U |
 | A16 | Honest, simple pricing without timers or guarantees | Premium | P1 | AP deadline price messaging (S); YD 50 % + countdown + "100 % kafolat" (S) |
-| A17 | Telegram Mini App with one account and progress sync | Telegram | P2 (O-10) | AP runs a Mini App (S); sync quality U |
+| A17 | Telegram Mini App — lite (quizzes, daily challenge, referral, app promotion) | Telegram | P1-lite (O-10); full sync P2 | AP runs a Mini App (S); sync quality U |
 | A18 | Referral rewarded with Premium days, fraud-resistant | Referral | P1 | YD "30 000 soʻmgacha" (S) |
 | A19 | Cited AI Mentor explaining every option | AI | P0 | AP "AI tahlil va tushuntirishlar" (S); citations U |
 | A20 | Verified, versioned content with rule-update monitoring | Accuracy | P0 | YD "regular updates" (L); process U |
@@ -112,9 +114,9 @@ Summary: **24 advantages** — P0: 11 · P1: 10 · P2: 3.
 - **Complexity:** L (2.5D) / XL (3D) · **Ops cost:** $$ · **Monetization:** Premium module.
 - **Acceptance:** APK size increase ≤ 5 MB for 2.5D; ≥ 55 fps; practical-exam procedure cited from VM 408/2018 Annex 21 §2 before release.
 
-### A12. Fair Arena (P1 async, P2 real-time)
+### A12. Fairer Arena (P1 async, P2 real-time)
 - **Description:** Friend challenges on the same question set, weekly leagues later; privacy control over who can challenge you.
-- **User benefit:** Social motivation without cheaters.
+- **User benefit:** Social motivation with less cheating. Server-side validation **reduces** cheating; it cannot eliminate it (e.g. answer sharing, a second device).
 - **Technical solution:** server picks questions, stores the set, validates answers and timing; plausibility checks (min response time), Play Integrity/App Attest; real-time battles later via Django Channels (no new service).
 - **Complexity:** M (async) / L (real-time) · **Ops cost:** $ / $$ · **Monetization:** free core; cosmetic/extra rooms Premium (P2).
 - **Acceptance:** 0 client-authoritative scores (security test); suspicious-result rate < 1 % after anti-cheat; challenge acceptance ≥ 30 %.
@@ -147,12 +149,12 @@ Summary: **24 advantages** — P0: 11 · P1: 10 · P2: 3.
 - **Complexity:** M · **Ops cost:** store fees · **Monetization:** core revenue.
 - **Acceptance:** 0 checklist violations in release review; refund requests < 2 % of purchases; price-intent survey in beta.
 
-### A17. Telegram Mini App with one account (P2, O-10)
-- **Description:** Quick tests, daily quiz, progress, challenges and referral in Telegram; same account and progress as the app.
+### A17. Telegram Mini App — lite (P1-lite, O-10)
+- **Description:** P1-lite: lightweight quizzes, daily challenge, referral links and promotion of the Android app. P2: full account/progress sync and advanced features. Must not delay the Android MVP.
 - **User benefit:** Learn from where people already spend time; continue seamlessly in the app.
 - **Technical solution:** Telegram `initData` HMAC validation server-side → PravaGO session; account linking via OTP; lightweight web client reusing the API (Flutter Web or small web bundle — decided by size test).
 - **Complexity:** L · **Ops cost:** $ · **Monetization:** funnel to app Premium; in-Mini-App payments only after policy review.
-- **Acceptance:** initData validation tests (tampered, expired) pass; Mini App bundle first load ≤ 2 s on 4G; ≥ 15 % of Mini App users link an account.
+- **Acceptance (P1-lite):** initData validation tests (tampered, expired) pass; bundle first load ≤ 2 s on 4G; ≥ 10 % of Mini App users click through to the Android app. (P2: ≥ 15 % link an account.)
 
 ### A18. Fraud-resistant referral (P1)
 - **Description:** Both sides get Premium days after the invitee completes onboarding + 20 answered questions.

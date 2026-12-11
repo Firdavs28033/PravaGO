@@ -24,17 +24,28 @@ Phase 9 is deferred by D-10 and is **not** required for the commercial release; 
 | 5 | Accounts, sync | Knowledge Center extras (markings, gestures text, speeds, distances, cheat sheets), difficult questions (global) |
 | 6 | AI Mentor (cited, every option, follow-ups) | Personalised explanations, similar practice questions, automated rule-update monitoring |
 | 7 | — | Traffic Lab incl. controller-gesture drills; XP, achievements, leaderboards; async Arena; daily challenges |
-| 8 | — | Premium (model per O-09), referral |
+| 8 | — | Premium non-renewing passes (Model B, O-09), referral |
+| between beta and 10 | — | Telegram Mini App **P1-lite** (O-10) — only if it does not delay the Android MVP |
 | 10 | — | Gate G2 |
-| Post-launch (P2) | — | Real-time Arena, tournaments, Telegram Mini App (O-10), voice, video lessons, fines, first aid, Drive 2.5D/3D (O-11), B2B (Phase 9) |
+| Post-launch (P2) | — | Real-time Arena, tournaments, Telegram full sync, voice, video lessons, fines, first aid, Drive 2.5D (Flame) then 3D (O-11), B2B (Phase 9) |
 
 **Scope guard:** if a phase overruns, its P1 items move to a "P1 hardening" slot before Phase 10; the closed beta is never delayed by P1/P2 work.
+
+## Android-first, low-cost strategy (O-12, lean budget)
+- **Build and test Android first**; iOS is kept compatible (pure Flutter/Dart, no Android-only plugins without an iOS equivalent, CI runs `flutter analyze`/tests that are platform-neutral) but iOS builds, Apple account and App Store work wait until the Android MVP works (O-08).
+- **No server until Phase 5:** Phases 1–4 deliver a fully offline Android app with a bundled starter pack; the backend exists only locally/CI.
+- **Free tooling:** Flutter, Django, PostgreSQL, Redis, Docker Compose, GitHub Actions (within free/available minutes; Linux runners only — no macOS runners until iOS work starts), open-source scanners (gitleaks, osv-scanner, pip-audit, Trivy).
+- **One small VPS** (Docker Compose) from Phase 5; no Kubernetes, no microservices, no paid SaaS before it is needed.
+- **AI:** reviewed explanations bundled offline first; live LLM calls only in Phase 6 with a hard monthly cap approved by the PO.
+- **Art:** original AI-assisted illustrations only where the tool's terms grant commercial usage rights; record the tool and terms in the asset licence record.
+- **Every expense** is proposed in `BUDGET.md` and approved by the PO before it is incurred.
 
 ## Phase 0 — Product requirements and architecture (est. 1 week)
 Deliverables: all docs in `docs/`, `CLAUDE.md`, `README.md`, saved design reference, verified legal references.
 Acceptance criteria:
 - [x] PO approved the architecture and recorded decisions D-01…D-12, D-M3 (2026-12-11).
 - [x] Architecture corrections 1–10 and design decisions D-DS-1…7 applied (this PR).
+- [x] Final product decisions O-09…O-12 and lean strategy recorded; final corrections applied (2026-12-11).
 - [ ] PO approves merging PR #1.
 
 ## Phase 1 — Project foundation and design system (est. 2 weeks)
@@ -105,7 +116,7 @@ Acceptance criteria: scenarios run ≥ 55 fps on reference device; XP cannot be 
 
 ## Phase 8 — Premium billing and monetization (est. 2–3 weeks)
 Scope: plans/entitlements, Play Billing + StoreKit 2, server verification + webhooks, paywall per design, trials, promo codes, referral.
-Acceptance criteria: sandbox purchases/renewals/cancellations/refunds reflected server-side within 1 min; forged receipt rejected; entitlement never granted by client alone.
+Acceptance criteria: sandbox pass purchases, repeat purchases (expiry extension), expiry and refunds/voided purchases reflected server-side within 1 min; forged receipt rejected; entitlement never granted by client alone; no auto-renewing products.
 
 ## Phase 9 — Driving school administration (est. 3 weeks) — deferred (D-10), not required for commercial release
 Scope: Flutter Web dashboard, organisations, groups, invites, instructor views, reports (CSV/PDF), B2B billing.

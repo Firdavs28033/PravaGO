@@ -78,7 +78,7 @@ PO decision D-07 (2026-12-11): **free closed beta first, Premium before the comm
 |---|---|---|
 | 13 | **Interactive traffic scenarios / intersections** — must ship before commercial launch (D-DS-6) | 7 |
 | 16–18 | Daily challenges, XP/levels/achievements, regional leaderboards | 7 |
-| 19 | Premium subscriptions (1/3/6 months, proposed prices D-12) | 8 |
+| 19 | Premium **non-renewing passes** 14 / 30 / 60 days (14 900 / 29 900 / 44 900 UZS — Model B hypothesis, O-09) | 8 |
 | 20 | Referral system | 8 |
 | — | Security, performance, accessibility hardening; store release | 10 |
 
@@ -99,12 +99,12 @@ Full classification with complexity, ops cost and dependencies: `FEATURE_MATRIX.
 | 2. Smart Learning Engine (`SMART_LEARNING_ENGINE.md`) | SRS + daily review queue, mastery, adaptive selection, repeated mistakes, explainable recommendations, 14-day plan, readiness estimate | Forgetting-curve calibration, difficulty progression, mistake classification, 30-day plan | — |
 | 3. Journey | Daily objectives (inside plan) | Original road-style map, routes, checkpoints, final mock exam — **no locks** | — |
 | 4. Traffic Lab (`INTERACTIVE_SIMULATOR.md`) | — | Intersections, lights, signs, controller gestures, driving order, replay; instructor-reviewed | — |
-| 5. Drive 3D | — | — | Separate track; 2.5D drills first (O-11) |
+| 5. Drive (practical) | — | — | ✅ O-11: lightweight 2.5D drills with Flame first; full 3D a separate post-launch module |
 | 6. Arena | — | XP, achievements, leaderboards, async friend challenges, server validation | Real-time 1v1, rooms, tournaments |
 | 7. Practice modes | Topic tests, tickets, simulator, marathon, mistakes, saved, 5-minute | Difficult, confusing/trap, similar comparison, flashcards, exam replay, daily challenges | — |
 | 8. Knowledge Center | Signs, verified legislation, search, manual rule-update check | Markings, gestures, speeds, distances, dimensions, cheat sheets, automated update monitoring | Fines, first aid (medical review), original video lessons |
 | 9. Intelligence | Basic stats free, readiness | Advanced analytics (Premium) | — |
-| 10. Telegram Mini App | — | (P1-lite option, O-10) | Quick tests, daily quiz, progress, challenges, referral, sync; payments after policy review |
+| 10. Telegram Mini App | — | ✅ O-10 **P1-lite**: lightweight quizzes, daily challenges, referral links, Android app promotion (after closed beta; must not delay the Android MVP) | Full account/progress sync, advanced features; payments after policy review |
 
 ### 4.3 Explicitly out of scope
 
@@ -142,7 +142,13 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
   - A category without its own approved config cannot start a simulation; parameters are never copied from another category.
 - **FR-T-3a** Each simulator session records the `ExamConfig` code + version it used, so history stays interpretable after the rules change.
 - **FR-T-4** Wrong answers go to a "Mistakes" collection and into the spaced-repetition queue.
-- **FR-T-5** All test modes work fully offline once content is downloaded.
+- **FR-T-5** All test modes work fully offline, **including on first launch without any network**, using the bundled starter pack (FR-OFF-1).
+
+### 5.3a Minimal offline learning before registration (P0)
+- **FR-OFF-1** The APK bundles an approved, signed **starter content pack** (original/licensed text content for every topic, ≥ 1 B and ≥ 1 A1 practice set, signs encyclopedia text and vector signs, exam configs). Size budget: ≤ 8 MB compressed. Heavy media download later on Wi-Fi or on demand.
+- **FR-OFF-2** Without network and without an account, a guest can: choose language and category; take topic tests, tickets, marathon and the exam simulator; review mistakes and saved questions; use the daily review queue and 14-day plan; see basic statistics and the readiness estimate; browse signs and read reviewed explanations; search offline.
+- **FR-OFF-3** Requires network: AI Mentor (cached answers stay readable offline), account/sync, Arena, purchases, full media packs, content updates.
+- **FR-OFF-4** A newer pack replaces the starter pack when online; the starter pack follows the same signature, version and expiry rules (ARCHITECTURE §4.3.1). If the bundled pack is expired and the device has never been online, learning continues with the "may be outdated" banner.
 
 ### 5.4 Adaptive learning
 - **FR-AL-1** Topic mastery 0–100 per topic, computed from correctness, recency, difficulty and response time.
@@ -176,7 +182,7 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 | NFR-PERF-1 | Cold start ≤ 3 s, question transition ≤ 100 ms, 60 fps target / no jank > 32 ms frames on the reference low-end device. |
 | NFR-PERF-2 | Release APK (per-ABI split) ≤ 30 MB before content packs; content pack with images downloadable separately. |
 | NFR-PERF-3 | P95 API latency ≤ 300 ms for non-AI endpoints at 200 RPS on the MVP infrastructure. |
-| NFR-OFF-1 | All learning features except AI, sync, leaderboards and purchases work offline. |
+| NFR-OFF-1 | All learning features except AI, sync, Arena/leaderboards and purchases work offline from first launch (FR-OFF-1…4). |
 | NFR-A11Y-1 | WCAG 2.2 AA contrast; touch targets ≥ 48 dp; supports system font scale up to 200 %; screen-reader labels. |
 | NFR-I18N-1 | 100 % of UI strings localized in uz-Latn, uz-Cyrl, ru before release; CI fails on missing keys. |
 | NFR-SEC-1 | Meets OWASP MASVS-L1 (mobile) and OWASP API Top 10 controls in `docs/SECURITY.md`. |
@@ -209,19 +215,27 @@ Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-
 | D-M3 | ✅ No advertising in MVP. |
 | D-M4, D-M5 | ⏸ Deferred until beta metrics are available. |
 
-### 8.1 Still open
+### 8.0 Final product decisions (PO, 2026-12-11)
+| ID | Decision |
+|---|---|
+| O-09 | ✅ Model B as the initial pricing hypothesis: 14 / 30 / 60 days = 14 900 / 29 900 / 44 900 UZS, non-renewing passes, subject to store policy and unit economics. |
+| O-10 | ✅ Telegram Mini App = P1-lite (quizzes, daily challenges, referral links, app promotion); full sync P2; must not delay the Android MVP. |
+| O-11 | ✅ Start with lightweight 2.5D practical exercises (Flame); full 3D is a separate post-launch module. |
+| O-12 | ✅ P0/P1/P2 classification accepted as the development baseline; prioritise a working Android app. |
+| Lean | ✅ Capital-efficient, AI-assisted development; initial cash budget target **$200** (planning target). No purchases or paid APIs without PO approval — `BUDGET.md`. |
 
-| ID | Question | Needed by |
-|---|---|---|
-| O-01 | Which SMS OTP vendor; which LLM vendor and monthly AI budget figure. | Phase 5 / Phase 6 |
-| O-02 | Exam configs for categories other than B and A1 (e.g., A shown in the design's category screen). Until approved, only B and A1 are selectable. | Phase 3 |
-| O-03 | Karakalpak language (the exam may be taken in it — L2 item 25). | Before commercial release |
-| O-04 | Re-examination mode (50 q / 45 min / ≥ 46, L2 item 31¹). | Post-MVP |
-| O-05 | Content partner(s) and licence terms; content authoring team. | Phase 2 (for beta content) |
-| O-06 | Legal verification: personal-data localization, ToS/privacy policy, store payouts for an Uzbek entity (D-M2). | Gate G1 / Phase 8 |
-| O-07 | Android application ID / iOS bundle ID (proposal: `uz.pravago.app`). | Phase 1 start |
-| O-08 | iOS build environment (macOS runner or Mac) and a real low-end Android test device. | Phase 1 (Android), Phase 5 (iOS) |
-| O-09 | Pricing model: Model A (1/3/6 months) vs experimental Model B (14/30/60 days: 14 900 / 29 900 / 44 900) — MONETIZATION §2. | Phase 8 |
-| O-10 | Telegram Mini App priority: P2 (recommended) or P1-lite. | Before Phase 5 |
-| O-11 | Drive module: start with 2.5D drills (P1/P2) and run the 3D engine spike? | After Phase 7 |
-| O-12 | Approve the P0/P1/P2 classification in `FEATURE_MATRIX.md` and the 24 targets in `COMPETITIVE_ADVANTAGES.md`. | Before Phase 1 |
+### 8.1 Still open (with responsible phase)
+
+| ID | Area | Question | Owner | Needed by |
+|---|---|---|---|---|
+| O-01 | Infrastructure / vendors | SMS OTP vendor; LLM vendor and monthly AI budget (both cost money → PO approval, `BUDGET.md`) | PO | Phase 5 (SMS), Phase 6 (LLM) |
+| O-02 | Content | Exam configs for categories other than B and A1 (only B and A1 selectable until approved) | PO | Phase 3 |
+| O-03 | Content | Karakalpak language | PO | Before commercial release |
+| O-04 | Content | Re-examination mode (50 q / 45 min / ≥ 46) | PO | Post-MVP |
+| O-05 | **Content licensing** | Content partner(s) and licence terms; authoring team; approval of the **starter pack** content | PO | Phase 2 (starter pack before closed beta) |
+| O-06a | **Legal** | Personal-data localization, privacy policy, beta terms; permission to republish legislation text | PO + counsel | Gate G1 (before closed beta) |
+| O-06b | **Store payments** | Google Play payouts / merchant profile for the PO's entity in Uzbekistan; Apple later; non-renewing pass compatibility | PO | Phase 8 (verify by Phase 5) |
+| O-06c | **Infrastructure** | Hosting for closed beta (minimal VPS, UZ hosting per D-06) | PO | Phase 5 |
+| O-07 | Platform | Android application ID (proposal `uz.pravago.app`) | PO | **Phase 1 start** |
+| O-08 | Platform | Real low-end Android test device (Phase 1); iOS build environment (later) | PO | Phase 1 / before iOS release |
+| O-13 | Budget | Google Play developer account: use the PO's existing account if available; otherwise a one-time fee needs approval | PO | Before first Play upload (Phase 5) |

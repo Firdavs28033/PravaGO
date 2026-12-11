@@ -9,6 +9,8 @@ Screenshots confirm competitors already have tickets, exam mode, AI repetition/m
 
 ## 2. How we aim to win, per dimension (with measurable targets)
 
+These are **hypotheses**; no superiority claim is made until beta measurements confirm them (`COMPETITIVE_ADVANTAGES.md`).
+
 | Dimension | Our approach | Target / proof (measured from beta) |
 |---|---|---|
 | Learning effectiveness | SRS + forgetting curve, explainable plans, mistake classification | +20 pp median mastery after 14 days; plan task completion ≥ 60 % |

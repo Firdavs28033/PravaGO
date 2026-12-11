@@ -4,7 +4,7 @@ Last updated: 2026-12-11.
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Product requirements and architecture | 🟡 **Architecture approved with corrections; corrections applied in PR #1 — awaiting merge approval** |
+| 0 | Product requirements and architecture | 🟡 **Final: all decisions and corrections applied in PR #1 — awaiting PO merge approval** |
 | 1 | Project foundation and design system | ⏸ Not started (waits for Phase 0 approval) |
 | 2 | Question database and offline test engine | ⏸ Not started |
 | 3 | Examination simulator and progress analytics | ⏸ Not started |
@@ -29,13 +29,15 @@ Last updated: 2026-12-11.
 | PO decisions | ✅ D-01…D-12, D-M3, D-DS-1…7 recorded; D-M4/M5 deferred; O-01…O-09 open (`PRD.md §8.1`) |
 | Architecture corrections 1–10 | ✅ Applied (2026-12-11) |
 | Legal sources verified on lex.uz | ✅ `LEGAL_REFERENCES.md` |
-| Competitive upgrade (analysis, feature matrix, 24 advantages, new module docs) | ✅ Drafted 2026-12-11; awaiting PO review (O-12) |
+| Competitive upgrade (analysis, feature matrix, 24 advantages, new module docs) | ✅ Accepted as planning baseline (O-12) |
+| Final product decisions O-09…O-12, lean budget, 8 final corrections | ✅ Applied 2026-12-11 |
+| Budget | $0 spent of $200 target (`BUDGET.md`) |
 
 ## What exists in code
 **Nothing yet.** No Flutter or Django project has been created. No application tests exist or have been run.
 
 ## Open blockers
-- Original/partner question content and authors (O-05) — critical path for the closed beta.
-- Legal verification: personal-data hosting, privacy policy, store payouts (O-06).
-- Application ID (O-07) needed at Phase 1 start; iOS build environment and low-end test device (O-08).
+- Application ID (O-07) and a low-end Android test device (O-08) — needed at Phase 1 start.
+- Original/partner content and starter-pack approval (O-05) — critical path for the closed beta.
+- Legal (O-06a), store payouts (O-06b), beta infrastructure and vendors (O-06c, O-01), Play account (O-13) — see `PRD.md §8.1`.
 - Flutter/Android SDK not installed in the cloud container (Phase 1 will install or use GitHub Actions).

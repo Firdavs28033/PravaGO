@@ -28,16 +28,18 @@ Status: **Phase 0, v0.2** (2026-12-11). All limits and prices are **server-side 
 | Offline content | core text content | full incl. media packs | full |
 | Advertisements | **none** (D-M3) | none | none |
 
-## 2. Prices — two proposals under comparison (neither is final)
+## 2. Prices — **Model B selected as the initial pricing hypothesis (O-09, PO 2026-12-11)**
 
-### 2.1 Model A — Phase 0 proposal (D-12, subscriptions)
+Model B (14 / 30 / 60-day **non-renewing access passes**) is the working hypothesis, subject to store-policy compatibility and unit-economics validation before Phase 8. Model A is kept only as a documented alternative. **PravaGO does not use auto-renewable subscriptions** unless the PO changes this decision.
+
+### 2.1 Model A — earlier proposal (D-12), superseded alternative
 | Period | Price | Per day | Saving vs monthly (computed) |
 |---|---|---|---|
 | 1 month (30 d) | 29 900 soʻm | ≈ 997 | — |
 | 3 months (90 d) | 59 900 soʻm | ≈ 666 | ≈ 33 % (reference image shows "−32 %") |
 | 6 months (180 d) | 89 900 soʻm | ≈ 499 | ≈ 50 % |
 
-### 2.2 Model B — experimental proposal (PO, 2026-12-11, access passes)
+### 2.2 Model B — selected hypothesis (O-09): non-renewing access passes
 | Period | Price | Per day | Saving vs 30-day pass (computed) |
 |---|---|---|---|
 | 14 days | 14 900 soʻm | ≈ 1 064 | — (costs ≈ 7 % more per day than 30 d) |
@@ -51,24 +53,24 @@ Status: **Phase 0, v0.2** (2026-12-11). All limits and prices are **server-side 
 | Entry price | 29 900 | **14 900** (lower barrier) |
 | Longest option | 180 d at 89 900 | 60 d at 44 900 |
 | Revenue per long-term user | Higher | Lower; may need re-purchase for retakes |
-| Store product type | Auto-renewable subscriptions | **Non-renewing** passes (Apple non-renewing subscription; Google Play one-time product with server-tracked expiry) — no surprise renewals |
+| Store product type | (would require auto-renewable subscriptions — not used) | **Non-renewing** passes (Apple non-renewing subscription; Google Play one-time product with server-tracked expiry) — no surprise renewals |
 | Shared price point | 30 d = 29 900 in both | |
 | Competitor band (`COMPETITOR_ANALYSIS.md`) | **AvtoPilot (screenshot, UZS):** regular 39 000 / 14 d, 79 000 / 1 mo, 99 000 / 2 mo; promo 19 500 / 39 500 / 49 500. Yodla: UZS prices not visible; US listing $4.99 / $11.99 / $19.99 (1/3/6 mo) | |
 
 Model B is **below AvtoPilot's regular and promo prices** for every duration (14 d: 14 900 vs 19 500 promo / 39 000 regular). Being cheapest is not the goal; the risk is under-pricing content and AI costs — check unit economics in Phase 8.
 
-**Recommendation:** run Model B in the closed beta as a *price-intent survey only* (beta is free, D-07), then pick a model before Phase 8. Model B's 14-day pass fits users close to their exam date; Model B also avoids auto-renewal complaints. Final prices still need store price-tier checks for UZS.
+**Next steps:** price-intent survey in the free closed beta (D-07); unit-economics check (store fees, AI and SMS cost per paying user) and store price-tier check for UZS before Phase 8.
 
 ## 3. Payment channels
-- **In-app (consumers):** Google Play Billing and Apple In-App Purchase (auto-renewable subscriptions) — required by store policies for digital content. Server-side verification only.
+- **In-app (consumers):** Google Play Billing (one-time products, server-tracked expiry) and, later, Apple In-App Purchase (non-renewing subscriptions) — store billing is required for digital content. Server-side verification only. Repeat purchases extend the expiry date.
 - **B2B (schools):** invoice / bank transfer or local payment providers (e.g., Click, Payme) **on the web dashboard**, not inside the mobile app. Store policy and local law review required.
 - **Risk:** availability of Google Play merchant payouts and Apple payouts for Uzbek legal entities, and local card support for store billing, **must be verified** before Phase 8 (D-M2). If unavailable, an alternative (e.g., foreign legal entity, or B2B-only monetization at launch) is needed.
 
 ## 4. Other mechanics
-- **Free trial:** optional, configurable; never auto-converts without a clear, store-standard notice.
+- **Free trial:** optional free days granted server-side; passes never auto-convert into paid periods.
 - **Referral:** inviter and invitee each get +7 days Premium (as shown in the reference profile menu "Doʻstni taklif qilish · +7 kun Premium") after the invitee completes onboarding and 20 answered questions; fraud controls (device + phone uniqueness, caps per month).
 - **Promo codes:** server-managed, single/multi-use, expiry, audit-logged.
-- **Grace period / account hold:** honour store states; Premium features degrade gracefully, user data never deleted.
+- **Expiry:** when a pass ends, Premium features degrade gracefully with an in-app notice; user data is never deleted.
 
 ## 5. Fair-use and cost guardrails
 - AI cost per Premium user/month must stay below a target share of net revenue (proposal: ≤ 15 %); monitored via `ai_request.cost_micro_usd`.
@@ -77,7 +79,7 @@ Model B is **below AvtoPilot's regular and promo prices** for every duration (14
 ## 6. Decisions for PO
 | ID | Question |
 |---|---|
-| D-M1 | Choose Model A or Model B (or a mix) before Phase 8; discount display (O-09). |
+| D-M1 | ✅ Model B selected as hypothesis (O-09); validate before Phase 8. |
 | D-M2 | Legal entity and store payout setup in Uzbekistan — open (O-06). |
 | D-M3 | ✅ Decided: no advertising in MVP. |
 | D-M4 | Free-tier limits above — **deferred until beta metrics** (PO, 2026-12-11). |

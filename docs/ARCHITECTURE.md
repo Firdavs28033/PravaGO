@@ -105,6 +105,8 @@ The detached `signature` (Ed25519 by `signing_key_id`) covers the canonical mani
 
 The new pack is written to a temporary file, verified, then swapped in atomically; the previous pack is kept until the swap succeeds.
 
+**Bundled starter pack (first launch offline).** The APK/IPA ships an approved, signed starter pack (text content for all topics, B and A1 sets, signs, exam configs; ≤ 8 MB) in assets. On first launch it is verified exactly like a downloaded pack (signature, channel, synthetic flag) and installed; its `pack_version` becomes the rollback floor. Dev builds may bundle a synthetic starter pack; beta/production builds fail the build if the bundled pack contains synthetic items (CI check).
+
 **Expiry policy.** `expires_at` (default: 90 days after issue) limits how long a pack is trusted as current. Offline learning is never blocked: after expiry the app keeps working but shows a non-dismissable "Content may be outdated — connect to update" banner and labels readiness estimates as based on possibly outdated content. When online, an expired pack triggers an immediate update check.
 
 **Revocation policy.** A root-signed **revocation list** (`list_version` monotonic, `issued_at`, revoked `pack_version`s and `signing_key_id`s) is fetched with every manifest check (at least daily when online). A revoked pack is replaced as soon as a valid newer pack is available; if none is, the app falls back to the last non-revoked pack it still has, or shows a blocking "content update required" screen for test modes (signs encyclopedia stays available). A revoked key invalidates every pack it signed.
@@ -241,7 +243,7 @@ sequenceDiagram
   - Django `settings/dev.py` disables `SECURE_SSL_REDIRECT`/HSTS; `settings/staging.py` and `settings/production.py` enable them, plus secure cookies. CI runs `manage.py check --deploy` with production settings and fails on warnings.
   - CI checks the merged release `AndroidManifest`/Info.plist for cleartext exceptions and fails if any are found outside `dev`.
 - **CI (GitHub Actions):** lint (ruff, mypy, dart analyze, custom lint), tests (pytest, flutter test), OpenAPI drift check, i18n completeness, dependency + secret scanning (pip-audit, `osv-scanner`, gitleaks), container scan (Trivy), build APK/IPA artifacts.
-- **Hosting (D-06):** production personal data in Uzbekistan, subject to legal verification. Target: managed VMs/Kubernetes-lite in an Uzbek data centre for PII + S3-compatible storage; CDN for non-personal content packs.
+- **Hosting (D-06, lean):** no Kubernetes. Phases 1–4 need **no server at all** (app works offline; backend runs only locally/CI). From Phase 5: one small VPS in Uzbekistan running Docker Compose (api, worker, PostgreSQL, Redis) + object storage; scale only on measured need. PII stays in Uzbekistan, subject to legal verification.
 - **Observability:** Sentry (errors, performance) for app + API; structured JSON logs; Prometheus-compatible metrics (`django-prometheus`); uptime checks.
 
 ## 8a. Competitive-upgrade modules (2026-12-11) — no new services

@@ -13,7 +13,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Nothing is deployed yet. D-06: productio
 ## 2. Backend runtime (target)
 - Container images built in CI (multi-stage, non-root user, distroless/slim base), scanned with Trivy, pushed to GHCR with immutable digests.
 - Services: `api` (Gunicorn + Uvicorn workers), `worker` (Celery), `beat`, `nginx` (TLS termination, static), PostgreSQL 16 + pgvector (managed or HA pair), Redis 7, S3-compatible object storage, CDN for content packs/media.
-- Initial production sizing (estimate for ≤ 50k MAU): 2 × app VMs (2 vCPU / 4 GB), 1 × worker VM, PostgreSQL 2 vCPU / 8 GB with replica, Redis 1 GB. Re-evaluate after beta load tests.
+- **Lean start (PO, 2026-12-11):** closed beta runs on **one small VPS** with Docker Compose (api, worker, PostgreSQL, Redis) and daily encrypted off-site backups; no Kubernetes, no managed cluster. Split into separate DB/app hosts only when monitoring shows the need. Costs approved via `BUDGET.md`.
 - Migrations run as a separate one-off job before rolling out new app containers; backwards-compatible (expand → migrate → contract).
 
 ## 3. Mobile release

@@ -47,7 +47,9 @@ Teach priority rules, traffic lights, signs, controller gestures and driving ord
 | **Filament-based Dart packages** (e.g. thermion) | Google Filament renderer bindings | Good PBR rendering | Small community; physics not included | Prototype candidate |
 | **WebView + three.js** | Web 3D | Fast to prototype | Performance on low-end devices, offline packaging | Not recommended |
 
-Recommendation: (1) build **Drive 2.5D drills** (parking, dimensions, garage) with Flame from top-down view as a first Drive module; (2) run a 2-week spike comparing Unity-as-a-Library vs a separate Godot app for true 3D (hill start, emergency braking) with metrics: APK size delta, cold start, fps on the reference device, physics accuracy, licence cost; (3) decide with the PO. Drive 3D work starts only after the commercial launch or with a separate team.
+**Decision O-11 (PO, 2026-12-11):** start with lightweight 2.5D exercises using Flame; full 3D remains a separate post-launch module, and no 3D engine is used during the MVP.
+
+Plan: (1) build **Drive 2.5D drills** (parking, dimensions, garage) with Flame from top-down view as a first Drive module; (2) run a 2-week spike comparing Unity-as-a-Library vs a separate Godot app for true 3D (hill start, emergency braking) with metrics: APK size delta, cold start, fps on the reference device, physics accuracy, licence cost; (3) decide with the PO. Drive 3D work starts only after the commercial launch or with a separate team.
 
 Practical-exam scenarios must follow the official practical exam procedure (VM 408/2018 Annex 21, §2) — to be read and recorded in `LEGAL_REFERENCES.md` before design.
 

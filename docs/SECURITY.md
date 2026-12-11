@@ -59,7 +59,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 - Certificate pinning: evaluated in Phase 10 (risk: bricking on rotation; mitigate with backup pins).
 
 ## 9. Payments
-- Purchases verified only server-side: Google Play Developer API (purchases.subscriptionsv2) and App Store Server API; webhook (RTDN / ASSN v2) signatures verified; idempotent processing; entitlements derived from verified state only.
+- Purchases (non-renewing passes) verified only server-side: Google Play Developer API (`purchases.products`, then acknowledge/consume) and App Store Server API; refund/voided-purchase notifications verified; idempotent processing by order/transaction id; entitlements (pass expiry) derived from verified state only.
 
 ## 10. AI-specific
 - Prompt-injection resilience: user text never in system role, retrieved chunks quoted and delimited, output schema-validated, citations checked against retrieved IDs.

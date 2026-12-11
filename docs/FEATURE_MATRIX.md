@@ -80,7 +80,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 
 | Feature | Pri | Phase | Cx | Ops | Depends on | AP | YD |
 |---|---|---|---|---|---|---|---|
-| Parallel/reverse parking, garage, hill start, slalom, emergency braking, vehicle dimensions, practical-exam scenarios | P2 (Drive 2.5D drills may move to P1, O-11) | separate track after commercial launch | XL | $$$ (3D assets, devices) | Engine choice spike (`INTERACTIVE_SIMULATOR.md §5`) | U | S ("Avtodrom 3D" entry; content U) |
+| Parallel/reverse parking, garage, hill start, slalom, emergency braking, vehicle dimensions, practical-exam scenarios — **2.5D with Flame first (O-11)**; full 3D separate | P2 | separate track after commercial launch | XL | $$$ (3D assets, devices) | Engine choice spike (`INTERACTIVE_SIMULATOR.md §5`) | U | S ("Avtodrom 3D" entry; content U) |
 
 ## 7. Arena
 
@@ -119,7 +119,8 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 
 | Feature | Pri | Phase | Cx | Ops | Depends on | AP | YD |
 |---|---|---|---|---|---|---|---|
-| Quick tests, daily quiz, progress, challenges, referral, app promotion, account sync | P2 (recommended); P1-lite is an option — **PO decision O-10** | after Phase 5 | L | $ | Backend auth, Telegram initData validation, web build (Flutter Web or lightweight web) | S (Mini App + bot) | U |
+| **P1-lite (O-10):** lightweight quizzes, daily challenges, referral links, Android app promotion | P1-lite | after closed beta, before commercial launch | L | $ | Backend auth, Telegram initData validation, web build (Flutter Web or lightweight web) | S (Mini App + bot) | U |
+| Full account/progress sync, advanced features | P2 | post | M | $ | Accounts (Phase 5) | U | U |
 | Payments inside the Mini App | P2 | post | M | $$ | Telegram payment policy review | U | U |
 
 ## 11. Platform, trust and monetization
@@ -128,7 +129,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 |---|---|---|---|---|---|
 | Offline guest mode, 3 languages, light/dark, accessibility | P0 | 1–2 | M | 0 | — |
 | Accounts (SMS OTP) + sync | P0 | 5 | L | $$ (SMS) | SMS vendor (O-01) |
-| Premium passes (non-renewing, transparent prices) | P1 | 8 | L | store fees | Store accounts (O-06) |
+| Premium passes (non-renewing, 14/30/60 d, Model B) | P1 | 8 | L | store fees | Store accounts (O-06b) |
 | Referral (Premium days, not cash; YD offers "30 000 soʻmgacha" — S) | P1 | 8 | M | 0 | Anti-fraud |
 | Driving-school dashboard | P2 (deferred, D-10) | 9 | L | $ | — |
 

@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed — Phase 0 closure (2026-12-11)
+- Recorded O-09 (Model B non-renewing passes), O-10 (Telegram P1-lite), O-11 (2.5D Flame first), O-12 (P0/P1/P2 baseline), lean $200 budget target.
+- Added `BUDGET.md` (ledger: $0 spent; proposed allocation needing approval).
+- Fixed priority counts in COMPETITIVE_ADVANTAGES (P0 12 / P1 10 / P2 2); removed auto-renewing subscription wording; Arena anti-cheat wording; advantages marked as hypotheses.
+- Bundled signed starter pack and minimal offline functionality before registration (FR-OFF-1…4).
+- Open decisions listed with responsible phase; Android-first low-cost strategy; final Phase 0 summary and Phase 1 checklist.
+
 ### Added — Phase 0 competitive upgrade (2026-12-11)
 - `COMPETITOR_ANALYSIS.md` (AvtoPilot, Yodla; 8 PO screenshots analysed; evidence levels S/L/U; screenshots not committed).
 - `FEATURE_MATRIX.md` (P0/P1/P2, complexity, ops cost, dependencies, competitor evidence).
