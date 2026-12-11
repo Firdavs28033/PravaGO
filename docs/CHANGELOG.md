@@ -1,0 +1,41 @@
+# Changelog
+
+All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Changed — Phase 0 closure (2026-12-11)
+- Recorded O-09 (Model B non-renewing passes), O-10 (Telegram P1-lite), O-11 (2.5D Flame first), O-12 (P0/P1/P2 baseline), lean $200 budget target.
+- Added `BUDGET.md` (ledger: $0 spent; proposed allocation needing approval).
+- Fixed priority counts in COMPETITIVE_ADVANTAGES (P0 12 / P1 10 / P2 2); removed auto-renewing subscription wording; Arena anti-cheat wording; advantages marked as hypotheses.
+- Bundled signed starter pack and minimal offline functionality before registration (FR-OFF-1…4).
+- Open decisions listed with responsible phase; Android-first low-cost strategy; final Phase 0 summary and Phase 1 checklist.
+
+### Added — Phase 0 competitive upgrade (2026-12-11)
+- `COMPETITOR_ANALYSIS.md` (AvtoPilot, Yodla; 8 PO screenshots analysed; evidence levels S/L/U; screenshots not committed).
+- `FEATURE_MATRIX.md` (P0/P1/P2, complexity, ops cost, dependencies, competitor evidence).
+- `COMPETITIVE_ADVANTAGES.md` (24 measurable advantages with benefit, solution, complexity, cost, monetization, priority, acceptance criteria).
+- `SMART_LEARNING_ENGINE.md`, `INTERACTIVE_SIMULATOR.md` (Traffic Lab + Drive 3D engine evaluation), `PRODUCT_DIFFERENTIATION.md`.
+- PRD module table and open items O-09…O-12; pricing Model A vs experimental Model B; transparency rules; new modules in architecture, schema, roadmap, threat model, test plan.
+
+### Changed — Phase 0 architecture review corrections (2026-12-11)
+- Recorded PO decisions D-01…D-12, D-M3, D-DS-1…7; open items O-01…O-09.
+- Added `docs/LEGAL_REFERENCES.md` (VM 172/2022 Traffic Rules, VM 408/2018 Annex 21, VM 125/2026), verified on lex.uz; B and A1 exam configs.
+- Removed monthly partitioning of `learning_attempt` (and analytics) from MVP.
+- Global `client_event_id` uniqueness + transactional idempotent sync ingest (`sync_ingested_event`).
+- Separate AI cache keys (universal / option-specific / user-specific) and separate storage of reviewed vs unreviewed explanations.
+- Signed content-pack manifest (pack/schema version, sha256, signing key id, signature, minimum app version, expiry, revocation); two-tier key rotation and rollback protection.
+- Attempts bound to immutable question revisions (composite FK, PROTECT).
+- Dev-only HTTP exceptions documented without weakening release HTTPS.
+- Release stages reconciled across PRD, ROADMAP, MONETIZATION (alpha → free closed beta → commercial); release gates G1/G2 moved before any external release.
+- Design decisions applied: readiness as labelled estimate, "Biletlar", disabled "Tez kunda" state, original vehicle art.
+
+### Added — Phase 0 (2026-12-11)
+- Product and engineering documentation: PRD, architecture, database schema, API specification, security requirements, threat model, design system, monetization, roadmap with acceptance criteria, test plan, content policy, deployment, environment inspection, progress tracker.
+- Approved UI/UX reference image saved at `docs/design/pravago-ui-reference-v1.png` with screen inventory.
+- `CLAUDE.md` with working rules for AI engineers.
+- Uzbek summary for the Product Owner (`docs/PHASE0_XULOSA.md`).
+
+### Changed
+- `README.md` rewritten for the project.
+- `.gitignore` replaced: the previous file was copied from the Flutter framework repository; the new one covers the Flutter app, Django backend and secret files.
