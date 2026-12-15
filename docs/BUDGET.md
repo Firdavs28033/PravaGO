@@ -14,6 +14,7 @@ Status: **Phase 0, v0.1** (2026-12-11).
 | Date | Item | Amount | Phase | Status | Approved by |
 |---|---|---|---|---|---|
 | — | No expenses incurred so far | $0 | 0 | — | — |
+| 2026-12-11 | Phase 1: GitHub Actions (free minutes), open-source dependencies, Google Fonts (Inter, OFL), local Docker images | $0 | 1 | — | — |
 
 **Total spent: $0 of $200.**
 

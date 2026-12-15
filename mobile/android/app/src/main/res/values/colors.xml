@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand tokens, mirrored from docs/DESIGN_SYSTEM.md -->
+    <color name="pravago_primary">#4F46E5</color>
+    <color name="pravago_background">#F8FAFC</color>
+    <color name="pravago_background_dark">#0F172A</color>
+</resources>

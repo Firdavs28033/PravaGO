@@ -1,0 +1,82 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/home/presentation/home_screen.dart';
+import '../../features/learn/presentation/learn_screen.dart';
+import '../../features/onboarding/presentation/category_screen.dart';
+import '../../features/onboarding/presentation/language_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/shell/presentation/app_shell.dart';
+import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/stats/presentation/stats_screen.dart';
+import 'routes.dart';
+
+/// Extra top-level routes injected by an entrypoint. Only `main_dev.dart`
+/// passes any (the component gallery), so dev-only code and synthetic data
+/// are not reachable — and are tree-shaken — in staging and prod.
+final extraRoutesProvider = Provider<List<RouteBase>>((ref) => const []);
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
+    initialLocation: Routes.splash,
+    routes: [
+      GoRoute(
+        path: Routes.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: Routes.language,
+        builder: (context, state) => const LanguageScreen(),
+      ),
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: Routes.category,
+        builder: (context, state) => const CategoryScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.learn,
+                builder: (context, state) => const LearnScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.stats,
+                builder: (context, state) => const StatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      ...ref.watch(extraRoutesProvider),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

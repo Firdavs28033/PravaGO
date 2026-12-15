@@ -1,0 +1,52 @@
+name: pravago
+description: "PravaGO — driving theory education for Uzbekistan."
+publish_to: 'none'
+
+# versionName+versionCode
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+  flutter: 3.50.3
+
+# Direct dependencies are pinned to exact versions (see docs/DEPENDENCIES.md).
+# Transitive versions are locked in pubspec.lock, which is committed.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: 1.13.0
+  flutter_riverpod: 3.5.0
+  go_router: 18.2.0
+  dio: 5.11.1
+  flutter_secure_storage: 11.2.0
+  drift: 2.36.0
+  drift_flutter: 0.3.1
+  path_provider: 2.1.6
+  intl: 0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+  drift_dev: 2.36.0
+  build_runner: 2.17.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/brand/
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

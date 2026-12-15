@@ -1,0 +1,156 @@
+{
+  "@@locale": "uz",
+  "appName": "PravaGO",
+  "appTagline": "AI yordamida haydovchilik imtihoniga tayyorlaning",
+  "continueAction": "Davom etish",
+  "nextAction": "Keyingi",
+  "backAction": "Orqaga",
+  "skipAction": "Oʻtkazib yuborish",
+  "startAction": "Boshlash",
+  "soonBadge": "Tez kunda",
+  "syntheticBadge": "SINTETIK",
+  "featureSoonSemantics": "{feature}. Tez kunda mavjud boʻladi",
+  "@featureSoonSemantics": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "languageTitle": "Tilni tanlang",
+  "languageSubtitle": "Ilova tilini keyinroq Profil boʻlimida oʻzgartirishingiz mumkin.",
+  "languageUzLatin": "Oʻzbekcha (lotin)",
+  "languageUzCyrillic": "Ўзбекча (кирилл)",
+  "languageRussian": "Русский",
+  "onboardingTitle1": "Haydovchilik sari birinchi qadam!",
+  "onboardingBody1": "Yoʻl harakati qoidalarini oʻrganing, testlar ishlang va imtihonga ishonch bilan tayyorlaning.",
+  "onboardingTitle2": "Vaziyatni koʻrib tushuning",
+  "onboardingBody2": "Interaktiv chorrahalar murakkab qoidalarni chizma va harakat orqali tushuntiradi.",
+  "onboardingTitle3": "Sizga moslashgan reja",
+  "onboardingBody3": "Xatolaringiz tahlil qilinadi va mashgʻulotlar zaif mavzularingizga yoʻnaltiriladi.",
+  "onboardingSoonNote": "Bu imkoniyat keyingi bosqichlarda qoʻshiladi.",
+  "onboardingPageSemantics": "{current}-sahifa, jami {total}",
+  "@onboardingPageSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryTitle": "Toifani tanlang",
+  "categorySubtitle": "Tayyorgarlik rejasi tanlangan haydovchilik guvohnomasi toifasiga moslanadi.",
+  "categoryB": "B toifasi",
+  "categoryBDesc": "Yengil avtomobil",
+  "categoryA1": "A1 toifasi",
+  "categoryA1Desc": "Yengil mototsikl",
+  "categoryMoreSoon": "Boshqa toifalar imtihon parametrlari tasdiqlangach qoʻshiladi.",
+  "navHome": "Bosh sahifa",
+  "navLearn": "Oʻqish",
+  "navStats": "Statistika",
+  "navProfile": "Profil",
+  "homeGreeting": "Xush kelibsiz!",
+  "homeCategoryLine": "{category} toifasi boʻyicha tayyorgarlik",
+  "@homeCategoryLine": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoCategory": "Toifa tanlanmagan",
+  "readinessTitle": "Imtihonga tayyorgarlik",
+  "readinessNotYet": "Hali baholanmagan",
+  "readinessExplain": "Bu oʻquv koʻrsatkichi testlarni ishlaganingizdan soʻng hisoblanadi. U rasmiy imtihon natijasini kafolatlamaydi.",
+  "featureTests": "Testlar",
+  "featureTestsDesc": "Mavzular boʻyicha",
+  "featureTickets": "Biletlar",
+  "featureTicketsDesc": "Bilet boʻyicha mashq",
+  "featureExam": "Imtihon",
+  "featureExamDesc": "Simulyator",
+  "featureMentor": "AI instruktor",
+  "featureMentorDesc": "Savol va tushuntirish",
+  "dailyTaskTitle": "Bugungi vazifa",
+  "dailyTaskEmpty": "Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.",
+  "foundationNoticeTitle": "Ilova ishlab chiqilmoqda",
+  "foundationNoticeBody": "Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.",
+  "learnTitle": "Oʻqish",
+  "learnSubtitle": "Mavzular, yoʻl belgilari va interaktiv mashqlar",
+  "learnTopics": "Mavzular boʻyicha testlar",
+  "learnTopicsDesc": "Har bir qoida boʻlimi alohida",
+  "learnSigns": "Yoʻl belgilari",
+  "learnSignsDesc": "Belgilar ensiklopediyasi",
+  "learnTrafficLab": "Interaktiv chorrahalar",
+  "learnTrafficLabDesc": "Traffic Lab: navbatni oʻzingiz aniqlang",
+  "learnJourney": "Oʻquv yoʻli",
+  "learnJourneyDesc": "Bosqichma-bosqich reja",
+  "learnMistakes": "Xatolar ustida ishlash",
+  "learnMistakesDesc": "Takrorlash aqlli jadval asosida",
+  "learnExam": "Imtihon simulyatori",
+  "learnExamDesc": "Imtihon formatidagi mashq",
+  "statsTitle": "Mening natijalarim",
+  "statsEmptyTitle": "Hali natijalar yoʻq",
+  "statsEmptyBody": "Birinchi testni ishlaganingizdan soʻng statistikangiz shu yerda koʻrinadi.",
+  "statsAnswered": "Jami savol",
+  "statsCorrect": "Toʻgʻri",
+  "statsWrong": "Xato",
+  "statsWeekly": "Haftalik faollik",
+  "statsReadiness": "Tayyorgarlik darajasi",
+  "dayMon": "Du",
+  "dayTue": "Se",
+  "dayWed": "Ch",
+  "dayThu": "Pa",
+  "dayFri": "Ju",
+  "daySat": "Sh",
+  "daySun": "Ya",
+  "profileTitle": "Profil",
+  "profileGuest": "Mehmon",
+  "profileGuestHint": "Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.",
+  "settingsSection": "Sozlamalar",
+  "settingsLanguage": "Til",
+  "settingsTheme": "Koʻrinish",
+  "themeSystem": "Tizim boʻyicha",
+  "themeLight": "Yorugʻ",
+  "themeDark": "Qorongʻi",
+  "settingsReducedMotion": "Animatsiyalarni kamaytirish",
+  "settingsReducedMotionHint": "Kuchsiz qurilmalar va qulaylik uchun",
+  "settingsCategory": "Toifa",
+  "premiumTitle": "PravaGO Premium",
+  "premiumBody": "Toʻliq imkoniyatlar keyingi bosqichlarda",
+  "aboutSection": "Ilova haqida",
+  "versionLabel": "Versiya {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "environmentLabel": "Muhit: {flavor}",
+  "@environmentLabel": {
+    "placeholders": {
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "devGalleryEntry": "Komponentlar galereyasi",
+  "devGalleryEntryHint": "Faqat ishlab chiquvchilar uchun",
+  "devGalleryBanner": "Bu sahifadagi barcha maʼlumotlar sintetik va faqat dizaynni koʻrish uchun.",
+  "galleryQuestion": "Savol kartasi",
+  "galleryReadiness": "Tayyorgarlik indikatori",
+  "galleryDailyTask": "Kunlik vazifa",
+  "galleryTopics": "Mavzu kartalari",
+  "galleryChart": "Progress grafigi",
+  "galleryPremium": "Premium karta",
+  "galleryMentor": "AI Mentor",
+  "galleryTrafficLab": "Traffic Lab",
+  "galleryJourney": "Oʻquv yoʻli (Journey)",
+  "checkAction": "Tekshirish",
+  "answerCorrect": "Toʻgʻri javob",
+  "answerWrong": "Notoʻgʻri javob",
+  "premiumCta": "Premiumga oʻtish",
+  "mentorInputHint": "Savolingizni yozing…"
+}

@@ -1,0 +1,378 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appName => 'PravaGO';
+
+  @override
+  String get appTagline => 'Готовьтесь к экзамену на права с помощью ИИ';
+
+  @override
+  String get continueAction => 'Продолжить';
+
+  @override
+  String get nextAction => 'Далее';
+
+  @override
+  String get backAction => 'Назад';
+
+  @override
+  String get skipAction => 'Пропустить';
+
+  @override
+  String get startAction => 'Начать';
+
+  @override
+  String get soonBadge => 'Скоро';
+
+  @override
+  String get syntheticBadge => 'СИНТЕТИКА';
+
+  @override
+  String featureSoonSemantics(String feature) {
+    return '$feature. Скоро будет доступно';
+  }
+
+  @override
+  String get languageTitle => 'Выберите язык';
+
+  @override
+  String get languageSubtitle =>
+      'Язык можно изменить позже в разделе «Профиль».';
+
+  @override
+  String get languageUzLatin => 'Oʻzbekcha (lotin)';
+
+  @override
+  String get languageUzCyrillic => 'Ўзбекча (кирилл)';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get onboardingTitle1 => 'Первый шаг к водительским правам!';
+
+  @override
+  String get onboardingBody1 =>
+      'Изучайте правила дорожного движения, решайте тесты и уверенно готовьтесь к экзамену.';
+
+  @override
+  String get onboardingTitle2 => 'Понимайте ситуацию наглядно';
+
+  @override
+  String get onboardingBody2 =>
+      'Интерактивные перекрёстки объясняют сложные правила с помощью схем и движения.';
+
+  @override
+  String get onboardingTitle3 => 'План, который подстраивается под вас';
+
+  @override
+  String get onboardingBody3 =>
+      'Ваши ошибки анализируются, а занятия направляются на слабые темы.';
+
+  @override
+  String get onboardingSoonNote =>
+      'Эта возможность появится на следующих этапах.';
+
+  @override
+  String onboardingPageSemantics(int current, int total) {
+    return 'Страница $current из $total';
+  }
+
+  @override
+  String get categoryTitle => 'Выберите категорию';
+
+  @override
+  String get categorySubtitle =>
+      'План подготовки подстраивается под выбранную категорию прав.';
+
+  @override
+  String get categoryB => 'Категория B';
+
+  @override
+  String get categoryBDesc => 'Легковой автомобиль';
+
+  @override
+  String get categoryA1 => 'Категория A1';
+
+  @override
+  String get categoryA1Desc => 'Лёгкий мотоцикл';
+
+  @override
+  String get categoryMoreSoon =>
+      'Другие категории появятся после утверждения параметров экзамена.';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navLearn => 'Учёба';
+
+  @override
+  String get navStats => 'Статистика';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
+  String get homeGreeting => 'Добро пожаловать!';
+
+  @override
+  String homeCategoryLine(String category) {
+    return 'Подготовка по категории $category';
+  }
+
+  @override
+  String get homeNoCategory => 'Категория не выбрана';
+
+  @override
+  String get readinessTitle => 'Готовность к экзамену';
+
+  @override
+  String get readinessNotYet => 'Пока не оценено';
+
+  @override
+  String get readinessExplain =>
+      'Это учебный показатель: он рассчитывается после тестов и не гарантирует результат официального экзамена.';
+
+  @override
+  String get featureTests => 'Тесты';
+
+  @override
+  String get featureTestsDesc => 'По темам';
+
+  @override
+  String get featureTickets => 'Билеты';
+
+  @override
+  String get featureTicketsDesc => 'Тренировка по билетам';
+
+  @override
+  String get featureExam => 'Экзамен';
+
+  @override
+  String get featureExamDesc => 'Симулятор';
+
+  @override
+  String get featureMentor => 'ИИ-инструктор';
+
+  @override
+  String get featureMentorDesc => 'Вопросы и объяснения';
+
+  @override
+  String get dailyTaskTitle => 'Задание на сегодня';
+
+  @override
+  String get dailyTaskEmpty =>
+      'Ежедневные задания появятся здесь, когда будет составлен ваш учебный план.';
+
+  @override
+  String get foundationNoticeTitle => 'Приложение в разработке';
+
+  @override
+  String get foundationNoticeBody =>
+      'Тесты, билеты и симулятор экзамена откроются после подключения проверенного контента.';
+
+  @override
+  String get learnTitle => 'Учёба';
+
+  @override
+  String get learnSubtitle => 'Темы, дорожные знаки и интерактивные упражнения';
+
+  @override
+  String get learnTopics => 'Тесты по темам';
+
+  @override
+  String get learnTopicsDesc => 'Каждый раздел правил отдельно';
+
+  @override
+  String get learnSigns => 'Дорожные знаки';
+
+  @override
+  String get learnSignsDesc => 'Энциклопедия знаков';
+
+  @override
+  String get learnTrafficLab => 'Интерактивные перекрёстки';
+
+  @override
+  String get learnTrafficLabDesc => 'Traffic Lab: определите очерёдность сами';
+
+  @override
+  String get learnJourney => 'Учебный путь';
+
+  @override
+  String get learnJourneyDesc => 'Пошаговый план';
+
+  @override
+  String get learnMistakes => 'Работа над ошибками';
+
+  @override
+  String get learnMistakesDesc => 'Повторение по умному расписанию';
+
+  @override
+  String get learnExam => 'Симулятор экзамена';
+
+  @override
+  String get learnExamDesc => 'Тренировка в формате экзамена';
+
+  @override
+  String get statsTitle => 'Мои результаты';
+
+  @override
+  String get statsEmptyTitle => 'Пока нет результатов';
+
+  @override
+  String get statsEmptyBody => 'Статистика появится здесь после первого теста.';
+
+  @override
+  String get statsAnswered => 'Всего вопросов';
+
+  @override
+  String get statsCorrect => 'Верно';
+
+  @override
+  String get statsWrong => 'Ошибки';
+
+  @override
+  String get statsWeekly => 'Активность за неделю';
+
+  @override
+  String get statsReadiness => 'Уровень готовности';
+
+  @override
+  String get dayMon => 'Пн';
+
+  @override
+  String get dayTue => 'Вт';
+
+  @override
+  String get dayWed => 'Ср';
+
+  @override
+  String get dayThu => 'Чт';
+
+  @override
+  String get dayFri => 'Пт';
+
+  @override
+  String get daySat => 'Сб';
+
+  @override
+  String get daySun => 'Вс';
+
+  @override
+  String get profileTitle => 'Профиль';
+
+  @override
+  String get profileGuest => 'Гость';
+
+  @override
+  String get profileGuestHint =>
+      'Создание аккаунта появится на следующем этапе. Сейчас данные хранятся только на этом устройстве.';
+
+  @override
+  String get settingsSection => 'Настройки';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get settingsTheme => 'Оформление';
+
+  @override
+  String get themeSystem => 'Как в системе';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get settingsReducedMotion => 'Меньше анимации';
+
+  @override
+  String get settingsReducedMotionHint => 'Для слабых устройств и удобства';
+
+  @override
+  String get settingsCategory => 'Категория';
+
+  @override
+  String get premiumTitle => 'PravaGO Premium';
+
+  @override
+  String get premiumBody => 'Полные возможности — на следующих этапах';
+
+  @override
+  String get aboutSection => 'О приложении';
+
+  @override
+  String versionLabel(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String environmentLabel(String flavor) {
+    return 'Среда: $flavor';
+  }
+
+  @override
+  String get devGalleryEntry => 'Галерея компонентов';
+
+  @override
+  String get devGalleryEntryHint => 'Только для разработчиков';
+
+  @override
+  String get devGalleryBanner =>
+      'Все данные на этой странице синтетические и служат только для просмотра дизайна.';
+
+  @override
+  String get galleryQuestion => 'Карточка вопроса';
+
+  @override
+  String get galleryReadiness => 'Индикатор готовности';
+
+  @override
+  String get galleryDailyTask => 'Ежедневное задание';
+
+  @override
+  String get galleryTopics => 'Карточки тем';
+
+  @override
+  String get galleryChart => 'График прогресса';
+
+  @override
+  String get galleryPremium => 'Премиум-карточка';
+
+  @override
+  String get galleryMentor => 'AI Mentor';
+
+  @override
+  String get galleryTrafficLab => 'Traffic Lab';
+
+  @override
+  String get galleryJourney => 'Учебный путь (Journey)';
+
+  @override
+  String get checkAction => 'Проверить';
+
+  @override
+  String get answerCorrect => 'Правильный ответ';
+
+  @override
+  String get answerWrong => 'Неправильный ответ';
+
+  @override
+  String get premiumCta => 'Перейти на Premium';
+
+  @override
+  String get mentorInputHint => 'Напишите вопрос…';
+}

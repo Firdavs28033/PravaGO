@@ -4,6 +4,22 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 1 foundation (2026-12-11)
+- `mobile/`: Flutter 3.50.3 app `uz.pravago.app` with dev/staging/prod flavours (Android), Riverpod, GoRouter, Drift settings store, Dio with HTTPS enforcement outside dev, secure storage wrapper.
+- Design system in code (`tokens.dart`, `app_theme.dart`): approved palette, Inter, light/dark/system themes, 48 dp targets, reduced-motion mode.
+- Screens: splash, language, onboarding (3 slides), licence category (B, A1), Home, Oʻqish, Statistika, Profil/Settings; honest empty states; unimplemented features marked "Tez kunda".
+- Original CustomPainter illustrations (car, intersection, learning road) and generated app icon (`mobile/tool/generate_icons.py`).
+- ARB localisation: uz (Latin), uz-Cyrl, ru; runtime switching.
+- Dev-only component gallery with `[SYNTHETIC]` fixtures; not registered in staging/prod.
+- Tests: unit, widget, accessibility (tap targets, labels, 320×568 at 1.3× text in all 3 languages), 22 golden screenshots.
+- `backend/`: Django 5.2 LTS + DRF, settings split, health `live`/`ready`, structlog, request IDs, non-root Dockerfile, pytest on real PostgreSQL/Redis.
+- `infra/docker-compose.yml` (pgvector, Redis, API) for local use only.
+- CI: `mobile.yml` (format, analyze, tests, debug APK artifact), `backend.yml`, `security.yml` (gitleaks, OSV, pip-audit); actions pinned by commit SHA.
+- `DEPENDENCIES.md`.
+
+### Fixed
+- `ENVIRONMENT.md` stated Flutter "3.38.x"; the installed and pinned version is 3.50.3.
+
 ### Changed — Phase 0 closure (2026-12-11)
 - Recorded O-09 (Model B non-renewing passes), O-10 (Telegram P1-lite), O-11 (2.5D Flame first), O-12 (P0/P1/P2 baseline), lean $200 budget target.
 - Added `BUDGET.md` (ledger: $0 spent; proposed allocation needing approval).
