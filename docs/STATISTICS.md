@@ -19,13 +19,11 @@ All numbers are computed on the device from the local `attempts` and `exam_sessi
 
 Readiness is a **learning estimate, never a guarantee** (decision D-DS-3). Every place that shows it also shows the label "Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas" (uz-Cyrl and ru equivalents); a widget test checks this in all three languages.
 
-- Not shown (ring "—", "Hali baholanmagan") until at least **20 distinct questions** are answered.
-- `practice = questions whose latest answer is correct ÷ questions in the category`.
-- With no simulations: `readiness = practice`.
-- With simulations: `readiness = 0.5 × practice + 0.5 × mean(score of the last 3 simulations)`, where score = correct ÷ question count.
-- Clamped to 0–100 %.
+Since Phase 4 readiness comes from the learning engine (`SMART_LEARNING_ENGINE.md` §3.8, implementation notes §7):
 
-This formula is a Phase 3 placeholder that is deliberately simple and conservative (it counts unseen questions as not known). Phase 4 (`SMART_LEARNING_ENGINE.md`) replaces it with the mastery/SRS-based estimate; the label and the "no guarantee" wording stay.
+- Not shown (ring "—", "Hali baholanmagan") until at least **100 answers** in the category and **1 simulation**; the card says which of the two is missing.
+- `readiness = clamp(weighted mean topic mastery × sim_factor × coverage_factor)` with a confidence range shown as "Ishonch oraligʻi: a–b %".
+- The Phase 3 placeholder formula (20 distinct questions, practice/simulation blend) was removed.
 
 ## Exam result
 

@@ -86,9 +86,10 @@ Acceptance criteria:
 ## Phase 4 — Adaptive learning and personalized study plans (est. 3 weeks)
 Scope: see `SMART_LEARNING_ENGINE.md` — P0: SRS (SM-2 variant) + daily review queue, topic mastery, adaptive selection, repeated-mistake detection, readiness estimate, 14-day plan with reason codes, placement test; Dart + Python with shared golden vectors. P1 (may slip to P1 hardening): Journey, 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards.
 Acceptance criteria:
-- [ ] Dart and Python engines produce identical outputs for 100 % of golden vectors.
-- [ ] Each plan task shows a human-readable reason.
-- [ ] Simulation over synthetic learner profiles shows weak topics prioritised (documented test).
+- [x] Dart and Python engines produce identical outputs for 100 % of golden vectors (250/250).
+- [x] Each plan task shows a human-readable reason (uz, uz-Cyrl, ru widget tests).
+- [x] Simulation over synthetic learner profiles shows weak topics prioritised (`backend/apps/learning/tests/test_simulation.py`).
+P1 items (Journey, 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards) moved to the "P1 hardening" slot (scope guard).
 
 ## Phase 5 — Backend, authentication and synchronization (est. 3 weeks)
 Scope: OTP auth, JWT + refresh rotation, guest merge, sync events/state, account deletion/export, FCM reminders, OpenAPI published, rate limits, audit log; staging deployment.

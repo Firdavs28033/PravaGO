@@ -1,6 +1,6 @@
 # PravaGO Smart Learning Engine
 
-Status: **Phase 0, v0.1** (2026-12-11). Implementation: Phase 4 (P0 core), P1 extensions in Phases 4–5. Extends `ARCHITECTURE.md §6`.
+Status: **v0.2** (2026-12-15) — P0 core implemented in Phase 4 (see §7). P1 extensions are in the P1 hardening slot. Extends `ARCHITECTURE.md §6`.
 
 ## 1. Principles
 1. **Explainable.** Every recommendation carries a `reason_code` and parameters rendered as a sentence in the user's language ("Siz «Chorrahalar» mavzusida shu hafta 4 marta xato qildingiz").
@@ -70,3 +70,21 @@ The Journey map is a **view** over the plan and mastery: milestones = topics (or
 - No topic is ever locked (UI test).
 - Readiness hidden below data thresholds; label always present (widget tests).
 - P1 calibration improves recall prediction (log-loss) vs defaults on beta data, otherwise it stays off.
+
+## 7. Implementation notes (Phase 4, LearningConfig v1)
+
+Code: Python reference `backend/apps/learning/engine.py`; Dart port `mobile/lib/features/learning/domain/learning_engine.dart`; shared vectors `mobile/test/fixtures/learning_vectors.json` (regenerate with `python manage.py make_learning_vectors --out ../mobile/test/fixtures/learning_vectors.json`). Any change to the engine or config must regenerate the vectors and bump `LearningConfig.version` if outputs change.
+
+**Determinism.** Days are local calendar day numbers (integers); ease is in integer thousandths; decay is repeated multiplication by `2^(-1/14)` (no `exp`/`pow`); float expressions use the same order in both languages; randomness is mulberry32 seeded by FNV-1a 32 of a string seed. Result: the 250 vectors match bit for bit.
+
+**Concrete choices (v1):**
+- SRS: intervals 1 → 6 → round(interval × ease); a correct answer before the due day does not reschedule; "fast" = ≤ 15 s (fixed until per-question medians come from the server in Phase 5). The card state is a fold over the append-only attempt log, so no `srs_cards` table is stored on the device.
+- Review queue cap: daily minutes × 60 / 36 s (15 min ≈ 25 cards).
+- Mastery: difficulty weights 0.6/0.8/1.0/1.2/1.4; k = 10; topics never answered show 0.5 (shrinkage prior) but are tagged "not started".
+- Repeated mistake: wrong ≥ 2× in 30 days or the same distractor twice; cleared after 2 correct answers in a row.
+- Adaptive selection weights α 1.0, β 0.8, γ 1.0, δ 0.6 (unseen questions × topic coverage gap), ε 0.3, ζ 0.7 (answered today), jitter 0.05.
+- Readiness: hidden below 100 answers or 0 simulations; `sim_factor = mean(1 + (correct − min_correct)/question_count)` over the last 3 simulations, clamped 0.6–1.1; `coverage_factor = 0.6 + 0.4 × coverage`; range ± 0.25 × (1 − n/(n+200)).
+- Plan: built each day from the state at the start of the day (so today's tasks are stable while the learner works); reviews take up to half the budget; confusing questions every 2nd day; a mock exam every 4th day and on the last day (`EXAM_DATE_NEAR` when an exam date is set; the plan then ends the day before the exam); topic tasks of 10 questions go to the topic with the highest `need / (1 + times assigned)`, where need = (1 − mastery) (+0.25 with repeated mistakes) or 0.45 for untouched topics, scaled by blueprint weight. Extra reason code `MAINTAIN_TOPIC` for strong topics; `NEW_QUESTION` is used only for single-question selection.
+- Starting test ("Boshlangʻich test", design reference): 10 questions, one per topic, heaviest topics first, medium difficulty first.
+
+**Not done yet (P1 hardening):** forgetting-curve calibration (§3.2), difficulty progression (§3.4), mistake classification (§3.5 P1), Journey (§4), 30-day plan, flashcards, similar-question contrast, trap detector. Server tables (§5) arrive with sync in Phase 5.
