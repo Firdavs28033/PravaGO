@@ -104,6 +104,6 @@ void main() {
     await repo.record(_a('e1', 'q1', ok: false));
     expect(await repo.mistakeQuestionIds(), ['q1']);
     final v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.read<int>('user_version'), 2);
+    expect(v.read<int>('user_version'), 3);
   });
 }

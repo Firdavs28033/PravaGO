@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/exam/presentation/exam_intro_screen.dart';
+import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/learn/presentation/learn_screen.dart';
 import '../../features/onboarding/presentation/category_screen.dart';
@@ -54,6 +56,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           title: state.uri.queryParameters['title'] ?? '',
         ),
       ),
+      GoRoute(
+        path: Routes.examRunPath,
+        builder: (context, state) => ExamScreen(
+          confirmAnswers: state.uri.queryParameters['confirm'] == '1',
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
@@ -78,6 +86,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'tickets',
                     builder: (context, state) => const TicketsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'exam',
+                    builder: (context, state) => const ExamIntroScreen(),
                   ),
                   GoRoute(
                     path: 'mistakes',

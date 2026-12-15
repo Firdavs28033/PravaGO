@@ -273,5 +273,152 @@
   "contentUnavailableTitle": "Oʻquv materiallari hali yoʻq",
   "contentUnavailableBody": "Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.",
   "contentExpiredBanner": "Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.",
-  "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas"
+  "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas",
+  "examIntroTitle": "Imtihon simulyatori",
+  "examRuleQuestions": "{count} ta savol",
+  "@examRuleQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examRuleTime": "{minutes} daqiqa",
+  "@examRuleTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "examRulePass": "Oʻtish uchun kamida {min} ta toʻgʻri javob",
+  "@examRulePass": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "examRuleFreeOrder": "Savollarga istalgan tartibda javob berish mumkin",
+  "examRuleNoFeedback": "Toʻgʻri javoblar imtihon tugagach koʻrsatiladi",
+  "examRuleUnanswered": "Javob berilmagan savollar notoʻgʻri hisoblanadi",
+  "examConfirmToggle": "Javobni tasdiqlash bilan",
+  "examConfirmToggleHint": "Variant tanlangach, alohida tugma bilan tasdiqlanadi",
+  "examStart": "Imtihonni boshlash",
+  "examNoConfigTitle": "Bu toifa uchun imtihon parametrlari tasdiqlanmagan",
+  "examNoConfigBody": "Simulyator faqat shu toifa uchun tasdiqlangan parametrlar bilan ishlaydi. Boshqa toifaning qoidalari ishlatilmaydi.",
+  "examNotEnoughQuestions": "Imtihon uchun savollar yetarli emas",
+  "examLegalSource": "Manba: {source}",
+  "@examLegalSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "examTimeLeftSemantics": "Qolgan vaqt: {minutes} daqiqa {seconds} soniya",
+  "@examTimeLeftSemantics": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "examConfirm": "Javobni tasdiqlash",
+  "examNextUnanswered": "Keyingi javobsiz savol",
+  "examFinish": "Imtihonni yakunlash",
+  "examFinishTitle": "Imtihonni yakunlaysizmi?",
+  "examFinishBody": "Javob berilmagan savollar: {count}. Ular notoʻgʻri hisoblanadi.",
+  "@examFinishBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examFinishConfirm": "Yakunlash",
+  "examQuestionNavSemantics": "{number}-savol",
+  "@examQuestionNavSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examQuestionNavAnswered": "{number}-savol, javob berilgan",
+  "@examQuestionNavAnswered": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examPassed": "Imtihondan oʻtdingiz",
+  "examFailed": "Imtihondan oʻta olmadingiz",
+  "examResultLine": "{correct} / {total} toʻgʻri · kerak: {min}",
+  "@examResultLine": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "examTimeUp": "Vaqt tugadi",
+  "examUnanswered": "Javobsiz",
+  "examTimeUsed": "Sarflangan vaqt: {time}",
+  "@examTimeUsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examPerQuestion": "Savollar boʻyicha natija",
+  "examSimulationNote": "Bu mashq natijasi, rasmiy imtihon natijasi emas.",
+  "examReviewAnswers": "Javoblarni koʻrish",
+  "examHistoryTitle": "Imtihonlar tarixi",
+  "examHistoryEmpty": "Hali imtihon topshirilmagan",
+  "statsTabOverview": "Umumiy",
+  "statsTabTopics": "Mavzular",
+  "statsTabTrend": "Dinamika",
+  "statsAccuracy": "Aniqlik",
+  "statsExamsPassed": "Imtihonlar: {passed} / {total} oʻtilgan",
+  "@statsExamsPassed": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDistinct": "{count} ta turli savolga javob berilgan",
+  "@statsDistinct": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readinessEstimateLabel": "Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas",
+  "readinessNeedMore": "Baholash uchun kamida {count} ta turli savolga javob bering",
+  "@readinessNeedMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDailyAccuracy": "Kunlik aniqlik",
+  "statsTopicNoData": "Hali javob yoʻq"
 }

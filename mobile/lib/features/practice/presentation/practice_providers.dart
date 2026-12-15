@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/content/content_providers.dart';
+import '../../exam/presentation/exam_providers.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../stats/presentation/stats_providers.dart';
 import '../data/attempts_repository.dart';
 import '../domain/content.dart';
 
@@ -57,6 +59,8 @@ final practiceQuestionsProvider = FutureProvider.autoDispose
         PracticeMode.topic => repo.topicQuestions(source.id),
         PracticeMode.ticket => repo.ticketQuestions(source.id),
         PracticeMode.mistakes => ref.read(mistakesProvider.future),
+        // Exams are drawn by the exam feature, never through this provider.
+        PracticeMode.exam => const <PracticeQuestion>[],
       };
     });
 
@@ -64,6 +68,8 @@ final practiceQuestionsProvider = FutureProvider.autoDispose
 void invalidateProgress(WidgetRef ref) {
   ref
     ..invalidate(topicProgressProvider)
+    ..invalidate(learningStatsProvider)
+    ..invalidate(examHistoryProvider)
     ..invalidate(bestTicketScoresProvider)
     ..invalidate(mistakesProvider);
 }

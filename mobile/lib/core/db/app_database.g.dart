@@ -946,16 +946,902 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
   }
 }
 
+class $ExamSessionsTable extends ExamSessions
+    with TableInfo<$ExamSessionsTable, ExamSession> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _configCodeMeta = const VerificationMeta(
+    'configCode',
+  );
+  @override
+  late final GeneratedColumn<String> configCode = GeneratedColumn<String>(
+    'config_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _configVersionMeta = const VerificationMeta(
+    'configVersion',
+  );
+  @override
+  late final GeneratedColumn<int> configVersion = GeneratedColumn<int>(
+    'config_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _licenseCategoryMeta = const VerificationMeta(
+    'licenseCategory',
+  );
+  @override
+  late final GeneratedColumn<String> licenseCategory = GeneratedColumn<String>(
+    'license_category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _packVersionMeta = const VerificationMeta(
+    'packVersion',
+  );
+  @override
+  late final GeneratedColumn<int> packVersion = GeneratedColumn<int>(
+    'pack_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _questionCountMeta = const VerificationMeta(
+    'questionCount',
+  );
+  @override
+  late final GeneratedColumn<int> questionCount = GeneratedColumn<int>(
+    'question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minCorrectMeta = const VerificationMeta(
+    'minCorrect',
+  );
+  @override
+  late final GeneratedColumn<int> minCorrect = GeneratedColumn<int>(
+    'min_correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta(
+    'correct',
+  );
+  @override
+  late final GeneratedColumn<int> correct = GeneratedColumn<int>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _incorrectMeta = const VerificationMeta(
+    'incorrect',
+  );
+  @override
+  late final GeneratedColumn<int> incorrect = GeneratedColumn<int>(
+    'incorrect',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unansweredMeta = const VerificationMeta(
+    'unanswered',
+  );
+  @override
+  late final GeneratedColumn<int> unanswered = GeneratedColumn<int>(
+    'unanswered',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _passedMeta = const VerificationMeta('passed');
+  @override
+  late final GeneratedColumn<bool> passed = GeneratedColumn<bool>(
+    'passed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("passed" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _endReasonMeta = const VerificationMeta(
+    'endReason',
+  );
+  @override
+  late final GeneratedColumn<String> endReason = GeneratedColumn<String>(
+    'end_reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _elapsedSecMeta = const VerificationMeta(
+    'elapsedSec',
+  );
+  @override
+  late final GeneratedColumn<int> elapsedSec = GeneratedColumn<int>(
+    'elapsed_sec',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _finishedAtMeta = const VerificationMeta(
+    'finishedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> finishedAt = GeneratedColumn<DateTime>(
+    'finished_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    configCode,
+    configVersion,
+    licenseCategory,
+    packVersion,
+    questionCount,
+    minCorrect,
+    correct,
+    incorrect,
+    unanswered,
+    passed,
+    endReason,
+    elapsedSec,
+    startedAt,
+    finishedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exam_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamSession> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('config_code')) {
+      context.handle(
+        _configCodeMeta,
+        configCode.isAcceptableOrUnknown(data['config_code']!, _configCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_configCodeMeta);
+    }
+    if (data.containsKey('config_version')) {
+      context.handle(
+        _configVersionMeta,
+        configVersion.isAcceptableOrUnknown(
+          data['config_version']!,
+          _configVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_configVersionMeta);
+    }
+    if (data.containsKey('license_category')) {
+      context.handle(
+        _licenseCategoryMeta,
+        licenseCategory.isAcceptableOrUnknown(
+          data['license_category']!,
+          _licenseCategoryMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_licenseCategoryMeta);
+    }
+    if (data.containsKey('pack_version')) {
+      context.handle(
+        _packVersionMeta,
+        packVersion.isAcceptableOrUnknown(
+          data['pack_version']!,
+          _packVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_packVersionMeta);
+    }
+    if (data.containsKey('question_count')) {
+      context.handle(
+        _questionCountMeta,
+        questionCount.isAcceptableOrUnknown(
+          data['question_count']!,
+          _questionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionCountMeta);
+    }
+    if (data.containsKey('min_correct')) {
+      context.handle(
+        _minCorrectMeta,
+        minCorrect.isAcceptableOrUnknown(data['min_correct']!, _minCorrectMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minCorrectMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(
+        _correctMeta,
+        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_correctMeta);
+    }
+    if (data.containsKey('incorrect')) {
+      context.handle(
+        _incorrectMeta,
+        incorrect.isAcceptableOrUnknown(data['incorrect']!, _incorrectMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_incorrectMeta);
+    }
+    if (data.containsKey('unanswered')) {
+      context.handle(
+        _unansweredMeta,
+        unanswered.isAcceptableOrUnknown(data['unanswered']!, _unansweredMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unansweredMeta);
+    }
+    if (data.containsKey('passed')) {
+      context.handle(
+        _passedMeta,
+        passed.isAcceptableOrUnknown(data['passed']!, _passedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_passedMeta);
+    }
+    if (data.containsKey('end_reason')) {
+      context.handle(
+        _endReasonMeta,
+        endReason.isAcceptableOrUnknown(data['end_reason']!, _endReasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endReasonMeta);
+    }
+    if (data.containsKey('elapsed_sec')) {
+      context.handle(
+        _elapsedSecMeta,
+        elapsedSec.isAcceptableOrUnknown(data['elapsed_sec']!, _elapsedSecMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_elapsedSecMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+        _finishedAtMeta,
+        finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_finishedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExamSession map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamSession(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      configCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}config_code'],
+      )!,
+      configVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}config_version'],
+      )!,
+      licenseCategory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}license_category'],
+      )!,
+      packVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pack_version'],
+      )!,
+      questionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}question_count'],
+      )!,
+      minCorrect: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}min_correct'],
+      )!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}correct'],
+      )!,
+      incorrect: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}incorrect'],
+      )!,
+      unanswered: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unanswered'],
+      )!,
+      passed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}passed'],
+      )!,
+      endReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_reason'],
+      )!,
+      elapsedSec: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}elapsed_sec'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      finishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}finished_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExamSessionsTable createAlias(String alias) {
+    return $ExamSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class ExamSession extends DataClass implements Insertable<ExamSession> {
+  final String id;
+  final String configCode;
+  final int configVersion;
+  final String licenseCategory;
+  final int packVersion;
+  final int questionCount;
+  final int minCorrect;
+  final int correct;
+  final int incorrect;
+  final int unanswered;
+  final bool passed;
+
+  /// `submitted` or `timeUp`.
+  final String endReason;
+  final int elapsedSec;
+  final DateTime startedAt;
+  final DateTime finishedAt;
+  const ExamSession({
+    required this.id,
+    required this.configCode,
+    required this.configVersion,
+    required this.licenseCategory,
+    required this.packVersion,
+    required this.questionCount,
+    required this.minCorrect,
+    required this.correct,
+    required this.incorrect,
+    required this.unanswered,
+    required this.passed,
+    required this.endReason,
+    required this.elapsedSec,
+    required this.startedAt,
+    required this.finishedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['config_code'] = Variable<String>(configCode);
+    map['config_version'] = Variable<int>(configVersion);
+    map['license_category'] = Variable<String>(licenseCategory);
+    map['pack_version'] = Variable<int>(packVersion);
+    map['question_count'] = Variable<int>(questionCount);
+    map['min_correct'] = Variable<int>(minCorrect);
+    map['correct'] = Variable<int>(correct);
+    map['incorrect'] = Variable<int>(incorrect);
+    map['unanswered'] = Variable<int>(unanswered);
+    map['passed'] = Variable<bool>(passed);
+    map['end_reason'] = Variable<String>(endReason);
+    map['elapsed_sec'] = Variable<int>(elapsedSec);
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['finished_at'] = Variable<DateTime>(finishedAt);
+    return map;
+  }
+
+  ExamSessionsCompanion toCompanion(bool nullToAbsent) {
+    return ExamSessionsCompanion(
+      id: Value(id),
+      configCode: Value(configCode),
+      configVersion: Value(configVersion),
+      licenseCategory: Value(licenseCategory),
+      packVersion: Value(packVersion),
+      questionCount: Value(questionCount),
+      minCorrect: Value(minCorrect),
+      correct: Value(correct),
+      incorrect: Value(incorrect),
+      unanswered: Value(unanswered),
+      passed: Value(passed),
+      endReason: Value(endReason),
+      elapsedSec: Value(elapsedSec),
+      startedAt: Value(startedAt),
+      finishedAt: Value(finishedAt),
+    );
+  }
+
+  factory ExamSession.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamSession(
+      id: serializer.fromJson<String>(json['id']),
+      configCode: serializer.fromJson<String>(json['configCode']),
+      configVersion: serializer.fromJson<int>(json['configVersion']),
+      licenseCategory: serializer.fromJson<String>(json['licenseCategory']),
+      packVersion: serializer.fromJson<int>(json['packVersion']),
+      questionCount: serializer.fromJson<int>(json['questionCount']),
+      minCorrect: serializer.fromJson<int>(json['minCorrect']),
+      correct: serializer.fromJson<int>(json['correct']),
+      incorrect: serializer.fromJson<int>(json['incorrect']),
+      unanswered: serializer.fromJson<int>(json['unanswered']),
+      passed: serializer.fromJson<bool>(json['passed']),
+      endReason: serializer.fromJson<String>(json['endReason']),
+      elapsedSec: serializer.fromJson<int>(json['elapsedSec']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      finishedAt: serializer.fromJson<DateTime>(json['finishedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'configCode': serializer.toJson<String>(configCode),
+      'configVersion': serializer.toJson<int>(configVersion),
+      'licenseCategory': serializer.toJson<String>(licenseCategory),
+      'packVersion': serializer.toJson<int>(packVersion),
+      'questionCount': serializer.toJson<int>(questionCount),
+      'minCorrect': serializer.toJson<int>(minCorrect),
+      'correct': serializer.toJson<int>(correct),
+      'incorrect': serializer.toJson<int>(incorrect),
+      'unanswered': serializer.toJson<int>(unanswered),
+      'passed': serializer.toJson<bool>(passed),
+      'endReason': serializer.toJson<String>(endReason),
+      'elapsedSec': serializer.toJson<int>(elapsedSec),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'finishedAt': serializer.toJson<DateTime>(finishedAt),
+    };
+  }
+
+  ExamSession copyWith({
+    String? id,
+    String? configCode,
+    int? configVersion,
+    String? licenseCategory,
+    int? packVersion,
+    int? questionCount,
+    int? minCorrect,
+    int? correct,
+    int? incorrect,
+    int? unanswered,
+    bool? passed,
+    String? endReason,
+    int? elapsedSec,
+    DateTime? startedAt,
+    DateTime? finishedAt,
+  }) => ExamSession(
+    id: id ?? this.id,
+    configCode: configCode ?? this.configCode,
+    configVersion: configVersion ?? this.configVersion,
+    licenseCategory: licenseCategory ?? this.licenseCategory,
+    packVersion: packVersion ?? this.packVersion,
+    questionCount: questionCount ?? this.questionCount,
+    minCorrect: minCorrect ?? this.minCorrect,
+    correct: correct ?? this.correct,
+    incorrect: incorrect ?? this.incorrect,
+    unanswered: unanswered ?? this.unanswered,
+    passed: passed ?? this.passed,
+    endReason: endReason ?? this.endReason,
+    elapsedSec: elapsedSec ?? this.elapsedSec,
+    startedAt: startedAt ?? this.startedAt,
+    finishedAt: finishedAt ?? this.finishedAt,
+  );
+  ExamSession copyWithCompanion(ExamSessionsCompanion data) {
+    return ExamSession(
+      id: data.id.present ? data.id.value : this.id,
+      configCode: data.configCode.present
+          ? data.configCode.value
+          : this.configCode,
+      configVersion: data.configVersion.present
+          ? data.configVersion.value
+          : this.configVersion,
+      licenseCategory: data.licenseCategory.present
+          ? data.licenseCategory.value
+          : this.licenseCategory,
+      packVersion: data.packVersion.present
+          ? data.packVersion.value
+          : this.packVersion,
+      questionCount: data.questionCount.present
+          ? data.questionCount.value
+          : this.questionCount,
+      minCorrect: data.minCorrect.present
+          ? data.minCorrect.value
+          : this.minCorrect,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      incorrect: data.incorrect.present ? data.incorrect.value : this.incorrect,
+      unanswered: data.unanswered.present
+          ? data.unanswered.value
+          : this.unanswered,
+      passed: data.passed.present ? data.passed.value : this.passed,
+      endReason: data.endReason.present ? data.endReason.value : this.endReason,
+      elapsedSec: data.elapsedSec.present
+          ? data.elapsedSec.value
+          : this.elapsedSec,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt: data.finishedAt.present
+          ? data.finishedAt.value
+          : this.finishedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamSession(')
+          ..write('id: $id, ')
+          ..write('configCode: $configCode, ')
+          ..write('configVersion: $configVersion, ')
+          ..write('licenseCategory: $licenseCategory, ')
+          ..write('packVersion: $packVersion, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('minCorrect: $minCorrect, ')
+          ..write('correct: $correct, ')
+          ..write('incorrect: $incorrect, ')
+          ..write('unanswered: $unanswered, ')
+          ..write('passed: $passed, ')
+          ..write('endReason: $endReason, ')
+          ..write('elapsedSec: $elapsedSec, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    configCode,
+    configVersion,
+    licenseCategory,
+    packVersion,
+    questionCount,
+    minCorrect,
+    correct,
+    incorrect,
+    unanswered,
+    passed,
+    endReason,
+    elapsedSec,
+    startedAt,
+    finishedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamSession &&
+          other.id == this.id &&
+          other.configCode == this.configCode &&
+          other.configVersion == this.configVersion &&
+          other.licenseCategory == this.licenseCategory &&
+          other.packVersion == this.packVersion &&
+          other.questionCount == this.questionCount &&
+          other.minCorrect == this.minCorrect &&
+          other.correct == this.correct &&
+          other.incorrect == this.incorrect &&
+          other.unanswered == this.unanswered &&
+          other.passed == this.passed &&
+          other.endReason == this.endReason &&
+          other.elapsedSec == this.elapsedSec &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt);
+}
+
+class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
+  final Value<String> id;
+  final Value<String> configCode;
+  final Value<int> configVersion;
+  final Value<String> licenseCategory;
+  final Value<int> packVersion;
+  final Value<int> questionCount;
+  final Value<int> minCorrect;
+  final Value<int> correct;
+  final Value<int> incorrect;
+  final Value<int> unanswered;
+  final Value<bool> passed;
+  final Value<String> endReason;
+  final Value<int> elapsedSec;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> finishedAt;
+  final Value<int> rowid;
+  const ExamSessionsCompanion({
+    this.id = const Value.absent(),
+    this.configCode = const Value.absent(),
+    this.configVersion = const Value.absent(),
+    this.licenseCategory = const Value.absent(),
+    this.packVersion = const Value.absent(),
+    this.questionCount = const Value.absent(),
+    this.minCorrect = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.incorrect = const Value.absent(),
+    this.unanswered = const Value.absent(),
+    this.passed = const Value.absent(),
+    this.endReason = const Value.absent(),
+    this.elapsedSec = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExamSessionsCompanion.insert({
+    required String id,
+    required String configCode,
+    required int configVersion,
+    required String licenseCategory,
+    required int packVersion,
+    required int questionCount,
+    required int minCorrect,
+    required int correct,
+    required int incorrect,
+    required int unanswered,
+    required bool passed,
+    required String endReason,
+    required int elapsedSec,
+    required DateTime startedAt,
+    required DateTime finishedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       configCode = Value(configCode),
+       configVersion = Value(configVersion),
+       licenseCategory = Value(licenseCategory),
+       packVersion = Value(packVersion),
+       questionCount = Value(questionCount),
+       minCorrect = Value(minCorrect),
+       correct = Value(correct),
+       incorrect = Value(incorrect),
+       unanswered = Value(unanswered),
+       passed = Value(passed),
+       endReason = Value(endReason),
+       elapsedSec = Value(elapsedSec),
+       startedAt = Value(startedAt),
+       finishedAt = Value(finishedAt);
+  static Insertable<ExamSession> custom({
+    Expression<String>? id,
+    Expression<String>? configCode,
+    Expression<int>? configVersion,
+    Expression<String>? licenseCategory,
+    Expression<int>? packVersion,
+    Expression<int>? questionCount,
+    Expression<int>? minCorrect,
+    Expression<int>? correct,
+    Expression<int>? incorrect,
+    Expression<int>? unanswered,
+    Expression<bool>? passed,
+    Expression<String>? endReason,
+    Expression<int>? elapsedSec,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? finishedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (configCode != null) 'config_code': configCode,
+      if (configVersion != null) 'config_version': configVersion,
+      if (licenseCategory != null) 'license_category': licenseCategory,
+      if (packVersion != null) 'pack_version': packVersion,
+      if (questionCount != null) 'question_count': questionCount,
+      if (minCorrect != null) 'min_correct': minCorrect,
+      if (correct != null) 'correct': correct,
+      if (incorrect != null) 'incorrect': incorrect,
+      if (unanswered != null) 'unanswered': unanswered,
+      if (passed != null) 'passed': passed,
+      if (endReason != null) 'end_reason': endReason,
+      if (elapsedSec != null) 'elapsed_sec': elapsedSec,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExamSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? configCode,
+    Value<int>? configVersion,
+    Value<String>? licenseCategory,
+    Value<int>? packVersion,
+    Value<int>? questionCount,
+    Value<int>? minCorrect,
+    Value<int>? correct,
+    Value<int>? incorrect,
+    Value<int>? unanswered,
+    Value<bool>? passed,
+    Value<String>? endReason,
+    Value<int>? elapsedSec,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? finishedAt,
+    Value<int>? rowid,
+  }) {
+    return ExamSessionsCompanion(
+      id: id ?? this.id,
+      configCode: configCode ?? this.configCode,
+      configVersion: configVersion ?? this.configVersion,
+      licenseCategory: licenseCategory ?? this.licenseCategory,
+      packVersion: packVersion ?? this.packVersion,
+      questionCount: questionCount ?? this.questionCount,
+      minCorrect: minCorrect ?? this.minCorrect,
+      correct: correct ?? this.correct,
+      incorrect: incorrect ?? this.incorrect,
+      unanswered: unanswered ?? this.unanswered,
+      passed: passed ?? this.passed,
+      endReason: endReason ?? this.endReason,
+      elapsedSec: elapsedSec ?? this.elapsedSec,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (configCode.present) {
+      map['config_code'] = Variable<String>(configCode.value);
+    }
+    if (configVersion.present) {
+      map['config_version'] = Variable<int>(configVersion.value);
+    }
+    if (licenseCategory.present) {
+      map['license_category'] = Variable<String>(licenseCategory.value);
+    }
+    if (packVersion.present) {
+      map['pack_version'] = Variable<int>(packVersion.value);
+    }
+    if (questionCount.present) {
+      map['question_count'] = Variable<int>(questionCount.value);
+    }
+    if (minCorrect.present) {
+      map['min_correct'] = Variable<int>(minCorrect.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<int>(correct.value);
+    }
+    if (incorrect.present) {
+      map['incorrect'] = Variable<int>(incorrect.value);
+    }
+    if (unanswered.present) {
+      map['unanswered'] = Variable<int>(unanswered.value);
+    }
+    if (passed.present) {
+      map['passed'] = Variable<bool>(passed.value);
+    }
+    if (endReason.present) {
+      map['end_reason'] = Variable<String>(endReason.value);
+    }
+    if (elapsedSec.present) {
+      map['elapsed_sec'] = Variable<int>(elapsedSec.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<DateTime>(finishedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('configCode: $configCode, ')
+          ..write('configVersion: $configVersion, ')
+          ..write('licenseCategory: $licenseCategory, ')
+          ..write('packVersion: $packVersion, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('minCorrect: $minCorrect, ')
+          ..write('correct: $correct, ')
+          ..write('incorrect: $incorrect, ')
+          ..write('unanswered: $unanswered, ')
+          ..write('passed: $passed, ')
+          ..write('endReason: $endReason, ')
+          ..write('elapsedSec: $elapsedSec, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $KeyValuesTable keyValues = $KeyValuesTable(this);
   late final $AttemptsTable attempts = $AttemptsTable(this);
+  late final $ExamSessionsTable examSessions = $ExamSessionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [keyValues, attempts];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    keyValues,
+    attempts,
+    examSessions,
+  ];
 }
 
 typedef $$KeyValuesTableCreateCompanionBuilder = KeyValuesCompanion Function({
@@ -1440,6 +2326,423 @@ typedef $$AttemptsTableProcessedTableManager =
       Attempt,
       PrefetchHooks Function()
     >;
+typedef $$ExamSessionsTableCreateCompanionBuilder =
+    ExamSessionsCompanion Function({
+      required String id,
+      required String configCode,
+      required int configVersion,
+      required String licenseCategory,
+      required int packVersion,
+      required int questionCount,
+      required int minCorrect,
+      required int correct,
+      required int incorrect,
+      required int unanswered,
+      required bool passed,
+      required String endReason,
+      required int elapsedSec,
+      required DateTime startedAt,
+      required DateTime finishedAt,
+      Value<int> rowid,
+    });
+typedef $$ExamSessionsTableUpdateCompanionBuilder =
+    ExamSessionsCompanion Function({
+      Value<String> id,
+      Value<String> configCode,
+      Value<int> configVersion,
+      Value<String> licenseCategory,
+      Value<int> packVersion,
+      Value<int> questionCount,
+      Value<int> minCorrect,
+      Value<int> correct,
+      Value<int> incorrect,
+      Value<int> unanswered,
+      Value<bool> passed,
+      Value<String> endReason,
+      Value<int> elapsedSec,
+      Value<DateTime> startedAt,
+      Value<DateTime> finishedAt,
+      Value<int> rowid,
+    });
+
+class $$ExamSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $ExamSessionsTable> {
+  $$ExamSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get configCode => $composableBuilder(
+    column: $table.configCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get licenseCategory => $composableBuilder(
+    column: $table.licenseCategory,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get packVersion => $composableBuilder(
+    column: $table.packVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minCorrect => $composableBuilder(
+    column: $table.minCorrect,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get incorrect => $composableBuilder(
+    column: $table.incorrect,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unanswered => $composableBuilder(
+    column: $table.unanswered,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get passed => $composableBuilder(
+    column: $table.passed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endReason => $composableBuilder(
+    column: $table.endReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get elapsedSec => $composableBuilder(
+    column: $table.elapsedSec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExamSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExamSessionsTable> {
+  $$ExamSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get configCode => $composableBuilder(
+    column: $table.configCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get licenseCategory => $composableBuilder(
+    column: $table.licenseCategory,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get packVersion => $composableBuilder(
+    column: $table.packVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minCorrect => $composableBuilder(
+    column: $table.minCorrect,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get incorrect => $composableBuilder(
+    column: $table.incorrect,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unanswered => $composableBuilder(
+    column: $table.unanswered,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get passed => $composableBuilder(
+    column: $table.passed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endReason => $composableBuilder(
+    column: $table.endReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get elapsedSec => $composableBuilder(
+    column: $table.elapsedSec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExamSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExamSessionsTable> {
+  $$ExamSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get configCode => $composableBuilder(
+    column: $table.configCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get licenseCategory => $composableBuilder(
+    column: $table.licenseCategory,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get packVersion => $composableBuilder(
+    column: $table.packVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get minCorrect => $composableBuilder(
+    column: $table.minCorrect,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumn<int> get incorrect =>
+      $composableBuilder(column: $table.incorrect, builder: (column) => column);
+
+  GeneratedColumn<int> get unanswered => $composableBuilder(
+    column: $table.unanswered,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get passed =>
+      $composableBuilder(column: $table.passed, builder: (column) => column);
+
+  GeneratedColumn<String> get endReason =>
+      $composableBuilder(column: $table.endReason, builder: (column) => column);
+
+  GeneratedColumn<int> get elapsedSec => $composableBuilder(
+    column: $table.elapsedSec,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$ExamSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExamSessionsTable,
+          ExamSession,
+          $$ExamSessionsTableFilterComposer,
+          $$ExamSessionsTableOrderingComposer,
+          $$ExamSessionsTableAnnotationComposer,
+          $$ExamSessionsTableCreateCompanionBuilder,
+          $$ExamSessionsTableUpdateCompanionBuilder,
+          (
+            ExamSession,
+            BaseReferences<_$AppDatabase, $ExamSessionsTable, ExamSession>,
+          ),
+          ExamSession,
+          PrefetchHooks Function()
+        > {
+  $$ExamSessionsTableTableManager(_$AppDatabase db, $ExamSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExamSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExamSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> configCode = const Value.absent(),
+                Value<int> configVersion = const Value.absent(),
+                Value<String> licenseCategory = const Value.absent(),
+                Value<int> packVersion = const Value.absent(),
+                Value<int> questionCount = const Value.absent(),
+                Value<int> minCorrect = const Value.absent(),
+                Value<int> correct = const Value.absent(),
+                Value<int> incorrect = const Value.absent(),
+                Value<int> unanswered = const Value.absent(),
+                Value<bool> passed = const Value.absent(),
+                Value<String> endReason = const Value.absent(),
+                Value<int> elapsedSec = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> finishedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamSessionsCompanion(
+                id: id,
+                configCode: configCode,
+                configVersion: configVersion,
+                licenseCategory: licenseCategory,
+                packVersion: packVersion,
+                questionCount: questionCount,
+                minCorrect: minCorrect,
+                correct: correct,
+                incorrect: incorrect,
+                unanswered: unanswered,
+                passed: passed,
+                endReason: endReason,
+                elapsedSec: elapsedSec,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String configCode,
+                required int configVersion,
+                required String licenseCategory,
+                required int packVersion,
+                required int questionCount,
+                required int minCorrect,
+                required int correct,
+                required int incorrect,
+                required int unanswered,
+                required bool passed,
+                required String endReason,
+                required int elapsedSec,
+                required DateTime startedAt,
+                required DateTime finishedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExamSessionsCompanion.insert(
+                id: id,
+                configCode: configCode,
+                configVersion: configVersion,
+                licenseCategory: licenseCategory,
+                packVersion: packVersion,
+                questionCount: questionCount,
+                minCorrect: minCorrect,
+                correct: correct,
+                incorrect: incorrect,
+                unanswered: unanswered,
+                passed: passed,
+                endReason: endReason,
+                elapsedSec: elapsedSec,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExamSessionsTable, ExamSession>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ExamSessionsTable,
+                    ExamSession
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExamSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExamSessionsTable,
+      ExamSession,
+      $$ExamSessionsTableFilterComposer,
+      $$ExamSessionsTableOrderingComposer,
+      $$ExamSessionsTableAnnotationComposer,
+      $$ExamSessionsTableCreateCompanionBuilder,
+      $$ExamSessionsTableUpdateCompanionBuilder,
+      (
+        ExamSession,
+        BaseReferences<_$AppDatabase, $ExamSessionsTable, ExamSession>,
+      ),
+      ExamSession,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1448,4 +2751,6 @@ class $AppDatabaseManager {
       $$KeyValuesTableTableManager(_db, _db.keyValues);
   $$AttemptsTableTableManager get attempts =>
       $$AttemptsTableTableManager(_db, _db.attempts);
+  $$ExamSessionsTableTableManager get examSessions =>
+      $$ExamSessionsTableTableManager(_db, _db.examSessions);
 }

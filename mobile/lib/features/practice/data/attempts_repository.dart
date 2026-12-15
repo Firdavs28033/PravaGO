@@ -57,12 +57,42 @@ abstract interface class AttemptsRepository {
 
   /// Best number of correct answers per ticket id.
   Future<Map<String, int>> bestTicketScores();
+
+  /// Every attempt, oldest first (statistics are computed in Dart).
+  Future<List<AttemptRecord>> all();
 }
 
 class DriftAttemptsRepository implements AttemptsRepository {
   DriftAttemptsRepository(this._db);
 
   final AppDatabase _db;
+
+  @override
+  Future<List<AttemptRecord>> all() async {
+    final rows =
+        await (_db.select(_db.attempts)..orderBy([
+              (t) => OrderingTerm.asc(t.answeredAt),
+              (t) => OrderingTerm.asc(t.clientEventId),
+            ]))
+            .get();
+    return [
+      for (final r in rows)
+        AttemptRecord(
+          clientEventId: r.clientEventId,
+          sessionId: r.sessionId,
+          mode: PracticeMode.values.byName(r.mode),
+          sourceId: r.sourceId,
+          questionId: r.questionId,
+          revisionId: r.revisionId,
+          topicId: r.topicId,
+          selectedOptionId: r.selectedOptionId,
+          isCorrect: r.isCorrect,
+          packVersion: r.packVersion,
+          responseMs: r.responseMs,
+          answeredAt: r.answeredAt,
+        ),
+    ];
+  }
 
   @override
   Future<void> record(AttemptRecord a) => _db
@@ -144,6 +174,10 @@ class DriftAttemptsRepository implements AttemptsRepository {
 /// In-memory implementation for widget tests and previews.
 class MemoryAttemptsRepository implements AttemptsRepository {
   final List<AttemptRecord> attempts = [];
+
+  @override
+  Future<List<AttemptRecord>> all() async =>
+      [...attempts]..sort((a, b) => a.answeredAt.compareTo(b.answeredAt));
 
   Map<String, AttemptRecord> _latest() {
     final latest = <String, AttemptRecord>{};

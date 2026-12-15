@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/providers.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
@@ -58,6 +59,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       packVersion:
           ref.read(contentStateProvider).value?.manifest?.packVersion ?? 0,
       attempts: ref.read(attemptsRepositoryProvider),
+      clock: ref.read(nowProvider),
     )..addListener(_onChange);
   }
 

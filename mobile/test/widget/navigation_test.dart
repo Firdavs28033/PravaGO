@@ -39,9 +39,14 @@ void main() {
     await pumpApp(tester, location: Routes.home);
     expect(find.text('Hali baholanmagan'), findsOneWidget);
     expect(find.textContaining('%'), findsNothing);
-    // Topic tests and tickets work (Phase 2); the exam simulator and the
-    // AI mentor are still marked "Tez kunda".
-    expect(find.text('Tez kunda'), findsNWidgets(2));
+    // Readiness is always worded as a learning estimate (D-DS-3).
+    expect(
+      find.text('Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas'),
+      findsOneWidget,
+    );
+    // Topic tests, tickets and the exam simulator work; only the AI mentor
+    // is still marked "Tez kunda".
+    expect(find.text('Tez kunda'), findsOneWidget);
   });
 
   testWidgets('dev gallery is reachable in dev and labelled synthetic', (

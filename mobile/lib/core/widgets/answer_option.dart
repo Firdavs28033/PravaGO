@@ -16,6 +16,7 @@ class AnswerOption extends StatelessWidget {
     required this.state,
     this.onTap,
     this.selected = false,
+    this.highlighted = false,
   });
 
   final String text;
@@ -26,6 +27,10 @@ class AnswerOption extends StatelessWidget {
 
   /// The learner's own choice (adds "selected" to the announcement).
   final bool selected;
+
+  /// Neutral state chosen without revealing correctness (exam mode):
+  /// primary border and a filled radio icon.
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +43,13 @@ class AnswerOption extends StatelessWidget {
       Color iconColor,
       String? semantic,
     ) = switch (state) {
+      AnswerState.neutral when highlighted => (
+        context.colors.primary,
+        context.colors.primary.withValues(alpha: 0.08),
+        Icons.radio_button_checked_rounded,
+        context.colors.primary,
+        null,
+      ),
       AnswerState.neutral => (
         null,
         null,
