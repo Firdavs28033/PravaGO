@@ -1,0 +1,139 @@
+@Tags(['golden'])
+library;
+
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pravago/app/config/app_config.dart';
+import 'package:pravago/app/router/app_router.dart';
+import 'package:pravago/app/router/routes.dart';
+import 'package:pravago/core/widgets/answer_option.dart';
+import 'package:pravago/features/settings/domain/app_settings.dart';
+
+import '../helpers/pump_app.dart';
+
+/// Phase 2 learning screens, rendered from the signed [SYNTHETIC] dev pack
+/// (dev flavour, hence the DEV banner and the "test content" note).
+///   flutter test --update-goldens --tags golden
+void main() {
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 6; i++) {
+      // SQLite and SVG decoding run real async work.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 40)),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+  }
+
+  Future<void> open(
+    WidgetTester tester,
+    String route, {
+    ThemeModeSetting theme = ThemeModeSetting.light,
+    AppLanguage language = AppLanguage.uzLatin,
+  }) async {
+    setScreen(tester);
+    await pumpApp(
+      tester,
+      settings: AppSettings(
+        onboardingDone: true,
+        category: LicenceCategory.b,
+        themeMode: theme,
+        language: language,
+      ),
+      config: AppConfig.dev(),
+      location: Routes.learn,
+    );
+    unawaited(containerOf(tester).read(routerProvider).push(route));
+    await settle(tester);
+  }
+
+  Future<void> snap(WidgetTester tester, String name) => expectLater(
+    find.byType(PravaGoAppFinder.type),
+    matchesGoldenFile('goldens/$name.png'),
+  );
+
+  /// Opens a topic test and moves to a question that has an image.
+  Future<void> openQuizWithImage(
+    WidgetTester tester,
+    ThemeModeSetting t,
+  ) async {
+    await open(tester, Routes.topics, theme: t);
+    await tester.tap(find.text('Chorrahalar'));
+    await settle(tester);
+    // Questions 3, 6, 9... carry a scene image; answer the first two.
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byType(AnswerOption).first);
+      await tester.pump();
+      await tester.runAsync(() async {});
+      await tester.tap(find.text('Keyingi savol'));
+      await settle(tester);
+    }
+  }
+
+  testWidgets('topics light', (tester) async {
+    await open(tester, Routes.topics);
+    await snap(tester, 'topics_light');
+  });
+
+  testWidgets('tickets light', (tester) async {
+    await open(tester, Routes.tickets);
+    await snap(tester, 'tickets_light');
+  });
+
+  testWidgets('signs light', (tester) async {
+    await open(tester, Routes.signs);
+    await snap(tester, 'signs_light');
+  });
+
+  testWidgets('sign detail light', (tester) async {
+    await open(tester, Routes.sign('SYN-3.2'));
+    await snap(tester, 'sign_detail_light');
+  });
+
+  testWidgets('mistakes empty light', (tester) async {
+    await open(tester, Routes.mistakes);
+    await snap(tester, 'mistakes_empty_light');
+  });
+
+  for (final theme in [ThemeModeSetting.light, ThemeModeSetting.dark]) {
+    testWidgets('quiz question ${theme.name}', (tester) async {
+      await openQuizWithImage(tester, theme);
+      await snap(tester, 'quiz_question_${theme.name}');
+    });
+
+    testWidgets('quiz answered ${theme.name}', (tester) async {
+      await openQuizWithImage(tester, theme);
+      await tester.tap(find.byType(AnswerOption).at(1));
+      await tester.pump();
+      await tester.runAsync(() async {});
+      await settle(tester);
+      await snap(tester, 'quiz_answered_${theme.name}');
+    });
+  }
+
+  testWidgets('quiz result light', (tester) async {
+    await open(tester, Routes.tickets);
+    await tester.tap(find.text('[SYNTHETIC] Bilet 1'));
+    await settle(tester);
+    for (var i = 0; i < 20; i++) {
+      await tester.tap(find.byType(AnswerOption).at(i % 2));
+      await tester.pump();
+      await tester.runAsync(() async {});
+      final next = find.text(i == 19 ? 'Natijani koʻrish' : 'Keyingi savol');
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    await settle(tester);
+    await snap(tester, 'quiz_result_light');
+  });
+
+  testWidgets('quiz question ru', (tester) async {
+    await open(tester, Routes.topics, language: AppLanguage.russian);
+    await tester.tap(find.text('Перекрёстки'));
+    await settle(tester);
+    await snap(tester, 'quiz_question_ru');
+  });
+}

@@ -4,6 +4,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/illustrations/intersection_painter.dart';
 import '../../../core/illustrations/journey_painter.dart';
+import '../../../core/widgets/answer_option.dart';
 import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/bar_chart.dart';
 import '../../../core/widgets/icon_chip.dart';
@@ -206,76 +207,6 @@ class _Section extends StatelessWidget {
   );
 }
 
-enum _AnswerState { neutral, correct, wrong }
-
-/// Answer option row: neutral, correct (green) or wrong (red), with an icon
-/// as well as colour so state is not conveyed by colour alone.
-class _AnswerOption extends StatelessWidget {
-  const _AnswerOption({required this.text, required this.state});
-
-  final String text;
-  final _AnswerState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final pg = context.pg;
-    final (
-      Color? border,
-      Color? fill,
-      IconData icon,
-      Color iconColor,
-      String? semantic,
-    ) = switch (state) {
-      _AnswerState.neutral => (
-        null,
-        null,
-        Icons.radio_button_unchecked_rounded,
-        pg.border,
-        null,
-      ),
-      _AnswerState.correct => (
-        pg.success,
-        pg.success.withValues(alpha: 0.10),
-        Icons.check_circle_rounded,
-        pg.success,
-        l.answerCorrect,
-      ),
-      _AnswerState.wrong => (
-        pg.errorText,
-        pg.errorText.withValues(alpha: 0.08),
-        Icons.cancel_rounded,
-        pg.errorText,
-        l.answerWrong,
-      ),
-    };
-    return Semantics(
-      label: semantic == null ? text : '$text. $semantic',
-      button: true,
-      excludeSemantics: true,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: PgSpace.sm),
-        child: PgCard(
-          onTap: () {},
-          color: fill,
-          borderColor: border,
-          padding: const EdgeInsets.symmetric(
-            horizontal: PgSpace.md,
-            vertical: PgSpace.md,
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: iconColor),
-              const SizedBox(width: PgSpace.md),
-              Expanded(child: Text(text, style: context.text.bodyLarge)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _QuestionPreview extends StatelessWidget {
   const _QuestionPreview();
 
@@ -296,13 +227,14 @@ class _QuestionPreview extends StatelessWidget {
           Text(SyntheticSamples.question, style: context.text.titleMedium),
           const SizedBox(height: PgSpace.md),
           for (var i = 0; i < SyntheticSamples.answers.length; i++)
-            _AnswerOption(
+            AnswerOption(
+              onTap: () {},
               text: SyntheticSamples.answers[i],
               state: i == SyntheticSamples.correctIndex
-                  ? _AnswerState.correct
+                  ? AnswerState.correct
                   : i == SyntheticSamples.wrongIndex
-                  ? _AnswerState.wrong
-                  : _AnswerState.neutral,
+                  ? AnswerState.wrong
+                  : AnswerState.neutral,
             ),
           const SizedBox(height: PgSpace.sm),
           Row(

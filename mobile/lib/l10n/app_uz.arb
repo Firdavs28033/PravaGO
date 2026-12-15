@@ -152,5 +152,126 @@
   "answerCorrect": "Toʻgʻri javob",
   "answerWrong": "Notoʻgʻri javob",
   "premiumCta": "Premiumga oʻtish",
-  "mentorInputHint": "Savolingizni yozing…"
+  "mentorInputHint": "Savolingizni yozing…",
+  "learnTickets": "Biletlar",
+  "learnTicketsDesc": "Imtihon formatidagi 20 savollik toʻplamlar",
+  "topicsTitle": "Mavzular",
+  "topicQuestionCount": "{count} ta savol",
+  "@topicQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topicProgressLabel": "{correct} / {total} toʻgʻri",
+  "@topicProgressLabel": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketsTitle": "Biletlar",
+  "ticketBestScore": "Eng yaxshi natija: {score} / {total}",
+  "@ticketBestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketNotStarted": "Hali yechilmagan",
+  "mistakesTitle": "Xatolar ustida ishlash",
+  "mistakesEmptyTitle": "Hozircha xato yoʻq",
+  "mistakesEmptyBody": "Testlarni yechishda davom eting. Xato qilgan savollaringiz shu yerda toʻplanadi.",
+  "mistakesCount": "Takrorlash kerak: {count} ta savol",
+  "@mistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mistakesStart": "Xatolarni takrorlash",
+  "mistakesHint": "Toʻgʻri javob bergan savollaringiz roʻyxatdan avtomatik chiqadi.",
+  "signsTitle": "Yoʻl belgilari",
+  "signGroupWarning": "Ogohlantiruvchi belgilar",
+  "signGroupPriority": "Imtiyoz belgilari",
+  "signGroupProhibitory": "Taqiqlovchi belgilar",
+  "signGroupMandatory": "Buyuruvchi belgilar",
+  "signGroupInformation": "Axborot belgilari",
+  "signGroupService": "Servis belgilari",
+  "signGroupOther": "Boshqa belgilar",
+  "quizProgress": "{current} / {total}",
+  "@quizProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizProgressSemantics": "Savol {current}, jami {total}",
+  "@quizProgressSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizCorrect": "Toʻgʻri!",
+  "quizIncorrect": "Notoʻgʻri",
+  "quizExplanation": "Izoh",
+  "quizWhyIncorrect": "Nega bu javob notoʻgʻri",
+  "quizNext": "Keyingi savol",
+  "quizFinish": "Natijani koʻrish",
+  "quizClose": "Testni yopish",
+  "quizEmpty": "Bu toʻplamda hozircha savollar yoʻq.",
+  "resultTitle": "Natija",
+  "resultScore": "{correct} / {total}",
+  "@resultScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultScoreSemantics": "{total} ta savoldan {correct} tasi toʻgʻri",
+  "@resultScoreSemantics": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultGreat": "Ajoyib natija!",
+  "resultKeepGoing": "Yaxshi, mashqni davom ettiring",
+  "resultCorrect": "Toʻgʻri",
+  "resultIncorrect": "Xato",
+  "resultRetry": "Qayta yechish",
+  "resultReviewMistakes": "Xatolarni takrorlash",
+  "resultDone": "Tugatish",
+  "contentLoading": "Oʻquv materiallari yuklanmoqda…",
+  "contentUnavailableTitle": "Oʻquv materiallari hali yoʻq",
+  "contentUnavailableBody": "Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.",
+  "contentExpiredBanner": "Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.",
+  "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas"
 }

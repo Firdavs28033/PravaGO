@@ -86,6 +86,9 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
     con = sqlite3.connect(path)
     try:
         con.executescript(SCHEMA)
+        # The app opens the pack with Drift, which treats user_version as the
+        # schema version; setting it means the read-only pack is never migrated.
+        con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         con.execute("INSERT INTO meta VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
         for c in Category.objects.all():
             con.execute(

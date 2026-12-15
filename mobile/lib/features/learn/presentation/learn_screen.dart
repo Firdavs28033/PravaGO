@@ -1,5 +1,7 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/illustrations/intersection_painter.dart';
@@ -9,40 +11,58 @@ import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
 
-/// Learning hub. All sections are placeholders until content and engines
-/// land in later phases, and are marked "Tez kunda".
+/// Learning hub. Topic tests, tickets, signs and mistakes review work
+/// offline from the verified content pack; the rest is marked "Tez kunda".
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final items = [
+    // (icon, colour, title, subtitle, route or null when not built yet)
+    final items = <(IconData, Color, String, String, String?)>[
       (
         Icons.checklist_rounded,
         context.colors.primary,
         l.learnTopics,
         l.learnTopicsDesc,
+        Routes.topics,
+      ),
+      (
+        Icons.style_rounded,
+        PgColors.violet,
+        l.learnTickets,
+        l.learnTicketsDesc,
+        Routes.tickets,
       ),
       (
         Icons.signpost_rounded,
         context.pg.errorText,
         l.learnSigns,
         l.learnSignsDesc,
-      ),
-      (
-        Icons.route_rounded,
-        context.pg.success,
-        l.learnJourney,
-        l.learnJourneyDesc,
+        Routes.signs,
       ),
       (
         Icons.replay_rounded,
         context.pg.accent,
         l.learnMistakes,
         l.learnMistakesDesc,
+        Routes.mistakes,
       ),
-      (Icons.timer_rounded, PgColors.violet, l.learnExam, l.learnExamDesc),
+      (
+        Icons.route_rounded,
+        context.pg.success,
+        l.learnJourney,
+        l.learnJourneyDesc,
+        null,
+      ),
+      (
+        Icons.timer_rounded,
+        PgColors.violet,
+        l.learnExam,
+        l.learnExamDesc,
+        null,
+      ),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.learnTitle)),
@@ -97,13 +117,15 @@ class LearnScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: PgSpace.md),
-            for (final (icon, color, title, desc) in items) ...[
+            for (final (icon, color, title, desc, route) in items) ...[
               FeatureTile(
                 icon: icon,
                 color: color,
                 title: title,
                 subtitle: desc,
                 layout: Axis.horizontal,
+                soon: route == null,
+                onTap: route == null ? null : () => context.go(route),
               ),
               const SizedBox(height: PgSpace.md),
             ],

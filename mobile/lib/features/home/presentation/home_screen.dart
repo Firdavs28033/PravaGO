@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/illustrations/car_painter.dart';
@@ -14,8 +16,9 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../settings/presentation/settings_controller.dart';
 
-/// Home dashboard. Phase 1 has no learning data, so every metric shows an
-/// honest empty state; features that do not exist yet are marked "Tez kunda".
+/// Home dashboard. Metrics show an honest empty state until the learning
+/// engine lands (Phase 4); features that do not exist yet are marked
+/// "Tez kunda".
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -212,12 +215,16 @@ class _FeatureGrid extends StatelessWidget {
         color: c,
         title: l.featureTests,
         subtitle: l.featureTestsDesc,
+        soon: false,
+        onTap: () => context.go(Routes.topics),
       ),
       FeatureTile(
         icon: Icons.style_rounded,
         color: PgColors.violet,
         title: l.featureTickets,
         subtitle: l.featureTicketsDesc,
+        soon: false,
+        onTap: () => context.go(Routes.tickets),
       ),
       FeatureTile(
         icon: Icons.timer_rounded,

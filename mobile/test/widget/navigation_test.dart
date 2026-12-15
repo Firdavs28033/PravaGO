@@ -39,8 +39,9 @@ void main() {
     await pumpApp(tester, location: Routes.home);
     expect(find.text('Hali baholanmagan'), findsOneWidget);
     expect(find.textContaining('%'), findsNothing);
-    // Unimplemented features are marked "Tez kunda".
-    expect(find.text('Tez kunda'), findsNWidgets(4));
+    // Topic tests and tickets work (Phase 2); the exam simulator and the
+    // AI mentor are still marked "Tez kunda".
+    expect(find.text('Tez kunda'), findsNWidgets(2));
   });
 
   testWidgets('dev gallery is reachable in dev and labelled synthetic', (

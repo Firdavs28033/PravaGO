@@ -375,4 +375,166 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mentorInputHint => 'Напишите вопрос…';
+
+  @override
+  String get learnTickets => 'Билеты';
+
+  @override
+  String get learnTicketsDesc => 'Наборы по 20 вопросов в формате экзамена';
+
+  @override
+  String get topicsTitle => 'Темы';
+
+  @override
+  String topicQuestionCount(int count) {
+    return 'Вопросов: $count';
+  }
+
+  @override
+  String topicProgressLabel(int correct, int total) {
+    return 'Верно: $correct из $total';
+  }
+
+  @override
+  String get ticketsTitle => 'Билеты';
+
+  @override
+  String ticketBestScore(int score, int total) {
+    return 'Лучший результат: $score из $total';
+  }
+
+  @override
+  String get ticketNotStarted => 'Ещё не решён';
+
+  @override
+  String get mistakesTitle => 'Работа над ошибками';
+
+  @override
+  String get mistakesEmptyTitle => 'Пока ошибок нет';
+
+  @override
+  String get mistakesEmptyBody =>
+      'Продолжайте решать тесты. Вопросы с ошибками будут собираться здесь.';
+
+  @override
+  String mistakesCount(int count) {
+    return 'Нужно повторить: $count';
+  }
+
+  @override
+  String get mistakesStart => 'Повторить ошибки';
+
+  @override
+  String get mistakesHint =>
+      'Вопросы, на которые вы ответили верно, уходят из списка автоматически.';
+
+  @override
+  String get signsTitle => 'Дорожные знаки';
+
+  @override
+  String get signGroupWarning => 'Предупреждающие знаки';
+
+  @override
+  String get signGroupPriority => 'Знаки приоритета';
+
+  @override
+  String get signGroupProhibitory => 'Запрещающие знаки';
+
+  @override
+  String get signGroupMandatory => 'Предписывающие знаки';
+
+  @override
+  String get signGroupInformation => 'Информационные знаки';
+
+  @override
+  String get signGroupService => 'Знаки сервиса';
+
+  @override
+  String get signGroupOther => 'Другие знаки';
+
+  @override
+  String quizProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String quizProgressSemantics(int current, int total) {
+    return 'Вопрос $current из $total';
+  }
+
+  @override
+  String get quizCorrect => 'Верно!';
+
+  @override
+  String get quizIncorrect => 'Неверно';
+
+  @override
+  String get quizExplanation => 'Пояснение';
+
+  @override
+  String get quizWhyIncorrect => 'Почему этот ответ неверный';
+
+  @override
+  String get quizNext => 'Следующий вопрос';
+
+  @override
+  String get quizFinish => 'Посмотреть результат';
+
+  @override
+  String get quizClose => 'Закрыть тест';
+
+  @override
+  String get quizEmpty => 'В этом наборе пока нет вопросов.';
+
+  @override
+  String get resultTitle => 'Результат';
+
+  @override
+  String resultScore(int correct, int total) {
+    return '$correct / $total';
+  }
+
+  @override
+  String resultScoreSemantics(int correct, int total) {
+    return 'Верно $correct из $total';
+  }
+
+  @override
+  String get resultGreat => 'Отличный результат!';
+
+  @override
+  String get resultKeepGoing => 'Хорошо, продолжайте тренироваться';
+
+  @override
+  String get resultCorrect => 'Верно';
+
+  @override
+  String get resultIncorrect => 'Ошибки';
+
+  @override
+  String get resultRetry => 'Решить заново';
+
+  @override
+  String get resultReviewMistakes => 'Повторить ошибки';
+
+  @override
+  String get resultDone => 'Завершить';
+
+  @override
+  String get contentLoading => 'Загружаем учебные материалы…';
+
+  @override
+  String get contentUnavailableTitle => 'Учебных материалов пока нет';
+
+  @override
+  String get contentUnavailableBody =>
+      'Проверенный пакет материалов не найден. Он появится в одном из следующих обновлений.';
+
+  @override
+  String get contentExpiredBanner =>
+      'Материалы могли устареть. Они обновятся, когда появится интернет.';
+
+  @override
+  String get syntheticContentNote =>
+      'Тестовые материалы: это не настоящие экзаменационные вопросы';
 }

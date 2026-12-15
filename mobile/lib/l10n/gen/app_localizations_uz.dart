@@ -377,6 +377,168 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get mentorInputHint => 'Savolingizni yozing…';
+
+  @override
+  String get learnTickets => 'Biletlar';
+
+  @override
+  String get learnTicketsDesc => 'Imtihon formatidagi 20 savollik toʻplamlar';
+
+  @override
+  String get topicsTitle => 'Mavzular';
+
+  @override
+  String topicQuestionCount(int count) {
+    return '$count ta savol';
+  }
+
+  @override
+  String topicProgressLabel(int correct, int total) {
+    return '$correct / $total toʻgʻri';
+  }
+
+  @override
+  String get ticketsTitle => 'Biletlar';
+
+  @override
+  String ticketBestScore(int score, int total) {
+    return 'Eng yaxshi natija: $score / $total';
+  }
+
+  @override
+  String get ticketNotStarted => 'Hali yechilmagan';
+
+  @override
+  String get mistakesTitle => 'Xatolar ustida ishlash';
+
+  @override
+  String get mistakesEmptyTitle => 'Hozircha xato yoʻq';
+
+  @override
+  String get mistakesEmptyBody =>
+      'Testlarni yechishda davom eting. Xato qilgan savollaringiz shu yerda toʻplanadi.';
+
+  @override
+  String mistakesCount(int count) {
+    return 'Takrorlash kerak: $count ta savol';
+  }
+
+  @override
+  String get mistakesStart => 'Xatolarni takrorlash';
+
+  @override
+  String get mistakesHint =>
+      'Toʻgʻri javob bergan savollaringiz roʻyxatdan avtomatik chiqadi.';
+
+  @override
+  String get signsTitle => 'Yoʻl belgilari';
+
+  @override
+  String get signGroupWarning => 'Ogohlantiruvchi belgilar';
+
+  @override
+  String get signGroupPriority => 'Imtiyoz belgilari';
+
+  @override
+  String get signGroupProhibitory => 'Taqiqlovchi belgilar';
+
+  @override
+  String get signGroupMandatory => 'Buyuruvchi belgilar';
+
+  @override
+  String get signGroupInformation => 'Axborot belgilari';
+
+  @override
+  String get signGroupService => 'Servis belgilari';
+
+  @override
+  String get signGroupOther => 'Boshqa belgilar';
+
+  @override
+  String quizProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String quizProgressSemantics(int current, int total) {
+    return 'Savol $current, jami $total';
+  }
+
+  @override
+  String get quizCorrect => 'Toʻgʻri!';
+
+  @override
+  String get quizIncorrect => 'Notoʻgʻri';
+
+  @override
+  String get quizExplanation => 'Izoh';
+
+  @override
+  String get quizWhyIncorrect => 'Nega bu javob notoʻgʻri';
+
+  @override
+  String get quizNext => 'Keyingi savol';
+
+  @override
+  String get quizFinish => 'Natijani koʻrish';
+
+  @override
+  String get quizClose => 'Testni yopish';
+
+  @override
+  String get quizEmpty => 'Bu toʻplamda hozircha savollar yoʻq.';
+
+  @override
+  String get resultTitle => 'Natija';
+
+  @override
+  String resultScore(int correct, int total) {
+    return '$correct / $total';
+  }
+
+  @override
+  String resultScoreSemantics(int correct, int total) {
+    return '$total ta savoldan $correct tasi toʻgʻri';
+  }
+
+  @override
+  String get resultGreat => 'Ajoyib natija!';
+
+  @override
+  String get resultKeepGoing => 'Yaxshi, mashqni davom ettiring';
+
+  @override
+  String get resultCorrect => 'Toʻgʻri';
+
+  @override
+  String get resultIncorrect => 'Xato';
+
+  @override
+  String get resultRetry => 'Qayta yechish';
+
+  @override
+  String get resultReviewMistakes => 'Xatolarni takrorlash';
+
+  @override
+  String get resultDone => 'Tugatish';
+
+  @override
+  String get contentLoading => 'Oʻquv materiallari yuklanmoqda…';
+
+  @override
+  String get contentUnavailableTitle => 'Oʻquv materiallari hali yoʻq';
+
+  @override
+  String get contentUnavailableBody =>
+      'Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.';
+
+  @override
+  String get contentExpiredBanner =>
+      'Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.';
+
+  @override
+  String get syntheticContentNote =>
+      'Sinov kontenti: bu haqiqiy imtihon savollari emas';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -749,4 +911,166 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get mentorInputHint => 'Саволингизни ёзинг…';
+
+  @override
+  String get learnTickets => 'Билетлар';
+
+  @override
+  String get learnTicketsDesc => 'Имтиҳон форматидаги 20 саволлик тўпламлар';
+
+  @override
+  String get topicsTitle => 'Мавзулар';
+
+  @override
+  String topicQuestionCount(int count) {
+    return '$count та савол';
+  }
+
+  @override
+  String topicProgressLabel(int correct, int total) {
+    return '$correct / $total тўғри';
+  }
+
+  @override
+  String get ticketsTitle => 'Билетлар';
+
+  @override
+  String ticketBestScore(int score, int total) {
+    return 'Энг яхши натижа: $score / $total';
+  }
+
+  @override
+  String get ticketNotStarted => 'Ҳали ечилмаган';
+
+  @override
+  String get mistakesTitle => 'Хатолар устида ишлаш';
+
+  @override
+  String get mistakesEmptyTitle => 'Ҳозирча хато йўқ';
+
+  @override
+  String get mistakesEmptyBody =>
+      'Тестларни ечишда давом этинг. Хато қилган саволларингиз шу ерда тўпланади.';
+
+  @override
+  String mistakesCount(int count) {
+    return 'Такрорлаш керак: $count та савол';
+  }
+
+  @override
+  String get mistakesStart => 'Хатоларни такрорлаш';
+
+  @override
+  String get mistakesHint =>
+      'Тўғри жавоб берган саволларингиз рўйхатдан автоматик чиқади.';
+
+  @override
+  String get signsTitle => 'Йўл белгилари';
+
+  @override
+  String get signGroupWarning => 'Огоҳлантирувчи белгилар';
+
+  @override
+  String get signGroupPriority => 'Имтиёз белгилари';
+
+  @override
+  String get signGroupProhibitory => 'Тақиқловчи белгилар';
+
+  @override
+  String get signGroupMandatory => 'Буюрувчи белгилар';
+
+  @override
+  String get signGroupInformation => 'Ахборот белгилари';
+
+  @override
+  String get signGroupService => 'Сервис белгилари';
+
+  @override
+  String get signGroupOther => 'Бошқа белгилар';
+
+  @override
+  String quizProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String quizProgressSemantics(int current, int total) {
+    return 'Савол $current, жами $total';
+  }
+
+  @override
+  String get quizCorrect => 'Тўғри!';
+
+  @override
+  String get quizIncorrect => 'Нотўғри';
+
+  @override
+  String get quizExplanation => 'Изоҳ';
+
+  @override
+  String get quizWhyIncorrect => 'Нега бу жавоб нотўғри';
+
+  @override
+  String get quizNext => 'Кейинги савол';
+
+  @override
+  String get quizFinish => 'Натижани кўриш';
+
+  @override
+  String get quizClose => 'Тестни ёпиш';
+
+  @override
+  String get quizEmpty => 'Бу тўпламда ҳозирча саволлар йўқ.';
+
+  @override
+  String get resultTitle => 'Натижа';
+
+  @override
+  String resultScore(int correct, int total) {
+    return '$correct / $total';
+  }
+
+  @override
+  String resultScoreSemantics(int correct, int total) {
+    return '$total та саволдан $correct таси тўғри';
+  }
+
+  @override
+  String get resultGreat => 'Ажойиб натижа!';
+
+  @override
+  String get resultKeepGoing => 'Яхши, машқни давом эттиринг';
+
+  @override
+  String get resultCorrect => 'Тўғри';
+
+  @override
+  String get resultIncorrect => 'Хато';
+
+  @override
+  String get resultRetry => 'Қайта ечиш';
+
+  @override
+  String get resultReviewMistakes => 'Хатоларни такрорлаш';
+
+  @override
+  String get resultDone => 'Тугатиш';
+
+  @override
+  String get contentLoading => 'Ўқув материаллари юкланмоқда…';
+
+  @override
+  String get contentUnavailableTitle => 'Ўқув материаллари ҳали йўқ';
+
+  @override
+  String get contentUnavailableBody =>
+      'Тасдиқланган контент пакети топилмади. У илованинг кейинги янгиланишида қўшилади.';
+
+  @override
+  String get contentExpiredBanner =>
+      'Ўқув материаллари эскирган бўлиши мумкин. Интернетга уланганингизда янгиланади.';
+
+  @override
+  String get syntheticContentNote =>
+      'Синов контенти: бу ҳақиқий имтиҳон саволлари эмас';
 }
