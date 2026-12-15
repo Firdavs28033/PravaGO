@@ -16,6 +16,7 @@ from .models import (
     AnswerOptionTranslation,
     Category,
     ContentPack,
+    ExamConfig,
     License,
     MediaAsset,
     PackRevocation,
@@ -283,6 +284,26 @@ class ContentPackAdmin(ReadOnlyAdminMixin, admin.ModelAdmin):
     list_display = ("channel", "pack_version", "status", "contains_synthetic", "issued_at")
     list_filter = ("channel", "status")
     exclude = ("revisions",)
+
+
+@admin.register(ExamConfig)
+class ExamConfigAdmin(admin.ModelAdmin):
+    """Exam parameters are legal facts approved by the PO; changing an active
+    config means adding a new version, never editing the old one."""
+
+    list_display = (
+        "code", "version", "license_category", "question_count", "time_limit_sec",
+        "min_correct", "status",
+    )  # fmt: skip
+    list_filter = ("license_category", "status")
+
+    def get_readonly_fields(self, request, obj=None):
+        if obj is not None and obj.status != ExamConfig.Status.DRAFT:
+            return [f.name for f in self.model._meta.fields]
+        return ()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(PackRevocation)

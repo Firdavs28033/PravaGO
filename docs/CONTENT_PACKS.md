@@ -25,6 +25,7 @@ re-verified on every launch. Both verifiers must agree on
 `python manage.py make_pack_vectors --out ../mobile/test/fixtures/pack_vectors.json`).
 
 ## Rebuilding the dev pack
+Pack versions must keep increasing (devices refuse rollbacks). Current dev pack: version 2, key `cpk-dev-2`.
 Dev keys are throw-away and live in the git-ignored `.keys/dev/`. If they are
 lost, create new ones and update the dev root key in `app_config.dart`.
 
@@ -34,12 +35,14 @@ python ../content/fixtures/synthetic/generate.py           # deterministic fixtu
 createdb pravago_pack                                       # scratch DB
 export DATABASE_URL=postgres://…/pravago_pack DJANGO_SETTINGS_MODULE=config.settings.dev
 python manage.py migrate
-python manage.py content_keys --out ../.keys/dev --root-key-id root-dev-1 --key-id cpk-dev-1 --valid-days 730
+python manage.py content_keys --out ../.keys/dev --root-key-id root-dev-1 --key-id cpk-dev-N --valid-days 730 \
+  --root-key-file ../.keys/dev/root-dev-1.key   # omit to create a new root
 python manage.py import_content ../content/fixtures/synthetic/questions.json --publish-synthetic
-python manage.py build_content_pack --channel dev --pack-version 1 --key-id cpk-dev-1 \
-  --key-file ../.keys/dev/cpk-dev-1.key --out /tmp/packs \
+python manage.py build_content_pack --channel dev --pack-version <next> --key-id cpk-dev-N \
+  --key-file ../.keys/dev/cpk-dev-N.key --out /tmp/packs \
   --media-root ../content/fixtures/synthetic --expires-days 365
-cp /tmp/packs/dev/1.* ../mobile/assets/content/dev/
+git rm ../mobile/assets/content/dev/*.*   # replace the old pack
+cp /tmp/packs/dev/<next>.* ../mobile/assets/content/dev/   # then update AppConfig.bundledPackPath
 ```
 
 The dev pack is bundled only in the dev flavour (`flavors: [dev]` in

@@ -33,7 +33,7 @@ abstract interface class BundledPackSource {
 class AssetPackSource implements BundledPackSource {
   const AssetPackSource(this.basePath);
 
-  /// e.g. `assets/content/dev/1`
+  /// e.g. `assets/content/dev/2`
   final String basePath;
 
   @override

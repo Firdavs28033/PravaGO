@@ -10,7 +10,7 @@ class ContentDatabase extends GeneratedDatabase {
   ContentDatabase(super.executor);
 
   /// Pack schema versions this app can read (mirrors PackVerifier).
-  static const packSchemaVersion = 1;
+  static const packSchemaVersion = 2;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];

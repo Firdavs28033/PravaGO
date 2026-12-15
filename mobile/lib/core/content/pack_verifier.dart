@@ -90,7 +90,7 @@ class RevocationList {
 class PackVerifier {
   PackVerifier({required this.rootPublicKeys});
 
-  static const supportedSchemaVersions = {1};
+  static const supportedSchemaVersions = {2};
   static const _certFormat = 'pravago-key-certificate/1';
   static const _revocationFormat = 'pravago-revocation-list/1';
 

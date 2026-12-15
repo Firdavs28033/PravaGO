@@ -7,6 +7,7 @@ Produces three files per pack:
 """
 
 import hashlib
+import json
 import sqlite3
 import tempfile
 from dataclasses import dataclass
@@ -21,6 +22,7 @@ from ..models import (
     Category,
     Channel,
     ContentPack,
+    ExamConfig,
     MediaAsset,
     Question,
     Sign,
@@ -31,7 +33,7 @@ from ..models import (
 from . import signing
 
 PACK_FORMAT = "pravago-content-pack/1"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: exam_configs table
 NON_SYNTHETIC_CHANNELS = {Channel.BETA, Channel.PRODUCTION}
 
 SCHEMA = """
@@ -65,6 +67,12 @@ CREATE TABLE signs (code TEXT PRIMARY KEY, sign_group TEXT NOT NULL, name_uz_lat
   name_uz_cyrl TEXT NOT NULL, name_ru TEXT NOT NULL, description_uz_latn TEXT NOT NULL,
   description_uz_cyrl TEXT NOT NULL, description_ru TEXT NOT NULL, media_id TEXT NOT NULL,
   synthetic INTEGER NOT NULL, sort_order INTEGER NOT NULL);
+CREATE TABLE exam_configs (code TEXT NOT NULL, version INTEGER NOT NULL,
+  license_category TEXT NOT NULL UNIQUE, question_count INTEGER NOT NULL,
+  time_limit_sec INTEGER NOT NULL, min_correct INTEGER NOT NULL, max_incorrect INTEGER NOT NULL,
+  unanswered_counts_as_incorrect INTEGER NOT NULL, free_answer_order INTEGER NOT NULL,
+  confirm_answer INTEGER NOT NULL, blueprint TEXT, legal_reference TEXT NOT NULL,
+  PRIMARY KEY (code, version));
 CREATE INDEX idx_questions_topic ON questions(topic_id);
 CREATE INDEX idx_options_revision ON options(revision_id);
 """
@@ -169,6 +177,18 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                 (
                     str(a.id), a.storage_key, a.kind, a.sha256, a.width, a.height,
                     a.alt_text_uz_latn, a.alt_text_uz_cyrl, a.alt_text_ru, data,
+                ),
+            )  # fmt: skip
+        for ec in ExamConfig.objects.filter(status=ExamConfig.Status.ACTIVE):
+            con.execute(
+                "INSERT INTO exam_configs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    ec.code, ec.version, ec.license_category, ec.question_count,
+                    ec.time_limit_sec, ec.min_correct, ec.max_incorrect,
+                    int(ec.unanswered_counts_as_incorrect), int(ec.free_answer_order),
+                    int(ec.confirm_answer),
+                    None if ec.blueprint is None else json.dumps(ec.blueprint),
+                    ec.legal_reference,
                 ),
             )  # fmt: skip
         for tk in Ticket.objects.filter(status=Question.Status.PUBLISHED).prefetch_related(
