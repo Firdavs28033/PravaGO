@@ -1,0 +1,9 @@
+# Reviewed gitleaks false positives (fingerprint = commit:file:rule:line).
+# Add an entry only after checking the finding is not a secret, and say why.
+
+# Signed dev content-pack manifest: "key_certificate" is base64 of PUBLIC data
+# (the pack-signing public key and the root's signature over it). No private key.
+4a6f8d1725478971b1ec3fc0853263ac3890b2cc:mobile/assets/content/dev/1.manifest.json:generic-api-key:1
+
+# Python type annotation "key: Ed25519PrivateKey | Ed25519PublicKey", not a value.
+0eb1953a5d757620f9c3ee817582e1dd9287d59d:backend/apps/content/services/signing.py:generic-api-key:51

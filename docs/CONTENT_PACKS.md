@@ -49,3 +49,5 @@ The dev pack is bundled only in the dev flavour (`flavors: [dev]` in
 - Production/beta builds refuse synthetic content (builder, DB constraint, verifier).
 - Private keys are never stored in the database or Git.
 - `pack_version` is strictly increasing per channel.
+- gitleaks flags the manifest's `key_certificate` (public data) as a generic API key. After
+  rebuilding the dev pack, verify the finding and add its fingerprint to `.gitleaksignore`.
