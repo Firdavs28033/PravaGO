@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 3 exam simulator and progress analytics (2026-12-15)
+- Backend: versioned per-category `ExamConfig` (one active per category, read-only once approved); B and A1 v1 seeded from VM 408/2018 Annex 21; content pack schema 2 with an `exam_configs` table; dev pack rebuilt as version 2 (`cpk-dev-2`).
+- Mobile: exam intro, simulator (free answer order, optional confirm mode, no feedback during the exam, wall-clock timer that survives backgrounding, time-out ends at the deadline), result screen with per-question outcome/time and answer review, exam history (`exam_sessions`, app DB schema 3).
+- Statistika rebuilt with tabs Umumiy / Mavzular / Dinamika; Home readiness card shows the learning estimate and its "not a guarantee" label. Definitions: `docs/STATISTICS.md`.
+- Tests: backend 117; Flutter 192 (exam session, statistics fixture, repository, migration, offline exam flows, 7 new goldens).
+
+### Changed — Phase 3
+- Home "Imtihon" and Learn "Imtihon simulyatori" tiles enabled; home, learn and stats goldens updated.
+- `AnswerOption` gained a neutral `highlighted` state for exam answers; attempt timestamps use an injectable clock (`nowProvider`).
+
 ### Added — Phase 2 content engine (2026-12-15)
 - `backend/apps/content`: categories, topics, licences, sources, rule documents/clauses, media, questions with immutable revisions (model `save()` + PostgreSQL triggers), translations, options, tickets, signs, signing keys, content packs, revocations.
 - Django Admin CMS with editorial workflow (draft → in review → approved → published → superseded), reviewer ≠ author, corrections via new revisions.

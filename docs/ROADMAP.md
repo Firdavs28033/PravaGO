@@ -78,10 +78,10 @@ Acceptance criteria:
 ## Phase 3 — Examination simulator and progress analytics (est. 2 weeks)
 Scope: exam simulator driven by per-category versioned `ExamConfig` (B and A1 seeded from `LEGAL_REFERENCES.md`; free answer order; optional confirm; unanswered = incorrect), results screen, history, Results screen (Umumiy/Mavzular/Dinamika), home readiness card (estimate label).
 Acceptance criteria:
-- [ ] Simulator honours every ExamConfig parameter (parameterized tests for B: pass at 18/20, fail at 17/20; A1: pass at 16/20, fail at 15/20; time-out at 1500 s); timer correct across app backgrounding.
-- [ ] A category without an approved config cannot start a simulation (test).
-- [ ] Statistics match a hand-computed fixture dataset exactly.
-- [ ] Readiness always shows the "learning estimate" label in all languages (widget test).
+- [x] Simulator honours every ExamConfig parameter (parameterized tests for B: pass at 18/20, fail at 17/20; A1: pass at 16/20, fail at 15/20; time-out at 1500 s); timer correct across app backgrounding.
+- [x] A category without an approved config cannot start a simulation (test).
+- [x] Statistics match a hand-computed fixture dataset exactly.
+- [x] Readiness always shows the "learning estimate" label in all languages (widget test).
 
 ## Phase 4 — Adaptive learning and personalized study plans (est. 3 weeks)
 Scope: see `SMART_LEARNING_ENGINE.md` — P0: SRS (SM-2 variant) + daily review queue, topic mastery, adaptive selection, repeated-mistake detection, readiness estimate, 14-day plan with reason codes, placement test; Dart + Python with shared golden vectors. P1 (may slip to P1 hardening): Journey, 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards.
