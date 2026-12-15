@@ -539,6 +539,172 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get syntheticContentNote =>
       'Sinov kontenti: bu haqiqiy imtihon savollari emas';
+
+  @override
+  String get examIntroTitle => 'Imtihon simulyatori';
+
+  @override
+  String examRuleQuestions(int count) {
+    return '$count ta savol';
+  }
+
+  @override
+  String examRuleTime(int minutes) {
+    return '$minutes daqiqa';
+  }
+
+  @override
+  String examRulePass(int min) {
+    return 'Oʻtish uchun kamida $min ta toʻgʻri javob';
+  }
+
+  @override
+  String get examRuleFreeOrder =>
+      'Savollarga istalgan tartibda javob berish mumkin';
+
+  @override
+  String get examRuleNoFeedback =>
+      'Toʻgʻri javoblar imtihon tugagach koʻrsatiladi';
+
+  @override
+  String get examRuleUnanswered =>
+      'Javob berilmagan savollar notoʻgʻri hisoblanadi';
+
+  @override
+  String get examConfirmToggle => 'Javobni tasdiqlash bilan';
+
+  @override
+  String get examConfirmToggleHint =>
+      'Variant tanlangach, alohida tugma bilan tasdiqlanadi';
+
+  @override
+  String get examStart => 'Imtihonni boshlash';
+
+  @override
+  String get examNoConfigTitle =>
+      'Bu toifa uchun imtihon parametrlari tasdiqlanmagan';
+
+  @override
+  String get examNoConfigBody =>
+      'Simulyator faqat shu toifa uchun tasdiqlangan parametrlar bilan ishlaydi. Boshqa toifaning qoidalari ishlatilmaydi.';
+
+  @override
+  String get examNotEnoughQuestions => 'Imtihon uchun savollar yetarli emas';
+
+  @override
+  String examLegalSource(String source) {
+    return 'Manba: $source';
+  }
+
+  @override
+  String examTimeLeftSemantics(int minutes, int seconds) {
+    return 'Qolgan vaqt: $minutes daqiqa $seconds soniya';
+  }
+
+  @override
+  String get examConfirm => 'Javobni tasdiqlash';
+
+  @override
+  String get examNextUnanswered => 'Keyingi javobsiz savol';
+
+  @override
+  String get examFinish => 'Imtihonni yakunlash';
+
+  @override
+  String get examFinishTitle => 'Imtihonni yakunlaysizmi?';
+
+  @override
+  String examFinishBody(int count) {
+    return 'Javob berilmagan savollar: $count. Ular notoʻgʻri hisoblanadi.';
+  }
+
+  @override
+  String get examFinishConfirm => 'Yakunlash';
+
+  @override
+  String examQuestionNavSemantics(int number) {
+    return '$number-savol';
+  }
+
+  @override
+  String examQuestionNavAnswered(int number) {
+    return '$number-savol, javob berilgan';
+  }
+
+  @override
+  String get examPassed => 'Imtihondan oʻtdingiz';
+
+  @override
+  String get examFailed => 'Imtihondan oʻta olmadingiz';
+
+  @override
+  String examResultLine(int correct, int total, int min) {
+    return '$correct / $total toʻgʻri · kerak: $min';
+  }
+
+  @override
+  String get examTimeUp => 'Vaqt tugadi';
+
+  @override
+  String get examUnanswered => 'Javobsiz';
+
+  @override
+  String examTimeUsed(String time) {
+    return 'Sarflangan vaqt: $time';
+  }
+
+  @override
+  String get examPerQuestion => 'Savollar boʻyicha natija';
+
+  @override
+  String get examSimulationNote =>
+      'Bu mashq natijasi, rasmiy imtihon natijasi emas.';
+
+  @override
+  String get examReviewAnswers => 'Javoblarni koʻrish';
+
+  @override
+  String get examHistoryTitle => 'Imtihonlar tarixi';
+
+  @override
+  String get examHistoryEmpty => 'Hali imtihon topshirilmagan';
+
+  @override
+  String get statsTabOverview => 'Umumiy';
+
+  @override
+  String get statsTabTopics => 'Mavzular';
+
+  @override
+  String get statsTabTrend => 'Dinamika';
+
+  @override
+  String get statsAccuracy => 'Aniqlik';
+
+  @override
+  String statsExamsPassed(int passed, int total) {
+    return 'Imtihonlar: $passed / $total oʻtilgan';
+  }
+
+  @override
+  String statsDistinct(int count) {
+    return '$count ta turli savolga javob berilgan';
+  }
+
+  @override
+  String get readinessEstimateLabel =>
+      'Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas';
+
+  @override
+  String readinessNeedMore(int count) {
+    return 'Baholash uchun kamida $count ta turli savolga javob bering';
+  }
+
+  @override
+  String get statsDailyAccuracy => 'Kunlik aniqlik';
+
+  @override
+  String get statsTopicNoData => 'Hali javob yoʻq';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -1073,4 +1239,169 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get syntheticContentNote =>
       'Синов контенти: бу ҳақиқий имтиҳон саволлари эмас';
+
+  @override
+  String get examIntroTitle => 'Имтиҳон симулятори';
+
+  @override
+  String examRuleQuestions(int count) {
+    return '$count та савол';
+  }
+
+  @override
+  String examRuleTime(int minutes) {
+    return '$minutes дақиқа';
+  }
+
+  @override
+  String examRulePass(int min) {
+    return 'Ўтиш учун камида $min та тўғри жавоб';
+  }
+
+  @override
+  String get examRuleFreeOrder =>
+      'Саволларга исталган тартибда жавоб бериш мумкин';
+
+  @override
+  String get examRuleNoFeedback => 'Тўғри жавоблар имтиҳон тугагач кўрсатилади';
+
+  @override
+  String get examRuleUnanswered =>
+      'Жавоб берилмаган саволлар нотўғри ҳисобланади';
+
+  @override
+  String get examConfirmToggle => 'Жавобни тасдиқлаш билан';
+
+  @override
+  String get examConfirmToggleHint =>
+      'Вариант танлангач, алоҳида тугма билан тасдиқланади';
+
+  @override
+  String get examStart => 'Имтиҳонни бошлаш';
+
+  @override
+  String get examNoConfigTitle =>
+      'Бу тоифа учун имтиҳон параметрлари тасдиқланмаган';
+
+  @override
+  String get examNoConfigBody =>
+      'Симулятор фақат шу тоифа учун тасдиқланган параметрлар билан ишлайди. Бошқа тоифанинг қоидалари ишлатилмайди.';
+
+  @override
+  String get examNotEnoughQuestions => 'Имтиҳон учун саволлар етарли эмас';
+
+  @override
+  String examLegalSource(String source) {
+    return 'Манба: $source';
+  }
+
+  @override
+  String examTimeLeftSemantics(int minutes, int seconds) {
+    return 'Қолган вақт: $minutes дақиқа $seconds сония';
+  }
+
+  @override
+  String get examConfirm => 'Жавобни тасдиқлаш';
+
+  @override
+  String get examNextUnanswered => 'Кейинги жавобсиз савол';
+
+  @override
+  String get examFinish => 'Имтиҳонни якунлаш';
+
+  @override
+  String get examFinishTitle => 'Имтиҳонни якунлайсизми?';
+
+  @override
+  String examFinishBody(int count) {
+    return 'Жавоб берилмаган саволлар: $count. Улар нотўғри ҳисобланади.';
+  }
+
+  @override
+  String get examFinishConfirm => 'Якунлаш';
+
+  @override
+  String examQuestionNavSemantics(int number) {
+    return '$number-савол';
+  }
+
+  @override
+  String examQuestionNavAnswered(int number) {
+    return '$number-савол, жавоб берилган';
+  }
+
+  @override
+  String get examPassed => 'Имтиҳондан ўтдингиз';
+
+  @override
+  String get examFailed => 'Имтиҳондан ўта олмадингиз';
+
+  @override
+  String examResultLine(int correct, int total, int min) {
+    return '$correct / $total тўғри · керак: $min';
+  }
+
+  @override
+  String get examTimeUp => 'Вақт тугади';
+
+  @override
+  String get examUnanswered => 'Жавобсиз';
+
+  @override
+  String examTimeUsed(String time) {
+    return 'Сарфланган вақт: $time';
+  }
+
+  @override
+  String get examPerQuestion => 'Саволлар бўйича натижа';
+
+  @override
+  String get examSimulationNote =>
+      'Бу машқ натижаси, расмий имтиҳон натижаси эмас.';
+
+  @override
+  String get examReviewAnswers => 'Жавобларни кўриш';
+
+  @override
+  String get examHistoryTitle => 'Имтиҳонлар тарихи';
+
+  @override
+  String get examHistoryEmpty => 'Ҳали имтиҳон топширилмаган';
+
+  @override
+  String get statsTabOverview => 'Умумий';
+
+  @override
+  String get statsTabTopics => 'Мавзулар';
+
+  @override
+  String get statsTabTrend => 'Динамика';
+
+  @override
+  String get statsAccuracy => 'Аниқлик';
+
+  @override
+  String statsExamsPassed(int passed, int total) {
+    return 'Имтиҳонлар: $passed / $total ўтилган';
+  }
+
+  @override
+  String statsDistinct(int count) {
+    return '$count та турли саволга жавоб берилган';
+  }
+
+  @override
+  String get readinessEstimateLabel =>
+      'Тахминий ўқув баҳоси — имтиҳондан ўтиш кафолати эмас';
+
+  @override
+  String readinessNeedMore(int count) {
+    return 'Баҳолаш учун камида $count та турли саволга жавоб беринг';
+  }
+
+  @override
+  String get statsDailyAccuracy => 'Кунлик аниқлик';
+
+  @override
+  String get statsTopicNoData => 'Ҳали жавоб йўқ';
 }

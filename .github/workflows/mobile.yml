@@ -88,7 +88,7 @@ jobs:
       - name: Synthetic content pack only in the dev APK
         run: |
           cd build/app/outputs/flutter-apk
-          unzip -l app-dev-debug.apk | grep -q 'assets/content/dev/1.sqlite'
+          unzip -l app-dev-debug.apk | grep -qE 'assets/content/dev/[0-9]+\.sqlite'
           if unzip -l app-prod-debug.apk | grep -q 'assets/content/'; then
             echo "::error::prod APK contains a bundled content pack"; exit 1
           fi

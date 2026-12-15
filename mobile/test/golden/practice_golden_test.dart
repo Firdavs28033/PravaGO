@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pravago/app/config/app_config.dart';
 import 'package:pravago/app/router/app_router.dart';
 import 'package:pravago/app/router/routes.dart';
@@ -136,4 +137,69 @@ void main() {
     await settle(tester);
     await snap(tester, 'quiz_question_ru');
   });
+
+  /// Opens the B exam intro, starts the simulation and answers [answer]
+  /// questions (option alternating), moving on to the next unanswered one.
+  Future<void> startExam(
+    WidgetTester tester, {
+    ThemeModeSetting theme = ThemeModeSetting.light,
+    int answer = 0,
+  }) async {
+    await open(tester, Routes.exam, theme: theme);
+    final start = find.text('Imtihonni boshlash');
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await settle(tester);
+    for (var i = 0; i < answer; i++) {
+      await tester.tap(find.byType(AnswerOption).at(i % 2));
+      await tester.pump();
+      if (i < 19) {
+        await tester.tap(find.text('Keyingi javobsiz savol'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+    await settle(tester);
+  }
+
+  Future<void> finishExam(WidgetTester tester) async {
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Yakunlash'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Yakunlash'));
+    await tester.pump();
+    await settle(tester);
+  }
+
+  testWidgets('exam intro light', (tester) async {
+    await open(tester, Routes.exam);
+    await snap(tester, 'exam_intro_light');
+  });
+
+  for (final theme in [ThemeModeSetting.light, ThemeModeSetting.dark]) {
+    testWidgets('exam question ${theme.name}', (tester) async {
+      await startExam(tester, theme: theme, answer: 3);
+      // Back to question 3 to show a selected (neutral) answer.
+      await tester.tap(find.bySemanticsLabel(RegExp('^3-savol')));
+      await settle(tester);
+      await snap(tester, 'exam_question_${theme.name}');
+    });
+  }
+
+  testWidgets('exam result light', (tester) async {
+    await startExam(tester, answer: 20);
+    await finishExam(tester);
+    await snap(tester, 'exam_result_light');
+  });
+
+  for (final (i, name) in [(0, 'overview'), (1, 'topics'), (2, 'trend')]) {
+    testWidgets('stats $name light', (tester) async {
+      await startExam(tester, answer: 20);
+      await finishExam(tester);
+      containerOf(tester).read(routerProvider).go(Routes.stats);
+      await settle(tester);
+      await tester.tap(find.byType(Tab).at(i));
+      await settle(tester);
+      await snap(tester, 'stats_${name}_light');
+    });
+  }
 }

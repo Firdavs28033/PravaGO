@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/app/config/app_config.dart';
@@ -100,5 +101,76 @@ void main() {
       qs[3].questionId,
       qs[1].questionId,
     ]);
+  });
+
+  test('each category reads its own approved exam config', () async {
+    final b = (await repo().examConfig(LicenceCategory.b))!;
+    expect(b.id, 'theory_b@1');
+    expect(b.licenseCategory, 'B');
+    expect(
+      (b.questionCount, b.timeLimit.inSeconds, b.minCorrect, b.maxIncorrect),
+      (20, 1500, 18, 2),
+    );
+    expect(b.freeAnswerOrder, isTrue);
+    expect(b.unansweredCountsAsIncorrect, isTrue);
+    expect(b.legalReference, contains('408'));
+
+    final a1 = (await repo().examConfig(LicenceCategory.a1))!;
+    expect(a1.id, 'theory_a1@1');
+    expect(
+      (a1.questionCount, a1.timeLimit.inSeconds, a1.minCorrect),
+      (20, 1500, 16),
+    );
+  });
+
+  test('exam draws distinct questions spread across the topics', () async {
+    for (final cat in [LicenceCategory.b, LicenceCategory.a1]) {
+      final topics = await repo().topics(cat);
+      final topicIds = {for (final t in topics) t.id};
+      final qs = await repo().examQuestions(cat, 20, random: Random(3));
+      expect(qs.length, 20);
+      expect({for (final q in qs) q.questionId}.length, 20);
+      expect(qs.every((q) => topicIds.contains(q.topicId)), isTrue);
+      final perTopic = <String, int>{};
+      for (final q in qs) {
+        perTopic[q.topicId] = (perTopic[q.topicId] ?? 0) + 1;
+      }
+      // Round-robin: no topic gets more than ceil(20 / topics) questions.
+      final cap = (20 / topics.length).ceil();
+      expect(perTopic.values.every((n) => n <= cap), isTrue);
+    }
+    // Same seed, same exam (reproducible goldens / bug reports).
+    final x = await repo().examQuestions(
+      LicenceCategory.b,
+      20,
+      random: Random(9),
+    );
+    final y = await repo().examQuestions(
+      LicenceCategory.b,
+      20,
+      random: Random(9),
+    );
+    expect(
+      [for (final q in x) q.revisionId],
+      [for (final q in y) q.revisionId],
+    );
+  });
+
+  test('a blueprint fixes the per-topic counts', () async {
+    final topics = await repo().topics(LicenceCategory.b);
+    final bp = {topics[0].slug: 3, topics[1].slug: 2};
+    final qs = await repo().examQuestions(
+      LicenceCategory.b,
+      5,
+      random: Random(1),
+      blueprint: bp,
+    );
+    expect(qs.where((q) => q.topicId == topics[0].id).length, 3);
+    expect(qs.where((q) => q.topicId == topics[1].id).length, 2);
+    expect(ContentRepository.decodeBlueprint('{"a":2,"b":3}'), {
+      'a': 2,
+      'b': 3,
+    });
+    expect(ContentRepository.decodeBlueprint(null), isNull);
   });
 }

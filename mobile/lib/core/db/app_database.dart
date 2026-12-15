@@ -38,19 +38,45 @@ class Attempts extends Table {
   Set<Column<Object>> get primaryKey => {clientEventId};
 }
 
-@DriftDatabase(tables: [KeyValues, Attempts])
+/// One exam-simulator run. Stores the exact config version used (FR-T-3a)
+/// so history stays interpretable after rules change.
+class ExamSessions extends Table {
+  TextColumn get id => text()(); // UUIDv7
+  TextColumn get configCode => text()();
+  IntColumn get configVersion => integer()();
+  TextColumn get licenseCategory => text()();
+  IntColumn get packVersion => integer()();
+  IntColumn get questionCount => integer()();
+  IntColumn get minCorrect => integer()();
+  IntColumn get correct => integer()();
+  IntColumn get incorrect => integer()();
+  IntColumn get unanswered => integer()();
+  BoolColumn get passed => boolean()();
+
+  /// `submitted` or `timeUp`.
+  TextColumn get endReason => text()();
+  IntColumn get elapsedSec => integer()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get finishedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [KeyValues, Attempts, ExamSessions])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'pravago'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(attempts);
+      if (from < 3) await m.createTable(examSessions);
     },
     beforeOpen: (details) async {
       await customStatement(

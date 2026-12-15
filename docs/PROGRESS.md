@@ -1,13 +1,13 @@
 # Progress
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-15 (Phase 3).
 
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Product requirements and architecture | ✅ Merged (PR #1, `bda65eb`) |
 | 1 | Project foundation and design system | ✅ Merged (PR #2, `f623041`) |
-| 2 | Question database and offline test engine | 🟡 **Implemented on `phase-2-content-engine` — awaiting PO review and merge approval** |
-| 3 | Examination simulator and progress analytics | ⏸ Not started |
+| 2 | Question database and offline test engine | ✅ Merged (PR #3, `0ce4e3b`) |
+| 3 | Examination simulator and progress analytics | 🟡 **Implemented on `phase-3-exam-simulator` — awaiting PO review and merge approval** |
 | 4 | Adaptive learning and personalized study plans | ⏸ Not started |
 | 5 | Backend, authentication and synchronization | ⏸ Not started |
 | 6 | AI instructor and verified knowledge base | ⏸ Not started |
@@ -62,8 +62,23 @@ Other Phase 2 work: Django Admin CMS (draft-only editing, submit/approve/publish
 
 Test results (local, 2026-12-15): backend 112 passed, ruff clean, pip-audit clean; Flutter analyze 0 issues, 155 tests passed (33 goldens).
 
+## Phase 3 detail (2026-12-15)
+
+| Acceptance criterion (ROADMAP) | Status | Evidence |
+|---|---|---|
+| Simulator honours every ExamConfig parameter; B 18/20 pass, 17/20 fail; A1 16/20 pass, 15/20 fail; time-out at 1500 s; timer correct across backgrounding | ✅ | `mobile/test/unit/exam_session_test.dart` (parameterized, fake clock; backgrounding = clock advanced with no ticks); `test/widget/exam_flow_test.dart` (offline B exam, time-out, confirm mode); config values from the pack: `content_repository_test.dart`; backend `test_exam_config.py` |
+| A category without an approved config cannot start a simulation | ✅ | `exam_flow_test.dart` (intro shows the reason and no start button; a direct link to `/exam` refuses too); there is no default config in code |
+| Statistics match a hand-computed fixture exactly | ✅ | `test/unit/learning_stats_test.dart`; definitions in `docs/STATISTICS.md` |
+| Readiness always shows the "learning estimate" label in all languages | ✅ | `exam_flow_test.dart` checks Home and Statistika in uz, uz-Cyrl, ru |
+
+Other Phase 3 work: `ExamConfig` model (versioned, one active per category, admin read-only once approved), B and A1 v1 seeded from `LEGAL_REFERENCES.md`; content pack schema 2 ships `exam_configs`; dev pack rebuilt as version 2 (key `cpk-dev-2`). Mobile: exam intro (rules from the config, legal source, optional confirm mode), simulator (free order, question navigator, no feedback until the end, wall-clock timer, finish dialog), result (pass/fail, counts, per-question outcome and time, answer review), exam history (Drift `exam_sessions`, DB schema 3), Statistika tabs Umumiy / Mavzular / Dinamika, Home readiness card with the estimate label.
+
+Test results (local, 2026-12-15): backend 117 passed, ruff clean; Flutter analyze 0 issues, 192 tests passed (40 goldens, 7 new).
+
+Known limitations: timer behaviour across real Android backgrounding and the ≤ 100 ms transition trace still need a physical-device run; readiness formula is the simple Phase 3 version (replaced in Phase 4); the exam draw is spread evenly across topics because no sourced official blueprint exists yet (the config supports one); synthetic content only.
+
 ## What exists in code
-- `mobile/` Flutter app with offline topic tests, tickets, mistakes review and signs from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
+- `mobile/` Flutter app with offline topic tests, tickets, mistakes review, signs, exam simulator (B, A1) and statistics from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
 - `backend/` Django with health endpoints and the content app (CMS, importer, pack builder). No public content API yet (Phase 5).
 - `infra/docker-compose.yml` local stack; `.github/workflows/` CI.
 

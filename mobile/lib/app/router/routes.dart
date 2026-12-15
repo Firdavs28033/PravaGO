@@ -13,6 +13,12 @@ abstract final class Routes {
   static const tickets = '/learn/tickets';
   static const mistakes = '/learn/mistakes';
   static const signs = '/learn/signs';
+  static const exam = '/learn/exam';
+
+  /// Full-screen exam run; `confirm=1` turns on answer confirmation.
+  static const examRunPath = '/exam';
+  static String examRun({required bool confirm}) =>
+      confirm ? '$examRunPath?confirm=1' : examRunPath;
   static String sign(String code) =>
       '/learn/signs/${Uri.encodeComponent(code)}';
 

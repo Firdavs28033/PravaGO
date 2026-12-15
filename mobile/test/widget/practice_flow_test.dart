@@ -130,6 +130,7 @@ void main() {
   testWidgets('learn hub enables the built features only', (tester) async {
     setScreen(tester);
     await pumpApp(tester, location: Routes.learn);
-    expect(find.text('Tez kunda'), findsNWidgets(3));
+    // Journey and Traffic Lab are still to come.
+    expect(find.text('Tez kunda'), findsNWidgets(2));
   });
 }

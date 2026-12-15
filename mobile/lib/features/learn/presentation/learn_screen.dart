@@ -61,7 +61,7 @@ class LearnScreen extends StatelessWidget {
         PgColors.violet,
         l.learnExam,
         l.learnExamDesc,
-        null,
+        Routes.exam,
       ),
     ];
     return Scaffold(

@@ -537,4 +537,168 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get syntheticContentNote =>
       'Тестовые материалы: это не настоящие экзаменационные вопросы';
+
+  @override
+  String get examIntroTitle => 'Симулятор экзамена';
+
+  @override
+  String examRuleQuestions(int count) {
+    return 'Вопросов: $count';
+  }
+
+  @override
+  String examRuleTime(int minutes) {
+    return '$minutes минут';
+  }
+
+  @override
+  String examRulePass(int min) {
+    return 'Для сдачи нужно не меньше $min верных ответов';
+  }
+
+  @override
+  String get examRuleFreeOrder => 'Отвечать можно в любом порядке';
+
+  @override
+  String get examRuleNoFeedback =>
+      'Правильные ответы показываются после экзамена';
+
+  @override
+  String get examRuleUnanswered => 'Вопросы без ответа считаются неверными';
+
+  @override
+  String get examConfirmToggle => 'С подтверждением ответа';
+
+  @override
+  String get examConfirmToggleHint =>
+      'После выбора ответ подтверждается отдельной кнопкой';
+
+  @override
+  String get examStart => 'Начать экзамен';
+
+  @override
+  String get examNoConfigTitle =>
+      'Параметры экзамена для этой категории не утверждены';
+
+  @override
+  String get examNoConfigBody =>
+      'Симулятор работает только с параметрами, утверждёнными для этой категории. Правила другой категории не используются.';
+
+  @override
+  String get examNotEnoughQuestions => 'Недостаточно вопросов для экзамена';
+
+  @override
+  String examLegalSource(String source) {
+    return 'Источник: $source';
+  }
+
+  @override
+  String examTimeLeftSemantics(int minutes, int seconds) {
+    return 'Осталось: $minutes мин $seconds с';
+  }
+
+  @override
+  String get examConfirm => 'Подтвердить ответ';
+
+  @override
+  String get examNextUnanswered => 'Следующий без ответа';
+
+  @override
+  String get examFinish => 'Завершить экзамен';
+
+  @override
+  String get examFinishTitle => 'Завершить экзамен?';
+
+  @override
+  String examFinishBody(int count) {
+    return 'Вопросов без ответа: $count. Они будут засчитаны как неверные.';
+  }
+
+  @override
+  String get examFinishConfirm => 'Завершить';
+
+  @override
+  String examQuestionNavSemantics(int number) {
+    return 'Вопрос $number';
+  }
+
+  @override
+  String examQuestionNavAnswered(int number) {
+    return 'Вопрос $number, есть ответ';
+  }
+
+  @override
+  String get examPassed => 'Экзамен сдан';
+
+  @override
+  String get examFailed => 'Экзамен не сдан';
+
+  @override
+  String examResultLine(int correct, int total, int min) {
+    return 'Верно $correct из $total · нужно: $min';
+  }
+
+  @override
+  String get examTimeUp => 'Время вышло';
+
+  @override
+  String get examUnanswered => 'Без ответа';
+
+  @override
+  String examTimeUsed(String time) {
+    return 'Затрачено: $time';
+  }
+
+  @override
+  String get examPerQuestion => 'Результат по вопросам';
+
+  @override
+  String get examSimulationNote =>
+      'Это тренировочный результат, а не результат официального экзамена.';
+
+  @override
+  String get examReviewAnswers => 'Посмотреть ответы';
+
+  @override
+  String get examHistoryTitle => 'История экзаменов';
+
+  @override
+  String get examHistoryEmpty => 'Экзаменов пока не было';
+
+  @override
+  String get statsTabOverview => 'Общее';
+
+  @override
+  String get statsTabTopics => 'Темы';
+
+  @override
+  String get statsTabTrend => 'Динамика';
+
+  @override
+  String get statsAccuracy => 'Точность';
+
+  @override
+  String statsExamsPassed(int passed, int total) {
+    return 'Экзамены: сдано $passed из $total';
+  }
+
+  @override
+  String statsDistinct(int count) {
+    return 'Отвечено на разные вопросы: $count';
+  }
+
+  @override
+  String get readinessEstimateLabel =>
+      'Учебная оценка — не гарантия сдачи экзамена';
+
+  @override
+  String readinessNeedMore(int count) {
+    return 'Для оценки ответьте хотя бы на $count разных вопросов';
+  }
+
+  @override
+  String get statsDailyAccuracy => 'Точность по дням';
+
+  @override
+  String get statsTopicNoData => 'Пока нет ответов';
 }

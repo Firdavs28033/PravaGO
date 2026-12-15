@@ -110,4 +110,4 @@ class SignEntry {
 }
 
 /// Where a practice session's questions come from.
-enum PracticeMode { topic, ticket, mistakes }
+enum PracticeMode { topic, ticket, mistakes, exam }

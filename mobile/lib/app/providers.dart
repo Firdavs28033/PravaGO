@@ -12,3 +12,7 @@ final appConfigProvider = Provider<AppConfig>(
 final databaseProvider = Provider<AppDatabase>(
   (ref) => throw UnimplementedError('databaseProvider must be overridden'),
 );
+
+/// Wall clock for learning data (attempt timestamps, exam deadlines, daily
+/// statistics). Tests pin it so results and goldens are deterministic.
+final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);

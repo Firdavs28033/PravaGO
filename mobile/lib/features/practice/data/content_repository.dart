@@ -1,8 +1,11 @@
+import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart';
 
 import '../../../core/content/content_database.dart';
+import '../../exam/domain/exam_config.dart';
 import '../../settings/domain/app_settings.dart';
 import '../domain/content.dart';
 
@@ -149,6 +152,76 @@ class ContentRepository {
         ),
     ];
   }
+
+  /// The category's own exam config, or null (then no simulation).
+  Future<ExamConfig?> examConfig(LicenceCategory category) async {
+    final rows = await _db.rows(
+      'SELECT * FROM exam_configs WHERE license_category = ?',
+      [categoryCode(category)],
+    );
+    if (rows.isEmpty) return null;
+    final r = rows.single;
+    return ExamConfig(
+      code: r.read<String>('code'),
+      version: r.read<int>('version'),
+      licenseCategory: r.read<String>('license_category'),
+      questionCount: r.read<int>('question_count'),
+      timeLimit: Duration(seconds: r.read<int>('time_limit_sec')),
+      minCorrect: r.read<int>('min_correct'),
+      maxIncorrect: r.read<int>('max_incorrect'),
+      unansweredCountsAsIncorrect:
+          r.read<int>('unanswered_counts_as_incorrect') == 1,
+      freeAnswerOrder: r.read<int>('free_answer_order') == 1,
+      legalReference: r.read<String>('legal_reference'),
+      blueprint: decodeBlueprint(r.readNullable<String>('blueprint')),
+    );
+  }
+
+  /// Draws an exam: by the config's topic blueprint when it has one,
+  /// otherwise spread evenly across the category's topics (round-robin over
+  /// shuffled topics). Returns fewer than [count] if the pack is too small.
+  Future<List<PracticeQuestion>> examQuestions(
+    LicenceCategory category,
+    int count, {
+    Random? random,
+    Map<String, int>? blueprint,
+  }) async {
+    final rng = random ?? Random();
+    final topics = await this.topics(category);
+    final pools = <String, List<String>>{};
+    for (final t in topics) {
+      final ids = await _db.rows(
+        'SELECT revision_id FROM questions WHERE topic_id = ? '
+        'ORDER BY revision_id',
+        [t.id],
+      );
+      pools[t.slug] = [for (final r in ids) r.read<String>('revision_id')]
+        ..shuffle(rng);
+    }
+    final picked = <String>[];
+    if (blueprint != null) {
+      blueprint.forEach(
+        (slug, n) => picked.addAll((pools[slug] ?? []).take(n)),
+      );
+    } else {
+      final order = pools.keys.toList()..shuffle(rng);
+      while (picked.length < count && pools.values.any((p) => p.isNotEmpty)) {
+        for (final slug in order) {
+          if (picked.length == count) break;
+          final pool = pools[slug]!;
+          if (pool.isNotEmpty) picked.add(pool.removeLast());
+        }
+      }
+    }
+    return _questions(picked.take(count).toList());
+  }
+
+  /// Decodes a stored blueprint (JSON object topic slug -> count).
+  static Map<String, int>? decodeBlueprint(String? json) => json == null
+      ? null
+      : (jsonDecode(json) as Map<String, Object?>).map(
+          (k, v) => MapEntry(k, v! as int),
+        );
 
   static String _marks(int n) => List.filled(n, '?').join(',');
 

@@ -15,10 +15,11 @@ import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../stats/presentation/stats_providers.dart';
 
-/// Home dashboard. Metrics show an honest empty state until the learning
-/// engine lands (Phase 4); features that do not exist yet are marked
-/// "Tez kunda".
+/// Home dashboard. Readiness is the learning estimate from
+/// [learningStatsProvider] (always labelled as such, D-DS-3); features that
+/// do not exist yet are marked "Tez kunda".
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -74,7 +75,15 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: PgSpace.xl),
-                  MaxWidth(child: _ReadinessCard(l: l)),
+                  MaxWidth(
+                    child: _ReadinessCard(
+                      l: l,
+                      readiness: ref
+                          .watch(learningStatsProvider)
+                          .value
+                          ?.readiness,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -155,9 +164,12 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _ReadinessCard extends StatelessWidget {
-  const _ReadinessCard({required this.l});
+  const _ReadinessCard({required this.l, required this.readiness});
 
   final AppLocalizations l;
+
+  /// Learning estimate (0..1) or null while not enough data.
+  final double? readiness;
 
   @override
   Widget build(BuildContext context) => PgCard(
@@ -180,18 +192,33 @@ class _ReadinessCard extends StatelessWidget {
         const SizedBox(height: PgSpace.xs),
         Semantics(
           label: l.readinessTitle,
-          value: l.readinessNotYet,
+          value: readiness == null
+              ? l.readinessNotYet
+              : '${(readiness! * 100).round()}%. ${l.readinessEstimateLabel}',
           excludeSemantics: true,
           child: Text(
-            l.readinessNotYet,
+            readiness == null
+                ? l.readinessNotYet
+                : '${(readiness! * 100).round()}%',
             style: context.text.headlineMedium?.copyWith(
-              color: context.pg.mutedText,
+              color: readiness == null
+                  ? context.pg.mutedText
+                  : context.colors.primary,
             ),
           ),
         ),
         const SizedBox(height: PgSpace.md),
-        const PgProgressBar(value: null),
+        PgProgressBar(value: readiness),
         const SizedBox(height: PgSpace.sm),
+        Text(
+          l.readinessEstimateLabel,
+          key: const ValueKey('home-readiness-estimate'),
+          style: context.text.bodySmall?.copyWith(
+            color: context.pg.mutedText,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: PgSpace.xs),
         Text(
           l.readinessExplain,
           style: context.text.bodySmall?.copyWith(color: context.pg.mutedText),
@@ -231,6 +258,8 @@ class _FeatureGrid extends StatelessWidget {
         color: context.pg.accent,
         title: l.featureExam,
         subtitle: l.featureExamDesc,
+        soon: false,
+        onTap: () => context.go(Routes.exam),
       ),
       FeatureTile(
         icon: Icons.smart_toy_rounded,

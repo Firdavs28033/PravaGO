@@ -1,8 +1,10 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/app/app.dart';
 import 'package:pravago/app/config/app_config.dart';
@@ -13,6 +15,9 @@ import 'package:pravago/core/content/content_providers.dart';
 import 'package:pravago/core/content/pack_verifier.dart';
 import 'package:pravago/core/network/api_client.dart';
 import 'package:pravago/features/dev_gallery/dev_routes.dart';
+import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/presentation/exam_providers.dart';
+import 'package:pravago/features/exam/presentation/exam_screen.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/presentation/practice_providers.dart';
 import 'package:pravago/features/settings/data/settings_repository.dart';
@@ -33,7 +38,7 @@ class FakeSettingsRepository implements SettingsRepository {
 /// Reads the signed dev starter pack straight from `assets/` (flavour
 /// assets are not bundled under `flutter test`).
 class FilePackSource implements BundledPackSource {
-  FilePackSource([this.basePath = 'assets/content/dev/1']);
+  FilePackSource([this.basePath = 'assets/content/dev/2']);
 
   final String basePath;
 
@@ -112,6 +117,9 @@ Future<FakeSettingsRepository> pumpApp(
   String? location,
   AttemptsRepository? attempts,
   ContentPackService? packService,
+  ExamHistoryRepository? exams,
+  DateTime Function()? now,
+  List<Override> extraOverrides = const [],
 }) async {
   final repo = FakeSettingsRepository()..saved = settings;
   final cfg = config ?? AppConfig.dev();
@@ -138,6 +146,12 @@ Future<FakeSettingsRepository> pumpApp(
           attempts ?? MemoryAttemptsRepository(),
         ),
         apiClientProvider.overrideWithValue(offlineDio()),
+        examHistoryRepositoryProvider.overrideWithValue(
+          exams ?? MemoryExamHistoryRepository(),
+        ),
+        nowProvider.overrideWithValue(now ?? () => testNow),
+        examRandomProvider.overrideWithValue(() => Random(7)),
+        ...extraOverrides,
       ],
       child: const PravaGoApp(),
     ),

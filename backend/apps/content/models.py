@@ -478,3 +478,60 @@ class Sign(UUIDModel):
 
     def __str__(self):
         return self.code
+
+
+class ExamConfig(UUIDModel):
+    """Versioned exam-simulator parameters for ONE licence category.
+
+    Values must come from a verified legal source (docs/LEGAL_REFERENCES.md)
+    and be approved by the PO. A category without its own active config
+    cannot be simulated; one category's config is never reused for another.
+    """
+
+    class Status(models.TextChoices):
+        DRAFT = "draft"
+        APPROVED = "approved"
+        ACTIVE = "active"
+        RETIRED = "retired"
+
+    code = models.CharField(max_length=32)
+    license_category = models.CharField(max_length=8)
+    version = models.PositiveIntegerField()
+    question_count = models.PositiveSmallIntegerField()
+    time_limit_sec = models.PositiveIntegerField()
+    min_correct = models.PositiveSmallIntegerField()
+    max_incorrect = models.PositiveSmallIntegerField()
+    unanswered_counts_as_incorrect = models.BooleanField(default=True)
+    free_answer_order = models.BooleanField(default=True)
+    confirm_answer = models.BooleanField(default=False)
+    options_min = models.PositiveSmallIntegerField(default=2)
+    options_max = models.PositiveSmallIntegerField(default=5)
+    blueprint = models.JSONField(null=True, blank=True)
+    legal_reference = models.CharField(max_length=300)
+    effective_from = models.DateField()
+    effective_until = models.DateField(null=True, blank=True)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
+
+    class Meta:
+        ordering = ["license_category", "code", "version"]
+        constraints = [
+            models.UniqueConstraint(fields=["code", "version"], name="uniq_exam_config_version"),
+            models.UniqueConstraint(
+                fields=["license_category"],
+                condition=Q(status="active"),
+                name="one_active_exam_config_per_category",
+            ),
+            models.CheckConstraint(
+                condition=Q(max_incorrect=models.F("question_count") - models.F("min_correct")),
+                name="exam_max_incorrect_consistent",
+            ),
+            models.CheckConstraint(
+                condition=Q(min_correct__gte=1)
+                & Q(min_correct__lte=models.F("question_count"))
+                & Q(time_limit_sec__gt=0),
+                name="exam_limits_sane",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.code} v{self.version} ({self.license_category}, {self.status})"

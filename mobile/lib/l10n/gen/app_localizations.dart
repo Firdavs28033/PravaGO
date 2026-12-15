@@ -1067,6 +1067,270 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Sinov kontenti: bu haqiqiy imtihon savollari emas'**
   String get syntheticContentNote;
+
+  /// No description provided for @examIntroTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon simulyatori'**
+  String get examIntroTitle;
+
+  /// No description provided for @examRuleQuestions.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savol'**
+  String examRuleQuestions(int count);
+
+  /// No description provided for @examRuleTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'{minutes} daqiqa'**
+  String examRuleTime(int minutes);
+
+  /// No description provided for @examRulePass.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻtish uchun kamida {min} ta toʻgʻri javob'**
+  String examRulePass(int min);
+
+  /// No description provided for @examRuleFreeOrder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollarga istalgan tartibda javob berish mumkin'**
+  String get examRuleFreeOrder;
+
+  /// No description provided for @examRuleNoFeedback.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri javoblar imtihon tugagach koʻrsatiladi'**
+  String get examRuleNoFeedback;
+
+  /// No description provided for @examRuleUnanswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob berilmagan savollar notoʻgʻri hisoblanadi'**
+  String get examRuleUnanswered;
+
+  /// No description provided for @examConfirmToggle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobni tasdiqlash bilan'**
+  String get examConfirmToggle;
+
+  /// No description provided for @examConfirmToggleHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Variant tanlangach, alohida tugma bilan tasdiqlanadi'**
+  String get examConfirmToggleHint;
+
+  /// No description provided for @examStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonni boshlash'**
+  String get examStart;
+
+  /// No description provided for @examNoConfigTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu toifa uchun imtihon parametrlari tasdiqlanmagan'**
+  String get examNoConfigTitle;
+
+  /// No description provided for @examNoConfigBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Simulyator faqat shu toifa uchun tasdiqlangan parametrlar bilan ishlaydi. Boshqa toifaning qoidalari ishlatilmaydi.'**
+  String get examNoConfigBody;
+
+  /// No description provided for @examNotEnoughQuestions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon uchun savollar yetarli emas'**
+  String get examNotEnoughQuestions;
+
+  /// No description provided for @examLegalSource.
+  ///
+  /// In uz, this message translates to:
+  /// **'Manba: {source}'**
+  String examLegalSource(String source);
+
+  /// No description provided for @examTimeLeftSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qolgan vaqt: {minutes} daqiqa {seconds} soniya'**
+  String examTimeLeftSemantics(int minutes, int seconds);
+
+  /// No description provided for @examConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobni tasdiqlash'**
+  String get examConfirm;
+
+  /// No description provided for @examNextUnanswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi javobsiz savol'**
+  String get examNextUnanswered;
+
+  /// No description provided for @examFinish.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonni yakunlash'**
+  String get examFinish;
+
+  /// No description provided for @examFinishTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonni yakunlaysizmi?'**
+  String get examFinishTitle;
+
+  /// No description provided for @examFinishBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob berilmagan savollar: {count}. Ular notoʻgʻri hisoblanadi.'**
+  String examFinishBody(int count);
+
+  /// No description provided for @examFinishConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yakunlash'**
+  String get examFinishConfirm;
+
+  /// No description provided for @examQuestionNavSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{number}-savol'**
+  String examQuestionNavSemantics(int number);
+
+  /// No description provided for @examQuestionNavAnswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'{number}-savol, javob berilgan'**
+  String examQuestionNavAnswered(int number);
+
+  /// No description provided for @examPassed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihondan oʻtdingiz'**
+  String get examPassed;
+
+  /// No description provided for @examFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihondan oʻta olmadingiz'**
+  String get examFailed;
+
+  /// No description provided for @examResultLine.
+  ///
+  /// In uz, this message translates to:
+  /// **'{correct} / {total} toʻgʻri · kerak: {min}'**
+  String examResultLine(int correct, int total, int min);
+
+  /// No description provided for @examTimeUp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vaqt tugadi'**
+  String get examTimeUp;
+
+  /// No description provided for @examUnanswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobsiz'**
+  String get examUnanswered;
+
+  /// No description provided for @examTimeUsed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sarflangan vaqt: {time}'**
+  String examTimeUsed(String time);
+
+  /// No description provided for @examPerQuestion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar boʻyicha natija'**
+  String get examPerQuestion;
+
+  /// No description provided for @examSimulationNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu mashq natijasi, rasmiy imtihon natijasi emas.'**
+  String get examSimulationNote;
+
+  /// No description provided for @examReviewAnswers.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblarni koʻrish'**
+  String get examReviewAnswers;
+
+  /// No description provided for @examHistoryTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonlar tarixi'**
+  String get examHistoryTitle;
+
+  /// No description provided for @examHistoryEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali imtihon topshirilmagan'**
+  String get examHistoryEmpty;
+
+  /// No description provided for @statsTabOverview.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy'**
+  String get statsTabOverview;
+
+  /// No description provided for @statsTabTopics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular'**
+  String get statsTabTopics;
+
+  /// No description provided for @statsTabTrend.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dinamika'**
+  String get statsTabTrend;
+
+  /// No description provided for @statsAccuracy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aniqlik'**
+  String get statsAccuracy;
+
+  /// No description provided for @statsExamsPassed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonlar: {passed} / {total} oʻtilgan'**
+  String statsExamsPassed(int passed, int total);
+
+  /// No description provided for @statsDistinct.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta turli savolga javob berilgan'**
+  String statsDistinct(int count);
+
+  /// No description provided for @readinessEstimateLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas'**
+  String get readinessEstimateLabel;
+
+  /// No description provided for @readinessNeedMore.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholash uchun kamida {count} ta turli savolga javob bering'**
+  String readinessNeedMore(int count);
+
+  /// No description provided for @statsDailyAccuracy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kunlik aniqlik'**
+  String get statsDailyAccuracy;
+
+  /// No description provided for @statsTopicNoData.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali javob yoʻq'**
+  String get statsTopicNoData;
 }
 
 class _AppLocalizationsDelegate

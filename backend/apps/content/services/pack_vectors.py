@@ -29,7 +29,7 @@ def _manifest(pk, cert, *, pack: bytes, **over) -> tuple[bytes, str]:
         "format": "pravago-content-pack/1",
         "channel": "dev",
         "pack_version": 5,
-        "schema_version": 1,
+        "schema_version": 2,
         "kb_version": 0,
         "languages": ["uz_latn", "uz_cyrl", "ru"],
         "sha256": hashlib.sha256(pack).hexdigest(),

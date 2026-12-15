@@ -77,7 +77,7 @@ class AppConfig {
 
   /// Starter pack bundled as Flutter assets (dev flavour only).
   String? get bundledPackPath =>
-      flavor == Flavor.dev ? 'assets/content/dev/1' : null;
+      flavor == Flavor.dev ? 'assets/content/dev/2' : null;
 }
 
 /// Must equal `version:` in pubspec.yaml (checked by test/unit/config_test.dart).
