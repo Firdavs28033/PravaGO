@@ -12,6 +12,10 @@ google-services.json
 GoogleService-Info.plist
 service-account*.json
 secrets/
+# Content-pack signing keys (root + pack-signing private keys)
+.keys/
+**/.keys/
+*.ed25519
 
 # ---- OS / editors ----
 .DS_Store

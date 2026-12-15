@@ -85,6 +85,13 @@ jobs:
         run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
       - name: Build prod debug APK (proves prod flavour compiles without dev code)
         run: flutter build apk --debug --flavor prod -t lib/main_prod.dart
+      - name: Synthetic content pack only in the dev APK
+        run: |
+          cd build/app/outputs/flutter-apk
+          unzip -l app-dev-debug.apk | grep -q 'assets/content/dev/1.sqlite'
+          if unzip -l app-prod-debug.apk | grep -q 'assets/content/'; then
+            echo "::error::prod APK contains a bundled content pack"; exit 1
+          fi
       - name: Checksums
         run: |
           cd build/app/outputs/flutter-apk

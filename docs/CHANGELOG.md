@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 2 content engine (2026-12-15)
+- `backend/apps/content`: categories, topics, licences, sources, rule documents/clauses, media, questions with immutable revisions (model `save()` + PostgreSQL triggers), translations, options, tickets, signs, signing keys, content packs, revocations.
+- Django Admin CMS with editorial workflow (draft → in review → approved → published → superseded), reviewer ≠ author, corrections via new revisions.
+- JSON importer `pravago-content-import/1`, all-or-nothing, enforcing every CONTENT_POLICY §5 rule (plus path-traversal and ticket-reference checks).
+- Ed25519 two-tier signing (root → key certificate → manifest), pack builder (rollback, key validity, synthetic-in-beta/production refusal), reference verifier, revocation lists, deterministic shared test vectors.
+- `content/fixtures/synthetic/`: deterministic generator and `[SYNTHETIC]` set (220 questions, 11 topics, uz Latin/Cyrillic/ru, 46 original SVGs).
+- `mobile`: Dart PackVerifier, ContentPackService (install, re-verify every launch, rollback floor in secure storage, expiry banner), Drift content DB, attempts table, topic tests, tickets, mistakes review, signs encyclopedia, result screen; signed dev pack bundled in the dev flavour only.
+- Tests: backend 112, Flutter 155 (incl. offline flows and 11 new goldens). CI asserts the prod APK has no bundled content pack.
+
+### Changed
+- Home "Testlar"/"Biletlar" and Learn tiles for implemented features are enabled (no longer "Tez kunda"); goldens for home and learn updated.
+- `AnswerOption` widget moved from the dev gallery to `core/widgets` and reused by the quiz.
+
 ### Added — Phase 1 foundation (2026-12-11)
 - `mobile/`: Flutter 3.50.3 app `uz.pravago.app` with dev/staging/prod flavours (Android), Riverpod, GoRouter, Drift settings store, Dio with HTTPS enforcement outside dev, secure storage wrapper.
 - Design system in code (`tokens.dart`, `app_theme.dart`): approved palette, Inter, light/dark/system themes, 48 dp targets, reduced-motion mode.

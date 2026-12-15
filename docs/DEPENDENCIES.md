@@ -21,10 +21,14 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 | intl | 0.20.3 | ARB message formatting (gen-l10n) |
 | flutter_riverpod | 3.5.0 | State management / DI |
 | go_router | 18.2.0 | Declarative routing, 4-tab `StatefulShellRoute` |
-| drift / drift_flutter | 2.36.0 / 0.3.1 | Local SQLite (settings now; questions and progress later) |
+| drift / drift_flutter | 2.36.0 / 0.3.1 | Local SQLite: settings, attempts, read-only content pack |
 | path_provider | 2.1.6 | DB file location |
 | dio | 5.11.1 | REST client (used from Phase 2) |
 | flutter_secure_storage | 11.2.0 | Session tokens in Android Keystore (used from Phase 5) |
+| flutter_svg | 2.6.0 | Renders SVG question images and signs from the content pack |
+| cryptography | 2.9.0 | Ed25519 signature verification of content packs (pure Dart) |
+| crypto | 3.0.8 | SHA-256 of content packs |
+| uuid | 4.7.0 | UUIDv7 ids for attempts and sessions |
 | dev: flutter_lints | 6.0.0 | Lints |
 | dev: drift_dev, build_runner | 2.36.0, 2.17.1 | Drift code generation |
 
@@ -43,6 +47,8 @@ Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/a
 | django-environ | 0.14.0 | 12-factor settings from env |
 | structlog | 26.1.0 | Structured JSON logs |
 | gunicorn | 27.0.1 | WSGI server in the container |
+| cryptography | 51.0.1 | Ed25519 signing of content packs and key certificates |
+| cffi, pycparser | 2.1.1, 3.12 | Transitive (cryptography), pinned |
 | asgiref, sqlparse, packaging | — | Transitive, pinned |
 | dev: pytest, pytest-django | 9.2.0, 4.14.0 | Tests |
 | dev: ruff | 0.17.7 | Lint + format |

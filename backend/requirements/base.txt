@@ -1,5 +1,7 @@
 # Runtime dependencies, exact versions (see docs/DEPENDENCIES.md).
 asgiref==3.13.0
+cffi==2.1.1
+cryptography==51.0.1
 Django==5.2.20
 django-environ==0.14.0
 djangorestframework==3.18.3
@@ -7,6 +9,7 @@ gunicorn==27.0.1
 packaging==26.4
 psycopg==3.3.10
 psycopg-binary==3.3.10
+pycparser==3.12
 redis==8.2.0
 sqlparse==0.6.1
 structlog==26.1.0

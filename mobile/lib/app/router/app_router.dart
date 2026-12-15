@@ -6,8 +6,13 @@ import '../../features/learn/presentation/learn_screen.dart';
 import '../../features/onboarding/presentation/category_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/practice/presentation/mistakes_screen.dart';
+import '../../features/practice/presentation/quiz_screen.dart';
+import '../../features/practice/presentation/tickets_screen.dart';
+import '../../features/practice/presentation/topics_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
+import '../../features/signs/presentation/signs_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
 import 'routes.dart';
@@ -37,6 +42,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.category,
         builder: (context, state) => const CategoryScreen(),
       ),
+      GoRoute(
+        path: Routes.practicePattern,
+        redirect: (context, state) =>
+            practiceModeFromPath(state.pathParameters['mode']) == null
+            ? Routes.learn
+            : null,
+        builder: (context, state) => QuizScreen(
+          mode: practiceModeFromPath(state.pathParameters['mode'])!,
+          sourceId: state.pathParameters['id']!,
+          title: state.uri.queryParameters['title'] ?? '',
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
@@ -53,6 +70,32 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.learn,
                 builder: (context, state) => const LearnScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'topics',
+                    builder: (context, state) => const TopicsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tickets',
+                    builder: (context, state) => const TicketsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'mistakes',
+                    builder: (context, state) => const MistakesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'signs',
+                    builder: (context, state) => const SignsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':code',
+                        builder: (context, state) => SignDetailScreen(
+                          code: state.pathParameters['code']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

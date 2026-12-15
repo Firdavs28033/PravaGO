@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,7 +8,13 @@ import 'package:pravago/app/app.dart';
 import 'package:pravago/app/config/app_config.dart';
 import 'package:pravago/app/providers.dart';
 import 'package:pravago/app/router/app_router.dart';
+import 'package:pravago/core/content/content_pack_service.dart';
+import 'package:pravago/core/content/content_providers.dart';
+import 'package:pravago/core/content/pack_verifier.dart';
+import 'package:pravago/core/network/api_client.dart';
 import 'package:pravago/features/dev_gallery/dev_routes.dart';
+import 'package:pravago/features/practice/data/attempts_repository.dart';
+import 'package:pravago/features/practice/presentation/practice_providers.dart';
 import 'package:pravago/features/settings/data/settings_repository.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 import 'package:pravago/features/settings/presentation/settings_controller.dart';
@@ -19,6 +28,63 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> save(AppSettings s) async => saved = s;
+}
+
+/// Reads the signed dev starter pack straight from `assets/` (flavour
+/// assets are not bundled under `flutter test`).
+class FilePackSource implements BundledPackSource {
+  FilePackSource([this.basePath = 'assets/content/dev/1']);
+
+  final String basePath;
+
+  @override
+  Future<RawPack?> load() async => RawPack(
+    manifest: File('$basePath.manifest.json').readAsBytesSync(),
+    signature: File('$basePath.sig').readAsStringSync().trim(),
+    sqlite: File('$basePath.sqlite').readAsBytesSync(),
+  );
+}
+
+/// Fixed "now" inside the dev pack's validity window.
+final testNow = DateTime.utc(2026, 12, 20);
+
+/// Pack service for [config] reading the real signed dev pack, installing
+/// into a fresh temp directory.
+ContentPackService testPackService(
+  AppConfig config, {
+  PackFloorStore? floor,
+  Directory? dir,
+  BundledPackSource? bundled,
+  RevocationList revocations = RevocationList.empty,
+  DateTime? now,
+}) {
+  final target = dir ?? Directory.systemTemp.createTempSync('pravago_pack');
+  return ContentPackService(
+    verifier: PackVerifier(rootPublicKeys: config.contentRootKeys),
+    channel: config.contentChannel,
+    allowSynthetic: config.allowsSyntheticContent,
+    appVersion: kAppVersion,
+    floorStore: floor ?? MemoryPackFloorStore(),
+    directory: () async => target,
+    bundled: bundled ?? FilePackSource(),
+    revocations: revocations,
+    clock: () => now ?? testNow,
+  );
+}
+
+/// Dio that fails every request: proves a flow works with no network.
+Dio offlineDio() => Dio()..httpClientAdapter = _NoNetworkAdapter();
+
+class _NoNetworkAdapter implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<List<int>>? requestStream,
+    Future<void>? cancelFuture,
+  ) => throw StateError('Network used in an offline test: ${options.uri}');
+
+  @override
+  void close({bool force = false}) {}
 }
 
 /// Sets a phone-sized logical viewport for the test.
@@ -44,9 +110,18 @@ Future<FakeSettingsRepository> pumpApp(
   ),
   AppConfig? config,
   String? location,
+  AttemptsRepository? attempts,
+  ContentPackService? packService,
 }) async {
   final repo = FakeSettingsRepository()..saved = settings;
   final cfg = config ?? AppConfig.dev();
+  final service = packService ?? testPackService(cfg);
+  // Verify and open the pack with real I/O up front, like bootstrap would
+  // before the first content screen; the widget tree then reads it.
+  final content = (await tester.runAsync(service.load))!;
+  addTearDown(() async {
+    await tester.runAsync(() async => content.database?.close());
+  });
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -57,6 +132,12 @@ Future<FakeSettingsRepository> pumpApp(
         settingsRepositoryProvider.overrideWithValue(repo),
         initialSettingsProvider.overrideWithValue(settings),
         extraRoutesProvider.overrideWithValue(cfg.isDev ? devRoutes : const []),
+        contentPackServiceProvider.overrideWithValue(service),
+        contentStateProvider.overrideWith((ref) async => content),
+        attemptsRepositoryProvider.overrideWithValue(
+          attempts ?? MemoryAttemptsRepository(),
+        ),
+        apiClientProvider.overrideWithValue(offlineDio()),
       ],
       child: const PravaGoApp(),
     ),

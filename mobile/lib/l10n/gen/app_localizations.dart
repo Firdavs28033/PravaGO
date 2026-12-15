@@ -785,6 +785,288 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Savolingizni yozing…'**
   String get mentorInputHint;
+
+  /// No description provided for @learnTickets.
+  ///
+  /// In uz, this message translates to:
+  /// **'Biletlar'**
+  String get learnTickets;
+
+  /// No description provided for @learnTicketsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon formatidagi 20 savollik toʻplamlar'**
+  String get learnTicketsDesc;
+
+  /// No description provided for @topicsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular'**
+  String get topicsTitle;
+
+  /// No description provided for @topicQuestionCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savol'**
+  String topicQuestionCount(int count);
+
+  /// No description provided for @topicProgressLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'{correct} / {total} toʻgʻri'**
+  String topicProgressLabel(int correct, int total);
+
+  /// No description provided for @ticketsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Biletlar'**
+  String get ticketsTitle;
+
+  /// No description provided for @ticketBestScore.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eng yaxshi natija: {score} / {total}'**
+  String ticketBestScore(int score, int total);
+
+  /// No description provided for @ticketNotStarted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali yechilmagan'**
+  String get ticketNotStarted;
+
+  /// No description provided for @mistakesTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolar ustida ishlash'**
+  String get mistakesTitle;
+
+  /// No description provided for @mistakesEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha xato yoʻq'**
+  String get mistakesEmptyTitle;
+
+  /// No description provided for @mistakesEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testlarni yechishda davom eting. Xato qilgan savollaringiz shu yerda toʻplanadi.'**
+  String get mistakesEmptyBody;
+
+  /// No description provided for @mistakesCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlash kerak: {count} ta savol'**
+  String mistakesCount(int count);
+
+  /// No description provided for @mistakesStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolarni takrorlash'**
+  String get mistakesStart;
+
+  /// No description provided for @mistakesHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri javob bergan savollaringiz roʻyxatdan avtomatik chiqadi.'**
+  String get mistakesHint;
+
+  /// No description provided for @signsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl belgilari'**
+  String get signsTitle;
+
+  /// No description provided for @signGroupWarning.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ogohlantiruvchi belgilar'**
+  String get signGroupWarning;
+
+  /// No description provided for @signGroupPriority.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtiyoz belgilari'**
+  String get signGroupPriority;
+
+  /// No description provided for @signGroupProhibitory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taqiqlovchi belgilar'**
+  String get signGroupProhibitory;
+
+  /// No description provided for @signGroupMandatory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyuruvchi belgilar'**
+  String get signGroupMandatory;
+
+  /// No description provided for @signGroupInformation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Axborot belgilari'**
+  String get signGroupInformation;
+
+  /// No description provided for @signGroupService.
+  ///
+  /// In uz, this message translates to:
+  /// **'Servis belgilari'**
+  String get signGroupService;
+
+  /// No description provided for @signGroupOther.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa belgilar'**
+  String get signGroupOther;
+
+  /// No description provided for @quizProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'{current} / {total}'**
+  String quizProgress(int current, int total);
+
+  /// No description provided for @quizProgressSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol {current}, jami {total}'**
+  String quizProgressSemantics(int current, int total);
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri!'**
+  String get quizCorrect;
+
+  /// No description provided for @quizIncorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Notoʻgʻri'**
+  String get quizIncorrect;
+
+  /// No description provided for @quizExplanation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Izoh'**
+  String get quizExplanation;
+
+  /// No description provided for @quizWhyIncorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega bu javob notoʻgʻri'**
+  String get quizWhyIncorrect;
+
+  /// No description provided for @quizNext.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi savol'**
+  String get quizNext;
+
+  /// No description provided for @quizFinish.
+  ///
+  /// In uz, this message translates to:
+  /// **'Natijani koʻrish'**
+  String get quizFinish;
+
+  /// No description provided for @quizClose.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testni yopish'**
+  String get quizClose;
+
+  /// No description provided for @quizEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu toʻplamda hozircha savollar yoʻq.'**
+  String get quizEmpty;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Natija'**
+  String get resultTitle;
+
+  /// No description provided for @resultScore.
+  ///
+  /// In uz, this message translates to:
+  /// **'{correct} / {total}'**
+  String resultScore(int correct, int total);
+
+  /// No description provided for @resultScoreSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{total} ta savoldan {correct} tasi toʻgʻri'**
+  String resultScoreSemantics(int correct, int total);
+
+  /// No description provided for @resultGreat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ajoyib natija!'**
+  String get resultGreat;
+
+  /// No description provided for @resultKeepGoing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaxshi, mashqni davom ettiring'**
+  String get resultKeepGoing;
+
+  /// No description provided for @resultCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri'**
+  String get resultCorrect;
+
+  /// No description provided for @resultIncorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xato'**
+  String get resultIncorrect;
+
+  /// No description provided for @resultRetry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta yechish'**
+  String get resultRetry;
+
+  /// No description provided for @resultReviewMistakes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolarni takrorlash'**
+  String get resultReviewMistakes;
+
+  /// No description provided for @resultDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugatish'**
+  String get resultDone;
+
+  /// No description provided for @contentLoading.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv materiallari yuklanmoqda…'**
+  String get contentLoading;
+
+  /// No description provided for @contentUnavailableTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv materiallari hali yoʻq'**
+  String get contentUnavailableTitle;
+
+  /// No description provided for @contentUnavailableBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.'**
+  String get contentUnavailableBody;
+
+  /// No description provided for @contentExpiredBanner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.'**
+  String get contentExpiredBanner;
+
+  /// No description provided for @syntheticContentNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sinov kontenti: bu haqiqiy imtihon savollari emas'**
+  String get syntheticContentNote;
 }
 
 class _AppLocalizationsDelegate

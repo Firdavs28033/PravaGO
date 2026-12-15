@@ -54,6 +54,30 @@ class AppConfig {
 
   /// The developer component gallery is reachable only in dev.
   bool get showsDevGallery => flavor == Flavor.dev;
+
+  /// Content-pack channel this build accepts (manifest `channel`).
+  String get contentChannel => switch (flavor) {
+    Flavor.dev => 'dev',
+    Flavor.staging => 'staging',
+    Flavor.prod => 'production',
+  };
+
+  /// Trusted content root public keys (root_key_id -> base64 Ed25519).
+  ///
+  /// Only the dev root exists so far; its private half is a throw-away dev
+  /// key kept outside Git. Staging and production roots are created in the
+  /// offline key ceremony (docs/ARCHITECTURE.md §4.3.2) before launch, so
+  /// until then those builds trust no pack at all.
+  Map<String, String> get contentRootKeys => switch (flavor) {
+    Flavor.dev => const {
+      'root-dev-1': 'YFY+2aBstnL3WymfRNnTFIsudgDeKt8QHkhwTujQtR4=',
+    },
+    Flavor.staging || Flavor.prod => const {},
+  };
+
+  /// Starter pack bundled as Flutter assets (dev flavour only).
+  String? get bundledPackPath =>
+      flavor == Flavor.dev ? 'assets/content/dev/1' : null;
 }
 
 /// Must equal `version:` in pubspec.yaml (checked by test/unit/config_test.dart).
