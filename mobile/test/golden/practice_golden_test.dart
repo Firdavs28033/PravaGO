@@ -9,6 +9,9 @@ import 'package:pravago/app/config/app_config.dart';
 import 'package:pravago/app/router/app_router.dart';
 import 'package:pravago/app/router/routes.dart';
 import 'package:pravago/core/widgets/answer_option.dart';
+import 'package:pravago/features/learning/data/plan_repository.dart';
+import 'package:pravago/features/learning/domain/learning_engine.dart';
+import 'package:pravago/features/learning/presentation/learning_providers.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 
 import '../helpers/pump_app.dart';
@@ -32,10 +35,14 @@ void main() {
     String route, {
     ThemeModeSetting theme = ThemeModeSetting.light,
     AppLanguage language = AppLanguage.uzLatin,
+    PlanRepository? plans,
+    DateTime Function()? now,
   }) async {
     setScreen(tester);
     await pumpApp(
       tester,
+      plans: plans,
+      now: now,
       settings: AppSettings(
         onboardingDone: true,
         category: LicenceCategory.b,
@@ -202,4 +209,47 @@ void main() {
       await snap(tester, 'stats_${name}_light');
     });
   }
+
+  // Phase 4: study plan and starting test.
+  testWidgets('plan setup light', (tester) async {
+    await open(tester, Routes.plan);
+    await snap(tester, 'plan_setup_light');
+  });
+
+  for (final theme in [ThemeModeSetting.light, ThemeModeSetting.dark]) {
+    testWidgets('plan today ${theme.name}', (tester) async {
+      // Answer a ticket first so the plan has reviews and weak topics.
+      var clock = testNow;
+      await open(tester, Routes.tickets, theme: theme, now: () => clock);
+      await tester.tap(find.text('[SYNTHETIC] Bilet 1'));
+      await settle(tester);
+      for (var i = 0; i < 20; i++) {
+        await tester.tap(find.byType(AnswerOption).at(i % 3 == 0 ? 0 : 1));
+        await tester.pump();
+        await tester.runAsync(() async {});
+        final next = find.byType(FilledButton).last;
+        await tester.ensureVisible(next);
+        await tester.tap(next);
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      // The plan starts tomorrow, so today's answers are its history.
+      final plans = containerOf(tester).read(planRepositoryProvider);
+      await tester.runAsync(
+        () => plans.save(
+          LicenceCategory.b,
+          PlanSettings(startDay: epochDay(testNow) + 1, dailyMinutes: 30),
+        ),
+      );
+      clock = testNow.add(const Duration(days: 1));
+      containerOf(tester).invalidate(planSettingsProvider);
+      containerOf(tester).read(routerProvider).go(Routes.plan);
+      await settle(tester);
+      await snap(tester, 'plan_today_${theme.name}');
+    });
+  }
+
+  testWidgets('placement intro light', (tester) async {
+    await open(tester, Routes.placement);
+    await snap(tester, 'placement_intro_light');
+  });
 }

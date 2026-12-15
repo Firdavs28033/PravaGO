@@ -111,7 +111,7 @@ class CategoryScreen extends ConsumerWidget {
                       ? null
                       : () async {
                           await controller.completeOnboarding();
-                          if (context.mounted) context.go(Routes.home);
+                          if (context.mounted) context.go(Routes.placement);
                         },
                   child: Text(l.continueAction),
                 ),

@@ -101,4 +101,7 @@ class AppDatabase extends _$AppDatabase {
   Future<void> writeValue(String key, String value) => into(
     keyValues,
   ).insertOnConflictUpdate(KeyValuesCompanion.insert(key: key, value: value));
+
+  Future<void> deleteValue(String key) =>
+      (delete(keyValues)..where((t) => t.key.equals(key))).go();
 }

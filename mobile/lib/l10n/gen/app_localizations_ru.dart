@@ -692,13 +692,235 @@ class AppLocalizationsRu extends AppLocalizations {
       'Учебная оценка — не гарантия сдачи экзамена';
 
   @override
-  String readinessNeedMore(int count) {
-    return 'Для оценки ответьте хотя бы на $count разных вопросов';
-  }
-
-  @override
   String get statsDailyAccuracy => 'Точность по дням';
 
   @override
   String get statsTopicNoData => 'Пока нет ответов';
+
+  @override
+  String get learnSmartSection => 'Умное обучение';
+
+  @override
+  String get learnPlan => 'Учебный план';
+
+  @override
+  String get learnPlanDesc => 'Личный план на 14 дней';
+
+  @override
+  String get learnReview => 'Ежедневное повторение';
+
+  @override
+  String learnReviewDesc(int count) {
+    return 'Пора повторить вопросов: $count';
+  }
+
+  @override
+  String get learnReviewNone => 'Сегодня нечего повторять';
+
+  @override
+  String get learnSmart => 'Умная тренировка';
+
+  @override
+  String get learnSmartDesc => '20 вопросов с упором на слабые темы';
+
+  @override
+  String get learnQuick => 'Тренировка на 5 минут';
+
+  @override
+  String get learnQuickDesc => '8 вопросов — для короткого перерыва';
+
+  @override
+  String get learnRepeated => 'Сложные вопросы';
+
+  @override
+  String learnRepeatedDesc(int count) {
+    return 'Повторные ошибки в вопросах: $count';
+  }
+
+  @override
+  String get learnRepeatedNone => 'Пока нет вопросов с повторными ошибками';
+
+  @override
+  String get learnPlacement => 'Стартовый тест';
+
+  @override
+  String get learnPlacementDesc =>
+      '10 быстрых вопросов, чтобы определить ваш уровень';
+
+  @override
+  String get placementTime => '~ 5 минут';
+
+  @override
+  String get placementCount => '10 вопросов';
+
+  @override
+  String get placementOutcome => 'Личный план по результатам';
+
+  @override
+  String get placementStart => 'Начать тест';
+
+  @override
+  String get placementLater => 'Позже';
+
+  @override
+  String get planTitle => 'Учебный план';
+
+  @override
+  String get planSetupTitle => 'Составим личный план';
+
+  @override
+  String get planSetupBody =>
+      'План обновляется каждый день по вашим результатам. Пропущенный день не наказывается — план просто перестраивается.';
+
+  @override
+  String get planExamDate => 'Дата экзамена (необязательно)';
+
+  @override
+  String get planExamDateNone => 'Не указана';
+
+  @override
+  String get planPickDate => 'Выбрать дату';
+
+  @override
+  String get planClearDate => 'Убрать';
+
+  @override
+  String get planDailyTime => 'Сколько времени в день?';
+
+  @override
+  String planMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String get planCreate => 'Составить план';
+
+  @override
+  String planDayOf(int day, int total) {
+    return 'День $day из $total';
+  }
+
+  @override
+  String get planToday => 'Сегодня';
+
+  @override
+  String get planUpcoming => 'Следующие дни';
+
+  @override
+  String planDayLabel(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get planTaskDone => 'Выполнено';
+
+  @override
+  String get planTaskStart => 'Начать';
+
+  @override
+  String get planAllDoneToday =>
+      'Задания на сегодня выполнены! Продолжим завтра.';
+
+  @override
+  String get planEnded => 'План завершён. Можно составить новый.';
+
+  @override
+  String get planReset => 'Составить план заново';
+
+  @override
+  String get planWhy => 'Почему?';
+
+  @override
+  String taskReview(int count) {
+    return 'Повторение: $count вопр.';
+  }
+
+  @override
+  String taskMistakes(int count) {
+    return 'Сложные вопросы: $count';
+  }
+
+  @override
+  String taskTopic(String topic, int count) {
+    return '$topic: $count вопр.';
+  }
+
+  @override
+  String get taskMock => 'Симуляция экзамена';
+
+  @override
+  String taskMinutes(int minutes) {
+    return '~$minutes мин';
+  }
+
+  @override
+  String reasonDueReview(int count) {
+    return 'Пора повторить вопросов: $count — так они закрепятся в памяти.';
+  }
+
+  @override
+  String reasonWeakTopic(String topic, int mastery, int wrong) {
+    return 'Освоение темы «$topic» — $mastery%. На этой неделе ошибок: $wrong.';
+  }
+
+  @override
+  String reasonWeakTopicNoWrong(String topic, int mastery) {
+    return 'Освоение темы «$topic» пока $mastery%.';
+  }
+
+  @override
+  String reasonRepeatedMistake(int count) {
+    return 'Вопросов с повторными ошибками: $count.';
+  }
+
+  @override
+  String reasonNotStartedTopic(String topic) {
+    return 'Тему «$topic» вы ещё не начинали.';
+  }
+
+  @override
+  String reasonMaintainTopic(String topic, int mastery) {
+    return 'Тема «$topic» хорошо освоена ($mastery%) — поддерживаем знания.';
+  }
+
+  @override
+  String get reasonMockExamDue =>
+      'Раз в 4 дня проверяйте себя в условиях экзамена.';
+
+  @override
+  String reasonExamDateNear(int days) {
+    return 'До экзамена $days дн. — итоговая проверка.';
+  }
+
+  @override
+  String get dailyTaskCreatePlan => 'Составьте личный учебный план';
+
+  @override
+  String get dailyTaskCreatePlanDesc =>
+      'План на 14 дней · несколько минут в день';
+
+  @override
+  String dailyTaskStartSemantics(String task) {
+    return 'Начать задание: $task';
+  }
+
+  @override
+  String readinessNeedAnswers(int count, int current) {
+    return 'Для оценки нужно не меньше $count ответов (сейчас $current)';
+  }
+
+  @override
+  String get readinessNeedExam =>
+      'Для оценки пройдите хотя бы одну симуляцию экзамена';
+
+  @override
+  String readinessRange(int low, int high) {
+    return 'Диапазон оценки: $low–$high%';
+  }
+
+  @override
+  String get profilePlanEntry => 'Учебный план';
+
+  @override
+  String get learningSection => 'Темы и материалы';
 }

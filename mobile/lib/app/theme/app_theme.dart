@@ -299,6 +299,13 @@ abstract final class AppTheme {
         shape: const StadiumBorder(),
         side: BorderSide(color: palette.border),
         labelStyle: text.labelMedium,
+        // DESIGN_SYSTEM §5: selected chip = primary fill + white label.
+        selectedColor: PgColors.primary,
+        secondarySelectedColor: PgColors.primary,
+        secondaryLabelStyle: text.labelMedium?.copyWith(
+          color: PgColors.surface,
+        ),
+        checkmarkColor: PgColors.surface,
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: PgSize.navBar,

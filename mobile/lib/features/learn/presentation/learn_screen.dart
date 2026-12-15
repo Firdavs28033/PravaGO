@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,16 +10,78 @@ import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/feature_tile.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../learning/domain/learning_snapshot.dart';
+import '../../learning/presentation/learning_providers.dart';
 
-/// Learning hub. Topic tests, tickets, signs and mistakes review work
-/// offline from the verified content pack; the rest is marked "Tez kunda".
-class LearnScreen extends StatelessWidget {
+/// Learning hub. Smart learning (plan, review, adaptive practice), topic
+/// tests, tickets, signs and mistakes review work offline from the verified
+/// content pack; the rest is marked "Tez kunda".
+class LearnScreen extends ConsumerWidget {
   const LearnScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final s = ref.watch(learningSnapshotProvider).value;
+    void practice(String mode, String id, String title) =>
+        context.push(Routes.practice(mode, id, title: title));
+    // (key, icon, colour, title, subtitle, action)
+    final smart = <(String, IconData, Color, String, String, VoidCallback)>[
+      (
+        'learn-plan',
+        Icons.event_note_rounded,
+        context.colors.primary,
+        l.learnPlan,
+        l.learnPlanDesc,
+        () => context.go(Routes.plan),
+      ),
+      (
+        'learn-review',
+        Icons.update_rounded,
+        context.pg.info,
+        l.learnReview,
+        (s?.dueCount ?? 0) > 0
+            ? l.learnReviewDesc(s!.dueQueue.length)
+            : l.learnReviewNone,
+        () => practice('review', 'queue', l.learnReview),
+      ),
+      (
+        'learn-smart',
+        Icons.auto_awesome_rounded,
+        PgColors.violet,
+        l.learnSmart,
+        l.learnSmartDesc,
+        () => practice('smart', LearningSnapshot.allTopics, l.learnSmart),
+      ),
+      (
+        'learn-quick',
+        Icons.bolt_rounded,
+        context.pg.accent,
+        l.learnQuick,
+        l.learnQuickDesc,
+        () => practice('quick', 'all', l.learnQuick),
+      ),
+      (
+        'learn-repeated',
+        Icons.psychology_alt_rounded,
+        context.pg.errorText,
+        l.learnRepeated,
+        (s?.repeated.length ?? 0) > 0
+            ? l.learnRepeatedDesc(s!.repeated.length)
+            : l.learnRepeatedNone,
+        () => practice('repeated', 'all', l.learnRepeated),
+      ),
+      (
+        'learn-placement',
+        Icons.assignment_turned_in_rounded,
+        context.pg.success,
+        l.learnPlacement,
+        l.learnPlacementDesc,
+        () => context.push(Routes.placement),
+      ),
+    ];
     // (icon, colour, title, subtitle, route or null when not built yet)
     final items = <(IconData, Color, String, String, String?)>[
       (
@@ -71,7 +134,21 @@ class LearnScreen extends StatelessWidget {
           padding: const EdgeInsets.all(PgSpace.screen),
           children: [
             Text(l.learnSubtitle, style: context.text.bodyMedium),
-            const SizedBox(height: PgSpace.lg),
+            SectionHeader(l.learnSmartSection),
+            for (final (key, icon, color, title, desc, onTap) in smart) ...[
+              FeatureTile(
+                key: ValueKey(key),
+                icon: icon,
+                color: color,
+                title: title,
+                subtitle: desc,
+                layout: Axis.horizontal,
+                soon: false,
+                onTap: onTap,
+              ),
+              const SizedBox(height: PgSpace.md),
+            ],
+            SectionHeader(l.learningSection),
             Semantics(
               label: l.featureSoonSemantics(l.learnTrafficLab),
               excludeSemantics: true,

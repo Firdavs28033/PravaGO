@@ -58,6 +58,10 @@ void main() {
     final attempts = MemoryAttemptsRepository();
     await pumpApp(tester, location: Routes.learn, attempts: attempts);
 
+    await tester.scrollUntilVisible(
+      find.text('Mavzular boʻyicha testlar'),
+      200,
+    );
     await tester.tap(find.text('Mavzular boʻyicha testlar'));
     await settle(tester);
     expect(find.text('Yoʻl belgilari'), findsWidgets);
@@ -130,7 +134,30 @@ void main() {
   testWidgets('learn hub enables the built features only', (tester) async {
     setScreen(tester);
     await pumpApp(tester, location: Routes.learn);
-    // Journey and Traffic Lab are still to come.
-    expect(find.text('Tez kunda'), findsNWidgets(2));
+    // Every smart-learning entry is live (no "Tez kunda" badge on them).
+    for (final key in [
+      'learn-plan',
+      'learn-review',
+      'learn-smart',
+      'learn-quick',
+      'learn-repeated',
+      'learn-placement',
+    ]) {
+      await tester.scrollUntilVisible(find.byKey(ValueKey(key)), 200);
+      expect(
+        find.descendant(
+          of: find.byKey(ValueKey(key)),
+          matching: find.text('Tez kunda'),
+        ),
+        findsNothing,
+      );
+    }
+    // Journey (P1) and Traffic Lab (Phase 7) are still to come.
+    var soon = 0;
+    await tester.scrollUntilVisible(find.text('Imtihon simulyatori'), 200);
+    soon += find.text('Tez kunda').evaluate().length;
+    await tester.scrollUntilVisible(find.text('Interaktiv chorrahalar'), -200);
+    soon += find.text('Tez kunda').evaluate().length;
+    expect(soon, greaterThanOrEqualTo(2));
   });
 }

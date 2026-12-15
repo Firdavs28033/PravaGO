@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/providers.dart';
 import '../../../core/content/content_providers.dart';
 import '../../exam/presentation/exam_providers.dart';
+import '../../learning/presentation/learning_providers.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../stats/presentation/stats_providers.dart';
@@ -61,6 +62,19 @@ final practiceQuestionsProvider = FutureProvider.autoDispose
         PracticeMode.mistakes => ref.read(mistakesProvider.future),
         // Exams are drawn by the exam feature, never through this provider.
         PracticeMode.exam => const <PracticeQuestion>[],
+        // Chosen by the learning engine (docs/SMART_LEARNING_ENGINE.md).
+        PracticeMode.review ||
+        PracticeMode.smart ||
+        PracticeMode.quick ||
+        PracticeMode.repeated ||
+        PracticeMode.placement => repo.questionsByQuestionId(
+          // watch (not read): keeps the snapshot alive while it loads. A
+          // running quiz keeps its own question list, so a later refresh
+          // does not change the session.
+          (await ref.watch(learningSnapshotProvider.future))
+                  ?.questionIdsFor(source.mode, source.id) ??
+              const [],
+        ),
       };
     });
 
@@ -71,5 +85,6 @@ void invalidateProgress(WidgetRef ref) {
     ..invalidate(learningStatsProvider)
     ..invalidate(examHistoryProvider)
     ..invalidate(bestTicketScoresProvider)
-    ..invalidate(mistakesProvider);
+    ..invalidate(mistakesProvider)
+    ..invalidate(learningSnapshotProvider);
 }

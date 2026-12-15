@@ -13,6 +13,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../exam/data/exam_history_repository.dart';
 import '../../exam/presentation/exam_screen.dart' show formatDuration;
+import '../../learning/domain/learning_engine.dart';
 import '../domain/learning_stats.dart';
 import 'stats_providers.dart';
 
@@ -62,7 +63,6 @@ const _empty = LearningStats(
   daily: [0, 0, 0, 0, 0, 0, 0],
   dailyAccuracy: [null, null, null, null, null, null, null],
   exams: [],
-  readiness: null,
 );
 
 String _pct(double v) => '${(v * 100).round()}%';
@@ -97,6 +97,20 @@ class _Overview extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
+              if (stats.estimate?.low != null) ...[
+                const SizedBox(height: PgSpace.xs),
+                Text(
+                  l.readinessRange(
+                    (stats.estimate!.low! * 100).round(),
+                    (stats.estimate!.high! * 100).round(),
+                  ),
+                  key: const ValueKey('readiness-range'),
+                  style: context.text.bodySmall?.copyWith(
+                    color: context.pg.mutedText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
               if (stats.readiness == null) ...[
                 const SizedBox(height: PgSpace.md),
                 Text(
@@ -108,8 +122,11 @@ class _Overview extends StatelessWidget {
                 Text(
                   stats.isEmpty
                       ? l.statsEmptyBody
-                      : l.readinessNeedMore(
-                          LearningStats.minDistinctForReadiness,
+                      : stats.estimate?.state == ReadinessState.needExam
+                      ? l.readinessNeedExam
+                      : l.readinessNeedAnswers(
+                          LearningConfig.v1.minAnswers,
+                          stats.estimate?.answers ?? stats.answered,
                         ),
                   style: context.text.bodyMedium,
                   textAlign: TextAlign.center,

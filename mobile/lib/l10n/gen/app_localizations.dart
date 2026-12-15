@@ -1314,12 +1314,6 @@ abstract class AppLocalizations {
   /// **'Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas'**
   String get readinessEstimateLabel;
 
-  /// No description provided for @readinessNeedMore.
-  ///
-  /// In uz, this message translates to:
-  /// **'Baholash uchun kamida {count} ta turli savolga javob bering'**
-  String readinessNeedMore(int count);
-
   /// No description provided for @statsDailyAccuracy.
   ///
   /// In uz, this message translates to:
@@ -1331,6 +1325,372 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Hali javob yoʻq'**
   String get statsTopicNoData;
+
+  /// No description provided for @learnSmartSection.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aqlli oʻqish'**
+  String get learnSmartSection;
+
+  /// No description provided for @learnPlan.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv rejasi'**
+  String get learnPlan;
+
+  /// No description provided for @learnPlanDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'14 kunlik shaxsiy reja'**
+  String get learnPlanDesc;
+
+  /// No description provided for @learnReview.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kunlik takrorlash'**
+  String get learnReview;
+
+  /// No description provided for @learnReviewDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savolni takrorlash vaqti keldi'**
+  String learnReviewDesc(int count);
+
+  /// No description provided for @learnReviewNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun takrorlanadigan savol yoʻq'**
+  String get learnReviewNone;
+
+  /// No description provided for @learnSmart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aqlli mashq'**
+  String get learnSmart;
+
+  /// No description provided for @learnSmartDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Zaif mavzularingizga moslab tanlangan 20 ta savol'**
+  String get learnSmartDesc;
+
+  /// No description provided for @learnQuick.
+  ///
+  /// In uz, this message translates to:
+  /// **'5 daqiqalik mashq'**
+  String get learnQuick;
+
+  /// No description provided for @learnQuickDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'8 ta savol — qisqa tanaffus uchun'**
+  String get learnQuickDesc;
+
+  /// No description provided for @learnRepeated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chalkash savollar'**
+  String get learnRepeated;
+
+  /// No description provided for @learnRepeatedDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savolda qayta-qayta xato qilgansiz'**
+  String learnRepeatedDesc(int count);
+
+  /// No description provided for @learnRepeatedNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha chalkash savollar yoʻq'**
+  String get learnRepeatedNone;
+
+  /// No description provided for @learnPlacement.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlangʻich test'**
+  String get learnPlacement;
+
+  /// No description provided for @learnPlacementDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bilim darajangizni aniqlash uchun 10 ta tezkor savol'**
+  String get learnPlacementDesc;
+
+  /// No description provided for @placementTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'~ 5 daqiqa vaqt'**
+  String get placementTime;
+
+  /// No description provided for @placementCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'10 ta savol'**
+  String get placementCount;
+
+  /// No description provided for @placementOutcome.
+  ///
+  /// In uz, this message translates to:
+  /// **'Natijaga koʻra individual reja'**
+  String get placementOutcome;
+
+  /// No description provided for @placementStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testni boshlash'**
+  String get placementStart;
+
+  /// No description provided for @placementLater.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyinroq'**
+  String get placementLater;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv rejasi'**
+  String get planTitle;
+
+  /// No description provided for @planSetupTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shaxsiy reja tuzamiz'**
+  String get planSetupTitle;
+
+  /// No description provided for @planSetupBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reja har kuni natijalaringizga qarab yangilanadi. Oʻtkazib yuborilgan kun jazolanmaydi — reja qayta tuziladi.'**
+  String get planSetupBody;
+
+  /// No description provided for @planExamDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon sanasi (ixtiyoriy)'**
+  String get planExamDate;
+
+  /// No description provided for @planExamDateNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilanmagan'**
+  String get planExamDateNone;
+
+  /// No description provided for @planPickDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sanani tanlash'**
+  String get planPickDate;
+
+  /// No description provided for @planClearDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Olib tashlash'**
+  String get planClearDate;
+
+  /// No description provided for @planDailyTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuniga qancha vaqt ajratasiz?'**
+  String get planDailyTime;
+
+  /// No description provided for @planMinutes.
+  ///
+  /// In uz, this message translates to:
+  /// **'{minutes} daqiqa'**
+  String planMinutes(int minutes);
+
+  /// No description provided for @planCreate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejani tuzish'**
+  String get planCreate;
+
+  /// No description provided for @planDayOf.
+  ///
+  /// In uz, this message translates to:
+  /// **'{day}-kun / {total}'**
+  String planDayOf(int day, int total);
+
+  /// No description provided for @planToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun'**
+  String get planToday;
+
+  /// No description provided for @planUpcoming.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi kunlar'**
+  String get planUpcoming;
+
+  /// No description provided for @planDayLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'{day}-kun'**
+  String planDayLabel(int day);
+
+  /// No description provided for @planTaskDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bajarildi'**
+  String get planTaskDone;
+
+  /// No description provided for @planTaskStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlash'**
+  String get planTaskStart;
+
+  /// No description provided for @planAllDoneToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi vazifalar bajarildi! Ertaga davom etamiz.'**
+  String get planAllDoneToday;
+
+  /// No description provided for @planEnded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reja yakunlandi. Yangi reja tuzishingiz mumkin.'**
+  String get planEnded;
+
+  /// No description provided for @planReset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejani qayta tuzish'**
+  String get planReset;
+
+  /// No description provided for @planWhy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega?'**
+  String get planWhy;
+
+  /// No description provided for @taskReview.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlash: {count} ta savol'**
+  String taskReview(int count);
+
+  /// No description provided for @taskMistakes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chalkash savollar: {count} ta'**
+  String taskMistakes(int count);
+
+  /// No description provided for @taskTopic.
+  ///
+  /// In uz, this message translates to:
+  /// **'{topic}: {count} ta savol'**
+  String taskTopic(String topic, int count);
+
+  /// No description provided for @taskMock.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon simulyatsiyasi'**
+  String get taskMock;
+
+  /// No description provided for @taskMinutes.
+  ///
+  /// In uz, this message translates to:
+  /// **'~{minutes} daqiqa'**
+  String taskMinutes(int minutes);
+
+  /// No description provided for @reasonDueReview.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savolni takrorlash vaqti keldi — shunda ular xotirada mustahkamlanadi.'**
+  String reasonDueReview(int count);
+
+  /// No description provided for @reasonWeakTopic.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{topic}» mavzusida oʻzlashtirish {mastery}%. Shu hafta {wrong} marta xato qildingiz.'**
+  String reasonWeakTopic(String topic, int mastery, int wrong);
+
+  /// No description provided for @reasonWeakTopicNoWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{topic}» mavzusida oʻzlashtirish hozircha {mastery}%.'**
+  String reasonWeakTopicNoWrong(String topic, int mastery);
+
+  /// No description provided for @reasonRepeatedMistake.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savolda bir necha marta xato qilgansiz.'**
+  String reasonRepeatedMistake(int count);
+
+  /// No description provided for @reasonNotStartedTopic.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{topic}» mavzusini hali boshlamagansiz.'**
+  String reasonNotStartedTopic(String topic);
+
+  /// No description provided for @reasonMaintainTopic.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{topic}» yaxshi ({mastery}%) — bilimni yangilab turamiz.'**
+  String reasonMaintainTopic(String topic, int mastery);
+
+  /// No description provided for @reasonMockExamDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har 4 kunda imtihon sharoitida oʻzingizni sinab koʻring.'**
+  String get reasonMockExamDue;
+
+  /// No description provided for @reasonExamDateNear.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihoningizgacha {days} kun qoldi — yakuniy sinov.'**
+  String reasonExamDateNear(int days);
+
+  /// No description provided for @dailyTaskCreatePlan.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shaxsiy oʻquv rejangizni tuzing'**
+  String get dailyTaskCreatePlan;
+
+  /// No description provided for @dailyTaskCreatePlanDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'14 kunlik reja · har kuni bir necha daqiqa'**
+  String get dailyTaskCreatePlanDesc;
+
+  /// No description provided for @dailyTaskStartSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifani boshlash: {task}'**
+  String dailyTaskStartSemantics(String task);
+
+  /// No description provided for @readinessNeedAnswers.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholash uchun kamida {count} ta javob kerak (hozir {current})'**
+  String readinessNeedAnswers(int count, int current);
+
+  /// No description provided for @readinessNeedExam.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholash uchun kamida bitta imtihon simulyatsiyasini topshiring'**
+  String get readinessNeedExam;
+
+  /// No description provided for @readinessRange.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ishonch oraligʻi: {low}–{high}%'**
+  String readinessRange(int low, int high);
+
+  /// No description provided for @profilePlanEntry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquv rejasi'**
+  String get profilePlanEntry;
+
+  /// No description provided for @learningSection.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzular va materiallar'**
+  String get learningSection;
 }
 
 class _AppLocalizationsDelegate

@@ -25,6 +25,7 @@ void main() {
   }
 
   Future<void> openExam(WidgetTester tester, {bool confirm = false}) async {
+    await tester.scrollUntilVisible(find.text('Imtihon simulyatori'), 200);
     await tester.tap(find.text('Imtihon simulyatori'));
     await tester.pumpAndSettle();
     await settle(tester);

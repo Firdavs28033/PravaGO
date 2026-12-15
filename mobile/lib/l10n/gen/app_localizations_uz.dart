@@ -696,15 +696,238 @@ class AppLocalizationsUz extends AppLocalizations {
       'Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas';
 
   @override
-  String readinessNeedMore(int count) {
-    return 'Baholash uchun kamida $count ta turli savolga javob bering';
-  }
-
-  @override
   String get statsDailyAccuracy => 'Kunlik aniqlik';
 
   @override
   String get statsTopicNoData => 'Hali javob yoʻq';
+
+  @override
+  String get learnSmartSection => 'Aqlli oʻqish';
+
+  @override
+  String get learnPlan => 'Oʻquv rejasi';
+
+  @override
+  String get learnPlanDesc => '14 kunlik shaxsiy reja';
+
+  @override
+  String get learnReview => 'Kunlik takrorlash';
+
+  @override
+  String learnReviewDesc(int count) {
+    return '$count ta savolni takrorlash vaqti keldi';
+  }
+
+  @override
+  String get learnReviewNone => 'Bugun takrorlanadigan savol yoʻq';
+
+  @override
+  String get learnSmart => 'Aqlli mashq';
+
+  @override
+  String get learnSmartDesc =>
+      'Zaif mavzularingizga moslab tanlangan 20 ta savol';
+
+  @override
+  String get learnQuick => '5 daqiqalik mashq';
+
+  @override
+  String get learnQuickDesc => '8 ta savol — qisqa tanaffus uchun';
+
+  @override
+  String get learnRepeated => 'Chalkash savollar';
+
+  @override
+  String learnRepeatedDesc(int count) {
+    return '$count ta savolda qayta-qayta xato qilgansiz';
+  }
+
+  @override
+  String get learnRepeatedNone => 'Hozircha chalkash savollar yoʻq';
+
+  @override
+  String get learnPlacement => 'Boshlangʻich test';
+
+  @override
+  String get learnPlacementDesc =>
+      'Bilim darajangizni aniqlash uchun 10 ta tezkor savol';
+
+  @override
+  String get placementTime => '~ 5 daqiqa vaqt';
+
+  @override
+  String get placementCount => '10 ta savol';
+
+  @override
+  String get placementOutcome => 'Natijaga koʻra individual reja';
+
+  @override
+  String get placementStart => 'Testni boshlash';
+
+  @override
+  String get placementLater => 'Keyinroq';
+
+  @override
+  String get planTitle => 'Oʻquv rejasi';
+
+  @override
+  String get planSetupTitle => 'Shaxsiy reja tuzamiz';
+
+  @override
+  String get planSetupBody =>
+      'Reja har kuni natijalaringizga qarab yangilanadi. Oʻtkazib yuborilgan kun jazolanmaydi — reja qayta tuziladi.';
+
+  @override
+  String get planExamDate => 'Imtihon sanasi (ixtiyoriy)';
+
+  @override
+  String get planExamDateNone => 'Belgilanmagan';
+
+  @override
+  String get planPickDate => 'Sanani tanlash';
+
+  @override
+  String get planClearDate => 'Olib tashlash';
+
+  @override
+  String get planDailyTime => 'Kuniga qancha vaqt ajratasiz?';
+
+  @override
+  String planMinutes(int minutes) {
+    return '$minutes daqiqa';
+  }
+
+  @override
+  String get planCreate => 'Rejani tuzish';
+
+  @override
+  String planDayOf(int day, int total) {
+    return '$day-kun / $total';
+  }
+
+  @override
+  String get planToday => 'Bugun';
+
+  @override
+  String get planUpcoming => 'Keyingi kunlar';
+
+  @override
+  String planDayLabel(int day) {
+    return '$day-kun';
+  }
+
+  @override
+  String get planTaskDone => 'Bajarildi';
+
+  @override
+  String get planTaskStart => 'Boshlash';
+
+  @override
+  String get planAllDoneToday =>
+      'Bugungi vazifalar bajarildi! Ertaga davom etamiz.';
+
+  @override
+  String get planEnded => 'Reja yakunlandi. Yangi reja tuzishingiz mumkin.';
+
+  @override
+  String get planReset => 'Rejani qayta tuzish';
+
+  @override
+  String get planWhy => 'Nega?';
+
+  @override
+  String taskReview(int count) {
+    return 'Takrorlash: $count ta savol';
+  }
+
+  @override
+  String taskMistakes(int count) {
+    return 'Chalkash savollar: $count ta';
+  }
+
+  @override
+  String taskTopic(String topic, int count) {
+    return '$topic: $count ta savol';
+  }
+
+  @override
+  String get taskMock => 'Imtihon simulyatsiyasi';
+
+  @override
+  String taskMinutes(int minutes) {
+    return '~$minutes daqiqa';
+  }
+
+  @override
+  String reasonDueReview(int count) {
+    return '$count ta savolni takrorlash vaqti keldi — shunda ular xotirada mustahkamlanadi.';
+  }
+
+  @override
+  String reasonWeakTopic(String topic, int mastery, int wrong) {
+    return '«$topic» mavzusida oʻzlashtirish $mastery%. Shu hafta $wrong marta xato qildingiz.';
+  }
+
+  @override
+  String reasonWeakTopicNoWrong(String topic, int mastery) {
+    return '«$topic» mavzusida oʻzlashtirish hozircha $mastery%.';
+  }
+
+  @override
+  String reasonRepeatedMistake(int count) {
+    return '$count ta savolda bir necha marta xato qilgansiz.';
+  }
+
+  @override
+  String reasonNotStartedTopic(String topic) {
+    return '«$topic» mavzusini hali boshlamagansiz.';
+  }
+
+  @override
+  String reasonMaintainTopic(String topic, int mastery) {
+    return '«$topic» yaxshi ($mastery%) — bilimni yangilab turamiz.';
+  }
+
+  @override
+  String get reasonMockExamDue =>
+      'Har 4 kunda imtihon sharoitida oʻzingizni sinab koʻring.';
+
+  @override
+  String reasonExamDateNear(int days) {
+    return 'Imtihoningizgacha $days kun qoldi — yakuniy sinov.';
+  }
+
+  @override
+  String get dailyTaskCreatePlan => 'Shaxsiy oʻquv rejangizni tuzing';
+
+  @override
+  String get dailyTaskCreatePlanDesc =>
+      '14 kunlik reja · har kuni bir necha daqiqa';
+
+  @override
+  String dailyTaskStartSemantics(String task) {
+    return 'Vazifani boshlash: $task';
+  }
+
+  @override
+  String readinessNeedAnswers(int count, int current) {
+    return 'Baholash uchun kamida $count ta javob kerak (hozir $current)';
+  }
+
+  @override
+  String get readinessNeedExam =>
+      'Baholash uchun kamida bitta imtihon simulyatsiyasini topshiring';
+
+  @override
+  String readinessRange(int low, int high) {
+    return 'Ishonch oraligʻi: $low–$high%';
+  }
+
+  @override
+  String get profilePlanEntry => 'Oʻquv rejasi';
+
+  @override
+  String get learningSection => 'Mavzular va materiallar';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -1395,13 +1618,236 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
       'Тахминий ўқув баҳоси — имтиҳондан ўтиш кафолати эмас';
 
   @override
-  String readinessNeedMore(int count) {
-    return 'Баҳолаш учун камида $count та турли саволга жавоб беринг';
-  }
-
-  @override
   String get statsDailyAccuracy => 'Кунлик аниқлик';
 
   @override
   String get statsTopicNoData => 'Ҳали жавоб йўқ';
+
+  @override
+  String get learnSmartSection => 'Ақлли ўқиш';
+
+  @override
+  String get learnPlan => 'Ўқув режаси';
+
+  @override
+  String get learnPlanDesc => '14 кунлик шахсий режа';
+
+  @override
+  String get learnReview => 'Кунлик такрорлаш';
+
+  @override
+  String learnReviewDesc(int count) {
+    return '$count та саволни такрорлаш вақти келди';
+  }
+
+  @override
+  String get learnReviewNone => 'Бугун такрорланадиган савол йўқ';
+
+  @override
+  String get learnSmart => 'Ақлли машқ';
+
+  @override
+  String get learnSmartDesc =>
+      'Заиф мавзуларингизга мослаб танланган 20 та савол';
+
+  @override
+  String get learnQuick => '5 дақиқалик машқ';
+
+  @override
+  String get learnQuickDesc => '8 та савол — қисқа танаффус учун';
+
+  @override
+  String get learnRepeated => 'Чалкаш саволлар';
+
+  @override
+  String learnRepeatedDesc(int count) {
+    return '$count та саволда қайта-қайта хато қилгансиз';
+  }
+
+  @override
+  String get learnRepeatedNone => 'Ҳозирча чалкаш саволлар йўқ';
+
+  @override
+  String get learnPlacement => 'Бошланғич тест';
+
+  @override
+  String get learnPlacementDesc =>
+      'Билим даражангизни аниқлаш учун 10 та тезкор савол';
+
+  @override
+  String get placementTime => '~ 5 дақиқа вақт';
+
+  @override
+  String get placementCount => '10 та савол';
+
+  @override
+  String get placementOutcome => 'Натижага кўра индивидуал режа';
+
+  @override
+  String get placementStart => 'Тестни бошлаш';
+
+  @override
+  String get placementLater => 'Кейинроқ';
+
+  @override
+  String get planTitle => 'Ўқув режаси';
+
+  @override
+  String get planSetupTitle => 'Шахсий режа тузамиз';
+
+  @override
+  String get planSetupBody =>
+      'Режа ҳар куни натижаларингизга қараб янгиланади. Ўтказиб юборилган кун жазоланмайди — режа қайта тузилади.';
+
+  @override
+  String get planExamDate => 'Имтиҳон санаси (ихтиёрий)';
+
+  @override
+  String get planExamDateNone => 'Белгиланмаган';
+
+  @override
+  String get planPickDate => 'Санани танлаш';
+
+  @override
+  String get planClearDate => 'Олиб ташлаш';
+
+  @override
+  String get planDailyTime => 'Кунига қанча вақт ажратасиз?';
+
+  @override
+  String planMinutes(int minutes) {
+    return '$minutes дақиқа';
+  }
+
+  @override
+  String get planCreate => 'Режани тузиш';
+
+  @override
+  String planDayOf(int day, int total) {
+    return '$day-кун / $total';
+  }
+
+  @override
+  String get planToday => 'Бугун';
+
+  @override
+  String get planUpcoming => 'Кейинги кунлар';
+
+  @override
+  String planDayLabel(int day) {
+    return '$day-кун';
+  }
+
+  @override
+  String get planTaskDone => 'Бажарилди';
+
+  @override
+  String get planTaskStart => 'Бошлаш';
+
+  @override
+  String get planAllDoneToday =>
+      'Бугунги вазифалар бажарилди! Эртага давом этамиз.';
+
+  @override
+  String get planEnded => 'Режа якунланди. Янги режа тузишингиз мумкин.';
+
+  @override
+  String get planReset => 'Режани қайта тузиш';
+
+  @override
+  String get planWhy => 'Нега?';
+
+  @override
+  String taskReview(int count) {
+    return 'Такрорлаш: $count та савол';
+  }
+
+  @override
+  String taskMistakes(int count) {
+    return 'Чалкаш саволлар: $count та';
+  }
+
+  @override
+  String taskTopic(String topic, int count) {
+    return '$topic: $count та савол';
+  }
+
+  @override
+  String get taskMock => 'Имтиҳон симуляцияси';
+
+  @override
+  String taskMinutes(int minutes) {
+    return '~$minutes дақиқа';
+  }
+
+  @override
+  String reasonDueReview(int count) {
+    return '$count та саволни такрорлаш вақти келди — шунда улар хотирада мустаҳкамланади.';
+  }
+
+  @override
+  String reasonWeakTopic(String topic, int mastery, int wrong) {
+    return '«$topic» мавзусида ўзлаштириш $mastery%. Шу ҳафта $wrong марта хато қилдингиз.';
+  }
+
+  @override
+  String reasonWeakTopicNoWrong(String topic, int mastery) {
+    return '«$topic» мавзусида ўзлаштириш ҳозирча $mastery%.';
+  }
+
+  @override
+  String reasonRepeatedMistake(int count) {
+    return '$count та саволда бир неча марта хато қилгансиз.';
+  }
+
+  @override
+  String reasonNotStartedTopic(String topic) {
+    return '«$topic» мавзусини ҳали бошламагансиз.';
+  }
+
+  @override
+  String reasonMaintainTopic(String topic, int mastery) {
+    return '«$topic» яхши ($mastery%) — билимни янгилаб турамиз.';
+  }
+
+  @override
+  String get reasonMockExamDue =>
+      'Ҳар 4 кунда имтиҳон шароитида ўзингизни синаб кўринг.';
+
+  @override
+  String reasonExamDateNear(int days) {
+    return 'Имтиҳонингизгача $days кун қолди — якуний синов.';
+  }
+
+  @override
+  String get dailyTaskCreatePlan => 'Шахсий ўқув режангизни тузинг';
+
+  @override
+  String get dailyTaskCreatePlanDesc =>
+      '14 кунлик режа · ҳар куни бир неча дақиқа';
+
+  @override
+  String dailyTaskStartSemantics(String task) {
+    return 'Вазифани бошлаш: $task';
+  }
+
+  @override
+  String readinessNeedAnswers(int count, int current) {
+    return 'Баҳолаш учун камида $count та жавоб керак (ҳозир $current)';
+  }
+
+  @override
+  String get readinessNeedExam =>
+      'Баҳолаш учун камида битта имтиҳон симуляциясини топширинг';
+
+  @override
+  String readinessRange(int low, int high) {
+    return 'Ишонч оралиғи: $low–$high%';
+  }
+
+  @override
+  String get profilePlanEntry => 'Ўқув режаси';
+
+  @override
+  String get learningSection => 'Мавзулар ва материаллар';
 }

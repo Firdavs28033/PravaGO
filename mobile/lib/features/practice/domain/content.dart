@@ -109,5 +109,50 @@ class SignEntry {
   final bool synthetic;
 }
 
-/// Where a practice session's questions come from.
-enum PracticeMode { topic, ticket, mistakes, exam }
+/// Topic with its exam blueprint weight (learning engine input).
+@immutable
+class LearningTopic {
+  const LearningTopic({required this.info, required this.weight});
+
+  final TopicInfo info;
+  final double weight;
+}
+
+/// Question metadata the learning engine needs (no texts).
+@immutable
+class LearningQuestion {
+  const LearningQuestion({
+    required this.questionId,
+    required this.topicId,
+    required this.difficulty,
+  });
+
+  final String questionId;
+  final String topicId;
+  final int difficulty;
+}
+
+@immutable
+class LearningContent {
+  const LearningContent({required this.topics, required this.questions});
+
+  final List<LearningTopic> topics;
+  final List<LearningQuestion> questions;
+}
+
+/// Where a practice session's questions come from. The last five are chosen
+/// by the learning engine (Phase 4): `review` = daily review queue,
+/// `smart` = adaptive selection (all topics or one topic), `quick` =
+/// 5-minute practice, `repeated` = confusing questions, `placement` =
+/// starting test. Values are stored by name, so only append.
+enum PracticeMode {
+  topic,
+  ticket,
+  mistakes,
+  exam,
+  review,
+  smart,
+  quick,
+  repeated,
+  placement,
+}

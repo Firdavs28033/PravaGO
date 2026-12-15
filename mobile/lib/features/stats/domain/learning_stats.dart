@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../exam/data/exam_history_repository.dart';
+import '../../learning/domain/learning_engine.dart';
 import '../../practice/data/attempts_repository.dart';
 
 /// Per-topic mastery: latest answers that were correct over the topic size.
@@ -36,8 +37,8 @@ class TopicRef {
 /// - [answered]/[correct]/[wrong]: every answer given (repeats included);
 /// - [distinctAnswered]: questions answered at least once;
 /// - [daily]: answers per local calendar day, last 7 days, oldest first;
-/// - [readiness]: learning estimate, null until [minDistinctForReadiness]
-///   distinct questions are answered.
+/// - [readiness]: the learning engine's estimate (docs/SMART_LEARNING_ENGINE.md
+///   §3.8), null until it has enough data.
 @immutable
 class LearningStats {
   const LearningStats({
@@ -48,7 +49,7 @@ class LearningStats {
     required this.daily,
     required this.dailyAccuracy,
     required this.exams,
-    required this.readiness,
+    this.estimate,
   });
 
   final int answered;
@@ -60,27 +61,27 @@ class LearningStats {
   /// Share of correct answers per day (null on days without answers).
   final List<double?> dailyAccuracy;
   final List<ExamRecord> exams;
-  final double? readiness;
+
+  /// Readiness from the learning engine (null = not computed).
+  final ReadinessEstimate? estimate;
+
+  /// Learning estimate 0..1, or null while there is not enough data.
+  double? get readiness =>
+      estimate?.state == ReadinessState.ok ? estimate!.value : null;
 
   int get wrong => answered - correct;
   double? get accuracy => answered == 0 ? null : correct / answered;
   int get examsPassed => exams.where((e) => e.passed).length;
   bool get isEmpty => answered == 0 && exams.isEmpty;
 
-  static const minDistinctForReadiness = 20;
-  static const examsInReadiness = 3;
-
   /// Pure computation so it can be checked against hand-computed fixtures.
-  ///
-  /// Readiness (learning estimate, never a guarantee — D-DS-3):
-  /// `practice = latest-correct distinct questions / questions in category`;
-  /// with simulations, `0.5 × practice + 0.5 × mean score of the last 3`;
-  /// otherwise `practice`.
+  /// Readiness is computed by the learning engine and passed in.
   static LearningStats compute({
     required List<AttemptRecord> attempts,
     required List<ExamRecord> exams,
     required List<TopicRef> topics,
     required DateTime now,
+    ReadinessEstimate? readiness,
   }) {
     final topicIds = {for (final t in topics) t.id};
     final inScope = attempts.where((a) => topicIds.contains(a.topicId));
@@ -123,19 +124,6 @@ class LearningStats {
         ),
     ];
 
-    final total = topics.fold(0, (s, t) => s + t.questionCount);
-    final latestCorrect = latest.values.where((a) => a.isCorrect).length;
-    double? readiness;
-    if (latest.length >= minDistinctForReadiness && total > 0) {
-      final practice = latestCorrect / total;
-      final recent = exams.take(examsInReadiness).toList();
-      readiness = recent.isEmpty
-          ? practice
-          : 0.5 * practice +
-                0.5 * recent.fold(0.0, (s, e) => s + e.score) / recent.length;
-      readiness = readiness.clamp(0.0, 1.0);
-    }
-
     return LearningStats(
       answered: answered,
       correct: correct,
@@ -147,7 +135,7 @@ class LearningStats {
           daily[i] == 0 ? null : dailyCorrect[i] / daily[i],
       ],
       exams: exams,
-      readiness: readiness,
+      estimate: readiness,
     );
   }
 }
