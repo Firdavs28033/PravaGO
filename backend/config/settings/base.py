@@ -22,7 +22,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "django.contrib.postgres",
     "apps.core",
+    "apps.content",
 ]
 
 MIDDLEWARE = [
