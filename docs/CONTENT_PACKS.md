@@ -1,0 +1,51 @@
+# Content packs — how to build and verify
+
+Implements ARCHITECTURE §4.3.1–4.3.2. Code: `backend/apps/content/services/`
+(`importer.py`, `pack_builder.py`, `pack_verifier.py`, `signing.py`) and
+`mobile/lib/core/content/`.
+
+## Files of a pack
+`<channel>/<pack_version>.sqlite` (read-only content DB, `PRAGMA user_version` = schema version),
+`.manifest.json` (canonical JSON: sorted keys, no whitespace, UTF-8) and `.sig`
+(base64 Ed25519 signature of the manifest bytes).
+
+## Trust chain
+Root key (offline) → signs a key certificate for a pack-signing key → that key
+signs the manifest → the manifest carries the pack's SHA-256. The app embeds
+root public keys per flavour (`AppConfig.contentRootKeys`). Only the dev root
+exists; staging and production trust nothing until the offline key ceremony.
+
+## Checks on the device (same order in Python and Dart)
+certificate → certificate valid at `issued_at` → key not revoked → signature →
+SHA-256 → channel → synthetic allowed → schema → minimum app version → pack not
+revoked → `pack_version` ≥ highest accepted (rollback floor in secure storage).
+An expired pack stays usable offline and shows a banner. The installed pack is
+re-verified on every launch. Both verifiers must agree on
+`mobile/test/fixtures/pack_vectors.json` (regenerate with
+`python manage.py make_pack_vectors --out ../mobile/test/fixtures/pack_vectors.json`).
+
+## Rebuilding the dev pack
+Dev keys are throw-away and live in the git-ignored `.keys/dev/`. If they are
+lost, create new ones and update the dev root key in `app_config.dart`.
+
+```bash
+cd backend
+python ../content/fixtures/synthetic/generate.py           # deterministic fixtures
+createdb pravago_pack                                       # scratch DB
+export DATABASE_URL=postgres://…/pravago_pack DJANGO_SETTINGS_MODULE=config.settings.dev
+python manage.py migrate
+python manage.py content_keys --out ../.keys/dev --root-key-id root-dev-1 --key-id cpk-dev-1 --valid-days 730
+python manage.py import_content ../content/fixtures/synthetic/questions.json --publish-synthetic
+python manage.py build_content_pack --channel dev --pack-version 1 --key-id cpk-dev-1 \
+  --key-file ../.keys/dev/cpk-dev-1.key --out /tmp/packs \
+  --media-root ../content/fixtures/synthetic --expires-days 365
+cp /tmp/packs/dev/1.* ../mobile/assets/content/dev/
+```
+
+The dev pack is bundled only in the dev flavour (`flavors: [dev]` in
+`pubspec.yaml`); CI fails if the prod APK contains `assets/content/`.
+
+## Rules
+- Production/beta builds refuse synthetic content (builder, DB constraint, verifier).
+- Private keys are never stored in the database or Git.
+- `pack_version` is strictly increasing per channel.
