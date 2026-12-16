@@ -11,6 +11,7 @@ import redis
 import structlog
 from django.conf import settings
 from django.db import connection
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -25,6 +26,7 @@ class _PublicHealthView(APIView):
 
 
 class LiveView(_PublicHealthView):
+    @extend_schema(responses={200: OpenApiResponse(description="Process is up")})
     def get(self, request):
         return Response({"status": "ok"})
 
@@ -54,6 +56,12 @@ def _check_redis() -> bool:
 
 
 class ReadyView(_PublicHealthView):
+    @extend_schema(
+        responses={
+            200: OpenApiResponse(description="Dependencies answer"),
+            503: OpenApiResponse(description="A dependency is unavailable"),
+        }
+    )
     def get(self, request):
         checks = {"database": _check_database(), "redis": _check_redis()}
         ok = all(checks.values())

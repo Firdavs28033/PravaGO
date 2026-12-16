@@ -22,11 +22,17 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "django.contrib.postgres",
     "apps.core",
+    "apps.accounts",
+    "apps.audit",
     "apps.content",
     "apps.learning",
+    "apps.notifications",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "apps.core.middleware.RequestIdMiddleware",
@@ -98,13 +104,63 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # API: deny by default; endpoints opt in to anonymous access explicitly.
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.JWTAuthentication"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
-    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": env("THROTTLE_ANON", default="60/min")},
+    "DEFAULT_THROTTLE_CLASSES": ["apps.core.throttling.UserScopedThrottle"],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.core.exceptions.problem_exception_handler",
     "UNAUTHENTICATED_USER": None,
 }
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "PravaGO API",
+    "VERSION": "1.0.0",
+    "DESCRIPTION": "PravaGO REST API v1 (docs/API_SPECIFICATION.md).",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SCHEMA_PATH_PREFIX": r"/api/v1",
+    "OAS_VERSION": "3.1.0",
+    "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {"LangEnum": "apps.accounts.models.Lang"},
+}
+# The schema endpoint is served outside production only (API_SPECIFICATION §2.9).
+EXPOSE_API_SCHEMA = env.bool("EXPOSE_API_SCHEMA", default=False)
+
+# Rate limits (docs/API_SPECIFICATION.md §3). Counters live in Redis.
+RATE_LIMITS = {
+    "user": env("RATE_USER", default="300/min"),
+    "anon": env("RATE_ANON", default="60/min"),
+    "guest_create": env("RATE_GUEST_CREATE", default="10/hour"),
+    "otp_ip": env("RATE_OTP_IP", default="20/hour"),
+    "otp_phone_min": "1/min",
+    "otp_phone_hour": "5/hour",
+    "otp_verify_ip": env("RATE_OTP_VERIFY_IP", default="30/hour"),
+    "refresh": env("RATE_REFRESH", default="60/hour"),
+    "sync": env("RATE_SYNC", default="60/min"),
+    "deletion_otp": "3/hour",
+    "export": "10/hour",
+}
+# Number of trusted reverse proxies in front of the app (X-Forwarded-For).
+NUM_PROXIES = env.int("NUM_PROXIES", default=0)
+
+# Authentication (docs/SECURITY.md §2). Keys come from the secret manager;
+# dev and test generate throw-away keys per process.
+JWT_ISSUER = env("JWT_ISSUER", default="pravago")
+JWT_AUDIENCE = env("JWT_AUDIENCE", default="pravago-app")
+JWT_ACCESS_TTL = 15 * 60
+JWT_REFRESH_TTL = 30 * 24 * 3600
+JWT_KEY_ID = env("JWT_KEY_ID", default="")
+JWT_PRIVATE_KEY_B64 = env("JWT_PRIVATE_KEY_B64", default="")
+JWT_PREVIOUS_PUBLIC_KEYS = env("JWT_PREVIOUS_PUBLIC_KEYS", default="{}")
+OTP_PEPPER = env("OTP_PEPPER", default="")
+PII_HASH_KEY = env("PII_HASH_KEY", default="")
+OTP_LENGTH = 6
+OTP_TTL = 5 * 60
+OTP_MAX_ATTEMPTS = 5
+ACCOUNT_DELETION_GRACE_DAYS = 7
+# No paid SMS/push provider is approved yet (docs/BUDGET.md).
+SMS_PROVIDER = env("SMS_PROVIDER", default="disabled")
+PUSH_PROVIDER = env("PUSH_PROVIDER", default="disabled")
 
 # Security headers that apply everywhere (HTTPS-specific ones: production.py).
 SECURE_CONTENT_TYPE_NOSNIFF = True
