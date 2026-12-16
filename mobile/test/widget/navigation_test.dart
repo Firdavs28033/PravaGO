@@ -58,6 +58,12 @@ void main() {
       find.byKey(const ValueKey('open-dev-gallery')),
       200,
     );
+    // Centre it so the bottom navigation bar does not cover it.
+    await Scrollable.ensureVisible(
+      tester.element(find.byKey(const ValueKey('open-dev-gallery'))),
+      alignment: 0.5,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('open-dev-gallery')));
     await tester.pumpAndSettle();
     expect(find.text('SINTETIK'), findsWidgets);

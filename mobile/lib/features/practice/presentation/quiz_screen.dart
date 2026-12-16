@@ -24,6 +24,11 @@ PracticeMode? practiceModeFromPath(String? value) => switch (value) {
   'topic' => PracticeMode.topic,
   'ticket' => PracticeMode.ticket,
   'mistakes' => PracticeMode.mistakes,
+  'review' => PracticeMode.review,
+  'smart' => PracticeMode.smart,
+  'quick' => PracticeMode.quick,
+  'repeated' => PracticeMode.repeated,
+  'placement' => PracticeMode.placement,
   _ => null,
 };
 
@@ -85,7 +90,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
   void _close() {
     invalidateProgress(ref);
-    if (context.canPop()) {
+    if (widget.mode == PracticeMode.placement) {
+      // The starting test leads straight to building a personal plan.
+      context.go(Routes.plan);
+    } else if (context.canPop()) {
       context.pop();
     } else {
       context.go(Routes.learn);

@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "apps.core",
     "apps.content",
+    "apps.learning",
 ]
 
 MIDDLEWARE = [

@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 4 adaptive learning and study plans (2026-12-15)
+- Learning engine (`LearningConfig` v1) in Python (`backend/apps/learning/engine.py`, reference) and Dart (`mobile/lib/features/learning/domain/learning_engine.dart`): SM-2 SRS + daily review queue, topic mastery, repeated-mistake detection, adaptive selection, starting-test selection, readiness estimate with confidence band, 14-day plan with reason codes. 250 shared golden vectors; both engines match exactly.
+- Mobile: Oʻquv rejasi screen, home "Bugungi vazifa" card, learning-hub entries (daily review, smart practice, 5-minute practice, confusing questions, starting test), starting test after onboarding, Profil entry; practice modes `review`, `smart`, `quick`, `repeated`, `placement`.
+- Learner simulation test for the weak-topic acceptance criterion; widget tests for plan reasons in 3 languages, starting test, home task, smart/quick practice.
+
+### Changed — Phase 4
+- Readiness now comes from the engine (SMART_LEARNING_ENGINE §3.8): hidden until ≥ 100 answers and ≥ 1 simulation, shown with a range; the Phase 3 placeholder formula is removed (`STATISTICS.md`).
+- Onboarding: category → starting test offer (skippable) → home.
+- Chip theme: selected chip = primary fill + white label (DESIGN_SYSTEM §5). Goldens for home, learn, profile and stats updated; plan and starting-test goldens added.
+
 ### Added — Phase 3 exam simulator and progress analytics (2026-12-15)
 - Backend: versioned per-category `ExamConfig` (one active per category, read-only once approved); B and A1 v1 seeded from VM 408/2018 Annex 21; content pack schema 2 with an `exam_configs` table; dev pack rebuilt as version 2 (`cpk-dev-2`).
 - Mobile: exam intro, simulator (free answer order, optional confirm mode, no feedback during the exam, wall-clock timer that survives backgrounding, time-out ends at the deadline), result screen with per-question outcome/time and answer review, exam history (`exam_sessions`, app DB schema 3).

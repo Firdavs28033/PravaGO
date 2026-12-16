@@ -14,6 +14,10 @@ abstract final class Routes {
   static const mistakes = '/learn/mistakes';
   static const signs = '/learn/signs';
   static const exam = '/learn/exam';
+  static const plan = '/learn/plan';
+
+  /// Full-screen starting test intro (after onboarding, or from the hub).
+  static const placement = '/placement';
 
   /// Full-screen exam run; `confirm=1` turns on answer confirmation.
   static const examRunPath = '/exam';

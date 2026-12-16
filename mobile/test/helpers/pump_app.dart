@@ -18,6 +18,8 @@ import 'package:pravago/features/dev_gallery/dev_routes.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
 import 'package:pravago/features/exam/presentation/exam_providers.dart';
 import 'package:pravago/features/exam/presentation/exam_screen.dart';
+import 'package:pravago/features/learning/data/plan_repository.dart';
+import 'package:pravago/features/learning/presentation/learning_providers.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/presentation/practice_providers.dart';
 import 'package:pravago/features/settings/data/settings_repository.dart';
@@ -118,6 +120,7 @@ Future<FakeSettingsRepository> pumpApp(
   AttemptsRepository? attempts,
   ContentPackService? packService,
   ExamHistoryRepository? exams,
+  PlanRepository? plans,
   DateTime Function()? now,
   List<Override> extraOverrides = const [],
 }) async {
@@ -148,6 +151,9 @@ Future<FakeSettingsRepository> pumpApp(
         apiClientProvider.overrideWithValue(offlineDio()),
         examHistoryRepositoryProvider.overrideWithValue(
           exams ?? MemoryExamHistoryRepository(),
+        ),
+        planRepositoryProvider.overrideWithValue(
+          plans ?? MemoryPlanRepository(),
         ),
         nowProvider.overrideWithValue(now ?? () => testNow),
         examRandomProvider.overrideWithValue(() => Random(7)),

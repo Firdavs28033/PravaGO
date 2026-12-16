@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/learning/domain/learning_engine.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/domain/content.dart';
 import 'package:pravago/features/stats/domain/learning_stats.dart';
@@ -101,41 +102,37 @@ void main() {
     expect(s.daily, [4, 0, 0, 0, 0, 10, 11]);
     expect(s.dailyAccuracy, [0.75, null, null, null, null, 0.5, 9 / 11]);
 
-    // Readiness without simulations = latest-correct / questions = 17 / 25.
-    expect(s.readiness, closeTo(0.68, 1e-12));
+    // Readiness now comes from the learning engine (none passed here).
+    expect(s.readiness, isNull);
     expect(s.examsPassed, 0);
   });
 
-  test('readiness blends in the last three simulations', () {
-    final s = LearningStats.compute(
+  test('readiness is the engine estimate, hidden until it is ok', () {
+    LearningStats withEstimate(ReadinessEstimate e) => LearningStats.compute(
       attempts: _fixture(),
-      // Newest first; the 4th (10/20) is outside the last three.
-      exams: [
-        _exam(19, passed: true),
-        _exam(15, passed: false),
-        _exam(17, passed: false),
-        _exam(10, passed: false),
-      ],
+      exams: [_exam(19, passed: true)],
       topics: _topics,
       now: _now,
+      readiness: e,
     );
-    // 0.5 × 0.68 + 0.5 × mean(0.95, 0.75, 0.85) = 0.34 + 0.425 = 0.765.
-    expect(s.readiness, closeTo(0.765, 1e-12));
-    expect(s.examsPassed, 1);
-    expect(s.exams.length, 4);
-  });
-
-  test('no readiness below 20 distinct questions', () {
-    final few = _fixture().where((a) => a.topicId != 't3').toList()
-      ..removeWhere((a) => a.questionId == 'q20');
-    final s = LearningStats.compute(
-      attempts: few,
-      exams: const [],
-      topics: _topics,
-      now: _now,
+    final ok = withEstimate(
+      const ReadinessEstimate(
+        state: ReadinessState.ok,
+        answers: 120,
+        exams: 1,
+        value: 0.61,
+        low: 0.5,
+        high: 0.72,
+      ),
     );
-    expect(s.distinctAnswered, 19);
-    expect(s.readiness, isNull);
+    expect(ok.readiness, 0.61);
+    expect(ok.examsPassed, 1);
+    for (final state in [ReadinessState.needAnswers, ReadinessState.needExam]) {
+      final hidden = withEstimate(
+        ReadinessEstimate(state: state, answers: 25, exams: 0),
+      );
+      expect(hidden.readiness, isNull);
+    }
   });
 
   test('empty input is all zeros', () {

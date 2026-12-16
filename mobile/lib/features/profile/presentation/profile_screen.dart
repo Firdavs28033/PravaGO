@@ -103,6 +103,20 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            SectionHeader(l.learnTitle),
+            PgCard(
+              padding: const EdgeInsets.symmetric(vertical: PgSpace.xs),
+              child: ListTile(
+                key: const ValueKey('profile-plan'),
+                leading: IconChip(
+                  icon: Icons.event_note_rounded,
+                  color: context.colors.primary,
+                ),
+                title: Text(l.profilePlanEntry),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.go(Routes.plan),
+              ),
+            ),
             SectionHeader(l.settingsSection),
             PgCard(
               padding: const EdgeInsets.symmetric(vertical: PgSpace.xs),

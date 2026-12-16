@@ -411,14 +411,224 @@
     }
   },
   "readinessEstimateLabel": "Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas",
-  "readinessNeedMore": "Baholash uchun kamida {count} ta turli savolga javob bering",
-  "@readinessNeedMore": {
+  "statsDailyAccuracy": "Kunlik aniqlik",
+  "statsTopicNoData": "Hali javob yoʻq",
+  "learnSmartSection": "Aqlli oʻqish",
+  "learnPlan": "Oʻquv rejasi",
+  "learnPlanDesc": "14 kunlik shaxsiy reja",
+  "learnReview": "Kunlik takrorlash",
+  "learnReviewDesc": "{count} ta savolni takrorlash vaqti keldi",
+  "@learnReviewDesc": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "statsDailyAccuracy": "Kunlik aniqlik",
-  "statsTopicNoData": "Hali javob yoʻq"
+  "learnReviewNone": "Bugun takrorlanadigan savol yoʻq",
+  "learnSmart": "Aqlli mashq",
+  "learnSmartDesc": "Zaif mavzularingizga moslab tanlangan 20 ta savol",
+  "learnQuick": "5 daqiqalik mashq",
+  "learnQuickDesc": "8 ta savol — qisqa tanaffus uchun",
+  "learnRepeated": "Chalkash savollar",
+  "learnRepeatedDesc": "{count} ta savolda qayta-qayta xato qilgansiz",
+  "@learnRepeatedDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRepeatedNone": "Hozircha chalkash savollar yoʻq",
+  "learnPlacement": "Boshlangʻich test",
+  "learnPlacementDesc": "Bilim darajangizni aniqlash uchun 10 ta tezkor savol",
+  "placementTime": "~ 5 daqiqa vaqt",
+  "placementCount": "10 ta savol",
+  "placementOutcome": "Natijaga koʻra individual reja",
+  "placementStart": "Testni boshlash",
+  "placementLater": "Keyinroq",
+  "planTitle": "Oʻquv rejasi",
+  "planSetupTitle": "Shaxsiy reja tuzamiz",
+  "planSetupBody": "Reja har kuni natijalaringizga qarab yangilanadi. Oʻtkazib yuborilgan kun jazolanmaydi — reja qayta tuziladi.",
+  "planExamDate": "Imtihon sanasi (ixtiyoriy)",
+  "planExamDateNone": "Belgilanmagan",
+  "planPickDate": "Sanani tanlash",
+  "planClearDate": "Olib tashlash",
+  "planDailyTime": "Kuniga qancha vaqt ajratasiz?",
+  "planMinutes": "{minutes} daqiqa",
+  "@planMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planCreate": "Rejani tuzish",
+  "planDayOf": "{day}-kun / {total}",
+  "@planDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planToday": "Bugun",
+  "planUpcoming": "Keyingi kunlar",
+  "planDayLabel": "{day}-kun",
+  "@planDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "planTaskDone": "Bajarildi",
+  "planTaskStart": "Boshlash",
+  "planAllDoneToday": "Bugungi vazifalar bajarildi! Ertaga davom etamiz.",
+  "planEnded": "Reja yakunlandi. Yangi reja tuzishingiz mumkin.",
+  "planReset": "Rejani qayta tuzish",
+  "planWhy": "Nega?",
+  "taskReview": "Takrorlash: {count} ta savol",
+  "@taskReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskMistakes": "Chalkash savollar: {count} ta",
+  "@taskMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTopic": "{topic}: {count} ta savol",
+  "@taskTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskMock": "Imtihon simulyatsiyasi",
+  "taskMinutes": "~{minutes} daqiqa",
+  "@taskMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonDueReview": "{count} ta savolni takrorlash vaqti keldi — shunda ular xotirada mustahkamlanadi.",
+  "@reasonDueReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonWeakTopic": "«{topic}» mavzusida oʻzlashtirish {mastery}%. Shu hafta {wrong} marta xato qildingiz.",
+  "@reasonWeakTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "mastery": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonWeakTopicNoWrong": "«{topic}» mavzusida oʻzlashtirish hozircha {mastery}%.",
+  "@reasonWeakTopicNoWrong": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "mastery": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonRepeatedMistake": "{count} ta savolda bir necha marta xato qilgansiz.",
+  "@reasonRepeatedMistake": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonNotStartedTopic": "«{topic}» mavzusini hali boshlamagansiz.",
+  "@reasonNotStartedTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonMaintainTopic": "«{topic}» yaxshi ({mastery}%) — bilimni yangilab turamiz.",
+  "@reasonMaintainTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "mastery": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonMockExamDue": "Har 4 kunda imtihon sharoitida oʻzingizni sinab koʻring.",
+  "reasonExamDateNear": "Imtihoningizgacha {days} kun qoldi — yakuniy sinov.",
+  "@reasonExamDateNear": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyTaskCreatePlan": "Shaxsiy oʻquv rejangizni tuzing",
+  "dailyTaskCreatePlanDesc": "14 kunlik reja · har kuni bir necha daqiqa",
+  "dailyTaskStartSemantics": "Vazifani boshlash: {task}",
+  "@dailyTaskStartSemantics": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessNeedAnswers": "Baholash uchun kamida {count} ta javob kerak (hozir {current})",
+  "@readinessNeedAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "readinessNeedExam": "Baholash uchun kamida bitta imtihon simulyatsiyasini topshiring",
+  "readinessRange": "Ishonch oraligʻi: {low}–{high}%",
+  "@readinessRange": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePlanEntry": "Oʻquv rejasi",
+  "learningSection": "Mavzular va materiallar"
 }

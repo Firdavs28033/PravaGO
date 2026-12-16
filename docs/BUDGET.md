@@ -17,6 +17,7 @@ Status: **Phase 0, v0.1** (2026-12-11).
 | 2026-12-11 | Phase 1: GitHub Actions (free minutes), open-source dependencies, Google Fonts (Inter, OFL), local Docker images | $0 | 1 | — | — |
 | 2026-12-15 | Phase 2: open-source dependencies only (cryptography, flutter_svg, crypto, uuid); no hosting, no paid APIs | $0 | 2 | — | — |
 | 2026-12-15 | Phase 3: no new dependencies, no services, no paid APIs | $0 | 3 | — | — |
+| 2026-12-15 | Phase 4: no new dependencies, no services, no paid APIs | $0 | 4 | — | — |
 
 **Total spent: $0 of $200.**
 

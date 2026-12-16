@@ -64,6 +64,41 @@ class ContentRepository {
     ];
   }
 
+  /// Engine metadata for the category (same scope as [topics]): topics with
+  /// their exam weight and questions keyed by the stable question id.
+  Future<LearningContent> learningContent(LicenceCategory category) async {
+    final topics = await this.topics(category);
+    if (topics.isEmpty) return const LearningContent(topics: [], questions: []);
+    final ids = [for (final t in topics) t.id];
+    final weights = await _db.rows(
+      'SELECT id, exam_weight FROM topics WHERE id IN (${_marks(ids.length)})',
+      ids,
+    );
+    final weight = {
+      for (final r in weights)
+        r.read<String>('id'): r.read<double>('exam_weight'),
+    };
+    final rows = await _db.rows(
+      'SELECT question_id, topic_id, difficulty FROM questions '
+      'WHERE topic_id IN (${_marks(ids.length)}) ORDER BY question_id',
+      ids,
+    );
+    return LearningContent(
+      topics: [
+        for (final t in topics)
+          LearningTopic(info: t, weight: weight[t.id] ?? 1.0),
+      ],
+      questions: [
+        for (final r in rows)
+          LearningQuestion(
+            questionId: r.read<String>('question_id'),
+            topicId: r.read<String>('topic_id'),
+            difficulty: r.read<int>('difficulty'),
+          ),
+      ],
+    );
+  }
+
   Future<List<TicketInfo>> tickets(LicenceCategory category) async {
     final rows = await _db.rows(
       '''

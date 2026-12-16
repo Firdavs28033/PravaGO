@@ -5,6 +5,8 @@ import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/learn/presentation/learn_screen.dart';
+import '../../features/learning/presentation/placement_intro_screen.dart';
+import '../../features/learning/presentation/plan_screen.dart';
 import '../../features/onboarding/presentation/category_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -57,6 +59,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: Routes.placement,
+        builder: (context, state) => const PlacementIntroScreen(),
+      ),
+      GoRoute(
         path: Routes.examRunPath,
         builder: (context, state) => ExamScreen(
           confirmAnswers: state.uri.queryParameters['confirm'] == '1',
@@ -90,6 +96,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'exam',
                     builder: (context, state) => const ExamIntroScreen(),
+                  ),
+                  GoRoute(
+                    path: 'plan',
+                    builder: (context, state) => const PlanScreen(),
                   ),
                   GoRoute(
                     path: 'mistakes',

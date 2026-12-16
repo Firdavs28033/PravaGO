@@ -14,6 +14,10 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../learning/domain/learning_snapshot.dart';
+import '../../learning/presentation/learning_providers.dart';
+import '../../learning/presentation/plan_screen.dart';
+import '../../learning/presentation/plan_texts.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../stats/presentation/stats_providers.dart';
 
@@ -102,22 +106,8 @@ class HomeScreen extends ConsumerWidget {
                   children: [
                     _FeatureGrid(l: l),
                     SectionHeader(l.dailyTaskTitle),
-                    PgCard(
-                      child: Row(
-                        children: [
-                          IconChip(
-                            icon: Icons.flag_rounded,
-                            color: context.pg.accent,
-                          ),
-                          const SizedBox(width: PgSpace.md),
-                          Expanded(
-                            child: Text(
-                              l.dailyTaskEmpty,
-                              style: context.text.bodyMedium,
-                            ),
-                          ),
-                        ],
-                      ),
+                    _DailyTaskCard(
+                      snapshot: ref.watch(learningSnapshotProvider).value,
                     ),
                     const SizedBox(height: PgSpace.lg),
                     PgCard(
@@ -281,6 +271,92 @@ class _FeatureGrid extends StatelessWidget {
           children: [for (final t in tiles) SizedBox(width: w, child: t)],
         );
       },
+    );
+  }
+}
+
+/// "Bugungi vazifa": the next unfinished task of today's plan, or an
+/// invitation to build a plan (design reference, home screen).
+class _DailyTaskCard extends StatelessWidget {
+  const _DailyTaskCard({required this.snapshot});
+
+  final LearningSnapshot? snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = snapshot;
+    Widget row({
+      required IconData icon,
+      required Color color,
+      required String title,
+      String? subtitle,
+      VoidCallback? onPlay,
+    }) => PgCard(
+      key: const ValueKey('home-daily-task'),
+      child: Row(
+        children: [
+          IconChip(icon: icon, color: color),
+          const SizedBox(width: PgSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: context.text.titleSmall),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: context.text.bodySmall?.copyWith(
+                      color: context.pg.mutedText,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (onPlay != null) ...[
+            const SizedBox(width: PgSpace.sm),
+            PlayButton(
+              semanticLabel: l.dailyTaskStartSemantics(title),
+              onPressed: onPlay,
+            ),
+          ],
+        ],
+      ),
+    );
+
+    if (s == null) {
+      return row(
+        icon: Icons.flag_rounded,
+        color: context.pg.accent,
+        title: l.dailyTaskEmpty,
+      );
+    }
+    if (!s.hasPlan || s.planEnded) {
+      return row(
+        icon: Icons.event_note_rounded,
+        color: context.colors.primary,
+        title: l.dailyTaskCreatePlan,
+        subtitle: l.dailyTaskCreatePlanDesc,
+        onPlay: () => context.go(Routes.plan),
+      );
+    }
+    final next = s.nextTask;
+    if (next == null) {
+      return row(
+        icon: Icons.check_circle_rounded,
+        color: context.pg.success,
+        title: l.planAllDoneToday,
+      );
+    }
+    final task = next.$2;
+    return row(
+      icon: taskIcon(task),
+      color: taskColor(context, task),
+      title: taskTitle(l, task, s),
+      subtitle: l.taskMinutes(task.minutes),
+      onPlay: () => openTask(context, task, s),
     );
   }
 }
