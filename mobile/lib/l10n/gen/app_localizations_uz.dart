@@ -277,7 +277,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get profileGuestHint =>
-      'Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.';
+      'Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.';
 
   @override
   String get settingsSection => 'Sozlamalar';
@@ -928,6 +928,123 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get learningSection => 'Mavzular va materiallar';
+
+  @override
+  String get accountSection => 'Hisob';
+
+  @override
+  String get accountSignIn => 'Kirish';
+
+  @override
+  String get syncNow => 'Sinxronlash';
+
+  @override
+  String get syncNever => 'Hali sinxronlanmagan';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Oxirgi sinxronlash: $time';
+  }
+
+  @override
+  String get syncRunning => 'Sinxronlanmoqda…';
+
+  @override
+  String get syncFailed => 'Sinxronlab boʻlmadi. Internetni tekshiring.';
+
+  @override
+  String get signOut => 'Hisobdan chiqish';
+
+  @override
+  String get signOutConfirmTitle => 'Hisobdan chiqasizmi?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Shu qurilmadagi natijalar oʻchirilmaydi. Qayta kirganingizda sinxronlash davom etadi.';
+
+  @override
+  String get cancelAction => 'Bekor qilish';
+
+  @override
+  String get deleteAccount => 'Hisobni oʻchirish';
+
+  @override
+  String get deleteAccountTitle => 'Hisob oʻchirilsinmi?';
+
+  @override
+  String get deleteAccountBody =>
+      'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun telefoningizga kod yuboramiz.';
+
+  @override
+  String get deleteAccountSendCode => 'Kod yuborish';
+
+  @override
+  String get deleteAccountConfirm => 'Oʻchirish';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Hisob $date kuni oʻchiriladi.';
+  }
+
+  @override
+  String get signInTitle => 'Hisobga kirish';
+
+  @override
+  String get signInSubtitle =>
+      'Telefon raqamingizni kiriting. Natijalaringiz barcha qurilmalaringizda saqlanadi.';
+
+  @override
+  String get phoneLabel => 'Telefon raqami';
+
+  @override
+  String get sendCode => 'Kod olish';
+
+  @override
+  String get codeTitle => 'Kodni kiriting';
+
+  @override
+  String codeSent(String phone) {
+    return '$phone raqamiga SMS kod yuborildi.';
+  }
+
+  @override
+  String get codeLabel => 'SMS kod';
+
+  @override
+  String get verifyCode => 'Tasdiqlash';
+
+  @override
+  String get resendCode => 'Kodni qayta yuborish';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Qayta yuborish: $seconds s';
+  }
+
+  @override
+  String get changeNumber => 'Raqamni oʻzgartirish';
+
+  @override
+  String get signedInMessage => 'Hisobga kirdingiz';
+
+  @override
+  String get errInvalidPhone => 'Raqam notoʻgʻri. Masalan: 90 123 45 67';
+
+  @override
+  String get errInvalidCode => 'Kod notoʻgʻri yoki muddati oʻtgan.';
+
+  @override
+  String get errRateLimited =>
+      'Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.';
+
+  @override
+  String get errSmsUnavailable => 'SMS xizmati hozircha ishlamayapti.';
+
+  @override
+  String get errNetwork => 'Serverga ulanib boʻlmadi. Internetni tekshiring.';
+
+  @override
+  String get errServer => 'Xatolik yuz berdi. Keyinroq urinib koʻring.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -1201,7 +1318,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get profileGuestHint =>
-      'Ҳисоб яратиш кейинги босқичда қўшилади. Ҳозир маълумотлар фақат шу қурилмада сақланади.';
+      'Натижаларингиз ҳозирча фақат шу қурилмада. Ҳисобга кирсангиз, улар бошқа қурилмаларда ҳам сақланади.';
 
   @override
   String get settingsSection => 'Созламалар';
@@ -1850,4 +1967,121 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get learningSection => 'Мавзулар ва материаллар';
+
+  @override
+  String get accountSection => 'Ҳисоб';
+
+  @override
+  String get accountSignIn => 'Кириш';
+
+  @override
+  String get syncNow => 'Синхронлаш';
+
+  @override
+  String get syncNever => 'Ҳали синхронланмаган';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Охирги синхронлаш: $time';
+  }
+
+  @override
+  String get syncRunning => 'Синхронланмоқда…';
+
+  @override
+  String get syncFailed => 'Синхронлаб бўлмади. Интернетни текширинг.';
+
+  @override
+  String get signOut => 'Ҳисобдан чиқиш';
+
+  @override
+  String get signOutConfirmTitle => 'Ҳисобдан чиқасизми?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Шу қурилмадаги натижалар ўчирилмайди. Қайта кирганингизда синхронлаш давом этади.';
+
+  @override
+  String get cancelAction => 'Бекор қилиш';
+
+  @override
+  String get deleteAccount => 'Ҳисобни ўчириш';
+
+  @override
+  String get deleteAccountTitle => 'Ҳисоб ўчирилсинми?';
+
+  @override
+  String get deleteAccountBody =>
+      'Ҳисобингиз ва сервердаги барча натижаларингиз 7 кундан кейин бутунлай ўчирилади. Шу муддат ичида қайта кириб, ўчиришни бекор қилишингиз мумкин. Тасдиқлаш учун телефонингизга код юборамиз.';
+
+  @override
+  String get deleteAccountSendCode => 'Код юбориш';
+
+  @override
+  String get deleteAccountConfirm => 'Ўчириш';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Ҳисоб $date куни ўчирилади.';
+  }
+
+  @override
+  String get signInTitle => 'Ҳисобга кириш';
+
+  @override
+  String get signInSubtitle =>
+      'Телефон рақамингизни киритинг. Натижаларингиз барча қурилмаларингизда сақланади.';
+
+  @override
+  String get phoneLabel => 'Телефон рақами';
+
+  @override
+  String get sendCode => 'Код олиш';
+
+  @override
+  String get codeTitle => 'Кодни киритинг';
+
+  @override
+  String codeSent(String phone) {
+    return '$phone рақамига SMS код юборилди.';
+  }
+
+  @override
+  String get codeLabel => 'SMS код';
+
+  @override
+  String get verifyCode => 'Тасдиқлаш';
+
+  @override
+  String get resendCode => 'Кодни қайта юбориш';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Қайта юбориш: $seconds с';
+  }
+
+  @override
+  String get changeNumber => 'Рақамни ўзгартириш';
+
+  @override
+  String get signedInMessage => 'Ҳисобга кирдингиз';
+
+  @override
+  String get errInvalidPhone => 'Рақам нотўғри. Масалан: 90 123 45 67';
+
+  @override
+  String get errInvalidCode => 'Код нотўғри ёки муддати ўтган.';
+
+  @override
+  String get errRateLimited =>
+      'Жуда кўп уриниш. Бироздан кейин қайта уриниб кўринг.';
+
+  @override
+  String get errSmsUnavailable => 'SMS хизмати ҳозирча ишламаяпти.';
+
+  @override
+  String get errNetwork => 'Серверга уланиб бўлмади. Интернетни текширинг.';
+
+  @override
+  String get errServer => 'Хатолик юз берди. Кейинроқ уриниб кўринг.';
 }

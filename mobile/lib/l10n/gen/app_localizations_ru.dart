@@ -276,7 +276,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileGuestHint =>
-      'Создание аккаунта появится на следующем этапе. Сейчас данные хранятся только на этом устройстве.';
+      'Пока результаты хранятся только на этом устройстве. Войдите в аккаунт, чтобы они сохранялись и на других устройствах.';
 
   @override
   String get settingsSection => 'Настройки';
@@ -923,4 +923,121 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get learningSection => 'Темы и материалы';
+
+  @override
+  String get accountSection => 'Аккаунт';
+
+  @override
+  String get accountSignIn => 'Войти';
+
+  @override
+  String get syncNow => 'Синхронизировать';
+
+  @override
+  String get syncNever => 'Ещё не синхронизировано';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Последняя синхронизация: $time';
+  }
+
+  @override
+  String get syncRunning => 'Синхронизация…';
+
+  @override
+  String get syncFailed => 'Не удалось синхронизировать. Проверьте интернет.';
+
+  @override
+  String get signOut => 'Выйти из аккаунта';
+
+  @override
+  String get signOutConfirmTitle => 'Выйти из аккаунта?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Результаты на этом устройстве не удалятся. После повторного входа синхронизация продолжится.';
+
+  @override
+  String get cancelAction => 'Отмена';
+
+  @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountBody =>
+      'Аккаунт и все результаты на сервере будут полностью удалены через 7 дней. В течение этого срока можно войти снова и отменить удаление. Для подтверждения мы отправим код на ваш телефон.';
+
+  @override
+  String get deleteAccountSendCode => 'Отправить код';
+
+  @override
+  String get deleteAccountConfirm => 'Удалить';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Аккаунт будет удалён $date.';
+  }
+
+  @override
+  String get signInTitle => 'Вход в аккаунт';
+
+  @override
+  String get signInSubtitle =>
+      'Введите номер телефона. Результаты будут сохраняться на всех ваших устройствах.';
+
+  @override
+  String get phoneLabel => 'Номер телефона';
+
+  @override
+  String get sendCode => 'Получить код';
+
+  @override
+  String get codeTitle => 'Введите код';
+
+  @override
+  String codeSent(String phone) {
+    return 'Код отправлен по SMS на $phone.';
+  }
+
+  @override
+  String get codeLabel => 'Код из SMS';
+
+  @override
+  String get verifyCode => 'Подтвердить';
+
+  @override
+  String get resendCode => 'Отправить код ещё раз';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Повторная отправка: $seconds с';
+  }
+
+  @override
+  String get changeNumber => 'Изменить номер';
+
+  @override
+  String get signedInMessage => 'Вы вошли в аккаунт';
+
+  @override
+  String get errInvalidPhone => 'Неверный номер. Например: 90 123 45 67';
+
+  @override
+  String get errInvalidCode => 'Неверный или просроченный код.';
+
+  @override
+  String get errRateLimited => 'Слишком много попыток. Повторите чуть позже.';
+
+  @override
+  String get errSmsUnavailable => 'SMS-сервис пока недоступен.';
+
+  @override
+  String get errNetwork =>
+      'Не удалось подключиться к серверу. Проверьте интернет.';
+
+  @override
+  String get errServer => 'Произошла ошибка. Попробуйте позже.';
 }

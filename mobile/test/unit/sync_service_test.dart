@@ -1,0 +1,277 @@
+import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pravago/core/db/app_database.dart';
+import 'package:pravago/features/account/data/account_api.dart';
+import 'package:pravago/features/account/data/sync_service.dart';
+import 'package:pravago/features/account/data/sync_store.dart';
+import 'package:pravago/features/account/data/token_store.dart';
+import 'package:pravago/features/account/domain/auth_models.dart';
+import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/learning/data/plan_repository.dart';
+import 'package:pravago/features/practice/data/attempts_repository.dart';
+import 'package:pravago/features/practice/domain/content.dart';
+import 'package:pravago/features/settings/domain/app_settings.dart';
+
+import '../helpers/fake_api.dart';
+
+const phone = '+998901234567';
+
+/// One app installation: its own DB, secure store and API client.
+class Device {
+  Device(FakeApi server)
+    : db = AppDatabase(NativeDatabase.memory()),
+      tokens = MemoryTokenStore() {
+    api = AccountApi(server.dio(), tokens, platform: 'android');
+    store = SyncStore(db);
+  }
+
+  final AppDatabase db;
+  final MemoryTokenStore tokens;
+  late final AccountApi api;
+  late final SyncStore store;
+
+  SyncService get sync => SyncService(api, store);
+  DriftAttemptsRepository get attempts => DriftAttemptsRepository(db);
+
+  Future<void> signIn(FakeApi server) async {
+    final ch = await api.requestCode(phone, lang: 'uz_latn');
+    await api.verifyCode(
+      challenge: ch,
+      phone: phone,
+      code: server.sentCodes.last,
+      lang: 'uz_latn',
+    );
+  }
+
+  Future<void> answer(String id, String question, {bool ok = true}) =>
+      attempts.record(
+        AttemptRecord(
+          clientEventId: id,
+          sessionId: 's-$id',
+          mode: PracticeMode.topic,
+          sourceId: 't1',
+          questionId: question,
+          revisionId: 'rev-$question',
+          topicId: 't1',
+          selectedOptionId: 'opt-$id',
+          isCorrect: ok,
+          packVersion: 2,
+          responseMs: 1500,
+          answeredAt: DateTime.utc(
+            2026,
+            12,
+            15,
+            10,
+            int.parse(id.substring(1)),
+          ),
+        ),
+      );
+
+  Future<Set<String>> attemptIds() async => {
+    for (final a in await attempts.all()) a.clientEventId,
+  };
+}
+
+void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  late FakeApi server;
+  setUp(() => server = FakeApi());
+
+  test('offline answers from two devices converge without loss or '
+      'duplicates', () async {
+    final d1 = Device(server);
+    final d2 = Device(server);
+    await d1.answer('a1', 'q1');
+    await d1.answer('a2', 'q2', ok: false);
+    await d2.answer('a3', 'q2');
+    await d2.answer('a4', 'q3');
+    await d1.signIn(server);
+    await d2.signIn(server);
+
+    final r1 = await d1.sync.run();
+    final r2 = await d2.sync.run();
+    final r1b = await d1.sync.run(); // picks up d2's answers
+    expect(r1.uploaded, 2);
+    expect(r2.uploaded, 2);
+    expect(r2.downloaded, 2);
+    expect(r1b.downloaded, 2);
+    expect(await d1.attemptIds(), {'a1', 'a2', 'a3', 'a4'});
+    expect(await d2.attemptIds(), {'a1', 'a2', 'a3', 'a4'});
+    expect(server.eventCount(phone), 4);
+    expect(await d1.store.pendingCount(), 0);
+    // Nothing new: a repeat sync uploads and downloads nothing.
+    final again = await d2.sync.run();
+    expect((again.uploaded, again.downloaded), (0, 0));
+  });
+
+  test('a sync interrupted by the network is safely retried', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    await d.answer('a1', 'q1');
+    server.offline = true;
+    await expectLater(
+      d.sync.run(),
+      throwsA(
+        isA<AuthException>().having((e) => e.failure, 'f', AuthFailure.network),
+      ),
+    );
+    expect(await d.store.pendingCount(), 1);
+    server.offline = false;
+    final r = await d.sync.run();
+    expect(r.uploaded, 1);
+    expect(server.eventCount(phone), 1);
+  });
+
+  test('events the server refuses are kept locally and not resent', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    server.knownRevisions = {'rev-q1'};
+    await d.answer('a1', 'q1');
+    await d.answer('a2', 'q9'); // unknown to the server
+    final r = await d.sync.run();
+    expect((r.uploaded, r.refused), (1, 1));
+    expect(await d.store.pendingCount(), 0);
+    expect(await d.attemptIds(), {'a1', 'a2'}); // local history intact
+    final calls = server.calls.where((c) => c == 'POST sync/events').length;
+    await d.sync.run();
+    expect(server.calls.where((c) => c == 'POST sync/events').length, calls);
+  });
+
+  test('expired access token is refreshed once and the call retried', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    final before = d.tokens.session!.refreshToken;
+    server.expireAccessTokens();
+    await d.answer('a1', 'q1');
+    await d.sync.run();
+    expect(d.tokens.session!.refreshToken, isNot(before));
+    expect(server.calls, contains('POST auth/token/refresh'));
+    expect(server.eventCount(phone), 1);
+  });
+
+  test('a revoked refresh token signs the device out', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    final stolen = d.tokens.session!.refreshToken;
+    // Someone else used the refresh token first (reuse -> family revoked).
+    await server.dio().post<Object?>(
+      'auth/token/refresh',
+      data: {'refresh_token': stolen},
+      options: Options(validateStatus: (_) => true),
+    );
+    await server.dio().post<Object?>(
+      'auth/token/refresh',
+      data: {'refresh_token': stolen},
+      options: Options(validateStatus: (_) => true),
+    );
+    server.expireAccessTokens();
+    await expectLater(
+      d.sync.run(),
+      throwsA(
+        isA<AuthException>().having(
+          (e) => e.failure,
+          'f',
+          AuthFailure.signedOut,
+        ),
+      ),
+    );
+    expect(d.tokens.session, isNull);
+  });
+
+  test('exam sessions and plan settings sync; settings are last writer '
+      'wins', () async {
+    final d1 = Device(server);
+    final d2 = Device(server);
+    await d1.signIn(server);
+    await d2.signIn(server);
+    final t0 = DateTime.utc(2026, 12, 15, 9);
+    await DriftExamHistoryRepository(d1.db).save(
+      ExamRecord(
+        id: '0193aaaa-0000-7000-8000-000000000001',
+        configCode: 'theory_b',
+        configVersion: 1,
+        licenseCategory: 'B',
+        packVersion: 2,
+        questionCount: 20,
+        minCorrect: 18,
+        correct: 19,
+        incorrect: 1,
+        unanswered: 0,
+        passed: true,
+        timedOut: false,
+        elapsed: const Duration(minutes: 12),
+        startedAt: t0,
+        finishedAt: t0.add(const Duration(minutes: 12)),
+      ),
+    );
+    final plan1 = DriftPlanRepository(d1.db, clock: () => t0);
+    final plan2 = DriftPlanRepository(
+      d2.db,
+      clock: () => t0.add(const Duration(hours: 1)),
+    );
+    await plan1.save(
+      LicenceCategory.b,
+      const PlanSettings(startDay: 20000, dailyMinutes: 15),
+    );
+    await plan2.save(
+      LicenceCategory.b,
+      const PlanSettings(startDay: 20000, dailyMinutes: 30),
+    );
+    await d1.sync.run();
+    await d2.sync.run();
+    await d1.sync.run();
+    final exams2 = await DriftExamHistoryRepository(d2.db).list();
+    expect(exams2.single.correct, 19);
+    // d2 changed the plan later, so both devices end with 30 minutes.
+    expect((await plan1.load(LicenceCategory.b))!.dailyMinutes, 30);
+    expect((await plan2.load(LicenceCategory.b))!.dailyMinutes, 30);
+  });
+
+  test('sign-out revokes on the server and forgets the session', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    await d.api.signOut();
+    expect(d.tokens.session, isNull);
+    expect(server.calls, contains('POST auth/logout'));
+    await expectLater(d.sync.run(), throwsA(isA<AuthException>()));
+  });
+
+  test('sign-out still clears the session when offline', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    server.offline = true;
+    await d.api.signOut();
+    expect(d.tokens.session, isNull);
+  });
+
+  test('wrong deletion code does not sign the user out', () async {
+    final d = Device(server);
+    await d.signIn(server);
+    final ch = await d.api.requestDeletionCode();
+    await expectLater(
+      d.api.confirmDeletion(ch, '000000'),
+      throwsA(
+        isA<AuthException>().having(
+          (e) => e.failure,
+          'f',
+          AuthFailure.invalidCode,
+        ),
+      ),
+    );
+    expect(d.tokens.session, isNotNull);
+    final due = await d.api.confirmDeletion(ch, server.sentCodes.last);
+    expect(due, DateTime.utc(2026, 12, 27, 10));
+    expect(d.tokens.session, isNull);
+  });
+
+  test('phone normalization', () {
+    expect(normalizeUzPhone('90 123 45 67'), '+998901234567');
+    expect(normalizeUzPhone('+998 90 123-45-67'), '+998901234567');
+    expect(normalizeUzPhone('998901234567'), '+998901234567');
+    expect(normalizeUzPhone('12345'), isNull);
+    expect(normalizeUzPhone('+7 900 123 45 67'), isNull);
+    expect(formatUzPhone('+998901234567'), '+998 90 123 45 67');
+  });
+}

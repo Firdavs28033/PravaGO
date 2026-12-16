@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/motion.dart';
+import '../features/account/presentation/sync_on_resume.dart';
 import '../features/settings/domain/app_settings.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -34,9 +35,8 @@ class PravaGoApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) {
-        Widget result = PgMotionScope(
-          reduced: settings.reducedMotion,
-          child: child!,
+        Widget result = SyncOnResume(
+          child: PgMotionScope(reduced: settings.reducedMotion, child: child!),
         );
         if (config.isDev) {
           result = Banner(

@@ -34,7 +34,7 @@ MAX_BATCH = 500
 ATTEMPT_MODES = frozenset(
     {"topic", "ticket", "mistakes", "exam", "review", "smart", "quick", "repeated", "placement"}
 )
-SETTING_KEY = re.compile(r"^learning\.plan\.[a-z0-9]{1,8}$")
+SETTING_KEY = re.compile(r"^learning\.plan\.[A-Za-z0-9]{1,8}$")
 EARLIEST = datetime(2024, 1, 1, tzinfo=UTC)
 MAX_RESPONSE_MS = 3_600_000
 

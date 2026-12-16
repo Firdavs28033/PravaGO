@@ -14,6 +14,8 @@ import 'package:pravago/core/content/content_pack_service.dart';
 import 'package:pravago/core/content/content_providers.dart';
 import 'package:pravago/core/content/pack_verifier.dart';
 import 'package:pravago/core/network/api_client.dart';
+import 'package:pravago/features/account/data/token_store.dart';
+import 'package:pravago/features/account/presentation/account_providers.dart';
 import 'package:pravago/features/dev_gallery/dev_routes.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
 import 'package:pravago/features/exam/presentation/exam_providers.dart';
@@ -122,6 +124,8 @@ Future<FakeSettingsRepository> pumpApp(
   ExamHistoryRepository? exams,
   PlanRepository? plans,
   DateTime Function()? now,
+  Dio? api,
+  TokenStore? tokens,
   List<Override> extraOverrides = const [],
 }) async {
   final repo = FakeSettingsRepository()..saved = settings;
@@ -148,7 +152,8 @@ Future<FakeSettingsRepository> pumpApp(
         attemptsRepositoryProvider.overrideWithValue(
           attempts ?? MemoryAttemptsRepository(),
         ),
-        apiClientProvider.overrideWithValue(offlineDio()),
+        apiClientProvider.overrideWithValue(api ?? offlineDio()),
+        tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
         examHistoryRepositoryProvider.overrideWithValue(
           exams ?? MemoryExamHistoryRepository(),
         ),

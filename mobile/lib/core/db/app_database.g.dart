@@ -347,6 +347,18 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<int> syncState = GeneratedColumn<int>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     clientEventId,
@@ -361,6 +373,7 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     packVersion,
     responseMs,
     answeredAt,
+    syncState,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -479,6 +492,12 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     } else if (isInserting) {
       context.missing(_answeredAtMeta);
     }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
     return context;
   }
 
@@ -536,6 +555,10 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}answered_at'],
       )!,
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sync_state'],
+      )!,
     );
   }
 
@@ -563,6 +586,10 @@ class Attempt extends DataClass implements Insertable<Attempt> {
   final int packVersion;
   final int responseMs;
   final DateTime answeredAt;
+
+  /// Outbox state: 0 = not uploaded yet, 1 = on the server (uploaded or
+  /// pulled from another device), 2 = refused by the server (never retried).
+  final int syncState;
   const Attempt({
     required this.clientEventId,
     required this.sessionId,
@@ -576,6 +603,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     required this.packVersion,
     required this.responseMs,
     required this.answeredAt,
+    required this.syncState,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -592,6 +620,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     map['pack_version'] = Variable<int>(packVersion);
     map['response_ms'] = Variable<int>(responseMs);
     map['answered_at'] = Variable<DateTime>(answeredAt);
+    map['sync_state'] = Variable<int>(syncState);
     return map;
   }
 
@@ -609,6 +638,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       packVersion: Value(packVersion),
       responseMs: Value(responseMs),
       answeredAt: Value(answeredAt),
+      syncState: Value(syncState),
     );
   }
 
@@ -630,6 +660,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       packVersion: serializer.fromJson<int>(json['packVersion']),
       responseMs: serializer.fromJson<int>(json['responseMs']),
       answeredAt: serializer.fromJson<DateTime>(json['answeredAt']),
+      syncState: serializer.fromJson<int>(json['syncState']),
     );
   }
   @override
@@ -648,6 +679,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       'packVersion': serializer.toJson<int>(packVersion),
       'responseMs': serializer.toJson<int>(responseMs),
       'answeredAt': serializer.toJson<DateTime>(answeredAt),
+      'syncState': serializer.toJson<int>(syncState),
     };
   }
 
@@ -664,6 +696,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     int? packVersion,
     int? responseMs,
     DateTime? answeredAt,
+    int? syncState,
   }) => Attempt(
     clientEventId: clientEventId ?? this.clientEventId,
     sessionId: sessionId ?? this.sessionId,
@@ -677,6 +710,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     packVersion: packVersion ?? this.packVersion,
     responseMs: responseMs ?? this.responseMs,
     answeredAt: answeredAt ?? this.answeredAt,
+    syncState: syncState ?? this.syncState,
   );
   Attempt copyWithCompanion(AttemptsCompanion data) {
     return Attempt(
@@ -706,6 +740,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       answeredAt: data.answeredAt.present
           ? data.answeredAt.value
           : this.answeredAt,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
     );
   }
 
@@ -723,7 +758,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           ..write('isCorrect: $isCorrect, ')
           ..write('packVersion: $packVersion, ')
           ..write('responseMs: $responseMs, ')
-          ..write('answeredAt: $answeredAt')
+          ..write('answeredAt: $answeredAt, ')
+          ..write('syncState: $syncState')
           ..write(')'))
         .toString();
   }
@@ -742,6 +778,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     packVersion,
     responseMs,
     answeredAt,
+    syncState,
   );
   @override
   bool operator ==(Object other) =>
@@ -758,7 +795,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           other.isCorrect == this.isCorrect &&
           other.packVersion == this.packVersion &&
           other.responseMs == this.responseMs &&
-          other.answeredAt == this.answeredAt);
+          other.answeredAt == this.answeredAt &&
+          other.syncState == this.syncState);
 }
 
 class AttemptsCompanion extends UpdateCompanion<Attempt> {
@@ -774,6 +812,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
   final Value<int> packVersion;
   final Value<int> responseMs;
   final Value<DateTime> answeredAt;
+  final Value<int> syncState;
   final Value<int> rowid;
   const AttemptsCompanion({
     this.clientEventId = const Value.absent(),
@@ -788,6 +827,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     this.packVersion = const Value.absent(),
     this.responseMs = const Value.absent(),
     this.answeredAt = const Value.absent(),
+    this.syncState = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AttemptsCompanion.insert({
@@ -803,6 +843,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     required int packVersion,
     required int responseMs,
     required DateTime answeredAt,
+    this.syncState = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : clientEventId = Value(clientEventId),
        sessionId = Value(sessionId),
@@ -829,6 +870,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Expression<int>? packVersion,
     Expression<int>? responseMs,
     Expression<DateTime>? answeredAt,
+    Expression<int>? syncState,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -844,6 +886,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
       if (packVersion != null) 'pack_version': packVersion,
       if (responseMs != null) 'response_ms': responseMs,
       if (answeredAt != null) 'answered_at': answeredAt,
+      if (syncState != null) 'sync_state': syncState,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -861,6 +904,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Value<int>? packVersion,
     Value<int>? responseMs,
     Value<DateTime>? answeredAt,
+    Value<int>? syncState,
     Value<int>? rowid,
   }) {
     return AttemptsCompanion(
@@ -876,6 +920,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
       packVersion: packVersion ?? this.packVersion,
       responseMs: responseMs ?? this.responseMs,
       answeredAt: answeredAt ?? this.answeredAt,
+      syncState: syncState ?? this.syncState,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -919,6 +964,9 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     if (answeredAt.present) {
       map['answered_at'] = Variable<DateTime>(answeredAt.value);
     }
+    if (syncState.present) {
+      map['sync_state'] = Variable<int>(syncState.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -940,6 +988,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
           ..write('packVersion: $packVersion, ')
           ..write('responseMs: $responseMs, ')
           ..write('answeredAt: $answeredAt, ')
+          ..write('syncState: $syncState, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1116,6 +1165,18 @@ class $ExamSessionsTable extends ExamSessions
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<int> syncState = GeneratedColumn<int>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1133,6 +1194,7 @@ class $ExamSessionsTable extends ExamSessions
     elapsedSec,
     startedAt,
     finishedAt,
+    syncState,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1275,6 +1337,12 @@ class $ExamSessionsTable extends ExamSessions
     } else if (isInserting) {
       context.missing(_finishedAtMeta);
     }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
     return context;
   }
 
@@ -1344,6 +1412,10 @@ class $ExamSessionsTable extends ExamSessions
         DriftSqlType.dateTime,
         data['${effectivePrefix}finished_at'],
       )!,
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sync_state'],
+      )!,
     );
   }
 
@@ -1371,6 +1443,9 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
   final int elapsedSec;
   final DateTime startedAt;
   final DateTime finishedAt;
+
+  /// Outbox state, as in [Attempts.syncState].
+  final int syncState;
   const ExamSession({
     required this.id,
     required this.configCode,
@@ -1387,6 +1462,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
     required this.elapsedSec,
     required this.startedAt,
     required this.finishedAt,
+    required this.syncState,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1406,6 +1482,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
     map['elapsed_sec'] = Variable<int>(elapsedSec);
     map['started_at'] = Variable<DateTime>(startedAt);
     map['finished_at'] = Variable<DateTime>(finishedAt);
+    map['sync_state'] = Variable<int>(syncState);
     return map;
   }
 
@@ -1426,6 +1503,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
       elapsedSec: Value(elapsedSec),
       startedAt: Value(startedAt),
       finishedAt: Value(finishedAt),
+      syncState: Value(syncState),
     );
   }
 
@@ -1450,6 +1528,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
       elapsedSec: serializer.fromJson<int>(json['elapsedSec']),
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       finishedAt: serializer.fromJson<DateTime>(json['finishedAt']),
+      syncState: serializer.fromJson<int>(json['syncState']),
     );
   }
   @override
@@ -1471,6 +1550,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
       'elapsedSec': serializer.toJson<int>(elapsedSec),
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'finishedAt': serializer.toJson<DateTime>(finishedAt),
+      'syncState': serializer.toJson<int>(syncState),
     };
   }
 
@@ -1490,6 +1570,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
     int? elapsedSec,
     DateTime? startedAt,
     DateTime? finishedAt,
+    int? syncState,
   }) => ExamSession(
     id: id ?? this.id,
     configCode: configCode ?? this.configCode,
@@ -1506,6 +1587,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
     elapsedSec: elapsedSec ?? this.elapsedSec,
     startedAt: startedAt ?? this.startedAt,
     finishedAt: finishedAt ?? this.finishedAt,
+    syncState: syncState ?? this.syncState,
   );
   ExamSession copyWithCompanion(ExamSessionsCompanion data) {
     return ExamSession(
@@ -1542,6 +1624,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
       finishedAt: data.finishedAt.present
           ? data.finishedAt.value
           : this.finishedAt,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
     );
   }
 
@@ -1562,7 +1645,8 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
           ..write('endReason: $endReason, ')
           ..write('elapsedSec: $elapsedSec, ')
           ..write('startedAt: $startedAt, ')
-          ..write('finishedAt: $finishedAt')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('syncState: $syncState')
           ..write(')'))
         .toString();
   }
@@ -1584,6 +1668,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
     elapsedSec,
     startedAt,
     finishedAt,
+    syncState,
   );
   @override
   bool operator ==(Object other) =>
@@ -1603,7 +1688,8 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
           other.endReason == this.endReason &&
           other.elapsedSec == this.elapsedSec &&
           other.startedAt == this.startedAt &&
-          other.finishedAt == this.finishedAt);
+          other.finishedAt == this.finishedAt &&
+          other.syncState == this.syncState);
 }
 
 class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
@@ -1622,6 +1708,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
   final Value<int> elapsedSec;
   final Value<DateTime> startedAt;
   final Value<DateTime> finishedAt;
+  final Value<int> syncState;
   final Value<int> rowid;
   const ExamSessionsCompanion({
     this.id = const Value.absent(),
@@ -1639,6 +1726,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
     this.elapsedSec = const Value.absent(),
     this.startedAt = const Value.absent(),
     this.finishedAt = const Value.absent(),
+    this.syncState = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ExamSessionsCompanion.insert({
@@ -1657,6 +1745,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
     required int elapsedSec,
     required DateTime startedAt,
     required DateTime finishedAt,
+    this.syncState = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        configCode = Value(configCode),
@@ -1689,6 +1778,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
     Expression<int>? elapsedSec,
     Expression<DateTime>? startedAt,
     Expression<DateTime>? finishedAt,
+    Expression<int>? syncState,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1707,6 +1797,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
       if (elapsedSec != null) 'elapsed_sec': elapsedSec,
       if (startedAt != null) 'started_at': startedAt,
       if (finishedAt != null) 'finished_at': finishedAt,
+      if (syncState != null) 'sync_state': syncState,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1727,6 +1818,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
     Value<int>? elapsedSec,
     Value<DateTime>? startedAt,
     Value<DateTime>? finishedAt,
+    Value<int>? syncState,
     Value<int>? rowid,
   }) {
     return ExamSessionsCompanion(
@@ -1745,6 +1837,7 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
       elapsedSec: elapsedSec ?? this.elapsedSec,
       startedAt: startedAt ?? this.startedAt,
       finishedAt: finishedAt ?? this.finishedAt,
+      syncState: syncState ?? this.syncState,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1797,6 +1890,9 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
     if (finishedAt.present) {
       map['finished_at'] = Variable<DateTime>(finishedAt.value);
     }
+    if (syncState.present) {
+      map['sync_state'] = Variable<int>(syncState.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1821,6 +1917,379 @@ class ExamSessionsCompanion extends UpdateCompanion<ExamSession> {
           ..write('elapsedSec: $elapsedSec, ')
           ..write('startedAt: $startedAt, ')
           ..write('finishedAt: $finishedAt, ')
+          ..write('syncState: $syncState, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PendingSettingsTable extends PendingSettings
+    with TableInfo<$PendingSettingsTable, PendingSetting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PendingSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _clientEventIdMeta = const VerificationMeta(
+    'clientEventId',
+  );
+  @override
+  late final GeneratedColumn<String> clientEventId = GeneratedColumn<String>(
+    'client_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    key,
+    value,
+    deleted,
+    updatedAt,
+    clientEventId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pending_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PendingSetting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('client_event_id')) {
+      context.handle(
+        _clientEventIdMeta,
+        clientEventId.isAcceptableOrUnknown(
+          data['client_event_id']!,
+          _clientEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_clientEventIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  PendingSetting map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PendingSetting(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      clientEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_event_id'],
+      )!,
+    );
+  }
+
+  @override
+  $PendingSettingsTable createAlias(String alias) {
+    return $PendingSettingsTable(attachedDatabase, alias);
+  }
+}
+
+class PendingSetting extends DataClass implements Insertable<PendingSetting> {
+  final String key;
+  final String value;
+  final bool deleted;
+  final DateTime updatedAt;
+  final String clientEventId;
+  const PendingSetting({
+    required this.key,
+    required this.value,
+    required this.deleted,
+    required this.updatedAt,
+    required this.clientEventId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    map['deleted'] = Variable<bool>(deleted);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['client_event_id'] = Variable<String>(clientEventId);
+    return map;
+  }
+
+  PendingSettingsCompanion toCompanion(bool nullToAbsent) {
+    return PendingSettingsCompanion(
+      key: Value(key),
+      value: Value(value),
+      deleted: Value(deleted),
+      updatedAt: Value(updatedAt),
+      clientEventId: Value(clientEventId),
+    );
+  }
+
+  factory PendingSetting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PendingSetting(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      clientEventId: serializer.fromJson<String>(json['clientEventId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+      'deleted': serializer.toJson<bool>(deleted),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'clientEventId': serializer.toJson<String>(clientEventId),
+    };
+  }
+
+  PendingSetting copyWith({
+    String? key,
+    String? value,
+    bool? deleted,
+    DateTime? updatedAt,
+    String? clientEventId,
+  }) => PendingSetting(
+    key: key ?? this.key,
+    value: value ?? this.value,
+    deleted: deleted ?? this.deleted,
+    updatedAt: updatedAt ?? this.updatedAt,
+    clientEventId: clientEventId ?? this.clientEventId,
+  );
+  PendingSetting copyWithCompanion(PendingSettingsCompanion data) {
+    return PendingSetting(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      clientEventId: data.clientEventId.present
+          ? data.clientEventId.value
+          : this.clientEventId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingSetting(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('deleted: $deleted, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('clientEventId: $clientEventId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(key, value, deleted, updatedAt, clientEventId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PendingSetting &&
+          other.key == this.key &&
+          other.value == this.value &&
+          other.deleted == this.deleted &&
+          other.updatedAt == this.updatedAt &&
+          other.clientEventId == this.clientEventId);
+}
+
+class PendingSettingsCompanion extends UpdateCompanion<PendingSetting> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<bool> deleted;
+  final Value<DateTime> updatedAt;
+  final Value<String> clientEventId;
+  final Value<int> rowid;
+  const PendingSettingsCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.clientEventId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PendingSettingsCompanion.insert({
+    required String key,
+    required String value,
+    required bool deleted,
+    required DateTime updatedAt,
+    required String clientEventId,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value),
+       deleted = Value(deleted),
+       updatedAt = Value(updatedAt),
+       clientEventId = Value(clientEventId);
+  static Insertable<PendingSetting> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<bool>? deleted,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? clientEventId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (deleted != null) 'deleted': deleted,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (clientEventId != null) 'client_event_id': clientEventId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PendingSettingsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<bool>? deleted,
+    Value<DateTime>? updatedAt,
+    Value<String>? clientEventId,
+    Value<int>? rowid,
+  }) {
+    return PendingSettingsCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      deleted: deleted ?? this.deleted,
+      updatedAt: updatedAt ?? this.updatedAt,
+      clientEventId: clientEventId ?? this.clientEventId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (clientEventId.present) {
+      map['client_event_id'] = Variable<String>(clientEventId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingSettingsCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('deleted: $deleted, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('clientEventId: $clientEventId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1833,6 +2302,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $KeyValuesTable keyValues = $KeyValuesTable(this);
   late final $AttemptsTable attempts = $AttemptsTable(this);
   late final $ExamSessionsTable examSessions = $ExamSessionsTable(this);
+  late final $PendingSettingsTable pendingSettings = $PendingSettingsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1841,6 +2313,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     keyValues,
     attempts,
     examSessions,
+    pendingSettings,
   ];
 }
 
@@ -1991,6 +2464,7 @@ typedef $$AttemptsTableCreateCompanionBuilder = AttemptsCompanion Function({
   required int packVersion,
   required int responseMs,
   required DateTime answeredAt,
+  Value<int> syncState,
   Value<int> rowid,
 });
 typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
@@ -2006,6 +2480,7 @@ typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
   Value<int> packVersion,
   Value<int> responseMs,
   Value<DateTime> answeredAt,
+  Value<int> syncState,
   Value<int> rowid,
 });
 
@@ -2075,6 +2550,11 @@ class $$AttemptsTableFilterComposer
 
   ColumnFilters<DateTime> get answeredAt => $composableBuilder(
     column: $table.answeredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get syncState => $composableBuilder(
+    column: $table.syncState,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2147,6 +2627,11 @@ class $$AttemptsTableOrderingComposer
     column: $table.answeredAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AttemptsTableAnnotationComposer
@@ -2207,6 +2692,9 @@ class $$AttemptsTableAnnotationComposer
     column: $table.answeredAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
 }
 
 class $$AttemptsTableTableManager
@@ -2249,6 +2737,7 @@ class $$AttemptsTableTableManager
                 Value<int> packVersion = const Value.absent(),
                 Value<int> responseMs = const Value.absent(),
                 Value<DateTime> answeredAt = const Value.absent(),
+                Value<int> syncState = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttemptsCompanion(
                 clientEventId: clientEventId,
@@ -2263,6 +2752,7 @@ class $$AttemptsTableTableManager
                 packVersion: packVersion,
                 responseMs: responseMs,
                 answeredAt: answeredAt,
+                syncState: syncState,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2279,6 +2769,7 @@ class $$AttemptsTableTableManager
                 required int packVersion,
                 required int responseMs,
                 required DateTime answeredAt,
+                Value<int> syncState = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttemptsCompanion.insert(
                 clientEventId: clientEventId,
@@ -2293,6 +2784,7 @@ class $$AttemptsTableTableManager
                 packVersion: packVersion,
                 responseMs: responseMs,
                 answeredAt: answeredAt,
+                syncState: syncState,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2343,6 +2835,7 @@ typedef $$ExamSessionsTableCreateCompanionBuilder =
       required int elapsedSec,
       required DateTime startedAt,
       required DateTime finishedAt,
+      Value<int> syncState,
       Value<int> rowid,
     });
 typedef $$ExamSessionsTableUpdateCompanionBuilder =
@@ -2362,6 +2855,7 @@ typedef $$ExamSessionsTableUpdateCompanionBuilder =
       Value<int> elapsedSec,
       Value<DateTime> startedAt,
       Value<DateTime> finishedAt,
+      Value<int> syncState,
       Value<int> rowid,
     });
 
@@ -2446,6 +2940,11 @@ class $$ExamSessionsTableFilterComposer
 
   ColumnFilters<DateTime> get finishedAt => $composableBuilder(
     column: $table.finishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get syncState => $composableBuilder(
+    column: $table.syncState,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2533,6 +3032,11 @@ class $$ExamSessionsTableOrderingComposer
     column: $table.finishedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExamSessionsTableAnnotationComposer
@@ -2606,6 +3110,9 @@ class $$ExamSessionsTableAnnotationComposer
     column: $table.finishedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
 }
 
 class $$ExamSessionsTableTableManager
@@ -2654,6 +3161,7 @@ class $$ExamSessionsTableTableManager
                 Value<int> elapsedSec = const Value.absent(),
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<DateTime> finishedAt = const Value.absent(),
+                Value<int> syncState = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExamSessionsCompanion(
                 id: id,
@@ -2671,6 +3179,7 @@ class $$ExamSessionsTableTableManager
                 elapsedSec: elapsedSec,
                 startedAt: startedAt,
                 finishedAt: finishedAt,
+                syncState: syncState,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2690,6 +3199,7 @@ class $$ExamSessionsTableTableManager
                 required int elapsedSec,
                 required DateTime startedAt,
                 required DateTime finishedAt,
+                Value<int> syncState = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExamSessionsCompanion.insert(
                 id: id,
@@ -2707,6 +3217,7 @@ class $$ExamSessionsTableTableManager
                 elapsedSec: elapsedSec,
                 startedAt: startedAt,
                 finishedAt: finishedAt,
+                syncState: syncState,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2743,6 +3254,223 @@ typedef $$ExamSessionsTableProcessedTableManager =
       ExamSession,
       PrefetchHooks Function()
     >;
+typedef $$PendingSettingsTableCreateCompanionBuilder =
+    PendingSettingsCompanion Function({
+      required String key,
+      required String value,
+      required bool deleted,
+      required DateTime updatedAt,
+      required String clientEventId,
+      Value<int> rowid,
+    });
+typedef $$PendingSettingsTableUpdateCompanionBuilder =
+    PendingSettingsCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<bool> deleted,
+      Value<DateTime> updatedAt,
+      Value<String> clientEventId,
+      Value<int> rowid,
+    });
+
+class $$PendingSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $PendingSettingsTable> {
+  $$PendingSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clientEventId => $composableBuilder(
+    column: $table.clientEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PendingSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PendingSettingsTable> {
+  $$PendingSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clientEventId => $composableBuilder(
+    column: $table.clientEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PendingSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PendingSettingsTable> {
+  $$PendingSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get clientEventId => $composableBuilder(
+    column: $table.clientEventId,
+    builder: (column) => column,
+  );
+}
+
+class $$PendingSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PendingSettingsTable,
+          PendingSetting,
+          $$PendingSettingsTableFilterComposer,
+          $$PendingSettingsTableOrderingComposer,
+          $$PendingSettingsTableAnnotationComposer,
+          $$PendingSettingsTableCreateCompanionBuilder,
+          $$PendingSettingsTableUpdateCompanionBuilder,
+          (
+            PendingSetting,
+            BaseReferences<
+              _$AppDatabase,
+              $PendingSettingsTable,
+              PendingSetting
+            >,
+          ),
+          PendingSetting,
+          PrefetchHooks Function()
+        > {
+  $$PendingSettingsTableTableManager(
+    _$AppDatabase db,
+    $PendingSettingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PendingSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PendingSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PendingSettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<String> clientEventId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PendingSettingsCompanion(
+                key: key,
+                value: value,
+                deleted: deleted,
+                updatedAt: updatedAt,
+                clientEventId: clientEventId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                required bool deleted,
+                required DateTime updatedAt,
+                required String clientEventId,
+                Value<int> rowid = const Value.absent(),
+              }) => PendingSettingsCompanion.insert(
+                key: key,
+                value: value,
+                deleted: deleted,
+                updatedAt: updatedAt,
+                clientEventId: clientEventId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PendingSettingsTable, PendingSetting>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingSettingsTable,
+                    PendingSetting
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PendingSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PendingSettingsTable,
+      PendingSetting,
+      $$PendingSettingsTableFilterComposer,
+      $$PendingSettingsTableOrderingComposer,
+      $$PendingSettingsTableAnnotationComposer,
+      $$PendingSettingsTableCreateCompanionBuilder,
+      $$PendingSettingsTableUpdateCompanionBuilder,
+      (
+        PendingSetting,
+        BaseReferences<_$AppDatabase, $PendingSettingsTable, PendingSetting>,
+      ),
+      PendingSetting,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2753,4 +3481,6 @@ class $AppDatabaseManager {
       $$AttemptsTableTableManager(_db, _db.attempts);
   $$ExamSessionsTableTableManager get examSessions =>
       $$ExamSessionsTableTableManager(_db, _db.examSessions);
+  $$PendingSettingsTableTableManager get pendingSettings =>
+      $$PendingSettingsTableTableManager(_db, _db.pendingSettings);
 }

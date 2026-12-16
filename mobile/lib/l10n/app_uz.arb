@@ -107,7 +107,7 @@
   "daySun": "Ya",
   "profileTitle": "Profil",
   "profileGuest": "Mehmon",
-  "profileGuestHint": "Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.",
+  "profileGuestHint": "Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.",
   "settingsSection": "Sozlamalar",
   "settingsLanguage": "Til",
   "settingsTheme": "Koʻrinish",
@@ -630,5 +630,68 @@
     }
   },
   "profilePlanEntry": "Oʻquv rejasi",
-  "learningSection": "Mavzular va materiallar"
+  "learningSection": "Mavzular va materiallar",
+  "accountSection": "Hisob",
+  "accountSignIn": "Kirish",
+  "syncNow": "Sinxronlash",
+  "syncNever": "Hali sinxronlanmagan",
+  "syncLastAt": "Oxirgi sinxronlash: {time}",
+  "@syncLastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRunning": "Sinxronlanmoqda…",
+  "syncFailed": "Sinxronlab boʻlmadi. Internetni tekshiring.",
+  "signOut": "Hisobdan chiqish",
+  "signOutConfirmTitle": "Hisobdan chiqasizmi?",
+  "signOutConfirmBody": "Shu qurilmadagi natijalar oʻchirilmaydi. Qayta kirganingizda sinxronlash davom etadi.",
+  "cancelAction": "Bekor qilish",
+  "deleteAccount": "Hisobni oʻchirish",
+  "deleteAccountTitle": "Hisob oʻchirilsinmi?",
+  "deleteAccountBody": "Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun telefoningizga kod yuboramiz.",
+  "deleteAccountSendCode": "Kod yuborish",
+  "deleteAccountConfirm": "Oʻchirish",
+  "deleteAccountDone": "Hisob {date} kuni oʻchiriladi.",
+  "@deleteAccountDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signInTitle": "Hisobga kirish",
+  "signInSubtitle": "Telefon raqamingizni kiriting. Natijalaringiz barcha qurilmalaringizda saqlanadi.",
+  "phoneLabel": "Telefon raqami",
+  "sendCode": "Kod olish",
+  "codeTitle": "Kodni kiriting",
+  "codeSent": "{phone} raqamiga SMS kod yuborildi.",
+  "@codeSent": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "SMS kod",
+  "verifyCode": "Tasdiqlash",
+  "resendCode": "Kodni qayta yuborish",
+  "resendIn": "Qayta yuborish: {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "changeNumber": "Raqamni oʻzgartirish",
+  "signedInMessage": "Hisobga kirdingiz",
+  "errInvalidPhone": "Raqam notoʻgʻri. Masalan: 90 123 45 67",
+  "errInvalidCode": "Kod notoʻgʻri yoki muddati oʻtgan.",
+  "errRateLimited": "Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.",
+  "errSmsUnavailable": "SMS xizmati hozircha ishlamayapti.",
+  "errNetwork": "Serverga ulanib boʻlmadi. Internetni tekshiring.",
+  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring."
 }
