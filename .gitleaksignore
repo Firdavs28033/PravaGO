@@ -12,6 +12,9 @@
 # This file's own earlier comment quoted that annotation (commit 15348c1).
 15348c10a4167079ef6da5255b73573e9d1fa4fd:.gitleaksignore:generic-api-key:8
 
-# jwt_keys.py line 26 is a dataclass field type annotation (`signing_key: Ed25519PrivateKey`);
+# jwt_keys.py line 26 is a dataclass field type annotation of the private key class;
 # the key itself comes from the environment (secret manager) at runtime.
 8fedae6ce336f98b0a9c8473d13c211644ccf3a6:backend/apps/accounts/services/jwt_keys.py:generic-api-key:26
+
+# This file's own earlier comment quoted that annotation (commit f3eb7de).
+f3eb7de1412eaa120c873704a2eb066df3ec64a1:.gitleaksignore:generic-api-key:15

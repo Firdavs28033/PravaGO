@@ -62,6 +62,10 @@ jobs:
       - name: Production deploy checks (throwaway values)
         run: |
           export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
+          export JWT_KEY_ID=ci-throwaway
+          export JWT_PRIVATE_KEY_B64="$(python manage.py jwt_keygen)"
+          export OTP_PEPPER="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export PII_HASH_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
           python manage.py check --deploy --fail-level ERROR --settings=config.settings.production
         env:
           DJANGO_ALLOWED_HOSTS: api.example.invalid
