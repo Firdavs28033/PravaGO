@@ -268,6 +268,8 @@ Ingest algorithm per batch, in **one database transaction**:
 3. Only newly inserted events apply side effects (attempt row, SRS update, XP ledger) in the same transaction; the batch commits or rolls back atomically.
 The batch request itself also carries an `Idempotency-Key`; its response is cached for 24 h.
 
+**Phase 5 implementation notes.** `sync_ingested_event` also stores `payload` (jsonb, for pulls and export), `device_id` and a per-user, gap-free `user_seq` (UNIQUE (user_id, user_seq)) assigned under a row lock on `sync_cursor (user_id PK, last_seq)`; this lock serializes one learner's batches and makes `user_seq` the pull cursor. Merged guest events are re-numbered at the end of the account's stream. `learning_exam_session` (synced simulator runs, `passed` recomputed) and `learning_user_setting` (UNIQUE (user_id, key), last-writer-wins) hold the other event types. `learning_attempt` follows the table above with a nullable `selected_option_id` checked against the revision in the ingest service. The device DB is schema 4: `sync_state` on `attempts` and `exam_sessions` (0 pending, 1 synced, 2 refused) and a `pending_settings` table.
+
 ### `learning_srs_card`
 PK (user_id, question_id); ease_factor numeric(4,2), interval_days int, repetitions int, due_at timestamptz, last_quality smallint, lapses int.
 

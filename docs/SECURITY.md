@@ -89,11 +89,11 @@ Minimum security and privacy controls are **moved before any external release**,
 ### Gate G1 — before the closed beta (any build given to people outside the team)
 - [ ] No secrets in repo/history (gitleaks clean); secrets in a secret manager; release keystore outside Git.
 - [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
-- [ ] Auth: OTP limits, JWT expiry, refresh rotation + reuse detection tested.
-- [ ] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass.
+- [x] Auth: OTP limits, JWT expiry, refresh rotation + reuse detection tested (Phase 5).
+- [x] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass (Phase 5; cross-user sync/export tests).
 - [ ] Rate limits on OTP, AI and sync endpoints active; SMS and AI spend caps configured.
 - [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs.
-- [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed.
+- [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed. (Logs: done in Phase 5, `test_redaction.py`; Sentry/analytics not added yet.)
 - [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end.
 - [ ] Personal data hosted per D-06 (or legal sign-off for the beta hosting arrangement).
 - [ ] Dependency and container scans: no unresolved High/Critical.

@@ -18,6 +18,7 @@ Status: **Phase 0, v0.1** (2026-12-11).
 | 2026-12-15 | Phase 2: open-source dependencies only (cryptography, flutter_svg, crypto, uuid); no hosting, no paid APIs | $0 | 2 | — | — |
 | 2026-12-15 | Phase 3: no new dependencies, no services, no paid APIs | $0 | 3 | — | — |
 | 2026-12-15 | Phase 4: no new dependencies, no services, no paid APIs | $0 | 4 | — | — |
+| 2026-12-16 | Phase 5: open-source dependencies only (PyJWT, drf-spectacular); k6 (open source) for a local load test. **No SMS provider, no VPS, no Firebase project created** | $0 | 5 | — | — |
 
 **Total spent: $0 of $200.**
 
@@ -36,6 +37,11 @@ Flutter, Dart, Django, DRF, PostgreSQL, Redis, Celery, Docker/Compose, GitHub re
 | B6 | Reserve | — | remainder (≈ $20) | — |
 
 Not in the $200 target (decide later): Apple Developer Program ($99/year public list price; only when iOS work starts), legal counsel, content authors/instructors, commissioned illustrations, low-end test device (PO-owned device preferred), external penetration test (before commercial launch), Sentry paid tier (free tier first).
+
+### Waiting for a PO decision (Phase 5)
+- **B2 + B3 (VPS + domain)** are needed for the staging deployment, the k6 run on staging and the OWASP ZAP baseline (ROADMAP Phase 5). Not purchased.
+- **B5 (SMS OTP)**: the backend has a provider interface; production/staging use `SMS_PROVIDER=disabled` and answer `503 sms_unavailable` until a provider (e.g. a local Uzbek SMS gateway) is chosen, contracted and approved. Not purchased.
+- **Firebase (FCM push)**: free tier, but the project must be created by the PO under their Google account; its config files must never be committed.
 
 ## 5. Cost controls built into the architecture
 - Offline-first app: Phases 1–4 need no server.

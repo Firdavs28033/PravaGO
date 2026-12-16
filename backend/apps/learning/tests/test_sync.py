@@ -287,3 +287,47 @@ def test_sync_rate_limit(learner, monkeypatch, content):
     assert client.get("/api/v1/sync/state").status_code == 200
     r = client.get("/api/v1/sync/state")
     assert r.status_code == 429 and "Retry-After" in r
+
+
+def test_fallback_path_after_a_concurrent_insert(learner, content, monkeypatch):
+    """If the bulk insert hits a unique violation (another user's batch won a
+    race), every event is retried on the one-savepoint-per-event path."""
+    from django.db import IntegrityError
+
+    client, _ = learner
+    real = SyncEvent.objects.bulk_create
+    calls = {"n": 0}
+
+    def flaky(objs, *a, **kw):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise IntegrityError("simulated race")
+        return real(objs, *a, **kw)
+
+    monkeypatch.setattr(SyncEvent.objects, "bulk_create", flaky)
+    events = [attempt_event(content[0]), attempt_event(content[1], correct=False)]
+    events.append(_setting('{"minutes":20}', "2026-12-15T12:00:00Z"))
+    r = post_sync(client, events)
+    assert r.json()["accepted"] == 3
+    assert Attempt.objects.count() == 2 and UserSetting.objects.count() == 1
+    seqs = sorted(SyncEvent.objects.values_list("user_seq", flat=True))
+    assert seqs == [1, 2, 3]
+
+
+def test_duplicate_ids_inside_one_batch(learner, content):
+    client, _ = learner
+    ev = attempt_event(content[0])
+    other = attempt_event(content[1], cid=ev["client_event_id"])
+    r = post_sync(client, [ev, ev, other])
+    assert [x["status"] for x in r.json()["results"]] == ["accepted", "duplicate", "conflict"]
+    assert r.status_code == 409
+
+
+def test_batch_of_500_uses_a_bounded_number_of_queries(
+    learner, content, django_assert_max_num_queries
+):
+    client, _ = learner
+    events = [attempt_event(content[i % 3]) for i in range(500)]
+    with django_assert_max_num_queries(25):
+        r = post_sync(client, events)
+    assert r.json()["accepted"] == 500

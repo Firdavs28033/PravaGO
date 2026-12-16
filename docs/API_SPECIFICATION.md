@@ -32,9 +32,18 @@ Legend — Auth: `public`, `guest` (anonymous device token), `user`, `role:<name
 | POST | `/auth/token/refresh` | refresh token | Rotate refresh; detects reuse. |
 | POST | `/auth/logout` | user | Revoke refresh family for this device. |
 | GET/PATCH | `/me` | user | Profile, language, region (opt-in). |
-| POST | `/me/deletion` | user | Request account deletion (re-auth via OTP). |
-| GET | `/me/export` | user | Export personal data (JSON). |
-| POST | `/me/devices` | user | Register FCM token. |
+| POST | `/me/deletion/otp` | user | Send a re-authentication code to the account's own phone (Phase 5). |
+| POST | `/me/deletion` | user | Request account deletion with `{challenge_id, code}`; 7-day grace, every device signed out. |
+| DELETE | `/me/deletion` | user (also pending deletion) | Cancel a pending deletion. |
+| GET | `/me/export` | user (also pending deletion) | Export personal data (JSON). |
+| POST | `/me/devices` | user | Register FCM token and reminder hour for the current device. |
+
+**Implemented in Phase 5** — the authoritative contract is `backend/openapi/schema.yaml` (OpenAPI 3.1, CI fails if it drifts from the code). Notes:
+- Phone numbers: Uzbek mobile numbers only (`+998` + 9 digits) in the MVP.
+- `otp/request` answers `202 {challenge_id, expires_in, code_length}` whether or not the phone has an account; `503 sms_unavailable` while no SMS provider is configured.
+- `otp/verify` takes `{challenge_id, phone, code, device: {platform, app_version}, lang, guest_refresh_token?}`; with a valid guest refresh token the guest's synced history moves to the account and the guest identity is retired.
+- Refresh tokens are opaque (`<id>.<secret>`), single use, 30-day sliding expiry; reusing a rotated token revokes the whole family (`401`).
+- Roles: `anonymous`, `guest` (device identity), `user` (phone account), staff (Django Admin session; no API privileges). Matrix test: `backend/apps/core/tests/test_authz_matrix.py`.
 
 ### 2.2 Content (`content`) — Phase 2/5
 | Method | Path | Auth | Description |
@@ -49,9 +58,14 @@ Legend — Auth: `public`, `guest` (anonymous device token), `user`, `role:<name
 ### 2.3 Learning sync (`learning`) — Phase 5
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/sync/events` | user | Batch upload outbox events (≤ 500). Each event has a globally unique UUIDv7 `client_event_id` and `payload_sha256`. Whole batch is ingested in one transaction. Per-event result: `accepted`, `duplicate` (already ingested, identical payload) or `conflict` (same id, different payload/user → not applied). Correctness is computed server-side from `revision_id`. |
-| GET | `/sync/state?since=…` | user | Server-computed mastery, SRS deltas, plan, readiness. |
+| POST | `/sync/events` | user | Batch upload outbox events (≤ 500); `Idempotency-Key` header required (same key + same body replays the cached response for 24 h, same key + other body → `422 idempotency_key_reused`). Response `200` (or `409` if any event conflicted) with per-event `results`. Each event has a globally unique UUIDv7 `client_event_id` and `payload_sha256`. Whole batch is ingested in one transaction. Per-event result: `accepted`, `duplicate` (already ingested, identical payload) or `conflict` (same id, different payload/user → not applied). Correctness is computed server-side from `revision_id`. |
+| GET | `/sync/state?since=…&limit=…` | user | Phase 5: the learner's events with per-user `seq > since`, oldest first (`{events[], next_since, has_more, server_time}`); attempts include the server-computed `is_correct`. Each device recomputes mastery, SRS, plan and readiness with the shared engine (identical results by the golden vectors), so the server does not send derived state yet. |
 | GET | `/progress/summary` | user | Aggregated stats. |
+
+Event types (Phase 5). Payloads are strict (unknown or missing fields → `rejected/invalid_payload`) and hashed as canonical JSON (`mobile/test/fixtures/sync_vectors.json`):
+- `attempt`: `session_id, mode, source_id, question_id, revision_id, topic_id, selected_option_id ("" = unanswered), pack_version, response_ms, answered_at`. Rejected with `unknown_revision`, `revision_mismatch` or `option_mismatch` when they do not match the server's content. Client timestamps are clamped to the server receive time.
+- `exam_session`: `id, config_code, config_version, license_category, pack_version, question_count, min_correct, correct, incorrect, unanswered, end_reason, elapsed_sec, started_at, finished_at`; must match an approved server `ExamConfig` (`exam_config_mismatch` otherwise); `passed` is recomputed on the server.
+- `setting`: `key` (allow-list `learning.plan.<category>`), `value`, `deleted`, `updated_at`; last writer wins by `updated_at`.
 
 ### 2.4 AI tutor (`ai_tutor`) — Phase 6
 | Method | Path | Auth | Description |

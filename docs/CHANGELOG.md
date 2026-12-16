@@ -4,6 +4,18 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 5 backend, authentication and synchronization (2026-12-16)
+- Backend `accounts`: custom user model (guest, phone account, staff), devices, OTP sign-in (6 digits, 5 min, 5 attempts, HMAC-hashed, uniform responses, +998 only), EdDSA access JWT (15 min, `kid` rotation), opaque refresh tokens rotated on every use with family revocation on reuse, guest → account merge, logout, account deletion with OTP re-auth + 7-day grace + purge command, JSON data export, FCM token registration.
+- Backend sync: `POST /sync/events` (≤ 500 events, one transaction, accepted/duplicate/conflict/rejected per event, 409 on a reused id with another payload, `Idempotency-Key` replay), `GET /sync/state` (per-user cursor), `GET /progress/summary`; correctness and exam pass computed server-side.
+- Backend platform: append-only audit log, RFC 9457 problem details, Redis rate limits, log redaction of phones/codes/tokens, OpenAPI 3.1 schema committed with a drift test, reminder planner (`send_study_reminders`, sender disabled until Firebase exists), `jwt_keygen`, `make_sync_vectors`.
+- Mobile: sign-in screen (phone → SMS code), Profil → Hisob section (sync status, sync now, sign out, delete account), secure token store, automatic token refresh, outbox sync on start/resume/sign-in, plan settings synced last-writer-wins.
+- Tests: authz matrix, token reuse, OTP limits, two-device and concurrent sync (backend 243); sync service, migration, account widget flows and goldens (Flutter 494). `infra/load/k6_sync.js` and a local load-test report.
+
+### Changed — Phase 5
+- App DB schema 4: `sync_state` on attempts and exam sessions, new `pending_settings` table (existing history becomes pending upload).
+- Profil header: guests see a "Kirish" button and an updated hint; signed-in users see their number. Profile goldens updated (uz, uz-Cyrl, ru, dark).
+- `docs/PROGRESS.md`: Phase 4 marked merged (PR #5, `adb61e8`).
+
 ### Added — Phase 4 adaptive learning and study plans (2026-12-15)
 - Learning engine (`LearningConfig` v1) in Python (`backend/apps/learning/engine.py`, reference) and Dart (`mobile/lib/features/learning/domain/learning_engine.dart`): SM-2 SRS + daily review queue, topic mastery, repeated-mistake detection, adaptive selection, starting-test selection, readiness estimate with confidence band, 14-day plan with reason codes. 250 shared golden vectors; both engines match exactly.
 - Mobile: Oʻquv rejasi screen, home "Bugungi vazifa" card, learning-hub entries (daily review, smart practice, 5-minute practice, confusing questions, starting test), starting test after onboarding, Profil entry; practice modes `review`, `smart`, `quick`, `repeated`, `placement`.

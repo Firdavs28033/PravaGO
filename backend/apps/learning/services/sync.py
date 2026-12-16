@@ -103,7 +103,46 @@ def _time(v, now: datetime) -> datetime:
     return min(dt, now)
 
 
-def _apply_attempt(event: SyncEvent, p: dict, now: datetime) -> None:
+@dataclass
+class _Context:
+    """Rows needed to validate one batch, fetched with a few queries."""
+
+    revisions: dict[uuid.UUID, QuestionRevision]
+    options: dict[uuid.UUID, AnswerOption]
+    configs: dict[tuple[str, int], ExamConfig]
+    session_ids: set[uuid.UUID]
+
+
+def _maybe_uuid(v) -> uuid.UUID | None:
+    try:
+        return uuid.UUID(v) if isinstance(v, str) else None
+    except ValueError:
+        return None
+
+
+def _context(items: list[tuple]) -> _Context:
+    rev_ids, session_ids = set(), set()
+    for _i, _cid, etype, p, _d in items:
+        if etype == EventType.ATTEMPT and (r := _maybe_uuid(p.get("revision_id"))):
+            rev_ids.add(r)
+        elif etype == EventType.EXAM_SESSION and (sid := _maybe_uuid(p.get("id"))):
+            session_ids.add(sid)
+    revisions = {
+        r.id: r
+        for r in QuestionRevision.objects.select_related("question")
+        .filter(id__in=rev_ids)
+        .exclude(status="draft")
+    }
+    options = {o.id: o for o in AnswerOption.objects.filter(revision_id__in=revisions)}
+    configs = {
+        (c.code, c.version): c
+        for c in ExamConfig.objects.filter(status__in=["approved", "active", "retired"])
+    }
+    taken = set(ExamSessionRecord.objects.filter(id__in=session_ids).values_list("id", flat=True))
+    return _Context(revisions, options, configs, taken)
+
+
+def _build_attempt(p: dict, now: datetime, ctx: _Context) -> Attempt:
     _fields(
         p,
         {
@@ -121,12 +160,8 @@ def _apply_attempt(event: SyncEvent, p: dict, now: datetime) -> None:
     )
     if p["mode"] not in ATTEMPT_MODES:
         raise Rejected("invalid_payload")
-    revision = (
-        QuestionRevision.objects.select_related("question")
-        .filter(pk=_uuid(p["revision_id"]))
-        .first()
-    )
-    if revision is None or revision.status == "draft":
+    revision = ctx.revisions.get(_uuid(p["revision_id"]))
+    if revision is None:
         raise Rejected("unknown_revision")
     if revision.question_id != _uuid(p["question_id"]):
         raise Rejected("revision_mismatch")
@@ -134,14 +169,10 @@ def _apply_attempt(event: SyncEvent, p: dict, now: datetime) -> None:
         raise Rejected("revision_mismatch")
     option = None
     if p["selected_option_id"] not in ("", None):
-        option = AnswerOption.objects.filter(
-            pk=_uuid(p["selected_option_id"]), revision=revision
-        ).first()
-        if option is None:
+        option = ctx.options.get(_uuid(p["selected_option_id"]))
+        if option is None or option.revision_id != revision.id:
             raise Rejected("option_mismatch")
-    Attempt.objects.create(
-        event=event,
-        user=event.user,
+    return Attempt(
         session_id=_uuid(p["session_id"]),
         mode=p["mode"],
         source_id=_str(p["source_id"], 64),
@@ -156,7 +187,7 @@ def _apply_attempt(event: SyncEvent, p: dict, now: datetime) -> None:
     )
 
 
-def _apply_exam_session(event: SyncEvent, p: dict, now: datetime) -> None:
+def _build_exam_session(p: dict, now: datetime, ctx: _Context) -> ExamSessionRecord:
     _fields(
         p,
         {
@@ -176,11 +207,7 @@ def _apply_exam_session(event: SyncEvent, p: dict, now: datetime) -> None:
             "finished_at",
         },
     )
-    config = ExamConfig.objects.filter(
-        code=_str(p["config_code"], 32),
-        version=_int(p["config_version"], 1, 10_000),
-        status__in=["approved", "active", "retired"],
-    ).first()
+    config = ctx.configs.get((_str(p["config_code"], 32), _int(p["config_version"], 1, 10_000)))
     if config is None:
         raise Rejected("unknown_exam_config")
     counts = [_int(p[k], 0, 1000) for k in ("correct", "incorrect", "unanswered")]
@@ -196,12 +223,11 @@ def _apply_exam_session(event: SyncEvent, p: dict, now: datetime) -> None:
     if finished < started:
         raise Rejected("invalid_payload")
     session_id = _uuid(p["id"])
-    if ExamSessionRecord.objects.filter(pk=session_id).exists():
+    if session_id in ctx.session_ids:
         raise Rejected("duplicate_session_id")
-    ExamSessionRecord.objects.create(
+    ctx.session_ids.add(session_id)
+    return ExamSessionRecord(
         id=session_id,
-        event=event,
-        user=event.user,
         config_code=config.code,
         config_version=config.version,
         license_category=config.license_category,
@@ -219,18 +245,26 @@ def _apply_exam_session(event: SyncEvent, p: dict, now: datetime) -> None:
     )
 
 
-def apply_setting(user, event: SyncEvent, p: dict, now: datetime) -> None:
-    """Last-writer-wins by client ``updated_at``; ties broken by event id."""
+def _validate_setting(p: dict, now: datetime) -> tuple[str, str, bool, datetime]:
     _fields(p, {"key", "value", "deleted", "updated_at"})
     key = _str(p["key"], 64)
     if not SETTING_KEY.match(key) or not isinstance(p["deleted"], bool):
         raise Rejected("invalid_payload")
-    value = _str(p["value"], 4096)
-    updated = _time(p["updated_at"], now)
-    current = UserSetting.objects.select_for_update().filter(user=user, key=key).first()
+    return key, _str(p["value"], 4096), p["deleted"], _time(p["updated_at"], now)
+
+
+def apply_setting(user, event: SyncEvent, p: dict, now: datetime) -> None:
+    """Last-writer-wins by client ``updated_at``; ties broken by event id."""
+    key, value, deleted, updated = _validate_setting(p, now)
+    current = (
+        UserSetting.objects.select_for_update()
+        .select_related("event")
+        .filter(user=user, key=key)
+        .first()
+    )
     if current is None:
         UserSetting.objects.create(
-            user=user, key=key, value=value, deleted=p["deleted"], updated_at=updated, event=event
+            user=user, key=key, value=value, deleted=deleted, updated_at=updated, event=event
         )
         return
     newer = (updated, str(event.client_event_id)) > (
@@ -238,16 +272,19 @@ def apply_setting(user, event: SyncEvent, p: dict, now: datetime) -> None:
         str(current.event.client_event_id),
     )
     if newer:
-        current.value, current.deleted = value, p["deleted"]
+        current.value, current.deleted = value, deleted
         current.updated_at, current.event = updated, event
         current.save(update_fields=["value", "deleted", "updated_at", "event"])
 
 
-_APPLY = {
-    EventType.ATTEMPT: lambda e, p, now: _apply_attempt(e, p, now),
-    EventType.EXAM_SESSION: lambda e, p, now: _apply_exam_session(e, p, now),
-    EventType.SETTING: lambda e, p, now: apply_setting(e.user, e, p, now),
-}
+def _build(etype: str, p: dict, now: datetime, ctx: _Context):
+    """Validate an event; returns the unsaved child row (None for settings)."""
+    if etype == EventType.ATTEMPT:
+        return _build_attempt(p, now, ctx)
+    if etype == EventType.EXAM_SESSION:
+        return _build_exam_session(p, now, ctx)
+    _validate_setting(p, now)
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -260,23 +297,18 @@ def _lock_cursor(user) -> SyncCursor:
     return SyncCursor.objects.select_for_update().get(user=user)
 
 
-def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventResult:
+def _parse(raw) -> tuple | EventResult:
+    """Envelope checks. Returns (cid, type, payload, digest) or a rejection."""
     if not isinstance(raw, dict) or set(raw) - {
         "client_event_id",
         "type",
         "payload",
         "payload_sha256",
     }:
-        return EventResult(
-            str(raw.get("client_event_id", "")) if isinstance(raw, dict) else "",
-            "rejected",
-            "invalid_event",
-        )
+        cid = raw.get("client_event_id", "") if isinstance(raw, dict) else ""
+        return EventResult(str(cid), "rejected", "invalid_event")
     cid_raw = raw.get("client_event_id")
-    try:
-        cid = uuid.UUID(cid_raw) if isinstance(cid_raw, str) else None
-    except ValueError:
-        cid = None
+    cid = _maybe_uuid(cid_raw)
     if cid is None:
         return EventResult(str(cid_raw or ""), "rejected", "invalid_event")
     etype, payload = raw.get("type"), raw.get("payload")
@@ -285,19 +317,101 @@ def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventRe
     digest = payload_sha256(payload)
     if raw.get("payload_sha256") not in (None, digest):
         return EventResult(str(cid), "rejected", "hash_mismatch")
+    return cid, etype, payload, digest
 
+
+def ingest_batch(user, device, events: list) -> list[EventResult]:
+    """Ingest a batch with a constant number of queries (prefetch, then bulk
+    inserts). If a concurrent batch of another user inserted one of the same
+    ids meanwhile, the batch falls back to one savepoint per event."""
+    now = timezone.now()
+    results: list[EventResult | None] = [None] * len(events)
+    items = []
+    for i, raw in enumerate(events):
+        parsed = _parse(raw)
+        if isinstance(parsed, EventResult):
+            results[i] = parsed
+        else:
+            items.append((i, *parsed))
+    with transaction.atomic():
+        cursor = _lock_cursor(user)
+        existing = {
+            e.client_event_id: e
+            for e in SyncEvent.objects.filter(client_event_id__in=[it[1] for it in items])
+        }
+        ctx = _context(items)
+        seen: dict[uuid.UUID, tuple] = {}
+        new = []  # (index, SyncEvent, child or None)
+        seq = cursor.last_seq
+        for i, cid, etype, payload, digest in items:
+            prior = existing.get(cid)
+            prior_key = (
+                (prior.user_id, prior.payload_sha256, prior.event_type) if prior else seen.get(cid)
+            )
+            if prior_key is not None:
+                same = prior_key == (user.id, digest, etype)
+                results[i] = EventResult(
+                    str(cid),
+                    "duplicate" if same else "conflict",
+                    None if same else "idempotency_conflict",
+                )
+                continue
+            try:
+                child = _build(etype, payload, now, ctx)
+            except Rejected as r:
+                results[i] = EventResult(str(cid), "rejected", r.code)
+                continue
+            seen[cid] = (user.id, digest, etype)
+            seq += 1
+            event = SyncEvent(
+                client_event_id=cid,
+                user=user,
+                device=device,
+                event_type=etype,
+                payload=payload,
+                payload_sha256=digest,
+                user_seq=seq,
+            )
+            new.append((i, event, child))
+        try:
+            with transaction.atomic():
+                SyncEvent.objects.bulk_create([ev for _i, ev, _c in new])
+                attempts, exams = [], []
+                for _i, ev, child in new:
+                    if child is None:
+                        apply_setting(user, ev, ev.payload, now)
+                        continue
+                    child.event, child.user = ev, user
+                    (attempts if isinstance(child, Attempt) else exams).append(child)
+                Attempt.objects.bulk_create(attempts)
+                ExamSessionRecord.objects.bulk_create(exams)
+            for i, ev, _c in new:
+                results[i] = EventResult(str(ev.client_event_id), "accepted")
+            cursor.last_seq = seq
+        except IntegrityError:
+            for i, _ev, _c in new:
+                results[i] = _ingest_one(user, device, cursor, events[i], now)
+        cursor.save(update_fields=["last_seq"])
+    return results  # type: ignore[return-value]
+
+
+def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventResult:
+    """Slow path: one savepoint per event (used after a concurrent conflict)."""
+    cid, etype, payload, digest = _parse(raw)
     existing = SyncEvent.objects.filter(client_event_id=cid).first()
     if existing is not None:
-        same = (
-            existing.user_id == user.id
-            and existing.payload_sha256 == digest
-            and existing.event_type == etype
+        same = (existing.user_id, existing.payload_sha256, existing.event_type) == (
+            user.id,
+            digest,
+            etype,
         )
         return EventResult(
             str(cid), "duplicate" if same else "conflict", None if same else "idempotency_conflict"
         )
     try:
-        with transaction.atomic():  # savepoint: a rejected event leaves no trace
+        with transaction.atomic():
+            ctx = _context([(0, cid, etype, payload, digest)])
+            child = _build(etype, payload, now, ctx)
             event = SyncEvent.objects.create(
                 client_event_id=cid,
                 user=user,
@@ -307,23 +421,17 @@ def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventRe
                 payload_sha256=digest,
                 user_seq=cursor.last_seq + 1,
             )
-            _APPLY[etype](event, payload, now)
+            if child is None:
+                apply_setting(user, event, payload, now)
+            else:
+                child.event, child.user = event, user
+                child.save(force_insert=True)
     except Rejected as r:
         return EventResult(str(cid), "rejected", r.code)
     except IntegrityError:
-        # Another user's batch inserted the same id concurrently.
         return EventResult(str(cid), "conflict", "idempotency_conflict")
     cursor.last_seq += 1
     return EventResult(str(cid), "accepted")
-
-
-def ingest_batch(user, device, events: list) -> list[EventResult]:
-    now = timezone.now()
-    with transaction.atomic():
-        cursor = _lock_cursor(user)
-        results = [_ingest_one(user, device, cursor, raw, now) for raw in events]
-        cursor.save(update_fields=["last_seq"])
-    return results
 
 
 # ---------------------------------------------------------------------------
