@@ -18,7 +18,6 @@ def _prod_env(**over):
         "DJANGO_ALLOWED_HOSTS": "api.example.uz",
         "JWT_KEY_ID": "jwt-test",
         "JWT_PRIVATE_KEY_B64": generate_private_pem_b64(),
-        "OTP_PEPPER": "p" * 40,
         "PII_HASH_KEY": "h" * 40,
     }
     env.update(over)
@@ -30,10 +29,12 @@ _ENV_KEYS = [
     "DJANGO_ALLOWED_HOSTS",
     "JWT_KEY_ID",
     "JWT_PRIVATE_KEY_B64",
-    "OTP_PEPPER",
     "PII_HASH_KEY",
-    "SMS_PROVIDER",
     "PUSH_PROVIDER",
+    "TELEGRAM_LOGIN_PROVIDER",
+    "TELEGRAM_CLIENT_ID",
+    "TELEGRAM_CLIENT_SECRET",
+    "TELEGRAM_REDIRECT_URI",
 ]
 
 
@@ -62,17 +63,34 @@ def test_production_refuses_missing_hosts(monkeypatch):
     [
         {"JWT_PRIVATE_KEY_B64": None},
         {"JWT_KEY_ID": None},
-        {"OTP_PEPPER": None},
-        {"OTP_PEPPER": "short"},
-        {"PII_HASH_KEY": "p" * 40},  # same as the pepper
-        {"SMS_PROVIDER": "dev_console"},
-        {"SMS_PROVIDER": "memory"},
+        {"PII_HASH_KEY": None},
+        {"PII_HASH_KEY": "short"},
+        {"TELEGRAM_LOGIN_PROVIDER": "fake"},
+        {"TELEGRAM_LOGIN_PROVIDER": "telegram"},  # without client id/secret/redirect
+        {
+            "TELEGRAM_LOGIN_PROVIDER": "telegram",
+            "TELEGRAM_CLIENT_ID": "123",
+            "TELEGRAM_REDIRECT_URI": "uz.pravago.app://telegram-login",
+        },  # without the client secret
         {"PUSH_PROVIDER": "memory"},
     ],
 )
 def test_production_refuses_weak_auth_configuration(monkeypatch, over):
     with pytest.raises(ImproperlyConfigured):
         _load_production(monkeypatch, **_prod_env(**over))
+
+
+def test_production_accepts_configured_telegram_login(monkeypatch):
+    prod = _load_production(
+        monkeypatch,
+        **_prod_env(
+            TELEGRAM_LOGIN_PROVIDER="telegram",
+            TELEGRAM_CLIENT_ID="123",
+            TELEGRAM_CLIENT_SECRET="c" * 30,
+            TELEGRAM_REDIRECT_URI="uz.pravago.app://telegram-login",
+        ),
+    )
+    assert prod.TELEGRAM_LOGIN_PROVIDER == "telegram"
 
 
 def test_production_hides_api_schema_by_default(monkeypatch):

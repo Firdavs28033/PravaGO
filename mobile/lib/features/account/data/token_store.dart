@@ -22,11 +22,11 @@ class SecureTokenStore implements TokenStore {
   Future<AuthSession?> read() async {
     final refresh = await _store.read(_refresh);
     final phone = await _store.read(_phone);
-    if (refresh == null || phone == null) return null;
+    if (refresh == null) return null;
     return AuthSession(
       accessToken: await _store.read(_access) ?? '',
       refreshToken: refresh,
-      phone: phone,
+      phone: (phone == null || phone.isEmpty) ? null : phone,
     );
   }
 
@@ -34,7 +34,12 @@ class SecureTokenStore implements TokenStore {
   Future<void> write(AuthSession s) async {
     await _store.write(_access, s.accessToken);
     await _store.write(_refresh, s.refreshToken);
-    await _store.write(_phone, s.phone);
+    final phone = s.phone;
+    if (phone == null) {
+      await _store.delete(_phone);
+    } else {
+      await _store.write(_phone, phone);
+    }
   }
 
   @override

@@ -6,15 +6,15 @@ import pytest
 from django.db import connection
 
 from apps.learning.models import Attempt, SyncEvent
-from conftest import attempt_event, authed, otp_login, post_sync
+from conftest import attempt_event, authed, post_sync, tg_login
 
 
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_overlapping_batches_ingest_each_event_once(content):
     from rest_framework.test import APIClient
 
-    d1 = authed(otp_login(APIClient(), "+998977100000"))
-    d2 = authed(otp_login(APIClient(), "+998977100000"))
+    d1 = authed(tg_login(APIClient(), "+998977100000"))
+    d2 = authed(tg_login(APIClient(), "+998977100000"))
     shared = [attempt_event(q) for q in content]
     own1 = [attempt_event(content[0], correct=False) for _ in range(20)]
     own2 = [attempt_event(content[1], correct=False) for _ in range(20)]

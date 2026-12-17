@@ -18,10 +18,14 @@ ALLOWED_HOSTS = env.list(
 # Throw-away per-process secrets unless provided in .env.
 JWT_KEY_ID = env("JWT_KEY_ID", default="") or "dev-local"
 JWT_PRIVATE_KEY_B64 = env("JWT_PRIVATE_KEY_B64", default="") or generate_private_pem_b64()
-OTP_PEPPER = env("OTP_PEPPER", default="") or get_random_secret_key()
 PII_HASH_KEY = env("PII_HASH_KEY", default="") or get_random_secret_key()
-# Codes are printed to this terminal; production refuses this provider.
-SMS_PROVIDER = env("SMS_PROVIDER", default="dev_console")
+# Without a bot, "Telegram" login signs in one fixed development learner
+# (TELEGRAM_LOGIN_PROVIDER=telegram + bot settings use the real one).
+# Production refuses the fake provider.
+TELEGRAM_LOGIN_PROVIDER = env("TELEGRAM_LOGIN_PROVIDER", default="fake")
+TELEGRAM_REDIRECT_URI = env("TELEGRAM_REDIRECT_URI", default="uz.pravago.app.dev://telegram-login")
+TELEGRAM_FAKE_DEV_SUB = "dev-learner-1"
+TELEGRAM_FAKE_DEV_PHONE = "998900000001"
 EXPOSE_API_SCHEMA = True
 
 LOGGING = build_logging(level=LOG_LEVEL, json=env.bool("LOG_JSON", default=False))

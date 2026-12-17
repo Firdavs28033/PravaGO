@@ -31,8 +31,8 @@ def test_every_learner_endpoint_declares_bearer_auth():
         "/api/v1/health/live",
         "/api/v1/health/ready",
         "/api/v1/auth/guest",
-        "/api/v1/auth/otp/request",
-        "/api/v1/auth/otp/verify",
+        "/api/v1/auth/telegram/start",
+        "/api/v1/auth/telegram/complete",
         "/api/v1/auth/token/refresh",
     }
     for path, ops in doc["paths"].items():

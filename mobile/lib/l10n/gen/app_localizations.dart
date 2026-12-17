@@ -594,6 +594,12 @@ abstract class AppLocalizations {
   /// **'Mehmon'**
   String get profileGuest;
 
+  /// No description provided for @profileTelegramAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram hisobi'**
+  String get profileTelegramAccount;
+
   /// No description provided for @profileGuestHint.
   ///
   /// In uz, this message translates to:
@@ -1773,14 +1779,14 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In uz, this message translates to:
-  /// **'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun telefoningizga kod yuboramiz.'**
+  /// **'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun Telegram ochiladi.'**
   String get deleteAccountBody;
 
-  /// No description provided for @deleteAccountSendCode.
+  /// No description provided for @deleteAccountConfirmTelegram.
   ///
   /// In uz, this message translates to:
-  /// **'Kod yuborish'**
-  String get deleteAccountSendCode;
+  /// **'Telegram orqali tasdiqlash'**
+  String get deleteAccountConfirmTelegram;
 
   /// No description provided for @deleteAccountConfirm.
   ///
@@ -1803,62 +1809,20 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In uz, this message translates to:
-  /// **'Telefon raqamingizni kiriting. Natijalaringiz barcha qurilmalaringizda saqlanadi.'**
+  /// **'Telegram orqali bir bosishda kiring. Natijalaringiz barcha qurilmalaringizda saqlanadi.'**
   String get signInSubtitle;
 
-  /// No description provided for @phoneLabel.
+  /// No description provided for @signInWithTelegram.
   ///
   /// In uz, this message translates to:
-  /// **'Telefon raqami'**
-  String get phoneLabel;
+  /// **'Telegram orqali kirish'**
+  String get signInWithTelegram;
 
-  /// No description provided for @sendCode.
+  /// No description provided for @signInTelegramNote.
   ///
   /// In uz, this message translates to:
-  /// **'Kod olish'**
-  String get sendCode;
-
-  /// No description provided for @codeTitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kodni kiriting'**
-  String get codeTitle;
-
-  /// No description provided for @codeSent.
-  ///
-  /// In uz, this message translates to:
-  /// **'{phone} raqamiga SMS kod yuborildi.'**
-  String codeSent(String phone);
-
-  /// No description provided for @codeLabel.
-  ///
-  /// In uz, this message translates to:
-  /// **'SMS kod'**
-  String get codeLabel;
-
-  /// No description provided for @verifyCode.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tasdiqlash'**
-  String get verifyCode;
-
-  /// No description provided for @resendCode.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kodni qayta yuborish'**
-  String get resendCode;
-
-  /// No description provided for @resendIn.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qayta yuborish: {seconds} s'**
-  String resendIn(int seconds);
-
-  /// No description provided for @changeNumber.
-  ///
-  /// In uz, this message translates to:
-  /// **'Raqamni oʻzgartirish'**
-  String get changeNumber;
+  /// **'Telegram sizni tasdiqlaydi va raqamingizni ulashishni soʻraydi. SMS kod kerak emas.'**
+  String get signInTelegramNote;
 
   /// No description provided for @signedInMessage.
   ///
@@ -1866,29 +1830,29 @@ abstract class AppLocalizations {
   /// **'Hisobga kirdingiz'**
   String get signedInMessage;
 
-  /// No description provided for @errInvalidPhone.
-  ///
-  /// In uz, this message translates to:
-  /// **'Raqam notoʻgʻri. Masalan: 90 123 45 67'**
-  String get errInvalidPhone;
-
-  /// No description provided for @errInvalidCode.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kod notoʻgʻri yoki muddati oʻtgan.'**
-  String get errInvalidCode;
-
   /// No description provided for @errRateLimited.
   ///
   /// In uz, this message translates to:
   /// **'Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.'**
   String get errRateLimited;
 
-  /// No description provided for @errSmsUnavailable.
+  /// No description provided for @errLoginFailed.
   ///
   /// In uz, this message translates to:
-  /// **'SMS xizmati hozircha ishlamayapti.'**
-  String get errSmsUnavailable;
+  /// **'Telegram orqali kirish tasdiqlanmadi. Qayta urinib koʻring.'**
+  String get errLoginFailed;
+
+  /// No description provided for @errLoginCancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirish bekor qilindi.'**
+  String get errLoginCancelled;
+
+  /// No description provided for @errTelegramUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali kirish hozircha ishlamayapti.'**
+  String get errTelegramUnavailable;
 
   /// No description provided for @errNetwork.
   ///

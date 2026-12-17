@@ -3,7 +3,6 @@ from rest_framework import serializers
 from apps.core.serializers import StrictSerializer
 
 from ..models import Lang, Platform, User
-from ..services import phone as phone_svc
 
 
 class DeviceInfoSerializer(StrictSerializer):
@@ -16,26 +15,34 @@ class GuestSerializer(StrictSerializer):
     lang = serializers.ChoiceField(choices=Lang.choices, default=Lang.UZ_LATN)
 
 
-class PhoneField(serializers.CharField):
-    def to_internal_value(self, data):
-        try:
-            return phone_svc.normalize(super().to_internal_value(data))
-        except phone_svc.InvalidPhone:
-            raise serializers.ValidationError("Invalid phone.", code="invalid_phone") from None
+# base64url (no padding) SHA-256 / 32..96-byte random values, as in PKCE.
+_B64URL_43 = r"^[A-Za-z0-9_-]{43}$"
+_VERIFIER = r"^[A-Za-z0-9_-]{43,128}$"
 
 
-class OtpRequestSerializer(StrictSerializer):
-    phone = PhoneField(max_length=32)
-    lang = serializers.ChoiceField(choices=Lang.choices, default=Lang.UZ_LATN)
+class TelegramStartSerializer(StrictSerializer):
+    binding_challenge = serializers.RegexField(_B64URL_43)
 
 
-class OtpVerifySerializer(StrictSerializer):
-    challenge_id = serializers.UUIDField()
-    phone = PhoneField(max_length=32)
-    code = serializers.CharField(max_length=6, min_length=6)
+class TelegramStartedSerializer(serializers.Serializer):
+    state = serializers.UUIDField()
+    authorization_url = serializers.URLField()
+    expires_in = serializers.IntegerField()
+
+
+class TelegramCompleteSerializer(StrictSerializer):
+    state = serializers.UUIDField()
+    code = serializers.CharField(max_length=512)
+    binding_verifier = serializers.RegexField(_VERIFIER)
     device = DeviceInfoSerializer()
     guest_refresh_token = serializers.CharField(max_length=200, required=False)
     lang = serializers.ChoiceField(choices=Lang.choices, default=Lang.UZ_LATN)
+
+
+class TelegramReauthSerializer(StrictSerializer):
+    state = serializers.UUIDField()
+    code = serializers.CharField(max_length=512)
+    binding_verifier = serializers.RegexField(_VERIFIER)
 
 
 class RefreshSerializer(StrictSerializer):
@@ -50,10 +57,10 @@ class TokenPairSerializer(serializers.Serializer):
     refresh_expires_at = serializers.DateTimeField()
 
 
-class OtpChallengeSerializer(serializers.Serializer):
-    challenge_id = serializers.UUIDField()
-    expires_in = serializers.IntegerField()
-    code_length = serializers.IntegerField()
+class SignInSerializer(TokenPairSerializer):
+    new_account = serializers.BooleanField()
+    # The verified number Telegram shared, or null when the user declined.
+    phone = serializers.CharField(allow_null=True)
 
 
 class MeSerializer(serializers.ModelSerializer):
@@ -85,11 +92,6 @@ class MeUpdateSerializer(StrictSerializer):
     display_name = serializers.CharField(max_length=60, required=False, allow_blank=True)
     preferred_lang = serializers.ChoiceField(choices=Lang.choices, required=False)
     region_code = serializers.RegexField(r"^[A-Z0-9-]{0,8}$", required=False, allow_blank=True)
-
-
-class DeletionConfirmSerializer(StrictSerializer):
-    challenge_id = serializers.UUIDField()
-    code = serializers.CharField(max_length=6, min_length=6)
 
 
 class DeviceRegisterSerializer(StrictSerializer):

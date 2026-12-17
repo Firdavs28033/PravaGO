@@ -2,7 +2,6 @@
 
 from typing import ClassVar
 
-from django.conf import settings
 from django.utils import timezone
 from drf_spectacular.utils import OpenApiResponse, extend_schema, inline_serializer
 from rest_framework import serializers, status
@@ -12,14 +11,13 @@ from rest_framework.views import APIView
 
 from apps.audit import services as audit
 from apps.core.exceptions import ApiError
-from apps.core.throttling import IpThrottle, OtpRequestThrottle, UserScopedThrottle
+from apps.core.throttling import IpThrottle, UserScopedThrottle
 
 from ..authentication import JWTAuthentication
-from ..models import Device, OtpPurpose
+from ..models import Device, LoginPurpose
 from ..permissions import IsGuestOrLearner, IsLearner, IsLearnerAnyStatus
-from ..services import accounts, otp, tokens
-from ..services.crypto import phone_hash
-from ..sms import SmsUnavailable
+from ..services import accounts, telegram_login, tokens
+from ..telegram import TelegramUnavailable
 from . import serializers as s
 
 PROBLEM = OpenApiResponse(description="RFC 9457 problem details")
@@ -40,6 +38,32 @@ def _invalid_credentials():
     return ApiError(401, "invalid_credentials", "Code or token is not valid.")
 
 
+def _telegram_unavailable():
+    return ApiError(503, "telegram_unavailable", "Telegram login is not available.")
+
+
+def _start(request, purpose: str, user=None) -> Response:
+    ser = s.TelegramStartSerializer(data=request.data)
+    ser.is_valid(raise_exception=True)
+    try:
+        req, url = telegram_login.start(
+            binding_challenge=ser.validated_data["binding_challenge"],
+            purpose=purpose,
+            user=user,
+            ip_hash=audit.hash_ip(audit.client_ip(request)),
+        )
+    except TelegramUnavailable:
+        raise _telegram_unavailable() from None
+    return Response(
+        {
+            "state": str(req.id),
+            "authorization_url": url,
+            "expires_in": telegram_login.LOGIN_TTL,
+        },
+        status=201,
+    )
+
+
 class GuestView(PublicView):
     throttle_scope = "guest_create"
 
@@ -53,70 +77,53 @@ class GuestView(PublicView):
         return Response(pair.as_dict(), status=201)
 
 
-class OtpRequestView(PublicView):
-    throttle_classes: ClassVar[list] = []  # checked after validation (needs the phone)
+class TelegramStartView(PublicView):
+    throttle_scope = "telegram_start"
 
     @extend_schema(
-        request=s.OtpRequestSerializer,
-        responses={202: s.OtpChallengeSerializer, 400: PROBLEM, 429: PROBLEM, 503: PROBLEM},
+        request=s.TelegramStartSerializer,
+        responses={201: s.TelegramStartedSerializer, 400: PROBLEM, 429: PROBLEM, 503: PROBLEM},
     )
     def post(self, request):
-        ser = s.OtpRequestSerializer(data=request.data)
-        ser.is_valid(raise_exception=True)
-        phone = ser.validated_data["phone"]
-        request.phone_hash_for_throttle = phone_hash(phone)
-        self.throttle_classes = [OtpRequestThrottle]
-        self.check_throttles(request)
-        try:
-            ch = otp.create_challenge(
-                phone,
-                lang=ser.validated_data["lang"],
-                ip_hash=audit.hash_ip(audit.client_ip(request)),
-            )
-        except SmsUnavailable:
-            raise ApiError(503, "sms_unavailable", "SMS delivery is not available.") from None
-        # Same answer whether or not the phone has an account.
-        return Response(
-            {
-                "challenge_id": str(ch.id),
-                "expires_in": settings.OTP_TTL,
-                "code_length": settings.OTP_LENGTH,
-            },
-            status=202,
-        )
+        return _start(request, LoginPurpose.LOGIN)
 
 
-class OtpVerifyView(PublicView):
-    throttle_scope = "otp_verify_ip"
+class TelegramCompleteView(PublicView):
+    throttle_scope = "telegram_complete"
 
     @extend_schema(
-        request=s.OtpVerifySerializer,
-        responses={200: s.TokenPairSerializer, 400: PROBLEM, 401: PROBLEM},
+        request=s.TelegramCompleteSerializer,
+        responses={200: s.SignInSerializer, 400: PROBLEM, 401: PROBLEM, 503: PROBLEM},
     )
     def post(self, request):
-        ser = s.OtpVerifySerializer(data=request.data)
+        ser = s.TelegramCompleteSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = ser.validated_data
         try:
-            otp.verify(
-                d["challenge_id"], d["code"], purpose=OtpPurpose.LOGIN, phone_e164=d["phone"]
+            identity = telegram_login.complete(
+                state=d["state"],
+                code=d["code"],
+                binding_verifier=d["binding_verifier"],
+                purpose=LoginPurpose.LOGIN,
             )
-        except otp.OtpInvalid:
+        except telegram_login.LoginInvalid:
             audit.record(
-                "auth.otp_failed",
+                "auth.telegram_failed",
                 request=request,
-                target_type="otp_challenge",
-                target_id=d["challenge_id"],
+                target_type="telegram_login",
+                target_id=d["state"],
             )
             raise _invalid_credentials() from None
+        except TelegramUnavailable:
+            raise _telegram_unavailable() from None
         guest = accounts.guest_from_refresh(d.get("guest_refresh_token"))
         try:
-            pair, _user, created = accounts.sign_in_with_phone(
-                d["phone"], d["device"], lang=d["lang"], guest=guest, request=request
+            pair, user, created = accounts.sign_in_with_telegram(
+                identity, d["device"], lang=d["lang"], guest=guest, request=request
             )
         except tokens.TokenError:
             raise _invalid_credentials() from None
-        return Response({**pair.as_dict(), "new_account": created})
+        return Response({**pair.as_dict(), "new_account": created, "phone": user.phone_e164})
 
 
 class RefreshView(PublicView):
@@ -162,55 +169,47 @@ class MeView(AuthedView):
         return Response(s.MeSerializer(request.user).data)
 
 
-class DeletionOtpView(AuthedView):
-    """Send a re-authentication code to the account's own phone."""
+class DeletionReauthView(AuthedView):
+    """Start a Telegram re-authentication that confirms an account deletion."""
 
     permission_classes: ClassVar[list] = [IsLearner]
-    throttle_scope = "deletion_otp"
+    throttle_scope = "deletion_reauth"
 
-    @extend_schema(request=None, responses={202: s.OtpChallengeSerializer, 503: PROBLEM})
+    @extend_schema(
+        request=s.TelegramStartSerializer,
+        responses={201: s.TelegramStartedSerializer, 400: PROBLEM, 503: PROBLEM},
+    )
     def post(self, request):
-        try:
-            ch = otp.create_challenge(
-                request.user.phone_e164,
-                purpose=OtpPurpose.DELETION,
-                user=request.user,
-                lang=request.user.preferred_lang,
-            )
-        except SmsUnavailable:
-            raise ApiError(503, "sms_unavailable", "SMS delivery is not available.") from None
-        return Response(
-            {
-                "challenge_id": str(ch.id),
-                "expires_in": settings.OTP_TTL,
-                "code_length": settings.OTP_LENGTH,
-            },
-            status=202,
-        )
+        return _start(request, LoginPurpose.DELETION, user=request.user)
 
 
 class DeletionView(AuthedView):
     permission_classes: ClassVar[list] = [IsLearnerAnyStatus]
 
     @extend_schema(
-        request=s.DeletionConfirmSerializer,
-        responses={202: s.MeSerializer, 401: PROBLEM, 409: PROBLEM},
+        request=s.TelegramReauthSerializer,
+        responses={202: s.MeSerializer, 401: PROBLEM, 409: PROBLEM, 503: PROBLEM},
     )
     def post(self, request):
-        ser = s.DeletionConfirmSerializer(data=request.data)
+        ser = s.TelegramReauthSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
+        d = ser.validated_data
         if request.user.status != "active":
             raise ApiError(409, "deletion_already_requested")
         try:
-            ch = otp.verify(
-                ser.validated_data["challenge_id"],
-                ser.validated_data["code"],
-                purpose=OtpPurpose.DELETION,
-                phone_e164=request.user.phone_e164,
+            identity = telegram_login.complete(
+                state=d["state"],
+                code=d["code"],
+                binding_verifier=d["binding_verifier"],
+                purpose=LoginPurpose.DELETION,
+                user=request.user,
             )
-        except otp.OtpInvalid:
+        except telegram_login.LoginInvalid:
             raise _invalid_credentials() from None
-        if ch.user_id != request.user.id:
+        except TelegramUnavailable:
+            raise _telegram_unavailable() from None
+        # The same Telegram account, confirmed just now.
+        if identity.sub != request.user.telegram_sub or not telegram_login.is_fresh(identity):
             raise _invalid_credentials()
         user = accounts.request_deletion(request.user, request=request)
         return Response(s.MeSerializer(user).data, status=202)

@@ -27,23 +27,24 @@ Legend — Auth: `public`, `guest` (anonymous device token), `user`, `role:<name
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/auth/guest` | public + app attestation (Phase 10) | Create guest identity, returns tokens. |
-| POST | `/auth/otp/request` | public | Send OTP to phone. Rate-limited per phone, IP, device. |
-| POST | `/auth/otp/verify` | public | Verify OTP → tokens; merges guest if `guest_token` given. |
+| POST | `/auth/telegram/start` | public | Start "Log In With Telegram" (OIDC code + PKCE); returns Telegram's authorization URL. |
+| POST | `/auth/telegram/complete` | public | Finish the login with Telegram's code → tokens; merges guest if `guest_refresh_token` given. |
 | POST | `/auth/token/refresh` | refresh token | Rotate refresh; detects reuse. |
 | POST | `/auth/logout` | user | Revoke refresh family for this device. |
 | GET/PATCH | `/me` | user | Profile, language, region (opt-in). |
-| POST | `/me/deletion/otp` | user | Send a re-authentication code to the account's own phone (Phase 5). |
-| POST | `/me/deletion` | user | Request account deletion with `{challenge_id, code}`; 7-day grace, every device signed out. |
+| POST | `/me/deletion/telegram` | user | Start a Telegram re-authentication that confirms deletion. |
+| POST | `/me/deletion` | user | Request account deletion with `{state, code, binding_verifier}` from that re-authentication; 7-day grace, every device signed out. |
 | DELETE | `/me/deletion` | user (also pending deletion) | Cancel a pending deletion. |
 | GET | `/me/export` | user (also pending deletion) | Export personal data (JSON). |
 | POST | `/me/devices` | user | Register FCM token and reminder hour for the current device. |
 
 **Implemented in Phase 5** — the authoritative contract is `backend/openapi/schema.yaml` (OpenAPI 3.1, CI fails if it drifts from the code). Notes:
-- Phone numbers: Uzbek mobile numbers only (`+998` + 9 digits) in the MVP.
-- `otp/request` answers `202 {challenge_id, expires_in, code_length}` whether or not the phone has an account; `503 sms_unavailable` while no SMS provider is configured.
-- `otp/verify` takes `{challenge_id, phone, code, device: {platform, app_version}, lang, guest_refresh_token?}`; with a valid guest refresh token the guest's synced history moves to the account and the guest identity is retired.
+- Sign-in is Telegram only (PO decision 2026-12-17: no SMS). See `docs/TELEGRAM_LOGIN.md` for the flow and the bot setup.
+- `telegram/start` takes `{binding_challenge}` (base64url SHA-256 of a random `binding_verifier` the app keeps) and answers `201 {state, authorization_url, expires_in}`; `503 telegram_unavailable` while the bot is not configured.
+- `telegram/complete` takes `{state, code, binding_verifier, device: {platform, app_version}, lang, guest_refresh_token?}` and answers the token pair plus `new_account` and `phone` (the verified number Telegram shared, or `null`). Each `state` is single use and expires after 10 minutes; a wrong binding verifier does not consume it. With a valid guest refresh token the guest's synced history moves to the account and the guest identity is retired.
+- Accounts are keyed by Telegram's stable `sub`; the phone number is updated from each login.
 - Refresh tokens are opaque (`<id>.<secret>`), single use, 30-day sliding expiry; reusing a rotated token revokes the whole family (`401`).
-- Roles: `anonymous`, `guest` (device identity), `user` (phone account), staff (Django Admin session; no API privileges). Matrix test: `backend/apps/core/tests/test_authz_matrix.py`.
+- Roles: `anonymous`, `guest` (device identity), `user` (Telegram account), staff (Django Admin session; no API privileges). Matrix test: `backend/apps/core/tests/test_authz_matrix.py`.
 
 ### 2.2 Content (`content`) — Phase 2/5
 | Method | Path | Auth | Description |
@@ -110,8 +111,9 @@ Response shape (`200`):
 
 | Scope | Limit |
 |---|---|
-| `/auth/otp/request` | 1/min and 5/hour per phone; 20/hour per IP |
-| `/auth/otp/verify` | 5 attempts per challenge |
+| `/auth/telegram/start` | 30/hour per IP |
+| `/auth/telegram/complete` | 30/hour per IP; each `state` single use |
+| `/me/deletion/telegram` | 5/hour per user |
 | `/ai/explanations` | plan quota per day + 10/min per user |
 | `/sync/events` | 60/min per user |
 | default authenticated | 300/min per user |

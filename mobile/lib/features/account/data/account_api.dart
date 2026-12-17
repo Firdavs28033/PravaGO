@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 
 import '../../../app/config/app_config.dart';
@@ -66,9 +69,9 @@ class AccountApi {
     final retry = int.tryParse(r.headers.value('retry-after') ?? '');
     final failure = switch ((r.statusCode, code)) {
       (429, _) => AuthFailure.rateLimited,
-      (503, 'sms_unavailable') => AuthFailure.smsUnavailable,
-      (400, 'validation_error') => AuthFailure.invalidPhone,
-      (401, 'invalid_credentials') => AuthFailure.invalidCode,
+      (503, 'telegram_unavailable') => AuthFailure.telegramUnavailable,
+      (400, 'validation_error') => AuthFailure.loginFailed,
+      (401, 'invalid_credentials') => AuthFailure.loginFailed,
       (401, _) => AuthFailure.signedOut,
       (403, _) => AuthFailure.signedOut,
       _ => AuthFailure.server,
@@ -85,51 +88,70 @@ class AccountApi {
     throw const AuthException(AuthFailure.server);
   }
 
-  Future<OtpChallenge> requestCode(String phone, {required String lang}) async {
-    final r = await _send(
-      'POST',
-      'auth/otp/request',
-      data: {'phone': phone, 'lang': lang},
-    );
-    if (r.statusCode != 202) throw _failure(r);
-    final b = _json(r);
-    return OtpChallenge(
-      id: b['challenge_id']! as String,
-      expiresIn: Duration(seconds: b['expires_in']! as int),
-      codeLength: b['code_length']! as int,
+  /// 32 random bytes, base64url without padding (43 characters).
+  static String _newBindingVerifier() {
+    final rnd = Random.secure();
+    final bytes = List<int>.generate(32, (_) => rnd.nextInt(256));
+    return _b64url(bytes);
+  }
+
+  static String _b64url(List<int> bytes) =>
+      base64Url.encode(bytes).replaceAll('=', '');
+
+  static TelegramLogin _started(Response<Object?> r, String verifier) {
+    final b = r.data;
+    if (r.statusCode != 201 || b is! Map) throw _failure(r);
+    final url = Uri.tryParse(b['authorization_url'] as String? ?? '');
+    final state = b['state'] as String?;
+    if (url == null || state == null) {
+      throw const AuthException(AuthFailure.server);
+    }
+    return TelegramLogin(
+      state: state,
+      authorizationUrl: url,
+      bindingVerifier: verifier,
     );
   }
 
-  /// Verifies the code and stores the new session.
-  Future<AuthSession> verifyCode({
-    required OtpChallenge challenge,
-    required String phone,
-    required String code,
-    required String lang,
-  }) async {
+  Map<String, Object?> _binding(String verifier) => {
+    'binding_challenge': _b64url(sha256.convert(utf8.encode(verifier)).bytes),
+  };
+
+  /// Starts "Log In With Telegram"; open [TelegramLogin.authorizationUrl].
+  Future<TelegramLogin> startTelegramLogin() async {
+    final verifier = _newBindingVerifier();
     final r = await _send(
       'POST',
-      'auth/otp/verify',
+      'auth/telegram/start',
+      data: _binding(verifier),
+    );
+    return _started(r, verifier);
+  }
+
+  /// Finishes the login with Telegram's redirect and stores the session.
+  Future<AuthSession> completeTelegramLogin(
+    TelegramLogin login,
+    Uri callback, {
+    required String lang,
+  }) async {
+    final code = login.codeFrom(callback);
+    final r = await _send(
+      'POST',
+      'auth/telegram/complete',
       data: {
-        'challenge_id': challenge.id,
-        'phone': phone,
+        'state': login.state,
         'code': code,
+        'binding_verifier': login.bindingVerifier,
         'device': _device,
         'lang': lang,
       },
     );
-    if (r.statusCode != 200) {
-      final f = _failure(r);
-      // A 400 here is a malformed code, not a bad phone number.
-      throw f.failure == AuthFailure.invalidPhone
-          ? const AuthException(AuthFailure.invalidCode)
-          : f;
-    }
+    if (r.statusCode != 200) throw _failure(r);
     final b = _json(r);
     final session = AuthSession(
       accessToken: b['access_token']! as String,
       refreshToken: b['refresh_token']! as String,
-      phone: phone,
+      phone: b['phone'] as String?,
     );
     await _store.write(session);
     return session;
@@ -200,7 +222,7 @@ class AccountApi {
     return r;
   }
 
-  /// 401 because of the access token (not, e.g., a wrong OTP code).
+  /// 401 because of the access token (not, e.g., a refused Telegram code).
   static bool _tokenRejected(Response<Object?> r) {
     final body = r.data;
     return r.statusCode == 401 &&
@@ -219,24 +241,28 @@ class AccountApi {
     }
   }
 
-  /// Sends a re-authentication code to the account's own phone.
-  Future<OtpChallenge> requestDeletionCode() async {
-    final r = await authed('POST', 'me/deletion/otp');
-    if (r.statusCode != 202) throw _failure(r);
-    final b = _json(r);
-    return OtpChallenge(
-      id: b['challenge_id']! as String,
-      expiresIn: Duration(seconds: b['expires_in']! as int),
-      codeLength: b['code_length']! as int,
+  /// Starts a Telegram confirmation of account deletion.
+  Future<TelegramLogin> startDeletionReauth() async {
+    final verifier = _newBindingVerifier();
+    final r = await authed(
+      'POST',
+      'me/deletion/telegram',
+      data: _binding(verifier),
     );
+    return _started(r, verifier);
   }
 
   /// Schedules deletion (7-day grace); the server signs out every device.
-  Future<DateTime?> confirmDeletion(OtpChallenge challenge, String code) async {
+  Future<DateTime?> confirmDeletion(TelegramLogin login, Uri callback) async {
+    final code = login.codeFrom(callback);
     final r = await authed(
       'POST',
       'me/deletion',
-      data: {'challenge_id': challenge.id, 'code': code},
+      data: {
+        'state': login.state,
+        'code': code,
+        'binding_verifier': login.bindingVerifier,
+      },
     );
     if (r.statusCode != 202) throw _failure(r);
     await _store.clear();

@@ -1,4 +1,4 @@
-"""Logs never contain OTP codes, tokens or phone numbers (SECURITY §6, G1)."""
+"""Logs never contain tokens, login secrets or phone numbers (SECURITY §6, G1)."""
 
 import logging
 
@@ -6,7 +6,7 @@ import pytest
 import structlog
 
 from config.logging import redact
-from conftest import otp_login
+from conftest import tg_login
 
 
 def test_processor_redacts_keys_and_patterns():
@@ -31,15 +31,11 @@ def test_processor_redacts_keys_and_patterns():
 
 @pytest.mark.django_db
 def test_full_auth_flow_leaks_nothing_into_logs(api, caplog):
-    from apps.accounts.sms import MemorySender
-
     caplog.set_level(logging.DEBUG)
     structlog.get_logger("test").info("probe", phone="+998901234567")
-    t = otp_login(api, "+998901234567")
-    code = MemorySender.outbox[-1][1]
+    t = tg_login(api, "+998901234567")
     api.post("/api/v1/auth/token/refresh", {"refresh_token": t["refresh_token"]}, format="json")
     text = "\n".join(r.getMessage() for r in caplog.records)
     assert "probe" in text
     for secret in ("+998901234567", "998901234567", t["access_token"], t["refresh_token"]):
         assert secret not in text
-    assert f"code {code}" not in text and f'"code": "{code}"' not in text

@@ -12,6 +12,7 @@ import '../../settings/presentation/settings_controller.dart';
 import '../data/account_api.dart';
 import '../data/sync_service.dart';
 import '../data/sync_store.dart';
+import '../data/telegram_authenticator.dart';
 import '../data/token_store.dart';
 import '../domain/auth_models.dart';
 
@@ -25,6 +26,10 @@ final accountApiProvider = Provider<AccountApi>(
     ref.watch(tokenStoreProvider),
     platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
   ),
+);
+
+final telegramAuthenticatorProvider = Provider<TelegramAuthenticator>(
+  (ref) => const WebTelegramAuthenticator(),
 );
 
 final syncStoreProvider = Provider<SyncStore>(
@@ -54,14 +59,20 @@ class AuthController extends AsyncNotifier<AuthSession?> {
   AccountApi get _api => ref.read(accountApiProvider);
   String get _lang => apiLang(ref.read(settingsControllerProvider).language);
 
-  Future<OtpChallenge> requestCode(String phone) =>
-      _api.requestCode(phone, lang: _lang);
+  Future<Uri> _openTelegram(TelegramLogin login) => ref
+      .read(telegramAuthenticatorProvider)
+      .authenticate(
+        login.authorizationUrl,
+        callbackScheme: ref.read(appConfigProvider).telegramCallbackScheme,
+      );
 
-  Future<void> verifyCode(OtpChallenge ch, String phone, String code) async {
-    final session = await _api.verifyCode(
-      challenge: ch,
-      phone: phone,
-      code: code,
+  /// "Log In With Telegram": opens Telegram, then signs in with the result.
+  Future<void> signInWithTelegram() async {
+    final login = await _api.startTelegramLogin();
+    final callback = await _openTelegram(login);
+    final session = await _api.completeTelegramLogin(
+      login,
+      callback,
       lang: _lang,
     );
     // A new account may already have history from other devices.
@@ -75,10 +86,11 @@ class AuthController extends AsyncNotifier<AuthSession?> {
     await _afterSignOut();
   }
 
-  Future<OtpChallenge> requestDeletionCode() => _api.requestDeletionCode();
-
-  Future<DateTime?> confirmDeletion(OtpChallenge ch, String code) async {
-    final due = await _api.confirmDeletion(ch, code);
+  /// Confirms deletion with Telegram, then schedules it (7-day grace).
+  Future<DateTime?> deleteAccount() async {
+    final login = await _api.startDeletionReauth();
+    final callback = await _openTelegram(login);
+    final due = await _api.confirmDeletion(login, callback);
     await _afterSignOut();
     return due;
   }

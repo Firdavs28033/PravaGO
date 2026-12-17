@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed — Phase 5 sign-in: Telegram instead of SMS (2026-12-17, PO decision)
+- Backend: `POST /auth/telegram/start` and `/auth/telegram/complete` ("Log In With Telegram", OpenID Connect authorization code + PKCE; ID token verified against Telegram's JWKS; single-use 10-minute `state`; app binding verifier), `POST /me/deletion/telegram` + `POST /me/deletion {state, code, binding_verifier}` for deletion re-authentication. Accounts keyed by `telegram_sub`; phone taken from Telegram's verified claim. Providers `telegram` / `disabled` / `fake` (fake refused in production).
+- Removed: SMS OTP endpoints (`/auth/otp/*`, `/me/deletion/otp`), `OtpChallenge`, SMS providers, `OTP_PEPPER`, `SMS_PROVIDER`.
+- Mobile: one-button "Telegram orqali kirish" screen, Telegram confirmation for account deletion, `flutter_web_auth_2` with the `<applicationId>://telegram-login` redirect; profile shows "Telegram hisobi" when no number is shared. Strings in uz, uz-Cyrl, ru.
+- Docs: new `docs/TELEGRAM_LOGIN.md` (flow and @BotFather setup); API, security, threat model, schema, deployment and budget updated.
+
 ### Added — Phase 5 backend, authentication and synchronization (2026-12-16)
 - Backend `accounts`: custom user model (guest, phone account, staff), devices, OTP sign-in (6 digits, 5 min, 5 attempts, HMAC-hashed, uniform responses, +998 only), EdDSA access JWT (15 min, `kid` rotation), opaque refresh tokens rotated on every use with family revocation on reuse, guest → account merge, logout, account deletion with OTP re-auth + 7-day grace + purge command, JSON data export, FCM token registration.
 - Backend sync: `POST /sync/events` (≤ 500 events, one transaction, accepted/duplicate/conflict/rejected per event, 409 on a reused id with another payload, `Idempotency-Key` replay), `GET /sync/state` (per-user cursor), `GET /progress/summary`; correctness and exam pass computed server-side.

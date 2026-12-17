@@ -26,9 +26,10 @@ void main() {
     ThemeModeSetting theme,
     String route, {
     bool signedIn = false,
+    bool telegramUnavailable = false,
   }) async {
     setScreen(tester);
-    final server = FakeApi();
+    final server = FakeApi()..telegramUnavailable = telegramUnavailable;
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     AuthSession? session;
@@ -78,21 +79,21 @@ void main() {
     });
   }
 
-  testWidgets('sign in code step light', (tester) async {
-    await pump(tester, ThemeModeSetting.light, Routes.signIn);
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-phone')),
-      '90 123 45 67',
+  testWidgets('sign in unavailable light', (tester) async {
+    await pump(
+      tester,
+      ThemeModeSetting.light,
+      Routes.signIn,
+      telegramUnavailable: true,
     );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
     for (var i = 0; i < 5; i++) {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pumpAndSettle();
     }
-    await tester.pump(const Duration(seconds: 15)); // resend countdown 45 s
     await expectLater(
       find.byType(PravaGoAppFinder.type),
-      matchesGoldenFile('goldens/sign_in_code_light.png'),
+      matchesGoldenFile('goldens/sign_in_unavailable_light.png'),
     );
   });
 }

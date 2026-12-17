@@ -16,7 +16,7 @@ from rest_framework.test import APIClient
 from rest_framework.views import APIView
 
 from apps.accounts.models import User, UserStatus
-from conftest import DEVICE, authed, otp_login
+from conftest import DEVICE, authed, tg_login
 
 pytestmark = pytest.mark.django_db
 
@@ -44,13 +44,13 @@ MATRIX: dict[tuple[str, str], dict[str, bool]] = {
     ("health/ready", "GET"): PUBLIC,
     ("schema", "GET"): PUBLIC,  # mounted outside production only
     ("auth/guest", "POST"): PUBLIC,
-    ("auth/otp/request", "POST"): PUBLIC,
-    ("auth/otp/verify", "POST"): PUBLIC,
+    ("auth/telegram/start", "POST"): PUBLIC,
+    ("auth/telegram/complete", "POST"): PUBLIC,
     ("auth/token/refresh", "POST"): PUBLIC,
     ("auth/logout", "POST"): GUEST_OR_LEARNER,
     ("me", "GET"): LEARNER_ANY,
     ("me", "PATCH"): LEARNER_ANY,
-    ("me/deletion/otp", "POST"): LEARNER,
+    ("me/deletion/telegram", "POST"): LEARNER,
     ("me/deletion", "POST"): LEARNER_ANY,
     ("me/deletion", "DELETE"): LEARNER_ANY,
     ("me/export", "GET"): LEARNER_ANY,
@@ -107,8 +107,8 @@ def test_every_api_view_declares_permissions_explicitly():
 def clients(db):
     anon = APIClient()
     g = APIClient().post("/api/v1/auth/guest", {"device": DEVICE}, format="json").json()
-    learner = otp_login(APIClient(), "+998901000100")
-    pending = otp_login(APIClient(), "+998901000200")
+    learner = tg_login(APIClient(), "+998901000100")
+    pending = tg_login(APIClient(), "+998901000200")
     User.objects.filter(phone_e164="+998901000200").update(status=UserStatus.PENDING_DELETION)
     staff = User.objects.create_superuser("matrix-admin", password=None)
     staff_client = APIClient()

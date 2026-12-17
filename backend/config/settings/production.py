@@ -7,11 +7,13 @@ from .base import (
     ALLOWED_HOSTS,
     JWT_KEY_ID,
     JWT_PRIVATE_KEY_B64,
-    OTP_PEPPER,
     PII_HASH_KEY,
     PUSH_PROVIDER,
     SECRET_KEY,
-    SMS_PROVIDER,
+    TELEGRAM_CLIENT_ID,
+    TELEGRAM_CLIENT_SECRET,
+    TELEGRAM_LOGIN_PROVIDER,
+    TELEGRAM_REDIRECT_URI,
     env,
 )
 
@@ -23,11 +25,17 @@ if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must be set.")
 if not JWT_KEY_ID or not JWT_PRIVATE_KEY_B64:
     raise ImproperlyConfigured("JWT_KEY_ID and JWT_PRIVATE_KEY_B64 must be set.")
-if len(OTP_PEPPER) < 32 or len(PII_HASH_KEY) < 32 or OTP_PEPPER == PII_HASH_KEY:
-    raise ImproperlyConfigured("OTP_PEPPER and PII_HASH_KEY must be distinct, >= 32 characters.")
-# Development/test providers print or keep codes in memory: never here.
-if SMS_PROVIDER not in ("disabled",) or PUSH_PROVIDER not in ("disabled",):
-    raise ImproperlyConfigured("Only approved SMS/push providers may be used outside dev.")
+if len(PII_HASH_KEY) < 32:
+    raise ImproperlyConfigured("PII_HASH_KEY must be >= 32 characters.")
+# The fake login provider signs anyone in: development and tests only.
+if TELEGRAM_LOGIN_PROVIDER not in ("disabled", "telegram"):
+    raise ImproperlyConfigured("TELEGRAM_LOGIN_PROVIDER must be 'telegram' or 'disabled'.")
+if TELEGRAM_LOGIN_PROVIDER == "telegram" and not (
+    TELEGRAM_CLIENT_ID and TELEGRAM_CLIENT_SECRET and TELEGRAM_REDIRECT_URI
+):
+    raise ImproperlyConfigured("Telegram login needs client id, client secret and redirect URI.")
+if PUSH_PROVIDER not in ("disabled",):
+    raise ImproperlyConfigured("Only approved push providers may be used outside dev.")
 
 SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

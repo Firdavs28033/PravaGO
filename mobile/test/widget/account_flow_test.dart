@@ -17,9 +17,11 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
   late FakeApi server;
+  late FakeTelegram telegram;
   late AppDatabase db;
   setUp(() {
     server = FakeApi();
+    telegram = FakeTelegram(server);
     db = AppDatabase(NativeDatabase.memory());
   });
   tearDown(() => db.close());
@@ -40,7 +42,10 @@ void main() {
       settings: settings,
       api: server.dio(),
       tokens: tokens,
-      extraOverrides: [syncStoreProvider.overrideWithValue(SyncStore(db))],
+      extraOverrides: [
+        syncStoreProvider.overrideWithValue(SyncStore(db)),
+        telegramAuthenticatorProvider.overrideWithValue(telegram),
+      ],
     );
     return tokens;
   }
@@ -61,47 +66,15 @@ void main() {
     expect(find.text('Mehmon'), findsOneWidget);
   });
 
-  testWidgets('sign in with phone and SMS code, then sign out', (tester) async {
+  testWidgets('sign in with Telegram, then sign out', (tester) async {
     final tokens = await pump(tester);
     await tester.tap(find.byKey(const ValueKey('profile-sign-in')));
     await tester.pumpAndSettle();
     expect(find.text('Hisobga kirish'), findsWidgets);
+    expect(find.text('Telegram orqali kirish'), findsOneWidget);
+    expect(find.textContaining('SMS kod kerak emas'), findsOneWidget);
 
-    // Invalid number: local validation, no request.
-    await tester.enterText(find.byKey(const ValueKey('sign-in-phone')), '123');
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
-    await settle(tester);
-    expect(find.byKey(const ValueKey('sign-in-error')), findsOneWidget);
-    expect(server.calls, isEmpty);
-
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-phone')),
-      '90 123 45 67',
-    );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
-    await settle(tester);
-    expect(find.byKey(const ValueKey('sign-in-code')), findsOneWidget);
-    expect(find.textContaining('+998 90 123 45 67'), findsOneWidget);
-
-    // Wrong code shows an error and keeps the code step.
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-code')),
-      '000000',
-    );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
-    await settle(tester);
-    expect(find.text('Kod notoʻgʻri yoki muddati oʻtgan.'), findsOneWidget);
-
-    // A fresh code (the wrong attempt consumed the fake challenge).
-    await tester.tap(find.text('Raqamni oʻzgartirish'));
-    await settle(tester);
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
-    await settle(tester);
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-code')),
-      server.sentCodes.last,
-    );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
     await settle(tester);
 
     expect(tokens.session?.phone, '+998901234567');
@@ -127,18 +100,42 @@ void main() {
     expect(find.byKey(const ValueKey('profile-sign-in')), findsOneWidget);
   });
 
-  testWidgets('SMS service unavailable is explained', (tester) async {
-    server.smsUnavailable = true;
+  testWidgets('closing Telegram is silent; declining is explained', (
+    tester,
+  ) async {
+    final tokens = await pump(tester);
+    await tester.tap(find.byKey(const ValueKey('profile-sign-in')));
+    await tester.pumpAndSettle();
+
+    telegram.closes = true;
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('sign-in-error')), findsNothing);
+
+    telegram
+      ..closes = false
+      ..declines = true;
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('sign-in-error')), findsNothing);
+    expect(tokens.session, isNull);
+    expect(telegram.opened, 2);
+  });
+
+  testWidgets('Telegram login unavailable on the server is explained', (
+    tester,
+  ) async {
+    server.telegramUnavailable = true;
     await pump(tester);
     await tester.tap(find.byKey(const ValueKey('profile-sign-in')));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-phone')),
-      '901234567',
-    );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
     await settle(tester);
-    expect(find.text('SMS xizmati hozircha ishlamayapti.'), findsOneWidget);
+    expect(
+      find.text('Telegram orqali kirish hozircha ishlamayapti.'),
+      findsOneWidget,
+    );
+    expect(telegram.opened, 0);
   });
 
   testWidgets('offline sign-in attempt shows a network error (ru)', (
@@ -155,11 +152,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('profile-sign-in')));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('sign-in-phone')),
-      '901234567',
-    );
-    await tester.tap(find.byKey(const ValueKey('sign-in-submit')));
+    expect(find.text('Войти через Telegram'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('sign-in-telegram')));
     await settle(tester);
     expect(
       find.text('Не удалось подключиться к серверу. Проверьте интернет.'),
@@ -167,27 +161,10 @@ void main() {
     );
   });
 
-  testWidgets('account deletion asks for an SMS code and signs out', (
+  testWidgets('account deletion is confirmed in Telegram and signs out', (
     tester,
   ) async {
-    // Sign in through the API first so the fake server knows the session.
-    final api = server.dio();
-    final ch = (await tester.runAsync(
-      () => api.post<Map<String, Object?>>(
-        'auth/otp/request',
-        data: {'phone': '+998901234567'},
-      ),
-    ))!.data!;
-    final tok = (await tester.runAsync(
-      () => api.post<Map<String, Object?>>(
-        'auth/otp/verify',
-        data: {
-          'challenge_id': ch['challenge_id'],
-          'phone': '+998901234567',
-          'code': server.sentCodes.last,
-        },
-      ),
-    ))!.data!;
+    final tok = server.issueSession('+998901234567');
     final tokens = await pump(
       tester,
       session: AuthSession(
@@ -204,15 +181,27 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('account-delete')));
     await tester.pumpAndSettle();
     expect(find.textContaining('7 kundan keyin'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('delete-send-code')));
+    expect(find.textContaining('Telegram ochiladi'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('delete-confirm-telegram')));
     await settle(tester);
-    await tester.enterText(
-      find.byKey(const ValueKey('delete-code')),
-      server.sentCodes.last,
-    );
-    await tester.tap(find.byKey(const ValueKey('delete-confirm')));
-    await settle(tester);
+    expect(telegram.opened, 1);
     expect(tokens.session, isNull);
     expect(find.textContaining('oʻchiriladi'), findsOneWidget);
+  });
+
+  testWidgets('account without a shared number shows "Telegram hisobi"', (
+    tester,
+  ) async {
+    final tok = server.issueSession('+998901234567');
+    await pump(
+      tester,
+      session: AuthSession(
+        accessToken: tok['access_token']! as String,
+        refreshToken: tok['refresh_token']! as String,
+        phone: null,
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Telegram hisobi'), findsOneWidget);
   });
 }

@@ -276,6 +276,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get profileGuest => 'Mehmon';
 
   @override
+  String get profileTelegramAccount => 'Telegram hisobi';
+
+  @override
   String get profileGuestHint =>
       'Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.';
 
@@ -973,10 +976,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun telefoningizga kod yuboramiz.';
+      'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun Telegram ochiladi.';
 
   @override
-  String get deleteAccountSendCode => 'Kod yuborish';
+  String get deleteAccountConfirmTelegram => 'Telegram orqali tasdiqlash';
 
   @override
   String get deleteAccountConfirm => 'Oʻchirish';
@@ -991,54 +994,32 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get signInSubtitle =>
-      'Telefon raqamingizni kiriting. Natijalaringiz barcha qurilmalaringizda saqlanadi.';
+      'Telegram orqali bir bosishda kiring. Natijalaringiz barcha qurilmalaringizda saqlanadi.';
 
   @override
-  String get phoneLabel => 'Telefon raqami';
+  String get signInWithTelegram => 'Telegram orqali kirish';
 
   @override
-  String get sendCode => 'Kod olish';
-
-  @override
-  String get codeTitle => 'Kodni kiriting';
-
-  @override
-  String codeSent(String phone) {
-    return '$phone raqamiga SMS kod yuborildi.';
-  }
-
-  @override
-  String get codeLabel => 'SMS kod';
-
-  @override
-  String get verifyCode => 'Tasdiqlash';
-
-  @override
-  String get resendCode => 'Kodni qayta yuborish';
-
-  @override
-  String resendIn(int seconds) {
-    return 'Qayta yuborish: $seconds s';
-  }
-
-  @override
-  String get changeNumber => 'Raqamni oʻzgartirish';
+  String get signInTelegramNote =>
+      'Telegram sizni tasdiqlaydi va raqamingizni ulashishni soʻraydi. SMS kod kerak emas.';
 
   @override
   String get signedInMessage => 'Hisobga kirdingiz';
-
-  @override
-  String get errInvalidPhone => 'Raqam notoʻgʻri. Masalan: 90 123 45 67';
-
-  @override
-  String get errInvalidCode => 'Kod notoʻgʻri yoki muddati oʻtgan.';
 
   @override
   String get errRateLimited =>
       'Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.';
 
   @override
-  String get errSmsUnavailable => 'SMS xizmati hozircha ishlamayapti.';
+  String get errLoginFailed =>
+      'Telegram orqali kirish tasdiqlanmadi. Qayta urinib koʻring.';
+
+  @override
+  String get errLoginCancelled => 'Kirish bekor qilindi.';
+
+  @override
+  String get errTelegramUnavailable =>
+      'Telegram orqali kirish hozircha ishlamayapti.';
 
   @override
   String get errNetwork => 'Serverga ulanib boʻlmadi. Internetni tekshiring.';
@@ -1315,6 +1296,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get profileGuest => 'Меҳмон';
+
+  @override
+  String get profileTelegramAccount => 'Telegram ҳисоби';
 
   @override
   String get profileGuestHint =>
@@ -2012,10 +1996,10 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get deleteAccountBody =>
-      'Ҳисобингиз ва сервердаги барча натижаларингиз 7 кундан кейин бутунлай ўчирилади. Шу муддат ичида қайта кириб, ўчиришни бекор қилишингиз мумкин. Тасдиқлаш учун телефонингизга код юборамиз.';
+      'Ҳисобингиз ва сервердаги барча натижаларингиз 7 кундан кейин бутунлай ўчирилади. Шу муддат ичида қайта кириб, ўчиришни бекор қилишингиз мумкин. Тасдиқлаш учун Telegram очилади.';
 
   @override
-  String get deleteAccountSendCode => 'Код юбориш';
+  String get deleteAccountConfirmTelegram => 'Telegram орқали тасдиқлаш';
 
   @override
   String get deleteAccountConfirm => 'Ўчириш';
@@ -2030,54 +2014,32 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get signInSubtitle =>
-      'Телефон рақамингизни киритинг. Натижаларингиз барча қурилмаларингизда сақланади.';
+      'Telegram орқали бир босишда киринг. Натижаларингиз барча қурилмаларингизда сақланади.';
 
   @override
-  String get phoneLabel => 'Телефон рақами';
+  String get signInWithTelegram => 'Telegram орқали кириш';
 
   @override
-  String get sendCode => 'Код олиш';
-
-  @override
-  String get codeTitle => 'Кодни киритинг';
-
-  @override
-  String codeSent(String phone) {
-    return '$phone рақамига SMS код юборилди.';
-  }
-
-  @override
-  String get codeLabel => 'SMS код';
-
-  @override
-  String get verifyCode => 'Тасдиқлаш';
-
-  @override
-  String get resendCode => 'Кодни қайта юбориш';
-
-  @override
-  String resendIn(int seconds) {
-    return 'Қайта юбориш: $seconds с';
-  }
-
-  @override
-  String get changeNumber => 'Рақамни ўзгартириш';
+  String get signInTelegramNote =>
+      'Telegram сизни тасдиқлайди ва рақамингизни улашишни сўрайди. SMS код керак эмас.';
 
   @override
   String get signedInMessage => 'Ҳисобга кирдингиз';
-
-  @override
-  String get errInvalidPhone => 'Рақам нотўғри. Масалан: 90 123 45 67';
-
-  @override
-  String get errInvalidCode => 'Код нотўғри ёки муддати ўтган.';
 
   @override
   String get errRateLimited =>
       'Жуда кўп уриниш. Бироздан кейин қайта уриниб кўринг.';
 
   @override
-  String get errSmsUnavailable => 'SMS хизмати ҳозирча ишламаяпти.';
+  String get errLoginFailed =>
+      'Telegram орқали кириш тасдиқланмади. Қайта уриниб кўринг.';
+
+  @override
+  String get errLoginCancelled => 'Кириш бекор қилинди.';
+
+  @override
+  String get errTelegramUnavailable =>
+      'Telegram орқали кириш ҳозирча ишламаяпти.';
 
   @override
   String get errNetwork => 'Серверга уланиб бўлмади. Интернетни текширинг.';

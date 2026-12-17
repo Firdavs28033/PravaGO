@@ -1,7 +1,8 @@
-"""Identity: learners (guest or phone), staff, devices, refresh tokens, OTP challenges.
+"""Identity: learners (guest or Telegram), staff, devices, refresh tokens and
+pending Telegram logins.
 
-See docs/DATABASE_SCHEMA.md §3 and docs/SECURITY.md §2. Secrets (OTP codes,
-refresh tokens) are stored only as keyed/plain SHA-256 digests.
+See docs/DATABASE_SCHEMA.md §3 and docs/SECURITY.md §2. Refresh tokens and
+app binding verifiers are stored only as SHA-256 digests.
 """
 
 import uuid
@@ -46,12 +47,17 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    """One account. Learners sign in with phone + OTP (or start as a guest);
+    """One account. Learners sign in with Telegram (or start as a guest);
     staff sign in to the Django Admin with a username and password."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = models.CharField(max_length=150, unique=True, null=True, blank=True)
-    phone_e164 = models.CharField(max_length=16, unique=True, null=True, blank=True)
+    # Stable Telegram OIDC subject: the learner's identity key.
+    telegram_sub = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    # Verified phone shared by Telegram (optional: the user may decline).
+    phone_e164 = models.CharField(  # noqa: DJ001 (NULL = no number shared)
+        max_length=16, null=True, blank=True, db_index=True
+    )
     display_name = models.CharField(max_length=60, blank=True, default="")
     preferred_lang = models.CharField(max_length=8, choices=Lang.choices, default=Lang.UZ_LATN)
     region_code = models.CharField(max_length=8, blank=True, default="")
@@ -74,10 +80,13 @@ class User(AbstractBaseUser, PermissionsMixin):
                 condition=models.Q(status__in=[s.value for s in UserStatus]),
                 name="accounts_user_status_valid",
             ),
-            # A guest never has a phone; a phone account is never a guest.
+            # A guest never has a phone or a Telegram identity.
             models.CheckConstraint(
-                condition=~(models.Q(is_guest=True) & models.Q(phone_e164__isnull=False)),
-                name="accounts_user_guest_has_no_phone",
+                condition=~(
+                    models.Q(is_guest=True)
+                    & (models.Q(phone_e164__isnull=False) | models.Q(telegram_sub__isnull=False))
+                ),
+                name="accounts_user_guest_has_no_identity",
             ),
         ]
 
@@ -141,23 +150,30 @@ class RefreshToken(models.Model):
         db_table = "accounts_refresh_token"
 
 
-class OtpPurpose(models.TextChoices):
+class LoginPurpose(models.TextChoices):
     LOGIN = "login", "Login"
-    DELETION = "deletion", "Account deletion"
+    DELETION = "deletion", "Account deletion re-authentication"
 
 
-class OtpChallenge(models.Model):
+class TelegramLoginRequest(models.Model):
+    """One started "Log In With Telegram" flow (OIDC authorization code + PKCE).
+
+    The primary key is the OAuth ``state``. The PKCE verifier never leaves the
+    server; ``binding_hash`` ties completion to the app instance that started
+    the flow, so an app that intercepts the redirect cannot finish it.
+    """
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    purpose = models.CharField(max_length=16, choices=OtpPurpose.choices)
-    phone_hash = models.CharField(max_length=64, db_index=True)
-    code_hash = models.CharField(max_length=64)
-    # Set for deletion challenges: only this account may consume the code.
+    purpose = models.CharField(max_length=16, choices=LoginPurpose.choices)
+    # Set for re-authentication: only this account may complete it.
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
-    attempts = models.PositiveSmallIntegerField(default=0)
+    code_verifier = models.CharField(max_length=128)
+    nonce = models.CharField(max_length=64)
+    binding_hash = models.CharField(max_length=64)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()
     consumed_at = models.DateTimeField(null=True, blank=True)
     ip_hash = models.CharField(max_length=64, blank=True, default="")
 
     class Meta:
-        db_table = "accounts_otp_challenge"
+        db_table = "accounts_telegram_login_request"

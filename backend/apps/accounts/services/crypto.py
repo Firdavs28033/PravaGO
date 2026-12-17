@@ -12,9 +12,9 @@ def sha256_hex(value: str) -> str:
 
 
 def keyed_hash(value: str, *, key: str | None = None) -> str:
-    """HMAC-SHA256 with a server-side pepper: hashes of low-entropy values
-    (phone numbers, 6-digit codes) cannot be brute-forced from a DB dump."""
-    k = (key or settings.OTP_PEPPER).encode()
+    """HMAC-SHA256 with a server-side key: hashes of low-entropy values
+    (phone numbers, IP addresses) cannot be brute-forced from a DB dump."""
+    k = (key or settings.PII_HASH_KEY).encode()
     return hmac.new(k, value.encode(), hashlib.sha256).hexdigest()
 
 
@@ -24,10 +24,6 @@ def phone_hash(phone_e164: str) -> str:
 
 def constant_time_equal(a: str, b: str) -> bool:
     return hmac.compare_digest(a.encode(), b.encode())
-
-
-def new_otp_code(length: int) -> str:
-    return "".join(secrets.choice("0123456789") for _ in range(length))
 
 
 def new_refresh_secret() -> str:

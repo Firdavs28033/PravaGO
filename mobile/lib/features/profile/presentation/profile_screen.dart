@@ -57,7 +57,9 @@ class ProfileScreen extends ConsumerWidget {
                         Text(
                           session == null
                               ? l.profileGuest
-                              : formatUzPhone(session.phone),
+                              : session.phone == null
+                              ? l.profileTelegramAccount
+                              : formatUzPhone(session.phone!),
                           key: const ValueKey('profile-identity'),
                           style: context.text.titleLarge,
                         ),

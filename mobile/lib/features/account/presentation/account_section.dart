@@ -131,121 +131,36 @@ class AccountSection extends ConsumerWidget {
             child: Text(l.cancelAction),
           ),
           FilledButton(
-            key: const ValueKey('delete-send-code'),
+            key: const ValueKey('delete-confirm-telegram'),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.colors.error,
+            ),
             onPressed: () => Navigator.of(d).pop(true),
-            child: Text(l.deleteAccountSendCode),
+            child: Text(l.deleteAccountConfirmTelegram),
           ),
         ],
       ),
     );
     if (go != true || !context.mounted) return;
-    final auth = ref.read(authControllerProvider.notifier);
-    final OtpChallenge challenge;
+    final DateTime? due;
     try {
-      challenge = await auth.requestDeletionCode();
+      due = await ref.read(authControllerProvider.notifier).deleteAccount();
     } on AuthException catch (e) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(authFailureText(l, e.failure))),
-      );
+      if (e.failure != AuthFailure.cancelled) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(authFailureText(l, e.failure))),
+        );
+      }
       return;
     }
-    if (!context.mounted) return;
-    final due = await showDialog<DateTime?>(
-      context: context,
-      barrierDismissible: false,
-      builder: (d) => _DeletionCodeDialog(challenge: challenge),
-    );
-    if (due != null) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            l.deleteAccountDone(DateFormat.yMMMd(locale).format(due.toLocal())),
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          l.deleteAccountDone(
+            DateFormat.yMMMd(locale).format((due ?? DateTime.now()).toLocal()),
           ),
         ),
-      );
-    }
-  }
-}
-
-class _DeletionCodeDialog extends ConsumerStatefulWidget {
-  const _DeletionCodeDialog({required this.challenge});
-
-  final OtpChallenge challenge;
-
-  @override
-  ConsumerState<_DeletionCodeDialog> createState() =>
-      _DeletionCodeDialogState();
-}
-
-class _DeletionCodeDialogState extends ConsumerState<_DeletionCodeDialog> {
-  final _code = TextEditingController();
-  AuthFailure? _error;
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _code.dispose();
-    super.dispose();
-  }
-
-  Future<void> _confirm() async {
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      final due = await ref
-          .read(authControllerProvider.notifier)
-          .confirmDeletion(widget.challenge, _code.text.trim());
-      if (mounted) Navigator.of(context).pop(due ?? DateTime.now());
-    } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.failure);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l.codeTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextField(
-            key: const ValueKey('delete-code'),
-            controller: _code,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            maxLength: widget.challenge.codeLength,
-            decoration: InputDecoration(
-              labelText: l.codeLabel,
-              counterText: '',
-            ),
-          ),
-          if (_error != null)
-            Text(
-              authFailureText(l, _error!),
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.error,
-              ),
-            ),
-        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.of(context).pop(),
-          child: Text(l.cancelAction),
-        ),
-        FilledButton(
-          key: const ValueKey('delete-confirm'),
-          style: FilledButton.styleFrom(backgroundColor: context.colors.error),
-          onPressed: _busy ? null : _confirm,
-          child: Text(l.deleteAccountConfirm),
-        ),
-      ],
     );
   }
 }

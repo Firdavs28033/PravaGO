@@ -1,4 +1,4 @@
-"""Account lifecycle: guest creation, OTP sign-in with guest merge, logout,
+"""Account lifecycle: guest creation, Telegram sign-in with guest merge, logout,
 deletion (7-day grace) and personal-data export."""
 
 from __future__ import annotations
@@ -11,7 +11,9 @@ from django.utils import timezone
 
 from apps.audit import services as audit
 
+from .. import telegram
 from ..models import Device, User, UserStatus
+from . import phone as phone_svc
 from . import tokens
 
 
@@ -49,18 +51,30 @@ def guest_from_refresh(raw: str | None) -> User | None:
     return row.user
 
 
-def sign_in_with_phone(
-    phone_e164: str, device_info: dict, *, lang: str, guest: User | None, request=None
+def sign_in_with_telegram(
+    identity: telegram.Identity, device_info: dict, *, lang: str, guest: User | None, request=None
 ) -> tuple[tokens.TokenPair, User, bool]:
     from apps.learning.services import sync
 
     with transaction.atomic():
-        user = User.objects.select_for_update().filter(phone_e164=phone_e164).first()
+        phone = phone_svc.from_telegram(identity.phone)
+        user = User.objects.select_for_update().filter(telegram_sub=identity.sub).first()
         created = user is None
         if created:
-            user = User.objects.create_user(None, None, phone_e164=phone_e164, preferred_lang=lang)
+            user = User.objects.create_user(
+                None,
+                None,
+                telegram_sub=identity.sub,
+                phone_e164=phone,
+                display_name=identity.name,
+                preferred_lang=lang,
+            )
         elif not user.can_sign_in:
             raise tokens.TokenError
+        elif phone and phone != user.phone_e164:
+            # Telegram vouches for the current number.
+            user.phone_e164 = phone
+            user.save(update_fields=["phone_e164"])
         merged = 0
         if guest is not None and guest.pk != user.pk:
             merged = sync.reassign_to(guest, user)
@@ -75,6 +89,7 @@ def sign_in_with_phone(
         "auth.login",
         actor=user,
         request=request,
+        method="telegram",
         new_account=created,
         merged_guest=str(guest.pk) if guest else None,
         merged_events=merged,
@@ -136,6 +151,7 @@ def purge_due_accounts(now=None) -> int:
             SyncCursor.objects.filter(user=user).delete()
             user.devices.all().delete()  # cascades refresh tokens
             user.phone_e164 = None
+            user.telegram_sub = None
             user.display_name = ""
             user.region_code = ""
             user.username = None
@@ -160,6 +176,7 @@ def export_data(user: User) -> dict:
         "account": {
             "id": str(user.id),
             "phone": user.phone_e164,
+            "telegram_linked": bool(user.telegram_sub),
             "display_name": user.display_name,
             "preferred_lang": user.preferred_lang,
             "region_code": user.region_code,

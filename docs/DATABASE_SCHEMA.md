@@ -193,7 +193,8 @@ id, channel, revoked_pack_version NULL, revoked_key_id NULL, reason, revoked_at,
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| phone_e164 | text UNIQUE NULL | stored encrypted-at-rest by disk/DB encryption; hashed copy `phone_hash` for lookups |
+| telegram_sub | text UNIQUE NULL | Telegram OIDC `sub`: the learner's identity key; NULL for guests, staff and deleted accounts |
+| phone_e164 | text NULL (indexed) | verified number shared by Telegram (optional); encrypted at rest by disk/DB encryption |
 | display_name | text NULL | optional |
 | preferred_lang | text | |
 | region_code | text NULL | for regional leaderboards (opt-in) |
@@ -213,8 +214,8 @@ id, user_id, platform, app_version, fcm_token (nullable), last_seen_at, attestat
 ### `accounts_refresh_token`
 id (jti), user_id, device_id, family_id, token_hash, expires_at, revoked_at, replaced_by_id. Reuse of a revoked token revokes the whole family.
 
-### `accounts_otp_challenge`
-id, phone_hash, code_hash, attempts, expires_at, consumed_at, ip_hash. Short TTL; purged daily.
+### `accounts_telegram_login_request`
+id (= OAuth `state`), purpose (`login` / `deletion`), user_id (deletion only), code_verifier (PKCE, never leaves the server), nonce, binding_hash (base64url SHA-256 of the app's binding verifier), expires_at (10 min), consumed_at, ip_hash. Single use; purged daily.
 
 ## 4. Learning (`learning`)
 
@@ -359,6 +360,6 @@ Tokens are stored in **flutter_secure_storage** (Android Keystore / iOS Keychain
 | sync_ingested_event | PK(client_event_id) | 90 days after ingest (attempt rows keep their own unique key) |
 | knowledge_chunk | HNSW(embedding), GIN(tsv) | per kb_version |
 | ai_request | (user_id, created_at) | 13 months, then aggregated |
-| accounts_otp_challenge | (phone_hash, created_at) | 24 h |
+| accounts_telegram_login_request | PK(id) | 24 h after expiry |
 | audit_event | (target_type, target_id), (actor_id, created_at) | 3 years (to confirm with legal) |
 | analytics_event | (name, occurred_at) | 13 months |

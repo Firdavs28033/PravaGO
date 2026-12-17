@@ -88,11 +88,11 @@ def test_event_id_of_another_user_is_a_conflict_not_a_leak(make_learner, content
 
 
 def test_two_devices_offline_converge_without_loss_or_duplicates(make_learner, api, content):
-    from conftest import authed, otp_login
+    from conftest import authed, tg_login
 
     phone = "+998977000000"
     d1, _ = make_learner(phone)
-    d2 = authed(otp_login(api, phone))
+    d2 = authed(tg_login(api, phone))
     # Both devices answered offline; batches overlap after retries.
     e1 = [attempt_event(content[0]), attempt_event(content[1], correct=False)]
     e2 = [attempt_event(content[1]), attempt_event(content[2], correct=False)]

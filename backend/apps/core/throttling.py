@@ -59,22 +59,6 @@ class IpThrottle(MultiRateThrottle):
         return [(f"{scope}:ip:{ip}", settings.RATE_LIMITS[scope])]
 
 
-class OtpRequestThrottle(MultiRateThrottle):
-    """1/min and 5/hour per phone; 20/hour per IP. The phone hash is put on
-    the request by the view after validation."""
-
-    def limits(self, request, view):
-        ip = hash_ip(client_ip(request))
-        out = [(f"otp_ip:{ip}", settings.RATE_LIMITS["otp_ip"])]
-        ph = getattr(request, "phone_hash_for_throttle", None)
-        if ph:
-            out += [
-                (f"otp_phone_min:{ph}", settings.RATE_LIMITS["otp_phone_min"]),
-                (f"otp_phone_hour:{ph}", settings.RATE_LIMITS["otp_phone_hour"]),
-            ]
-        return out
-
-
 class UserScopedThrottle(SimpleRateThrottle):
     """Per-user limit for a view's ``throttle_scope`` (default ``user``)."""
 

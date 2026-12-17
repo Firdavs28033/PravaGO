@@ -36,11 +36,10 @@ class Device {
   DriftAttemptsRepository get attempts => DriftAttemptsRepository(db);
 
   Future<void> signIn(FakeApi server) async {
-    final ch = await api.requestCode(phone, lang: 'uz_latn');
-    await api.verifyCode(
-      challenge: ch,
-      phone: phone,
-      code: server.sentCodes.last,
+    final login = await api.startTelegramLogin();
+    await api.completeTelegramLogin(
+      login,
+      server.approve(login.authorizationUrl),
       lang: 'uz_latn',
     );
   }
@@ -246,32 +245,83 @@ void main() {
     expect(d.tokens.session, isNull);
   });
 
-  test('wrong deletion code does not sign the user out', () async {
+  test('a refused deletion confirmation does not sign the user out', () async {
     final d = Device(server);
     await d.signIn(server);
-    final ch = await d.api.requestDeletionCode();
+    final login = await d.api.startDeletionReauth();
+    final forged = Uri.parse(
+      'uz.pravago.app.dev://telegram-login?code=forged&state=${login.state}',
+    );
     await expectLater(
-      d.api.confirmDeletion(ch, '000000'),
+      d.api.confirmDeletion(login, forged),
       throwsA(
         isA<AuthException>().having(
           (e) => e.failure,
           'f',
-          AuthFailure.invalidCode,
+          AuthFailure.loginFailed,
         ),
       ),
     );
     expect(d.tokens.session, isNotNull);
-    final due = await d.api.confirmDeletion(ch, server.sentCodes.last);
+    final again = await d.api.startDeletionReauth();
+    final due = await d.api.confirmDeletion(
+      again,
+      server.approve(again.authorizationUrl),
+    );
     expect(due, DateTime.utc(2026, 12, 27, 10));
     expect(d.tokens.session, isNull);
   });
 
-  test('phone normalization', () {
-    expect(normalizeUzPhone('90 123 45 67'), '+998901234567');
-    expect(normalizeUzPhone('+998 90 123-45-67'), '+998901234567');
-    expect(normalizeUzPhone('998901234567'), '+998901234567');
-    expect(normalizeUzPhone('12345'), isNull);
-    expect(normalizeUzPhone('+7 900 123 45 67'), isNull);
+  test('the redirect must belong to this login', () async {
+    final d = Device(server);
+    final login = await d.api.startTelegramLogin();
+    final other = await d.api.startTelegramLogin();
+    final redirect = server.approve(other.authorizationUrl);
+    expect(
+      () => login.codeFrom(redirect),
+      throwsA(
+        isA<AuthException>().having(
+          (e) => e.failure,
+          'f',
+          AuthFailure.loginFailed,
+        ),
+      ),
+    );
+    final declined = Uri.parse(
+      'x://telegram-login?error=access_denied&state=${login.state}',
+    );
+    expect(
+      () => login.codeFrom(declined),
+      throwsA(
+        isA<AuthException>().having(
+          (e) => e.failure,
+          'f',
+          AuthFailure.cancelled,
+        ),
+      ),
+    );
+  });
+
+  test('another app holding the redirect cannot finish the login', () async {
+    final victim = Device(server);
+    final attacker = Device(server);
+    final login = await victim.api.startTelegramLogin();
+    final redirect = server.approve(login.authorizationUrl);
+    // Same state and code, but the attacker does not know the verifier.
+    final stolen = TelegramLogin(
+      state: login.state,
+      authorizationUrl: login.authorizationUrl,
+      bindingVerifier: 'A' * 43,
+    );
+    await expectLater(
+      attacker.api.completeTelegramLogin(stolen, redirect, lang: 'uz_latn'),
+      throwsA(isA<AuthException>()),
+    );
+    expect(attacker.tokens.session, isNull);
+  });
+
+  test('phone display formatting', () {
     expect(formatUzPhone('+998901234567'), '+998 90 123 45 67');
+    expect(formatUzPhone('+447700900123'), '+447700900123');
   });
 }

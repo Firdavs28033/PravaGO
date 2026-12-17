@@ -1,21 +1,17 @@
-"""Uzbek mobile numbers only in the MVP: +998 followed by 9 digits."""
+"""Phone numbers. Telegram shares a verified number as digits without "+";
+any E.164 number is kept (Uzbek +998 numbers are the common case)."""
 
 import re
 
 _SEPARATORS = re.compile(r"[\s\-()]")
-_UZ = re.compile(r"^\+998\d{9}$")
+_E164 = re.compile(r"^\+[1-9]\d{6,14}$")
 
 
-class InvalidPhone(ValueError):
-    pass
-
-
-def normalize(raw: str) -> str:
+def from_telegram(raw) -> str | None:
+    """Normalize a Telegram ``phone_number`` claim; None when absent or invalid."""
     if not isinstance(raw, str) or len(raw) > 32:
-        raise InvalidPhone
+        return None
     s = _SEPARATORS.sub("", raw)
-    if s.startswith("998") and len(s) == 12:
+    if not s.startswith("+"):
         s = "+" + s
-    if not _UZ.match(s):
-        raise InvalidPhone
-    return s
+    return s if _E164.match(s) else None

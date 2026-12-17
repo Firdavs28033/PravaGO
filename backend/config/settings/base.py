@@ -131,13 +131,11 @@ RATE_LIMITS = {
     "user": env("RATE_USER", default="300/min"),
     "anon": env("RATE_ANON", default="60/min"),
     "guest_create": env("RATE_GUEST_CREATE", default="10/hour"),
-    "otp_ip": env("RATE_OTP_IP", default="20/hour"),
-    "otp_phone_min": "1/min",
-    "otp_phone_hour": "5/hour",
-    "otp_verify_ip": env("RATE_OTP_VERIFY_IP", default="30/hour"),
+    "telegram_start": env("RATE_TELEGRAM_START_IP", default="30/hour"),
+    "telegram_complete": env("RATE_TELEGRAM_COMPLETE_IP", default="30/hour"),
     "refresh": env("RATE_REFRESH", default="60/hour"),
     "sync": env("RATE_SYNC", default="60/min"),
-    "deletion_otp": "3/hour",
+    "deletion_reauth": "5/hour",
     "export": "10/hour",
 }
 # Number of trusted reverse proxies in front of the app (X-Forwarded-For).
@@ -152,14 +150,17 @@ JWT_REFRESH_TTL = 30 * 24 * 3600
 JWT_KEY_ID = env("JWT_KEY_ID", default="")
 JWT_PRIVATE_KEY_B64 = env("JWT_PRIVATE_KEY_B64", default="")
 JWT_PREVIOUS_PUBLIC_KEYS = env("JWT_PREVIOUS_PUBLIC_KEYS", default="{}")
-OTP_PEPPER = env("OTP_PEPPER", default="")
 PII_HASH_KEY = env("PII_HASH_KEY", default="")
-OTP_LENGTH = 6
-OTP_TTL = 5 * 60
-OTP_MAX_ATTEMPTS = 5
 ACCOUNT_DELETION_GRACE_DAYS = 7
-# No paid SMS/push provider is approved yet (docs/BUDGET.md).
-SMS_PROVIDER = env("SMS_PROVIDER", default="disabled")
+# Learners sign in with Telegram (free OIDC login; no SMS provider, PO decision
+# 2026-12-17). The client secret comes from the secret manager.
+TELEGRAM_LOGIN_PROVIDER = env("TELEGRAM_LOGIN_PROVIDER", default="disabled")
+TELEGRAM_CLIENT_ID = env("TELEGRAM_CLIENT_ID", default="")
+TELEGRAM_CLIENT_SECRET = env("TELEGRAM_CLIENT_SECRET", default="")
+TELEGRAM_REDIRECT_URI = env("TELEGRAM_REDIRECT_URI", default="")
+TELEGRAM_FAKE_DEV_SUB = ""
+TELEGRAM_FAKE_DEV_PHONE = ""
+# No paid push provider is approved yet (docs/BUDGET.md).
 PUSH_PROVIDER = env("PUSH_PROVIDER", default="disabled")
 
 # Security headers that apply everywhere (HTTPS-specific ones: production.py).

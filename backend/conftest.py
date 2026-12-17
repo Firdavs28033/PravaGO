@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import secrets
+import time
 import uuid
 
 import pytest
 from django.core.cache import cache
 from rest_framework.test import APIClient
 
-from apps.accounts.sms import MemorySender
+from apps.accounts.telegram import FakeProvider, Identity
 
 DEVICE = {"platform": "android", "app_version": "0.2.0"}
 
@@ -16,7 +20,7 @@ DEVICE = {"platform": "android", "app_version": "0.2.0"}
 @pytest.fixture(autouse=True)
 def _clean_cache_and_outboxes():
     cache.clear()
-    MemorySender.outbox.clear()
+    FakeProvider.grants.clear()
     from apps.notifications.services import MemorySender as PushMemory
 
     PushMemory.sent.clear()
@@ -29,19 +33,50 @@ def api():
     return APIClient()
 
 
-def otp_login(client: APIClient, phone: str, *, guest_refresh: str | None = None) -> dict:
-    r = client.post("/api/v1/auth/otp/request", {"phone": phone}, format="json")
-    assert r.status_code == 202, r.content
-    code = MemorySender.outbox[-1][1]
-    body = {
-        "challenge_id": r.json()["challenge_id"],
-        "phone": phone,
-        "code": code,
-        "device": DEVICE,
+def binding_pair() -> tuple[str, str]:
+    """(binding_verifier, binding_challenge) as the app makes them."""
+    verifier = secrets.token_urlsafe(48)
+    digest = hashlib.sha256(verifier.encode()).digest()
+    return verifier, base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
+
+
+def telegram_identity(
+    phone: str | None = "+998901234567", *, sub: str | None = None, **over
+) -> Identity:
+    digits = phone.lstrip("+") if phone else None
+    fields = {
+        "sub": sub or f"tg-{digits or 'nophone'}",
+        "phone": digits,
+        "name": "Test Learner",
+        "issued_at": int(time.time()),
     }
+    fields.update(over)
+    return Identity(**fields)
+
+
+def tg_start(client: APIClient, path: str = "/api/v1/auth/telegram/start"):
+    verifier, challenge = binding_pair()
+    r = client.post(path, {"binding_challenge": challenge}, format="json")
+    return r, verifier
+
+
+def tg_login(
+    client: APIClient,
+    phone: str | None = "+998901234567",
+    *,
+    sub: str | None = None,
+    guest_refresh: str | None = None,
+) -> dict:
+    """Full Telegram sign-in through the fake provider."""
+    r, verifier = tg_start(client)
+    assert r.status_code == 201, r.content
+    state = r.json()["state"]
+    code = f"code-{uuid.uuid4().hex}"
+    FakeProvider.grant(code, telegram_identity(phone, sub=sub))
+    body = {"state": state, "code": code, "binding_verifier": verifier, "device": DEVICE}
     if guest_refresh:
         body["guest_refresh_token"] = guest_refresh
-    r = client.post("/api/v1/auth/otp/verify", body, format="json")
+    r = client.post("/api/v1/auth/telegram/complete", body, format="json")
     assert r.status_code == 200, r.content
     cache.clear()  # rate-limit counters must not leak into the test body
     return r.json()
@@ -55,8 +90,8 @@ def authed(tokens: dict) -> APIClient:
 
 @pytest.fixture
 def learner(db, api):
-    """(client, tokens) for a signed-in phone account on one device."""
-    t = otp_login(api, "+998901234567")
+    """(client, tokens) for a signed-in Telegram account on one device."""
+    t = tg_login(api, "+998901234567")
     return authed(t), t
 
 
@@ -67,7 +102,7 @@ def make_learner(db):
     def _make(phone: str | None = None):
         counter["n"] += 1
         p = phone or f"+99890{counter['n']:07d}"
-        t = otp_login(APIClient(), p)
+        t = tg_login(APIClient(), p)
         return authed(t), t
 
     return _make

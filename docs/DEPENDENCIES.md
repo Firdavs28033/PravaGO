@@ -29,6 +29,7 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 | cryptography | 2.9.0 | Ed25519 signature verification of content packs (pure Dart) |
 | crypto | 3.0.8 | SHA-256 of content packs |
 | uuid | 4.7.0 | UUIDv7 ids for attempts and sessions |
+| flutter_web_auth_2 | 6.1.0 | Opens Telegram's login page (Custom Tabs / ASWebAuthenticationSession) and catches the redirect back to the app (Phase 5) |
 | dev: flutter_lints | 6.0.0 | Lints |
 | dev: drift_dev, build_runner | 2.36.0, 2.17.1 | Drift code generation |
 

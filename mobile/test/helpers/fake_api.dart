@@ -1,11 +1,15 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
+import 'package:pravago/features/account/data/telegram_authenticator.dart';
+import 'package:pravago/features/account/domain/auth_models.dart';
 import 'package:pravago/features/account/domain/canonical_json.dart';
 
 /// In-memory stand-in for the PravaGO REST API, implementing the same
 /// contract as the Django backend for the endpoints the app calls:
-/// OTP sign-in, refresh rotation with reuse detection, logout, deletion,
+/// Telegram sign-in (state + binding verifier), refresh rotation with reuse
+/// detection, logout, deletion re-authentication,
 /// and outbox sync (idempotent on client_event_id; 409 on a reused id with
 /// another payload; per-user cursor). Server-side behaviour itself is
 /// tested in backend/apps/*/tests against PostgreSQL.
@@ -13,19 +17,22 @@ class FakeApi {
   final Map<String, _User> _users = {};
   final Map<String, _Refresh> _refresh = {};
   final Map<String, String> _access = {}; // token -> phone
-  final Map<String, (String phone, String code, bool deletion)> _challenges =
-      {};
+  /// state -> pending Telegram login (binding challenge, deletion user).
+  final Map<String, _Login> _logins = {};
+
+  /// Codes Telegram issued: code -> (state, phone).
+  final Map<String, (String state, String phone)> _codes = {};
   final Map<String, _Event> _events = {};
   int _n = 0;
 
-  /// Codes "sent" by SMS, newest last.
-  final List<String> sentCodes = [];
+  /// The number of the Telegram account that confirms logins.
+  String telegramPhone = '+998901234567';
 
   /// Paths requested, in order.
   final List<String> calls = [];
 
   bool offline = false;
-  bool smsUnavailable = false;
+  bool telegramUnavailable = false;
 
   /// Revisions the server knows; events for other revisions are rejected.
   Set<String>? knownRevisions;
@@ -56,24 +63,14 @@ class FakeApi {
         : _access[auth.replaceFirst('Bearer ', '')];
     Object? problem(String code) => {'code': code};
     switch ('$method $path') {
-      case 'POST auth/otp/request':
-        if (smsUnavailable) return (503, problem('sms_unavailable'));
-        final ph = body!['phone']! as String;
-        if (!RegExp(r'^\+998\d{9}$').hasMatch(ph)) {
-          return (400, problem('validation_error'));
-        }
-        final id = _id('ch');
-        final code = (100000 + _n).toString();
-        _challenges[id] = (ph, code, false);
-        sentCodes.add(code);
-        return (202, {'challenge_id': id, 'expires_in': 300, 'code_length': 6});
-      case 'POST auth/otp/verify':
-        final ch = _challenges.remove(body!['challenge_id']);
-        if (ch == null || ch.$2 != body['code'] || ch.$1 != body['phone']) {
-          return (401, problem('invalid_credentials'));
-        }
-        _users.putIfAbsent(ch.$1, _User.new);
-        return (200, _issue(ch.$1, _id('fam')));
+      case 'POST auth/telegram/start':
+        if (telegramUnavailable) return (503, problem('telegram_unavailable'));
+        return _startLogin(body!, deletionOf: null);
+      case 'POST auth/telegram/complete':
+        final login = _consume(body!, deletionOf: null);
+        if (login == null) return (401, problem('invalid_credentials'));
+        _users.putIfAbsent(login, _User.new);
+        return (200, {..._issue(login, _id('fam')), 'phone': login});
       case 'POST auth/token/refresh':
         final r = _refresh[body!['refresh_token']];
         if (r == null) return (401, problem('invalid_credentials'));
@@ -89,20 +86,13 @@ class FakeApi {
         if (phone == null) return (401, problem('not_authenticated'));
         _access.removeWhere((_, v) => v == phone);
         return (204, null);
-      case 'POST me/deletion/otp':
+      case 'POST me/deletion/telegram':
         if (phone == null) return (401, problem('not_authenticated'));
-        final id = _id('ch');
-        final code = (200000 + _n).toString();
-        _challenges[id] = (phone, code, true);
-        sentCodes.add(code);
-        return (202, {'challenge_id': id, 'expires_in': 300, 'code_length': 6});
+        return _startLogin(body!, deletionOf: phone);
       case 'POST me/deletion':
         if (phone == null) return (401, problem('not_authenticated'));
-        final ch = _challenges[body!['challenge_id']];
-        if (ch == null || !ch.$3 || ch.$2 != body['code'] || ch.$1 != phone) {
-          return (401, problem('invalid_credentials'));
-        }
-        _challenges.remove(body['challenge_id']);
+        final who = _consume(body!, deletionOf: phone);
+        if (who != phone) return (401, problem('invalid_credentials'));
         _users[phone]!.pendingDeletion = true;
         _access.removeWhere((_, v) => v == phone);
         return (
@@ -144,6 +134,55 @@ class FakeApi {
         );
     }
     return (404, problem('not_found'));
+  }
+
+  static String _s256(String v) => base64Url
+      .encode(sha256.convert(utf8.encode(v)).bytes)
+      .replaceAll('=', '');
+
+  (int, Object?) _startLogin(
+    Map<String, Object?> body, {
+    required String? deletionOf,
+  }) {
+    final challenge = body['binding_challenge'];
+    if (challenge is! String || challenge.length != 43) {
+      return (400, {'code': 'validation_error'});
+    }
+    final state = _id('state');
+    _logins[state] = _Login(challenge, deletionOf);
+    return (
+      201,
+      {
+        'state': state,
+        'authorization_url': 'https://oauth.telegram.org/auth?state=$state',
+        'expires_in': 600,
+      },
+    );
+  }
+
+  /// The Telegram account that confirmed [body]'s code, or null.
+  String? _consume(Map<String, Object?> body, {required String? deletionOf}) {
+    final state = body['state'];
+    final login = _logins[state];
+    final verifier = body['binding_verifier'];
+    if (login == null ||
+        login.deletionOf != deletionOf ||
+        verifier is! String ||
+        _s256(verifier) != login.challenge) {
+      return null;
+    }
+    _logins.remove(state); // single use
+    final code = _codes.remove(body['code']);
+    if (code == null || code.$1 != state) return null;
+    return code.$2;
+  }
+
+  /// What Telegram does after the user confirms: a redirect to the app.
+  Uri approve(Uri authorizationUrl, {String scheme = 'uz.pravago.app.dev'}) {
+    final state = authorizationUrl.queryParameters['state']!;
+    final code = _id('code');
+    _codes[code] = (state, telegramPhone);
+    return Uri.parse('$scheme://telegram-login?code=$code&state=$state');
   }
 
   /// Signs [phone] in directly (test setup) and returns the token pair.
@@ -213,6 +252,36 @@ class FakeApi {
       results.add({'client_event_id': id, 'status': 'accepted'});
     }
     return (conflict ? 409 : 200, {'results': results});
+  }
+}
+
+class _Login {
+  _Login(this.challenge, this.deletionOf);
+  final String challenge;
+  final String? deletionOf;
+}
+
+/// Plays the Telegram app/page against [FakeApi]: approves, declines (the
+/// user taps "Decline") or is closed by the user.
+class FakeTelegram implements TelegramAuthenticator {
+  FakeTelegram(this.server);
+
+  final FakeApi server;
+  bool declines = false;
+  bool closes = false;
+  int opened = 0;
+
+  @override
+  Future<Uri> authenticate(Uri url, {required String callbackScheme}) async {
+    opened++;
+    if (closes) throw const AuthException(AuthFailure.cancelled);
+    final state = url.queryParameters['state']!;
+    if (declines) {
+      return Uri.parse(
+        '$callbackScheme://telegram-login?error=access_denied&state=$state',
+      );
+    }
+    return server.approve(url, scheme: callbackScheme);
   }
 }
 
