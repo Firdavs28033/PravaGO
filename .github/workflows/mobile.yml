@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
   workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Dev APK only: backend URL for on-device testing, e.g. http://192.168.1.20:8000/api/v1/ (empty = emulator default)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -82,7 +87,22 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - name: Build dev debug APK (for testing on device)
-        run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
+        env:
+          API_BASE_URL: ${{ inputs.api_base_url }}
+        run: |
+          args=()
+          if [ -n "$API_BASE_URL" ]; then
+            if ! [[ "$API_BASE_URL" =~ ^https?://[A-Za-z0-9.:-]+(/[A-Za-z0-9._/-]*)?/$ ]]; then
+              echo "::error::api_base_url must look like http://host:port/api/v1/"; exit 1
+            fi
+            args+=("--dart-define=PRAVAGO_API_BASE_URL=$API_BASE_URL")
+            # Dev flavour only: allow plain HTTP to that one LAN host too.
+            host="$(echo "$API_BASE_URL" | sed -E 's#^https?://([^:/]+).*#\1#')"
+            cfg=android/app/src/dev/res/xml/network_security_config.xml
+            sed -i "s#</domain-config>#    <domain includeSubdomains=\"false\">$host</domain>\n    </domain-config>#" "$cfg"
+            cat "$cfg"
+          fi
+          flutter build apk --debug --flavor dev -t lib/main_dev.dart "${args[@]}"
       - name: Build prod debug APK (proves prod flavour compiles without dev code)
         run: flutter build apk --debug --flavor prod -t lib/main_prod.dart
       - name: Synthetic content pack only in the dev APK

@@ -71,6 +71,12 @@ the app signs in as the development learner (`+998 90 000 00 01`). To try
 the real bot locally, set `TELEGRAM_LOGIN_PROVIDER=telegram` and the three
 `TELEGRAM_*` values in the git-ignored `.env`.
 
+To test on a phone against a PC on the same Wi-Fi: run the dev server with
+`runserver 0.0.0.0:8000` (LAN IP in `DJANGO_ALLOWED_HOSTS`), then run the
+**Mobile** workflow manually (Actions → Mobile → Run workflow) on the branch
+with `api_base_url = http://<PC-LAN-IP>:8000/api/v1/`. Only that dev APK
+gets the URL and plain-HTTP access to that one host.
+
 ## 5. Limits and known gaps
 
 - Custom-scheme redirects are used now. Android App Links
