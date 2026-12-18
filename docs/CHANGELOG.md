@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed — findings from the first phone run (2026-12-18, PO approved items 1–5)
+- Exam screen: short "Imtihon" app-bar title; bottom button labels wrap to two lines instead of being cut; the close button after the exam is labelled "Yopish" (it no longer says "finish exam").
+- Exam intro: "Imtihonni boshlash" is pinned above the navigation bar, always fully visible.
+- Topic tests and tickets: closing (X or system back) after answering at least one question asks for confirmation; answers stay saved.
+- Home: light status-bar icons over the purple header.
+- New strings in uz, uz-Cyrl, ru; exam goldens updated; widget test for the quiz leave confirmation.
+
 ### Changed — Phase 5 sign-in: Telegram instead of SMS (2026-12-17, PO decision)
 - Backend: `POST /auth/telegram/start` and `/auth/telegram/complete` ("Log In With Telegram", OpenID Connect authorization code + PKCE; ID token verified against Telegram's JWKS; single-use 10-minute `state`; app binding verifier), `POST /me/deletion/telegram` + `POST /me/deletion {state, code, binding_verifier}` for deletion re-authentication. Accounts keyed by `telegram_sub`; phone taken from Telegram's verified claim. Providers `telegram` / `disabled` / `fake` (fake refused in production).
 - Removed: SMS OTP endpoints (`/auth/otp/*`, `/me/deletion/otp`), `OtpChallenge`, SMS providers, `OTP_PEPPER`, `SMS_PROVIDER`.

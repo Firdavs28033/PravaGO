@@ -126,6 +126,12 @@ abstract class AppLocalizations {
   /// **'Orqaga'**
   String get backAction;
 
+  /// No description provided for @closeAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yopish'**
+  String get closeAction;
+
   /// No description provided for @skipAction.
   ///
   /// In uz, this message translates to:
@@ -978,6 +984,24 @@ abstract class AppLocalizations {
   /// **'Testni yopish'**
   String get quizClose;
 
+  /// No description provided for @quizLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testdan chiqasizmi?'**
+  String get quizLeaveTitle;
+
+  /// No description provided for @quizLeaveBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.'**
+  String get quizLeaveBody;
+
+  /// No description provided for @quizLeaveConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqish'**
+  String get quizLeaveConfirm;
+
   /// No description provided for @quizEmpty.
   ///
   /// In uz, this message translates to:
@@ -1079,6 +1103,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Imtihon simulyatori'**
   String get examIntroTitle;
+
+  /// No description provided for @examScreenTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon'**
+  String get examScreenTitle;
 
   /// No description provided for @examRuleQuestions.
   ///

@@ -25,6 +25,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get backAction => 'Orqaga';
 
   @override
+  String get closeAction => 'Yopish';
+
+  @override
   String get skipAction => 'Oʻtkazib yuborish';
 
   @override
@@ -489,6 +492,16 @@ class AppLocalizationsUz extends AppLocalizations {
   String get quizClose => 'Testni yopish';
 
   @override
+  String get quizLeaveTitle => 'Testdan chiqasizmi?';
+
+  @override
+  String get quizLeaveBody =>
+      'Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.';
+
+  @override
+  String get quizLeaveConfirm => 'Chiqish';
+
+  @override
   String get quizEmpty => 'Bu toʻplamda hozircha savollar yoʻq.';
 
   @override
@@ -545,6 +558,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get examIntroTitle => 'Imtihon simulyatori';
+
+  @override
+  String get examScreenTitle => 'Imtihon';
 
   @override
   String examRuleQuestions(int count) {
@@ -1048,6 +1064,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get backAction => 'Орқага';
 
   @override
+  String get closeAction => 'Ёпиш';
+
+  @override
   String get skipAction => 'Ўтказиб юбориш';
 
   @override
@@ -1510,6 +1529,16 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get quizClose => 'Тестни ёпиш';
 
   @override
+  String get quizLeaveTitle => 'Тестдан чиқасизми?';
+
+  @override
+  String get quizLeaveBody =>
+      'Берган жавобларингиз сақланади, лекин бу тест охирига етмайди.';
+
+  @override
+  String get quizLeaveConfirm => 'Чиқиш';
+
+  @override
   String get quizEmpty => 'Бу тўпламда ҳозирча саволлар йўқ.';
 
   @override
@@ -1566,6 +1595,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get examIntroTitle => 'Имтиҳон симулятори';
+
+  @override
+  String get examScreenTitle => 'Имтиҳон';
 
   @override
   String examRuleQuestions(int count) {

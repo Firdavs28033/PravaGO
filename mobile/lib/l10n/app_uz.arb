@@ -5,6 +5,7 @@
   "continueAction": "Davom etish",
   "nextAction": "Keyingi",
   "backAction": "Orqaga",
+  "closeAction": "Yopish",
   "skipAction": "Oʻtkazib yuborish",
   "startAction": "Boshlash",
   "soonBadge": "Tez kunda",
@@ -239,6 +240,9 @@
   "quizNext": "Keyingi savol",
   "quizFinish": "Natijani koʻrish",
   "quizClose": "Testni yopish",
+  "quizLeaveTitle": "Testdan chiqasizmi?",
+  "quizLeaveBody": "Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.",
+  "quizLeaveConfirm": "Chiqish",
   "quizEmpty": "Bu toʻplamda hozircha savollar yoʻq.",
   "resultTitle": "Natija",
   "resultScore": "{correct} / {total}",
@@ -276,6 +280,7 @@
   "contentExpiredBanner": "Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.",
   "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas",
   "examIntroTitle": "Imtihon simulyatori",
+  "examScreenTitle": "Imtihon",
   "examRuleQuestions": "{count} ta savol",
   "@examRuleQuestions": {
     "placeholders": {

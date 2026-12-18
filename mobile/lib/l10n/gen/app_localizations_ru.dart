@@ -25,6 +25,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backAction => 'Назад';
 
   @override
+  String get closeAction => 'Закрыть';
+
+  @override
   String get skipAction => 'Пропустить';
 
   @override
@@ -487,6 +490,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quizClose => 'Закрыть тест';
 
   @override
+  String get quizLeaveTitle => 'Выйти из теста?';
+
+  @override
+  String get quizLeaveBody =>
+      'Ваши ответы сохранятся, но этот тест останется незавершённым.';
+
+  @override
+  String get quizLeaveConfirm => 'Выйти';
+
+  @override
   String get quizEmpty => 'В этом наборе пока нет вопросов.';
 
   @override
@@ -543,6 +556,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get examIntroTitle => 'Симулятор экзамена';
+
+  @override
+  String get examScreenTitle => 'Экзамен';
 
   @override
   String examRuleQuestions(int count) {

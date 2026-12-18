@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-16 (Phase 5).
+Last updated: 2026-12-18 (Phase 5).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -111,7 +111,9 @@ Built — backend: `accounts` (custom user: guest / Telegram account / staff; de
 
 Test results (local, 2026-12-17, after the Telegram change): backend 259 passed, ruff clean, no missing migrations, OpenAPI valid and current; Flutter analyze 0 issues, 498 tests passed (449 + 49 goldens; sign-in goldens updated, `sign_in_unavailable_light` added, the SMS code-step golden removed). Earlier run (2026-12-16): backend 243 passed, ruff clean, no missing migrations, pip-audit clean, OpenAPI valid; Flutter analyze 0 issues, 494 tests passed (account flow widget tests in uz/ru, sync unit tests, v3→v4 migration, 5 new goldens, 4 profile goldens updated); gitleaks clean on the branch commits (one reviewed false positive added to `.gitleaksignore`).
 
-Known limitations: the Telegram bot is not created yet (staging/production answer `503 telegram_unavailable` until the PO's @BotFather setup); no real-device login with the real bot yet; redirect uses a custom scheme (App Links later); push reminders are planned server-side but not delivered (needs the PO's Firebase project); no staging deployment, k6-on-staging or ZAP run; sync works only against a server whose content database matches the pack's ids (the bundled dev pack was built from a database that no longer exists, so a fresh local server refuses those answers as `unknown_revision` — they stay on the device); after sign-out the local history stays on the device and is not re-uploaded; staff/admin API, 2FA and Play Integrity are later phases.
+Phone run (2026-12-18, Galaxy S25 Ultra over ADB, LAN server on the PO's PC, guest mode): no crashes or ANRs, cold start 1.0–1.2 s. Five UI findings fixed in this PR with the PO's approval (clipped exam texts, hidden start button, quiz close without confirmation, wrong close label after the exam, dark status-bar icons on the home header). Two design additions (values on statistics charts, "100 answers needed" hint on the home readiness card) wait for the PO's design approval. After the fixes: Flutter analyze 0 issues, 499 tests passed (exam goldens updated, one new widget test).
+
+Known limitations: real-device Telegram login and sync not exercised yet (the PO tested as a guest); performance and memory still to be measured on a release build and a low-end phone; the Telegram bot is not created yet (staging/production answer `503 telegram_unavailable` until the PO's @BotFather setup); no real-device login with the real bot yet; redirect uses a custom scheme (App Links later); push reminders are planned server-side but not delivered (needs the PO's Firebase project); no staging deployment, k6-on-staging or ZAP run; sync works only against a server whose content database matches the pack's ids (the bundled dev pack was built from a database that no longer exists, so a fresh local server refuses those answers as `unknown_revision` — they stay on the device); after sign-out the local history stays on the device and is not re-uploaded; staff/admin API, 2FA and Play Integrity are later phases.
 
 ## What exists in code
 - `mobile/` Flutter app with offline topic tests, tickets, mistakes review, signs, exam simulator (B, A1), adaptive learning (study plan, daily review, smart and 5-minute practice, starting test) and statistics from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
