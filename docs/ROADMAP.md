@@ -92,14 +92,14 @@ Acceptance criteria:
 P1 items (Journey, 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards) moved to the "P1 hardening" slot (scope guard).
 
 ## Phase 5 — Backend, authentication and synchronization (est. 3 weeks)
-Scope: OTP auth, JWT + refresh rotation, guest merge, sync events/state, account deletion/export, FCM reminders, OpenAPI published, rate limits, audit log; staging deployment.
+Scope: Telegram login (replaces SMS OTP, PO decision 2026-12-17), JWT + refresh rotation, guest merge, sync events/state, account deletion/export, FCM reminders, OpenAPI published, rate limits, audit log; staging deployment.
 Acceptance criteria:
-- [ ] Authz matrix test covers every endpoint × role; 0 failures.
-- [ ] Token reuse detection test passes; OTP limits enforced.
-- [ ] Offline answers made on two devices sync without loss or duplication; replaying a batch is a no-op; same `client_event_id` with a different payload returns 409 (integration tests).
-- [ ] **Release gate G1 items owned by Phases 1–5 are met** (SECURITY §15).
-- [ ] P95 ≤ 300 ms at 200 RPS on staging for sync/read endpoints (k6 report).
-- [ ] OWASP ZAP baseline: no High findings.
+- [x] Authz matrix test covers every endpoint × role; 0 failures.
+- [x] Token reuse detection test passes; login limits enforced (Telegram login: single-use state, binding verifier, per-IP limits).
+- [x] Offline answers made on two devices sync without loss or duplication; replaying a batch is a no-op; same `client_event_id` with a different payload returns 409 (integration tests).
+- [ ] **Release gate G1 items owned by Phases 1–5 are met** (SECURITY §15) — partly; the rest needs staging and vendors (PROGRESS Phase 5).
+- [ ] P95 ≤ 300 ms at 200 RPS on staging for sync/read endpoints (k6 report) — blocked on staging; local indicative run in `docs/reports/PHASE5_LOAD_TEST.md`.
+- [ ] OWASP ZAP baseline: no High findings — blocked on staging.
 
 ## Phase 6 — AI instructor and verified knowledge base (est. 3 weeks)
 Scope: knowledge ingestion of the official rules text (once supplied), chunking + embeddings (pgvector), LLM gateway (provider-agnostic), structured explanations, caching, quotas, flagging, review queue, AI chat UI.

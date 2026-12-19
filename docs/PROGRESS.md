@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-15 (Phase 4).
+Last updated: 2026-12-18 (Phase 5).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -8,8 +8,8 @@ Last updated: 2026-12-15 (Phase 4).
 | 1 | Project foundation and design system | ✅ Merged (PR #2, `f623041`) |
 | 2 | Question database and offline test engine | ✅ Merged (PR #3, `0ce4e3b`) |
 | 3 | Examination simulator and progress analytics | ✅ Merged (PR #4, `9fcbecd`) |
-| 4 | Adaptive learning and personalized study plans | 🟡 **Implemented on `claude/project-thread-6fqrgd` — awaiting PO review and merge approval** |
-| 5 | Backend, authentication and synchronization | ⏸ Not started |
+| 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
+| 5 | Backend, authentication and synchronization | 🟡 **Implemented on `claude/project-thread-j2zzfq` — awaiting PO review and merge approval; staging items blocked (no VPS approved)** |
 | 6 | AI instructor and verified knowledge base | ⏸ Not started |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -94,9 +94,30 @@ Test results (local, 2026-12-15): backend 140 passed (23 new), ruff clean, no mi
 
 Known limitations: P1 items deferred (see ROADMAP); readiness weights are a first hypothesis to calibrate with beta data; "fast answer" uses a fixed 15 s threshold because per-question median times need server data (Phase 5); the plan is per device (sync in Phase 5); no physical-device run yet; synthetic content only.
 
+## Phase 5 detail (2026-12-16, sign-in changed to Telegram on 2026-12-17)
+
+**2026-12-17 change (PO decision):** no SMS provider. Sign-in is the free "Log In With Telegram" (OpenID Connect + PKCE, verified phone from Telegram); SMS OTP code, models and settings were removed. Flow, threat notes and the PO's one-time @BotFather setup: `docs/TELEGRAM_LOGIN.md`.
+
+| Acceptance criterion (ROADMAP) | Status | Evidence |
+|---|---|---|
+| Authz matrix covers every endpoint × role; 0 failures | ✅ | `backend/apps/core/tests/test_authz_matrix.py`: 18 endpoint/method pairs × 5 roles (anonymous, guest, learner, learner pending deletion, staff session); a test fails if a new endpoint is missing from the matrix or relies on default permission/authentication classes |
+| Token reuse detection; login limits enforced | ✅ | `apps/accounts/tests/test_auth.py`: reuse of a rotated refresh token revokes the family (other devices unaffected), expired/tampered/`alg=none`/HS256/foreign-key JWTs rejected; Telegram login: single-use and expiring `state`, binding verifier required, nonce/issuer/audience/expiry/algorithm checks on the ID token (local RSA/EC keys), PKCE S256 in the authorization URL, per-IP limits on start and complete |
+| Two devices sync without loss or duplication; replay is a no-op; same id + other payload → 409 | ✅ | `apps/learning/tests/test_sync.py` (API level), `test_sync_concurrency.py` (two real concurrent batches on PostgreSQL), app side `mobile/test/unit/sync_service_test.dart` (two devices with their own databases) |
+| Release gate G1 items owned by Phases 1–5 | 🟡 Partly | Done: login limits, JWT expiry, refresh rotation + reuse detection, authz matrix, rate limits on login/sync, log redaction tests, in-app account deletion (Telegram re-auth, 7-day grace, purge job) and JSON export, append-only audit log, `check --deploy` settings guards (fake login provider refused). Open: privacy policy/terms, D-06 hosting, encrypted backups + restore test, ZAP on staging — all need staging/vendors |
+| p95 ≤ 300 ms at 200 RPS on staging (k6) | ⏳ Blocked | No staging server (VPS not approved, `BUDGET.md`). Indicative local run: p95 15 ms (pull), 31 ms (push), 13 ms (summary) at 200 RPS, 0 errors — `docs/reports/PHASE5_LOAD_TEST.md` |
+| OWASP ZAP baseline: no High findings | ⏳ Blocked | Needs staging; Docker is not available in the cloud container either |
+
+Built — backend: `accounts` (custom user: guest / Telegram account / staff; devices; Telegram OIDC login with server-side PKCE and app binding; EdDSA access JWT with `kid`; opaque rotating refresh tokens; guest → account merge; logout; deletion with Telegram re-auth, grace period and `purge_deleted_accounts`; JSON export; FCM token registration), `learning` sync (`sync_ingested_event` idempotency in one transaction, per-user gap-free cursor, server-side correctness, exam pass recomputed from the server config, LWW settings, pull, progress summary, `Idempotency-Key` replay cache, constant-query batch ingest), `audit` (append-only trigger), `notifications` (reminder planner + `send_study_reminders`; sender disabled), RFC 9457 errors, Redis rate limits, structlog redaction, OpenAPI 3.1 committed (`backend/openapi/schema.yaml`, drift test). Mobile: "Telegram orqali kirish" sign-in screen (flutter_web_auth_2, redirect `<applicationId>://telegram-login`), Profil → Hisob (sync status, sync now, sign out, delete account), secure token storage, single-flight refresh, outbox sync (DB schema 4) on start, resume and sign-in, canonical JSON hashes shared with Python (`sync_vectors.json`).
+
+Test results (local, 2026-12-17, after the Telegram change): backend 259 passed, ruff clean, no missing migrations, OpenAPI valid and current; Flutter analyze 0 issues, 498 tests passed (449 + 49 goldens; sign-in goldens updated, `sign_in_unavailable_light` added, the SMS code-step golden removed). Earlier run (2026-12-16): backend 243 passed, ruff clean, no missing migrations, pip-audit clean, OpenAPI valid; Flutter analyze 0 issues, 494 tests passed (account flow widget tests in uz/ru, sync unit tests, v3→v4 migration, 5 new goldens, 4 profile goldens updated); gitleaks clean on the branch commits (one reviewed false positive added to `.gitleaksignore`).
+
+Phone run (2026-12-18, Galaxy S25 Ultra over ADB, LAN server on the PO's PC, guest mode): no crashes or ANRs, cold start 1.0–1.2 s. Five UI findings fixed in this PR with the PO's approval (clipped exam texts, hidden start button, quiz close without confirmation, wrong close label after the exam, dark status-bar icons on the home header). Two design additions (values on statistics charts, "100 answers needed" hint on the home readiness card) wait for the PO's design approval. After the fixes: Flutter analyze 0 issues, 499 tests passed (exam goldens updated, one new widget test).
+
+Known limitations: real-device Telegram login and sync not exercised yet (the PO tested as a guest); performance and memory still to be measured on a release build and a low-end phone; the Telegram bot is not created yet (staging/production answer `503 telegram_unavailable` until the PO's @BotFather setup); no real-device login with the real bot yet; redirect uses a custom scheme (App Links later); push reminders are planned server-side but not delivered (needs the PO's Firebase project); no staging deployment, k6-on-staging or ZAP run; sync works only against a server whose content database matches the pack's ids (the bundled dev pack was built from a database that no longer exists, so a fresh local server refuses those answers as `unknown_revision` — they stay on the device); after sign-out the local history stays on the device and is not re-uploaded; staff/admin API, 2FA and Play Integrity are later phases.
+
 ## What exists in code
 - `mobile/` Flutter app with offline topic tests, tickets, mistakes review, signs, exam simulator (B, A1), adaptive learning (study plan, daily review, smart and 5-minute practice, starting test) and statistics from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
-- `backend/` Django with health endpoints, the content app (CMS, importer, pack builder) and the learning engine reference (`apps/learning`). No public content API yet (Phase 5).
+- `backend/` Django with health endpoints, the content app (CMS, importer, pack builder), the learning engine reference, accounts (Telegram login + JWT), sync, audit and notifications apps; OpenAPI at `backend/openapi/schema.yaml`. No public content-pack download API yet.
 - `infra/docker-compose.yml` local stack; `.github/workflows/` CI.
 
 ## Open blockers
@@ -105,4 +126,5 @@ Known limitations: P1 items deferred (see ROADMAP); readiness weights are a firs
 - Application ID `uz.pravago.app` approved (O-07); availability on Google Play to be checked before public release. Physical device: Galaxy S25 Ultra; low-end testing on an emulator first (O-08).
 - Original/partner content and starter-pack approval (O-05) — critical path for the closed beta.
 - Legal (O-06a), store payouts (O-06b), beta infrastructure and vendors (O-06c, O-01), Play account (O-13) — see `PRD.md §8.1`.
+- Phase 5 staging items (VPS + domain, Firebase project) need PO decisions (`BUDGET.md`); the Telegram bot needs the PO's one-time @BotFather setup (`TELEGRAM_LOGIN.md` §3).
 - Android SDK cannot be installed in the cloud container (`dl.google.com` blocked); APKs are built in GitHub Actions.

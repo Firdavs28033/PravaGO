@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/account/presentation/sign_in_screen.dart';
 import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -57,6 +58,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           sourceId: state.pathParameters['id']!,
           title: state.uri.queryParameters['title'] ?? '',
         ),
+      ),
+      GoRoute(
+        path: Routes.signIn,
+        builder: (context, state) => const SignInScreen(),
       ),
       GoRoute(
         path: Routes.placement,

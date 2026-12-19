@@ -227,10 +227,15 @@ class _ExamScreenState extends ConsumerState<ExamScreen>
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: l.examFinish,
+            // After the exam ends this button only closes the screen.
+            tooltip: finished || s == null ? l.closeAction : l.examFinish,
             onPressed: finished || s == null ? _leave : _askFinish,
           ),
-          title: Text(l.examIntroTitle),
+          title: Text(
+            l.examScreenTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             if (s != null && !finished) _TimerChip(remaining: s.remaining),
             const SizedBox(width: PgSpace.huge),
@@ -417,8 +422,8 @@ class _ExamQuestionView extends StatelessWidget {
                       onPressed: onFinish,
                       child: Text(
                         l.examFinishConfirm,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
@@ -428,18 +433,24 @@ class _ExamQuestionView extends StatelessWidget {
                     child: s.confirmAnswers && !answered
                         ? FilledButton(
                             onPressed: s.pendingId == null ? null : s.confirm,
-                            child: Text(l.examConfirm),
+                            child: Text(
+                              l.examConfirm,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                            ),
                           )
                         : FilledButton(
                             onPressed: next == null
                                 ? onFinish
                                 : () => s.goTo(next),
+                            // Two lines rather than a cut label on large
+                            // font sizes.
                             child: Text(
                               next == null
                                   ? l.examFinish
                                   : l.examNextUnanswered,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
                             ),
                           ),
                   ),

@@ -25,6 +25,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backAction => 'Назад';
 
   @override
+  String get closeAction => 'Закрыть';
+
+  @override
   String get skipAction => 'Пропустить';
 
   @override
@@ -275,8 +278,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileGuest => 'Гость';
 
   @override
+  String get profileTelegramAccount => 'Аккаунт Telegram';
+
+  @override
   String get profileGuestHint =>
-      'Создание аккаунта появится на следующем этапе. Сейчас данные хранятся только на этом устройстве.';
+      'Пока результаты хранятся только на этом устройстве. Войдите в аккаунт, чтобы они сохранялись и на других устройствах.';
 
   @override
   String get settingsSection => 'Настройки';
@@ -484,6 +490,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quizClose => 'Закрыть тест';
 
   @override
+  String get quizLeaveTitle => 'Выйти из теста?';
+
+  @override
+  String get quizLeaveBody =>
+      'Ваши ответы сохранятся, но этот тест останется незавершённым.';
+
+  @override
+  String get quizLeaveConfirm => 'Выйти';
+
+  @override
   String get quizEmpty => 'В этом наборе пока нет вопросов.';
 
   @override
@@ -540,6 +556,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get examIntroTitle => 'Симулятор экзамена';
+
+  @override
+  String get examScreenTitle => 'Экзамен';
 
   @override
   String examRuleQuestions(int count) {
@@ -923,4 +942,98 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get learningSection => 'Темы и материалы';
+
+  @override
+  String get accountSection => 'Аккаунт';
+
+  @override
+  String get accountSignIn => 'Войти';
+
+  @override
+  String get syncNow => 'Синхронизировать';
+
+  @override
+  String get syncNever => 'Ещё не синхронизировано';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Последняя синхронизация: $time';
+  }
+
+  @override
+  String get syncRunning => 'Синхронизация…';
+
+  @override
+  String get syncFailed => 'Не удалось синхронизировать. Проверьте интернет.';
+
+  @override
+  String get signOut => 'Выйти из аккаунта';
+
+  @override
+  String get signOutConfirmTitle => 'Выйти из аккаунта?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Результаты на этом устройстве не удалятся. После повторного входа синхронизация продолжится.';
+
+  @override
+  String get cancelAction => 'Отмена';
+
+  @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountBody =>
+      'Аккаунт и все результаты на сервере будут полностью удалены через 7 дней. В течение этого срока можно войти снова и отменить удаление. Для подтверждения откроется Telegram.';
+
+  @override
+  String get deleteAccountConfirmTelegram => 'Подтвердить в Telegram';
+
+  @override
+  String get deleteAccountConfirm => 'Удалить';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Аккаунт будет удалён $date.';
+  }
+
+  @override
+  String get signInTitle => 'Вход в аккаунт';
+
+  @override
+  String get signInSubtitle =>
+      'Войдите через Telegram в одно касание. Результаты будут сохраняться на всех ваших устройствах.';
+
+  @override
+  String get signInWithTelegram => 'Войти через Telegram';
+
+  @override
+  String get signInTelegramNote =>
+      'Telegram подтвердит вход и предложит поделиться номером. SMS-код не нужен.';
+
+  @override
+  String get signedInMessage => 'Вы вошли в аккаунт';
+
+  @override
+  String get errRateLimited => 'Слишком много попыток. Повторите чуть позже.';
+
+  @override
+  String get errLoginFailed =>
+      'Вход через Telegram не подтверждён. Попробуйте ещё раз.';
+
+  @override
+  String get errLoginCancelled => 'Вход отменён.';
+
+  @override
+  String get errTelegramUnavailable => 'Вход через Telegram сейчас недоступен.';
+
+  @override
+  String get errNetwork =>
+      'Не удалось подключиться к серверу. Проверьте интернет.';
+
+  @override
+  String get errServer => 'Произошла ошибка. Попробуйте позже.';
 }

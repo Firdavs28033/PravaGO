@@ -67,3 +67,6 @@ node_modules/
 
 # ---- Logs ----
 *.log
+
+# Local Redis snapshot (redis-server started from backend/)
+*.rdb

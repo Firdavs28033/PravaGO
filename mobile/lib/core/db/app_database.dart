@@ -34,6 +34,10 @@ class Attempts extends Table {
   IntColumn get responseMs => integer()();
   DateTimeColumn get answeredAt => dateTime()();
 
+  /// Outbox state: 0 = not uploaded yet, 1 = on the server (uploaded or
+  /// pulled from another device), 2 = refused by the server (never retried).
+  IntColumn get syncState => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column<Object>> get primaryKey => {clientEventId};
 }
@@ -59,17 +63,33 @@ class ExamSessions extends Table {
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get finishedAt => dateTime()();
 
+  /// Outbox state, as in [Attempts.syncState].
+  IntColumn get syncState => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [KeyValues, Attempts, ExamSessions])
+/// Latest not-yet-uploaded change of a synced setting (last writer wins on
+/// the server, so only the newest local change per key is kept).
+class PendingSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+  BoolColumn get deleted => boolean()();
+  DateTimeColumn get updatedAt => dateTime()();
+  TextColumn get clientEventId => text()(); // UUIDv7
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+@DriftDatabase(tables: [KeyValues, Attempts, ExamSessions, PendingSettings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'pravago'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,11 +97,20 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(attempts);
       if (from < 3) await m.createTable(examSessions);
+      if (from < 4) {
+        // Tables created above already have the column.
+        if (from >= 2) await m.addColumn(attempts, attempts.syncState);
+        if (from >= 3) await m.addColumn(examSessions, examSessions.syncState);
+        await m.createTable(pendingSettings);
+      }
     },
     beforeOpen: (details) async {
       await customStatement(
         'CREATE INDEX IF NOT EXISTS idx_attempts_question '
         'ON attempts (question_id, answered_at)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_attempts_sync ON attempts (sync_state)',
       );
     },
   );

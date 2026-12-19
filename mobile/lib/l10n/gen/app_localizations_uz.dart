@@ -25,6 +25,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get backAction => 'Orqaga';
 
   @override
+  String get closeAction => 'Yopish';
+
+  @override
   String get skipAction => 'Oʻtkazib yuborish';
 
   @override
@@ -276,8 +279,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get profileGuest => 'Mehmon';
 
   @override
+  String get profileTelegramAccount => 'Telegram hisobi';
+
+  @override
   String get profileGuestHint =>
-      'Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.';
+      'Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.';
 
   @override
   String get settingsSection => 'Sozlamalar';
@@ -486,6 +492,16 @@ class AppLocalizationsUz extends AppLocalizations {
   String get quizClose => 'Testni yopish';
 
   @override
+  String get quizLeaveTitle => 'Testdan chiqasizmi?';
+
+  @override
+  String get quizLeaveBody =>
+      'Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.';
+
+  @override
+  String get quizLeaveConfirm => 'Chiqish';
+
+  @override
   String get quizEmpty => 'Bu toʻplamda hozircha savollar yoʻq.';
 
   @override
@@ -542,6 +558,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get examIntroTitle => 'Imtihon simulyatori';
+
+  @override
+  String get examScreenTitle => 'Imtihon';
 
   @override
   String examRuleQuestions(int count) {
@@ -928,6 +947,101 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get learningSection => 'Mavzular va materiallar';
+
+  @override
+  String get accountSection => 'Hisob';
+
+  @override
+  String get accountSignIn => 'Kirish';
+
+  @override
+  String get syncNow => 'Sinxronlash';
+
+  @override
+  String get syncNever => 'Hali sinxronlanmagan';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Oxirgi sinxronlash: $time';
+  }
+
+  @override
+  String get syncRunning => 'Sinxronlanmoqda…';
+
+  @override
+  String get syncFailed => 'Sinxronlab boʻlmadi. Internetni tekshiring.';
+
+  @override
+  String get signOut => 'Hisobdan chiqish';
+
+  @override
+  String get signOutConfirmTitle => 'Hisobdan chiqasizmi?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Shu qurilmadagi natijalar oʻchirilmaydi. Qayta kirganingizda sinxronlash davom etadi.';
+
+  @override
+  String get cancelAction => 'Bekor qilish';
+
+  @override
+  String get deleteAccount => 'Hisobni oʻchirish';
+
+  @override
+  String get deleteAccountTitle => 'Hisob oʻchirilsinmi?';
+
+  @override
+  String get deleteAccountBody =>
+      'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun Telegram ochiladi.';
+
+  @override
+  String get deleteAccountConfirmTelegram => 'Telegram orqali tasdiqlash';
+
+  @override
+  String get deleteAccountConfirm => 'Oʻchirish';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Hisob $date kuni oʻchiriladi.';
+  }
+
+  @override
+  String get signInTitle => 'Hisobga kirish';
+
+  @override
+  String get signInSubtitle =>
+      'Telegram orqali bir bosishda kiring. Natijalaringiz barcha qurilmalaringizda saqlanadi.';
+
+  @override
+  String get signInWithTelegram => 'Telegram orqali kirish';
+
+  @override
+  String get signInTelegramNote =>
+      'Telegram sizni tasdiqlaydi va raqamingizni ulashishni soʻraydi. SMS kod kerak emas.';
+
+  @override
+  String get signedInMessage => 'Hisobga kirdingiz';
+
+  @override
+  String get errRateLimited =>
+      'Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.';
+
+  @override
+  String get errLoginFailed =>
+      'Telegram orqali kirish tasdiqlanmadi. Qayta urinib koʻring.';
+
+  @override
+  String get errLoginCancelled => 'Kirish bekor qilindi.';
+
+  @override
+  String get errTelegramUnavailable =>
+      'Telegram orqali kirish hozircha ishlamayapti.';
+
+  @override
+  String get errNetwork => 'Serverga ulanib boʻlmadi. Internetni tekshiring.';
+
+  @override
+  String get errServer => 'Xatolik yuz berdi. Keyinroq urinib koʻring.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -948,6 +1062,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get backAction => 'Орқага';
+
+  @override
+  String get closeAction => 'Ёпиш';
 
   @override
   String get skipAction => 'Ўтказиб юбориш';
@@ -1200,8 +1317,11 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get profileGuest => 'Меҳмон';
 
   @override
+  String get profileTelegramAccount => 'Telegram ҳисоби';
+
+  @override
   String get profileGuestHint =>
-      'Ҳисоб яратиш кейинги босқичда қўшилади. Ҳозир маълумотлар фақат шу қурилмада сақланади.';
+      'Натижаларингиз ҳозирча фақат шу қурилмада. Ҳисобга кирсангиз, улар бошқа қурилмаларда ҳам сақланади.';
 
   @override
   String get settingsSection => 'Созламалар';
@@ -1409,6 +1529,16 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get quizClose => 'Тестни ёпиш';
 
   @override
+  String get quizLeaveTitle => 'Тестдан чиқасизми?';
+
+  @override
+  String get quizLeaveBody =>
+      'Берган жавобларингиз сақланади, лекин бу тест охирига етмайди.';
+
+  @override
+  String get quizLeaveConfirm => 'Чиқиш';
+
+  @override
   String get quizEmpty => 'Бу тўпламда ҳозирча саволлар йўқ.';
 
   @override
@@ -1465,6 +1595,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get examIntroTitle => 'Имтиҳон симулятори';
+
+  @override
+  String get examScreenTitle => 'Имтиҳон';
 
   @override
   String examRuleQuestions(int count) {
@@ -1850,4 +1983,99 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get learningSection => 'Мавзулар ва материаллар';
+
+  @override
+  String get accountSection => 'Ҳисоб';
+
+  @override
+  String get accountSignIn => 'Кириш';
+
+  @override
+  String get syncNow => 'Синхронлаш';
+
+  @override
+  String get syncNever => 'Ҳали синхронланмаган';
+
+  @override
+  String syncLastAt(String time) {
+    return 'Охирги синхронлаш: $time';
+  }
+
+  @override
+  String get syncRunning => 'Синхронланмоқда…';
+
+  @override
+  String get syncFailed => 'Синхронлаб бўлмади. Интернетни текширинг.';
+
+  @override
+  String get signOut => 'Ҳисобдан чиқиш';
+
+  @override
+  String get signOutConfirmTitle => 'Ҳисобдан чиқасизми?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Шу қурилмадаги натижалар ўчирилмайди. Қайта кирганингизда синхронлаш давом этади.';
+
+  @override
+  String get cancelAction => 'Бекор қилиш';
+
+  @override
+  String get deleteAccount => 'Ҳисобни ўчириш';
+
+  @override
+  String get deleteAccountTitle => 'Ҳисоб ўчирилсинми?';
+
+  @override
+  String get deleteAccountBody =>
+      'Ҳисобингиз ва сервердаги барча натижаларингиз 7 кундан кейин бутунлай ўчирилади. Шу муддат ичида қайта кириб, ўчиришни бекор қилишингиз мумкин. Тасдиқлаш учун Telegram очилади.';
+
+  @override
+  String get deleteAccountConfirmTelegram => 'Telegram орқали тасдиқлаш';
+
+  @override
+  String get deleteAccountConfirm => 'Ўчириш';
+
+  @override
+  String deleteAccountDone(String date) {
+    return 'Ҳисоб $date куни ўчирилади.';
+  }
+
+  @override
+  String get signInTitle => 'Ҳисобга кириш';
+
+  @override
+  String get signInSubtitle =>
+      'Telegram орқали бир босишда киринг. Натижаларингиз барча қурилмаларингизда сақланади.';
+
+  @override
+  String get signInWithTelegram => 'Telegram орқали кириш';
+
+  @override
+  String get signInTelegramNote =>
+      'Telegram сизни тасдиқлайди ва рақамингизни улашишни сўрайди. SMS код керак эмас.';
+
+  @override
+  String get signedInMessage => 'Ҳисобга кирдингиз';
+
+  @override
+  String get errRateLimited =>
+      'Жуда кўп уриниш. Бироздан кейин қайта уриниб кўринг.';
+
+  @override
+  String get errLoginFailed =>
+      'Telegram орқали кириш тасдиқланмади. Қайта уриниб кўринг.';
+
+  @override
+  String get errLoginCancelled => 'Кириш бекор қилинди.';
+
+  @override
+  String get errTelegramUnavailable =>
+      'Telegram орқали кириш ҳозирча ишламаяпти.';
+
+  @override
+  String get errNetwork => 'Серверга уланиб бўлмади. Интернетни текширинг.';
+
+  @override
+  String get errServer => 'Хатолик юз берди. Кейинроқ уриниб кўринг.';
 }

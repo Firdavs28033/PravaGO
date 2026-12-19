@@ -110,6 +110,45 @@ void main() {
     expect(find.text('1 / 20'), findsOneWidget);
   });
 
+  testWidgets('closing a started quiz asks first; answers stay saved', (
+    tester,
+  ) async {
+    setScreen(tester);
+    final attempts = MemoryAttemptsRepository();
+    await pumpApp(tester, location: Routes.tickets, attempts: attempts);
+    await settle(tester);
+    await tester.tap(find.text('[SYNTHETIC] Bilet 1'));
+    await settle(tester);
+
+    // Nothing answered yet: closes without a question.
+    await tester.tap(find.byTooltip('Testni yopish'));
+    await settle(tester);
+    expect(find.text('Testdan chiqasizmi?'), findsNothing);
+    expect(find.text('[SYNTHETIC] Bilet 1'), findsOneWidget);
+
+    await tester.tap(find.text('[SYNTHETIC] Bilet 1'));
+    await settle(tester);
+    final option = find.byType(AnswerOption).first;
+    await tester.ensureVisible(option);
+    await tester.tap(option);
+    await tester.pump();
+    await tester.runAsync(() async {});
+
+    await tester.tap(find.byTooltip('Testni yopish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Testdan chiqasizmi?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('quiz-leave-cancel')));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 20'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Testni yopish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quiz-leave-confirm')));
+    await settle(tester);
+    expect(find.text('[SYNTHETIC] Bilet 1'), findsOneWidget);
+    expect(attempts.attempts, hasLength(1));
+  });
+
   testWidgets('signs encyclopedia opens a sign offline', (tester) async {
     setScreen(tester);
     await pumpApp(tester, location: Routes.signs);

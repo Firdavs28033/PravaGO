@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
@@ -9,23 +10,28 @@ class GradientHeader extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      gradient: PgGradients.hero,
-      borderRadius: BorderRadius.vertical(
-        bottom: Radius.circular(PgRadius.xl + 4),
-      ),
-    ),
-    child: SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          PgSpace.screen,
-          PgSpace.lg,
-          PgSpace.screen,
-          PgSpace.xxl,
+  // The header is always the dark gradient, so the status bar above it
+  // needs light icons in both themes.
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle.light,
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: PgGradients.hero,
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(PgRadius.xl + 4),
         ),
-        child: child,
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            PgSpace.screen,
+            PgSpace.lg,
+            PgSpace.screen,
+            PgSpace.xxl,
+          ),
+          child: child,
+        ),
       ),
     ),
   );

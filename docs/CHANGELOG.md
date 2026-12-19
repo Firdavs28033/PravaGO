@@ -4,6 +4,32 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed — findings from the first phone run (2026-12-18, PO approved items 1–5)
+- Exam screen: short "Imtihon" app-bar title; bottom button labels wrap to two lines instead of being cut; the close button after the exam is labelled "Yopish" (it no longer says "finish exam").
+- Exam intro: "Imtihonni boshlash" is pinned above the navigation bar, always fully visible.
+- Topic tests and tickets: closing (X or system back) after answering at least one question asks for confirmation; answers stay saved.
+- Home: light status-bar icons over the purple header.
+- New strings in uz, uz-Cyrl, ru; exam goldens updated; widget test for the quiz leave confirmation.
+- CI: test APKs are signed with a shared debug keystore from the `ANDROID_DEBUG_KEYSTORE_B64` secret, so new builds update the installed app.
+
+### Changed — Phase 5 sign-in: Telegram instead of SMS (2026-12-17, PO decision)
+- Backend: `POST /auth/telegram/start` and `/auth/telegram/complete` ("Log In With Telegram", OpenID Connect authorization code + PKCE; ID token verified against Telegram's JWKS; single-use 10-minute `state`; app binding verifier), `POST /me/deletion/telegram` + `POST /me/deletion {state, code, binding_verifier}` for deletion re-authentication. Accounts keyed by `telegram_sub`; phone taken from Telegram's verified claim. Providers `telegram` / `disabled` / `fake` (fake refused in production).
+- Removed: SMS OTP endpoints (`/auth/otp/*`, `/me/deletion/otp`), `OtpChallenge`, SMS providers, `OTP_PEPPER`, `SMS_PROVIDER`.
+- Mobile: one-button "Telegram orqali kirish" screen, Telegram confirmation for account deletion, `flutter_web_auth_2` with the `<applicationId>://telegram-login` redirect; profile shows "Telegram hisobi" when no number is shared. Strings in uz, uz-Cyrl, ru.
+- Docs: new `docs/TELEGRAM_LOGIN.md` (flow and @BotFather setup); API, security, threat model, schema, deployment and budget updated.
+
+### Added — Phase 5 backend, authentication and synchronization (2026-12-16)
+- Backend `accounts`: custom user model (guest, phone account, staff), devices, OTP sign-in (6 digits, 5 min, 5 attempts, HMAC-hashed, uniform responses, +998 only), EdDSA access JWT (15 min, `kid` rotation), opaque refresh tokens rotated on every use with family revocation on reuse, guest → account merge, logout, account deletion with OTP re-auth + 7-day grace + purge command, JSON data export, FCM token registration.
+- Backend sync: `POST /sync/events` (≤ 500 events, one transaction, accepted/duplicate/conflict/rejected per event, 409 on a reused id with another payload, `Idempotency-Key` replay), `GET /sync/state` (per-user cursor), `GET /progress/summary`; correctness and exam pass computed server-side.
+- Backend platform: append-only audit log, RFC 9457 problem details, Redis rate limits, log redaction of phones/codes/tokens, OpenAPI 3.1 schema committed with a drift test, reminder planner (`send_study_reminders`, sender disabled until Firebase exists), `jwt_keygen`, `make_sync_vectors`.
+- Mobile: sign-in screen (phone → SMS code), Profil → Hisob section (sync status, sync now, sign out, delete account), secure token store, automatic token refresh, outbox sync on start/resume/sign-in, plan settings synced last-writer-wins.
+- Tests: authz matrix, token reuse, OTP limits, two-device and concurrent sync (backend 243); sync service, migration, account widget flows and goldens (Flutter 494). `infra/load/k6_sync.js` and a local load-test report.
+
+### Changed — Phase 5
+- App DB schema 4: `sync_state` on attempts and exam sessions, new `pending_settings` table (existing history becomes pending upload).
+- Profil header: guests see a "Kirish" button and an updated hint; signed-in users see their number. Profile goldens updated (uz, uz-Cyrl, ru, dark).
+- `docs/PROGRESS.md`: Phase 4 marked merged (PR #5, `adb61e8`).
+
 ### Added — Phase 4 adaptive learning and study plans (2026-12-15)
 - Learning engine (`LearningConfig` v1) in Python (`backend/apps/learning/engine.py`, reference) and Dart (`mobile/lib/features/learning/domain/learning_engine.dart`): SM-2 SRS + daily review queue, topic mastery, repeated-mistake detection, adaptive selection, starting-test selection, readiness estimate with confidence band, 14-day plan with reason codes. 250 shared golden vectors; both engines match exactly.
 - Mobile: Oʻquv rejasi screen, home "Bugungi vazifa" card, learning-hub entries (daily review, smart practice, 5-minute practice, confusing questions, starting test), starting test after onboarding, Profil entry; practice modes `review`, `smart`, `quick`, `repeated`, `placement`.

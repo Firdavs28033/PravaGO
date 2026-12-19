@@ -30,6 +30,39 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
     final config = ref.watch(examConfigProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.examIntroTitle)),
+      // The start action stays pinned above the navigation bar so it is
+      // always fully visible, however long the rules list gets.
+      bottomNavigationBar: config is AsyncData && config.value != null
+          ? SafeArea(
+              top: false,
+              child: Align(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: PgSize.maxContentWidth,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      PgSpace.screen,
+                      PgSpace.sm,
+                      PgSpace.screen,
+                      PgSpace.md,
+                    ),
+                    child: FilledButton.icon(
+                      key: const Key('exam-start'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: context.pg.success,
+                      ),
+                      onPressed: () =>
+                          context.push(Routes.examRun(confirm: _confirm)),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l.examStart),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : null,
       body: ContentGate(
         child: switch (config) {
           AsyncData(value: null) || AsyncError() => EmptyState(
@@ -100,16 +133,6 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
                     title: Text(l.examConfirmToggle),
                     subtitle: Text(l.examConfirmToggleHint),
                   ),
-                ),
-                const SizedBox(height: PgSpace.xl),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: context.pg.success,
-                  ),
-                  onPressed: () =>
-                      context.push(Routes.examRun(confirm: _confirm)),
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: Text(l.examStart),
                 ),
                 const SizedBox(height: PgSpace.md),
                 Text(

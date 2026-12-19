@@ -1,0 +1,82 @@
+[
+ {
+  "payload": {
+   "session_id": "01935f4e-7c1a-7000-8000-000000000001",
+   "mode": "topic",
+   "source_id": "t1",
+   "question_id": "6b1f8f0e-1111-4a3b-9c1d-000000000001",
+   "revision_id": "6b1f8f0e-2222-4a3b-9c1d-000000000001",
+   "topic_id": "6b1f8f0e-3333-4a3b-9c1d-000000000001",
+   "selected_option_id": "",
+   "pack_version": 2,
+   "response_ms": 4200,
+   "answered_at": "2026-12-15T10:00:00.000Z"
+  },
+  "canonical": "{\"answered_at\":\"2026-12-15T10:00:00.000Z\",\"mode\":\"topic\",\"pack_version\":2,\"question_id\":\"6b1f8f0e-1111-4a3b-9c1d-000000000001\",\"response_ms\":4200,\"revision_id\":\"6b1f8f0e-2222-4a3b-9c1d-000000000001\",\"selected_option_id\":\"\",\"session_id\":\"01935f4e-7c1a-7000-8000-000000000001\",\"source_id\":\"t1\",\"topic_id\":\"6b1f8f0e-3333-4a3b-9c1d-000000000001\"}",
+  "sha256": "d4de64df8b6ba69a928d002e403f0547ed629732b429a1a4e2cb5dcf1091c607"
+ },
+ {
+  "payload": {
+   "key": "learning.plan.B",
+   "value": "{\"start\":20435,\"exam\":null,\"minutes\":20,\"config\":1}",
+   "deleted": false,
+   "updated_at": "2026-12-15T12:00:00.123Z"
+  },
+  "canonical": "{\"deleted\":false,\"key\":\"learning.plan.B\",\"updated_at\":\"2026-12-15T12:00:00.123Z\",\"value\":\"{\\\"start\\\":20435,\\\"exam\\\":null,\\\"minutes\\\":20,\\\"config\\\":1}\"}",
+  "sha256": "ec1dc7bf89e662668fd2755659b17af8ef9d20498da00a10b43650f60d011a30"
+ },
+ {
+  "payload": {
+   "z": 1,
+   "a": {
+    "y": [
+     3,
+     2,
+     1
+    ],
+    "b": true
+   },
+   "m": null
+  },
+  "canonical": "{\"a\":{\"b\":true,\"y\":[3,2,1]},\"m\":null,\"z\":1}",
+  "sha256": "68a56145bbc3e2a5faf57cba53eb0aa681f3a2793d3810c8bb356454a0a1241d"
+ },
+ {
+  "payload": {
+   "text": "Yoʻl belgilari — Йўл белгилари — Дорожные знаки"
+  },
+  "canonical": "{\"text\":\"Yoʻl belgilari — Йўл белгилари — Дорожные знаки\"}",
+  "sha256": "104a74d784ecdf4cf8ba5303eb02b6622ed344aef0c8007a111eba35b860d1c4"
+ },
+ {
+  "payload": {
+   "text": "quote \" backslash \\ slash / tab \t newline \n"
+  },
+  "canonical": "{\"text\":\"quote \\\" backslash \\\\ slash / tab \\t newline \\n\"}",
+  "sha256": "9fc469baf7a2cc81187b0701ff84beec94a17d6af2cbc1b03eba908399e8064e"
+ },
+ {
+  "payload": {
+   "text": "emoji 🚗 and ʼ ʻ"
+  },
+  "canonical": "{\"text\":\"emoji 🚗 and ʼ ʻ\"}",
+  "sha256": "3334ce09eb4498712439554771a2f0bd61b4b70cae0aad37ac832338cdf258ee"
+ },
+ {
+  "payload": {
+   "control": "\u0001\u001f"
+  },
+  "canonical": "{\"control\":\"\\u0001\\u001f\"}",
+  "sha256": "ef6c9d758200fa9da4f8d23f43069a09f521be179cac5bf1c67c480f8bff1e74"
+ },
+ {
+  "payload": {
+   "empty": "",
+   "zero": 0,
+   "neg": -5,
+   "big": 2147483647
+  },
+  "canonical": "{\"big\":2147483647,\"empty\":\"\",\"neg\":-5,\"zero\":0}",
+  "sha256": "d95321971db15ad1010680b051b2533b7d959013e0ed5f9552895492c72fd3b6"
+ }
+]

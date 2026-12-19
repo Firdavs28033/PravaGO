@@ -10,8 +10,36 @@ from django.core.exceptions import ImproperlyConfigured
 STRONG_KEY = "k" * 20 + "Q9x!" * 10  # test-only value, not a real secret
 
 
+def _prod_env(**over):
+    from apps.accounts.services.jwt_keys import generate_private_pem_b64
+
+    env = {
+        "DJANGO_SECRET_KEY": STRONG_KEY,
+        "DJANGO_ALLOWED_HOSTS": "api.example.uz",
+        "JWT_KEY_ID": "jwt-test",
+        "JWT_PRIVATE_KEY_B64": generate_private_pem_b64(),
+        "PII_HASH_KEY": "h" * 40,
+    }
+    env.update(over)
+    return {k: v for k, v in env.items() if v is not None}
+
+
+_ENV_KEYS = [
+    "DJANGO_SECRET_KEY",
+    "DJANGO_ALLOWED_HOSTS",
+    "JWT_KEY_ID",
+    "JWT_PRIVATE_KEY_B64",
+    "PII_HASH_KEY",
+    "PUSH_PROVIDER",
+    "TELEGRAM_LOGIN_PROVIDER",
+    "TELEGRAM_CLIENT_ID",
+    "TELEGRAM_CLIENT_SECRET",
+    "TELEGRAM_REDIRECT_URI",
+]
+
+
 def _load_production(monkeypatch, **env):
-    for k in ["DJANGO_SECRET_KEY", "DJANGO_ALLOWED_HOSTS"]:
+    for k in _ENV_KEYS:
         monkeypatch.delenv(k, raising=False)
     for k, v in env.items():
         monkeypatch.setenv(k, v)
@@ -22,18 +50,55 @@ def _load_production(monkeypatch, **env):
 
 def test_production_refuses_missing_secret(monkeypatch):
     with pytest.raises(ImproperlyConfigured):
-        _load_production(monkeypatch, DJANGO_ALLOWED_HOSTS="api.example.uz")
+        _load_production(monkeypatch, **_prod_env(DJANGO_SECRET_KEY=None))
 
 
 def test_production_refuses_missing_hosts(monkeypatch):
     with pytest.raises(ImproperlyConfigured):
-        _load_production(monkeypatch, DJANGO_SECRET_KEY=STRONG_KEY)
+        _load_production(monkeypatch, **_prod_env(DJANGO_ALLOWED_HOSTS=None))
+
+
+@pytest.mark.parametrize(
+    "over",
+    [
+        {"JWT_PRIVATE_KEY_B64": None},
+        {"JWT_KEY_ID": None},
+        {"PII_HASH_KEY": None},
+        {"PII_HASH_KEY": "short"},
+        {"TELEGRAM_LOGIN_PROVIDER": "fake"},
+        {"TELEGRAM_LOGIN_PROVIDER": "telegram"},  # without client id/secret/redirect
+        {
+            "TELEGRAM_LOGIN_PROVIDER": "telegram",
+            "TELEGRAM_CLIENT_ID": "123",
+            "TELEGRAM_REDIRECT_URI": "uz.pravago.app://telegram-login",
+        },  # without the client secret
+        {"PUSH_PROVIDER": "memory"},
+    ],
+)
+def test_production_refuses_weak_auth_configuration(monkeypatch, over):
+    with pytest.raises(ImproperlyConfigured):
+        _load_production(monkeypatch, **_prod_env(**over))
+
+
+def test_production_accepts_configured_telegram_login(monkeypatch):
+    prod = _load_production(
+        monkeypatch,
+        **_prod_env(
+            TELEGRAM_LOGIN_PROVIDER="telegram",
+            TELEGRAM_CLIENT_ID="123",
+            TELEGRAM_CLIENT_SECRET="c" * 30,
+            TELEGRAM_REDIRECT_URI="uz.pravago.app://telegram-login",
+        ),
+    )
+    assert prod.TELEGRAM_LOGIN_PROVIDER == "telegram"
+
+
+def test_production_hides_api_schema_by_default(monkeypatch):
+    assert _load_production(monkeypatch, **_prod_env()).EXPOSE_API_SCHEMA is False
 
 
 def test_production_is_https_only(monkeypatch):
-    prod = _load_production(
-        monkeypatch, DJANGO_SECRET_KEY=STRONG_KEY, DJANGO_ALLOWED_HOSTS="api.example.uz"
-    )
+    prod = _load_production(monkeypatch, **_prod_env())
     assert prod.DEBUG is False
     assert prod.SECURE_SSL_REDIRECT is True
     assert prod.SECURE_HSTS_SECONDS >= 31536000

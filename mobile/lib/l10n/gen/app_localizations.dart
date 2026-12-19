@@ -126,6 +126,12 @@ abstract class AppLocalizations {
   /// **'Orqaga'**
   String get backAction;
 
+  /// No description provided for @closeAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yopish'**
+  String get closeAction;
+
   /// No description provided for @skipAction.
   ///
   /// In uz, this message translates to:
@@ -594,10 +600,16 @@ abstract class AppLocalizations {
   /// **'Mehmon'**
   String get profileGuest;
 
+  /// No description provided for @profileTelegramAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram hisobi'**
+  String get profileTelegramAccount;
+
   /// No description provided for @profileGuestHint.
   ///
   /// In uz, this message translates to:
-  /// **'Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.'**
+  /// **'Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.'**
   String get profileGuestHint;
 
   /// No description provided for @settingsSection.
@@ -972,6 +984,24 @@ abstract class AppLocalizations {
   /// **'Testni yopish'**
   String get quizClose;
 
+  /// No description provided for @quizLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Testdan chiqasizmi?'**
+  String get quizLeaveTitle;
+
+  /// No description provided for @quizLeaveBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.'**
+  String get quizLeaveBody;
+
+  /// No description provided for @quizLeaveConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqish'**
+  String get quizLeaveConfirm;
+
   /// No description provided for @quizEmpty.
   ///
   /// In uz, this message translates to:
@@ -1073,6 +1103,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Imtihon simulyatori'**
   String get examIntroTitle;
+
+  /// No description provided for @examScreenTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihon'**
+  String get examScreenTitle;
 
   /// No description provided for @examRuleQuestions.
   ///
@@ -1691,6 +1727,174 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Mavzular va materiallar'**
   String get learningSection;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob'**
+  String get accountSection;
+
+  /// No description provided for @accountSignIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirish'**
+  String get accountSignIn;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sinxronlash'**
+  String get syncNow;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali sinxronlanmagan'**
+  String get syncNever;
+
+  /// No description provided for @syncLastAt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi sinxronlash: {time}'**
+  String syncLastAt(String time);
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sinxronlanmoqda…'**
+  String get syncRunning;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sinxronlab boʻlmadi. Internetni tekshiring.'**
+  String get syncFailed;
+
+  /// No description provided for @signOut.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobdan chiqish'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirmTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobdan chiqasizmi?'**
+  String get signOutConfirmTitle;
+
+  /// No description provided for @signOutConfirmBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu qurilmadagi natijalar oʻchirilmaydi. Qayta kirganingizda sinxronlash davom etadi.'**
+  String get signOutConfirmBody;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilish'**
+  String get cancelAction;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobni oʻchirish'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob oʻchirilsinmi?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun Telegram ochiladi.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirmTelegram.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali tasdiqlash'**
+  String get deleteAccountConfirmTelegram;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻchirish'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob {date} kuni oʻchiriladi.'**
+  String deleteAccountDone(String date);
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kirish'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali bir bosishda kiring. Natijalaringiz barcha qurilmalaringizda saqlanadi.'**
+  String get signInSubtitle;
+
+  /// No description provided for @signInWithTelegram.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali kirish'**
+  String get signInWithTelegram;
+
+  /// No description provided for @signInTelegramNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram sizni tasdiqlaydi va raqamingizni ulashishni soʻraydi. SMS kod kerak emas.'**
+  String get signInTelegramNote;
+
+  /// No description provided for @signedInMessage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kirdingiz'**
+  String get signedInMessage;
+
+  /// No description provided for @errRateLimited.
+  ///
+  /// In uz, this message translates to:
+  /// **'Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.'**
+  String get errRateLimited;
+
+  /// No description provided for @errLoginFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali kirish tasdiqlanmadi. Qayta urinib koʻring.'**
+  String get errLoginFailed;
+
+  /// No description provided for @errLoginCancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirish bekor qilindi.'**
+  String get errLoginCancelled;
+
+  /// No description provided for @errTelegramUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali kirish hozircha ishlamayapti.'**
+  String get errTelegramUnavailable;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In uz, this message translates to:
+  /// **'Serverga ulanib boʻlmadi. Internetni tekshiring.'**
+  String get errNetwork;
+
+  /// No description provided for @errServer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xatolik yuz berdi. Keyinroq urinib koʻring.'**
+  String get errServer;
 }
 
 class _AppLocalizationsDelegate
