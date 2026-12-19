@@ -77,6 +77,13 @@ To test on a phone against a PC on the same Wi-Fi: run the dev server with
 with `api_base_url = http://<PC-LAN-IP>:8000/api/v1/`. Only that dev APK
 gets the URL and plain-HTTP access to that one host.
 
+Test APKs are signed with a shared debug keystore from the repository secret
+`ANDROID_DEBUG_KEYSTORE_B64` (standard debug alias/password, test builds
+only), so a new APK updates the installed one (`adb install -r`) instead of
+failing with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. The keystore was created on
+the PO's PC and never committed. Without the secret each CI run uses a new
+throw-away key and the old app must be uninstalled first (its data is lost).
+
 ## 5. Limits and known gaps
 
 - Custom-scheme redirects are used now. Android App Links

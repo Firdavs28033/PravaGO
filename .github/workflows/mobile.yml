@@ -86,6 +86,23 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
+      - name: Use the shared test signing key (debug builds only)
+        # Without it every runner makes a new throw-away debug key, and a phone
+        # refuses to update the app (INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+        # The secret is a standard Android debug keystore (alias androiddebugkey,
+        # password android), base64; it is for test APKs only, never for store
+        # releases. Absent (e.g. fork PRs) → the runner's own debug key.
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+            echo "Shared test signing key in use."
+          else
+            echo "::warning::ANDROID_DEBUG_KEYSTORE_B64 is not set; this APK will not update an installed one."
+          fi
       - name: Build dev debug APK (for testing on device)
         env:
           API_BASE_URL: ${{ inputs.api_base_url }}

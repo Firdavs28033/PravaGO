@@ -10,6 +10,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Topic tests and tickets: closing (X or system back) after answering at least one question asks for confirmation; answers stay saved.
 - Home: light status-bar icons over the purple header.
 - New strings in uz, uz-Cyrl, ru; exam goldens updated; widget test for the quiz leave confirmation.
+- CI: test APKs are signed with a shared debug keystore from the `ANDROID_DEBUG_KEYSTORE_B64` secret, so new builds update the installed app.
 
 ### Changed — Phase 5 sign-in: Telegram instead of SMS (2026-12-17, PO decision)
 - Backend: `POST /auth/telegram/start` and `/auth/telegram/complete` ("Log In With Telegram", OpenID Connect authorization code + PKCE; ID token verified against Telegram's JWKS; single-use 10-minute `state`; app binding verifier), `POST /me/deletion/telegram` + `POST /me/deletion {state, code, binding_verifier}` for deletion re-authentication. Accounts keyed by `telegram_sub`; phone taken from Telegram's verified claim. Providers `telegram` / `disabled` / `fake` (fake refused in production).
