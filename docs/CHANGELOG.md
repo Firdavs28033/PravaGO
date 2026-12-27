@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Docs — partner question bank compared with the Traffic Rules (2026-12-28)
+- Result of the desk check recorded: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. Not an instructor's check; the items stay unreviewed drafts.
+- `docs/PROGRESS.md`: PR #9 marked as merged (`69f9cbe`).
+
 ### Added — partner question bank import (2026-12-28)
 - `convert_question_bank` turns the licensed Complexprogrammer.uz bank into an import file: Uzbek apostrophes corrected, Uzbek Cyrillic transliterated, the partner's Russian kept only where the Uzbek was not edited, images checked to be WebP at most 960 px wide. The bank itself is not in this repository (`docs/QUESTION_BANK_IMPORT.md`).
 - `import_content --drafts` accepts unfinished items as drafts; `rules_check` on every revision, shown and filterable in the CMS.

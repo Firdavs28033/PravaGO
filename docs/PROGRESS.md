@@ -11,7 +11,7 @@ Last updated: 2026-12-27 (Phase 5b).
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
 | 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items blocked (no VPS approved) |
 | 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
-| 5b+ | Partner question bank import | 🟡 Import tooling: PR #9, merge approved by the PO 2026-12-27. The questions themselves are unreviewed drafts and are not in the repository |
+| 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text but not checked by an instructor, and are not in the repository |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -166,6 +166,6 @@ Known limitations:
 | Nothing from the bank in Git | ✅ | public repository; content in the project's private files |
 | Unfinished items cannot be published | ✅ | `backend/apps/content/tests/test_question_bank.py` |
 | WebP pictures in practice and exam | ✅ widget tests; not yet seen on a phone with real questions | `mobile/test/widget/question_image_test.dart` |
-| Comparison with the Traffic Rules text | ⏳ In progress; until it is done every item is `not_checked` | |
+| Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
