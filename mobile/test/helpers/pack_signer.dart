@@ -57,13 +57,14 @@ class PackSigner {
     int version,
     Uint8List sqlite, {
     bool unreviewed = false,
+    int schema = 4,
   }) async {
     final manifest = utf8.encode(
       jsonEncode({
         'format': 'pravago-content-pack/1',
         'channel': 'dev',
         'pack_version': version,
-        'schema_version': 4,
+        'schema_version': schema,
         'sha256': crypto.sha256.convert(sqlite).toString(),
         'size_bytes': sqlite.length,
         'minimum_app_version': '0.1.0',

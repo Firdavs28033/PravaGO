@@ -21,7 +21,7 @@ import 'practice_providers.dart';
 import 'practice_session.dart';
 import 'widgets/content_gate.dart';
 import 'widgets/question_details.dart';
-import 'widgets/question_image.dart';
+import 'widgets/question_visual.dart';
 
 PracticeMode? practiceModeFromPath(String? value) => switch (value) {
   'topic' => PracticeMode.topic,
@@ -262,10 +262,7 @@ class _QuestionView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (q.media case final media?) ...[
-                          QuestionImage(media: media),
-                          const SizedBox(height: PgSpace.md),
-                        ],
+                        QuestionVisual(question: q, answered: answered),
                         Text(q.stem, style: context.text.titleMedium),
                         const SizedBox(height: PgSpace.md),
                         for (final c in q.choices)

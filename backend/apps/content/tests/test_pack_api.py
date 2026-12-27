@@ -51,7 +51,7 @@ def build(run_import, keys, media_root, root_dir):
 
 
 def _latest(client, **params):
-    q = {"channel": "dev", "schema_version": 4, "app_version": "0.1.0", **params}
+    q = {"channel": "dev", "schema_version": 5, "app_version": "0.1.0", **params}
     return client.get(LATEST, {k: v for k, v in q.items() if v is not None})
 
 
