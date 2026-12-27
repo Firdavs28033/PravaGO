@@ -66,7 +66,7 @@ Planned, not implemented: `/content/revisions` (old revisions from the user's hi
 
 Event types (Phase 5). Payloads are strict (unknown or missing fields → `rejected/invalid_payload`) and hashed as canonical JSON (`mobile/test/fixtures/sync_vectors.json`):
 - `attempt`: `session_id, mode, source_id, question_id, revision_id, topic_id, selected_option_id ("" = unanswered), pack_version, response_ms, answered_at`. Rejected with `unknown_revision`, `revision_mismatch` or `option_mismatch` when they do not match the server's content. Client timestamps are clamped to the server receive time.
-- `exam_session`: `id, config_code, config_version, license_category, pack_version, question_count, min_correct, correct, incorrect, unanswered, end_reason, elapsed_sec, started_at, finished_at`; must match an approved server `ExamConfig` (`exam_config_mismatch` otherwise); `passed` is recomputed on the server.
+- `exam_session`: `id, config_code, config_version, license_category, pack_version, question_count, min_correct, correct, incorrect, unanswered, end_reason, elapsed_sec, started_at, finished_at`; must match an approved server `ExamConfig` (`exam_config_mismatch` otherwise); `end_reason` is `submitted`, `timeUp` or `mistakeLimit` (the last only with `incorrect = max_incorrect + 1`); `passed` is recomputed on the server.
 - `setting`: `key` (allow-list `learning.plan.<category>` and `saved.<question uuid>` whose value is the time it was saved; an unknown question is rejected with `unknown_question`), `value`, `deleted`, `updated_at`; last writer wins by `updated_at`.
 
 ### 2.4 AI tutor (`ai_tutor`) — Phase 6

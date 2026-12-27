@@ -15,6 +15,7 @@ import 'package:pravago/core/content/content_providers.dart';
 import 'package:pravago/core/content/content_updater.dart';
 import 'package:pravago/core/content/pack_verifier.dart';
 import 'package:pravago/core/network/api_client.dart';
+import 'package:pravago/core/widgets/answer_option.dart';
 import 'package:pravago/features/account/data/token_store.dart';
 import 'package:pravago/features/account/presentation/account_providers.dart';
 import 'package:pravago/features/dev_gallery/dev_routes.dart';
@@ -220,6 +221,36 @@ Future<FakeSettingsRepository> pumpApp(
 
 ProviderContainer containerOf(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(PravaGoApp)));
+
+/// Ids of the correct options of every category B question in the pack.
+Future<Set<String>> correctOptionIds(WidgetTester tester) async {
+  final ids = await tester.runAsync(() async {
+    final repo = (await containerOf(tester)
+        .read(contentRepositoryProvider.future))!;
+    final questions = await repo.questionsByQuestionId(
+      await repo.categoryQuestionIds(LicenceCategory.b),
+    );
+    return {for (final q in questions) q.correct.id};
+  });
+  return ids!;
+}
+
+/// Taps the correct, or the first wrong, option of the question on screen.
+Future<void> tapAnswer(
+  WidgetTester tester,
+  Set<String> correctIds, {
+  required bool correct,
+}) async {
+  final option = find.byWidgetPredicate(
+    (w) =>
+        w is AnswerOption &&
+        correctIds.contains((w.key! as ValueKey<String>).value) == correct,
+  );
+  await tester.ensureVisible(option.first);
+  await tester.pump();
+  await tester.tap(option.first);
+  await tester.pump();
+}
 
 /// Drains the splash timer so no timers are pending when a test ends.
 Future<void> passSplash(WidgetTester tester) async {

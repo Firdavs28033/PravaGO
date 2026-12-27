@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../core/db/app_database.dart';
+import '../domain/exam_session.dart';
 
 /// A finished simulation as stored on the device.
 @immutable
@@ -18,7 +19,7 @@ class ExamRecord {
     required this.incorrect,
     required this.unanswered,
     required this.passed,
-    required this.timedOut,
+    required this.endReason,
     required this.elapsed,
     required this.startedAt,
     required this.finishedAt,
@@ -35,7 +36,7 @@ class ExamRecord {
   final int incorrect;
   final int unanswered;
   final bool passed;
-  final bool timedOut;
+  final ExamEndReason endReason;
   final Duration elapsed;
   final DateTime startedAt;
   final DateTime finishedAt;
@@ -71,7 +72,7 @@ class DriftExamHistoryRepository implements ExamHistoryRepository {
           incorrect: r.incorrect,
           unanswered: r.unanswered,
           passed: r.passed,
-          endReason: r.timedOut ? 'timeUp' : 'submitted',
+          endReason: r.endReason.name,
           elapsedSec: r.elapsed.inSeconds,
           startedAt: r.startedAt,
           finishedAt: r.finishedAt,
@@ -98,7 +99,9 @@ class DriftExamHistoryRepository implements ExamHistoryRepository {
           incorrect: r.incorrect,
           unanswered: r.unanswered,
           passed: r.passed,
-          timedOut: r.endReason == 'timeUp',
+          endReason:
+              ExamEndReason.values.asNameMap()[r.endReason] ??
+              ExamEndReason.submitted,
           elapsed: Duration(seconds: r.elapsedSec),
           startedAt: r.startedAt,
           finishedAt: r.finishedAt,

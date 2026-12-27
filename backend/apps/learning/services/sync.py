@@ -249,7 +249,9 @@ def _build_exam_session(p: dict, now: datetime, ctx: _Context) -> ExamSessionRec
         or _int(p["question_count"], 1, 1000) != config.question_count
         or _int(p["min_correct"], 1, 1000) != config.min_correct
         or sum(counts) != config.question_count
-        or p["end_reason"] not in ("submitted", "timeUp")
+        or p["end_reason"] not in ("submitted", "timeUp", "mistakeLimit")
+        # The app stops an exam only at the first mistake that rules out a pass.
+        or (p["end_reason"] == "mistakeLimit" and counts[1] != config.max_incorrect + 1)
     ):
         raise Rejected("exam_config_mismatch")
     started, finished = _time(p["started_at"], now), _time(p["finished_at"], now)

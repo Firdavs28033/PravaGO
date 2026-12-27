@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../exam/data/exam_history_repository.dart';
+import '../../exam/domain/exam_session.dart';
 import '../../practice/data/attempts_repository.dart';
 import '../../practice/domain/content.dart';
 import '../data/plan_repository.dart';
@@ -130,7 +131,12 @@ class LearningSnapshot {
     ];
     final exams = [
       for (final e in examsNewestFirst.reversed)
-        LExam(epochDay(e.finishedAt), e.correct, e.minCorrect, e.questionCount),
+        LExam(
+          epochDay(e.finishedAt),
+          _comparableCorrect(e),
+          e.minCorrect,
+          e.questionCount,
+        ),
     ];
     final minutes = planSettings?.dailyMinutes ?? defaultDailyMinutes;
     final cards = srsCards(lAttempts, cfg);
@@ -262,4 +268,17 @@ class LearningSnapshot {
   }
 
   static const allTopics = 'all';
+}
+
+/// Correct answers of [e] on the scale of a full exam, for the readiness
+/// margin. An exam stopped at the mistake limit left most questions unasked,
+/// so its raw count would say how early it stopped, not how much the learner
+/// knows; the accuracy so far is projected instead. The projection is always
+/// below the pass mark.
+int _comparableCorrect(ExamRecord e) {
+  final answered = e.correct + e.incorrect;
+  if (e.endReason != ExamEndReason.mistakeLimit || answered == 0) {
+    return e.correct;
+  }
+  return e.correct * e.questionCount ~/ answered;
 }

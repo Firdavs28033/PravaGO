@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/domain/exam_session.dart';
 import 'package:pravago/features/learning/domain/learning_engine.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/domain/content.dart';
@@ -65,7 +66,7 @@ ExamRecord _exam(int correct, {required bool passed}) => ExamRecord(
   incorrect: 20 - correct,
   unanswered: 0,
   passed: passed,
-  timedOut: false,
+  endReason: ExamEndReason.submitted,
   elapsed: const Duration(minutes: 20),
   startedAt: DateTime(2026, 12, 20, 12),
   finishedAt: DateTime(2026, 12, 20, 12, 20),

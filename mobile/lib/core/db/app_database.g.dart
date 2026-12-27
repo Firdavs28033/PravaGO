@@ -1438,7 +1438,7 @@ class ExamSession extends DataClass implements Insertable<ExamSession> {
   final int unanswered;
   final bool passed;
 
-  /// `submitted` or `timeUp`.
+  /// `submitted`, `timeUp` or `mistakeLimit`.
   final String endReason;
   final int elapsedSec;
   final DateTime startedAt;

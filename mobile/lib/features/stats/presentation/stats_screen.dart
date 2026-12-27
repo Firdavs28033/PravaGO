@@ -12,7 +12,8 @@ import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../exam/data/exam_history_repository.dart';
-import '../../exam/presentation/exam_screen.dart' show formatDuration;
+import '../../exam/presentation/exam_screen.dart'
+    show examEndNote, formatDuration;
 import '../../learning/domain/learning_engine.dart';
 import '../domain/learning_stats.dart';
 import 'stats_providers.dart';
@@ -360,6 +361,7 @@ class _ExamRow extends StatelessWidget {
     final date =
         '${two(local.day)}.${two(local.month)}.${local.year} '
         '${two(local.hour)}:${two(local.minute)}';
+    final note = examEndNote(l, record.endReason, record.incorrect);
     return Padding(
       padding: const EdgeInsets.only(bottom: PgSpace.sm),
       child: PgCard(
@@ -381,7 +383,7 @@ class _ExamRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '$date · ${formatDuration(record.elapsed)}'
-                    '${record.timedOut ? ' · ${l.examTimeUp}' : ''}',
+                    '${note == null ? '' : ' · $note'}',
                     style: context.text.bodySmall?.copyWith(
                       color: context.pg.mutedText,
                     ),

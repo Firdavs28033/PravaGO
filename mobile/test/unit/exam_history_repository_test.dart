@@ -4,8 +4,13 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/core/db/app_database.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/domain/exam_session.dart';
 
-ExamRecord _r(String id, int minute, {bool timedOut = false}) => ExamRecord(
+ExamRecord _r(
+  String id,
+  int minute, {
+  ExamEndReason endReason = ExamEndReason.submitted,
+}) => ExamRecord(
   id: id,
   configCode: 'theory_b',
   configVersion: 1,
@@ -17,7 +22,7 @@ ExamRecord _r(String id, int minute, {bool timedOut = false}) => ExamRecord(
   incorrect: 1,
   unanswered: 1,
   passed: true,
-  timedOut: timedOut,
+  endReason: endReason,
   elapsed: const Duration(seconds: 1500),
   startedAt: DateTime.utc(2026, 12, 15, 9),
   finishedAt: DateTime.utc(2026, 12, 15, 9, minute),
@@ -34,12 +39,14 @@ void main() {
     test('$name: saves once and lists newest first', () async {
       final repo = make();
       await repo.save(_r('a', 10));
-      await repo.save(_r('b', 30, timedOut: true));
+      await repo.save(_r('b', 30, endReason: ExamEndReason.timeUp));
       await repo.save(_r('a', 10)); // idempotent
+      await repo.save(_r('c', 5, endReason: ExamEndReason.mistakeLimit));
       final list = await repo.list();
-      expect([for (final r in list) r.id], ['b', 'a']);
+      expect([for (final r in list) r.id], ['b', 'a', 'c']);
+      expect(list.last.endReason, ExamEndReason.mistakeLimit);
       final b = list.first;
-      expect(b.timedOut, isTrue);
+      expect(b.endReason, ExamEndReason.timeUp);
       expect(b.elapsed, const Duration(seconds: 1500));
       expect(
         (b.correct, b.incorrect, b.unanswered, b.passed),

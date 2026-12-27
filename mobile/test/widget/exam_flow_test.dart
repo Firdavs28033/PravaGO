@@ -4,6 +4,7 @@ import 'package:pravago/app/router/app_router.dart';
 import 'package:pravago/app/router/routes.dart';
 import 'package:pravago/core/widgets/answer_option.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/domain/exam_session.dart';
 import 'package:pravago/features/exam/presentation/exam_providers.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/domain/content.dart';
@@ -30,6 +31,10 @@ void main() {
     await tester.pumpAndSettle();
     await settle(tester);
     expect(find.textContaining('kamida 18 ta'), findsOneWidget);
+    expect(
+      find.text('3 ta xatodan keyin imtihon avtomatik tugaydi'),
+      findsOneWidget,
+    );
     if (confirm) {
       await tester.tap(find.byType(Switch));
       await tester.pump();
@@ -65,10 +70,11 @@ void main() {
     await openExam(tester);
     expect(find.text('25:00'), findsOneWidget);
 
+    final correctIds = await correctOptionIds(tester);
     for (var i = 0; i < 20; i++) {
       final options = find.byType(AnswerOption);
-      await tester.tap(options.first);
-      await tester.pump();
+      // Two mistakes are still a pass in category B.
+      await tapAnswer(tester, correctIds, correct: i != 4 && i != 11);
       final states = tester
           .widgetList<AnswerOption>(options)
           .map((o) => o.state)
@@ -88,7 +94,8 @@ void main() {
     await finish(tester);
 
     final record = exams.records.single;
-    final correct = attempts.attempts.where((a) => a.isCorrect).length;
+    const correct = 18;
+    expect(attempts.attempts.where((a) => a.isCorrect), hasLength(correct));
     expect(attempts.attempts, hasLength(20));
     expect(
       attempts.attempts.every(
@@ -99,15 +106,46 @@ void main() {
     expect(record.configCode, 'theory_b');
     expect(record.licenseCategory, 'B');
     expect((record.correct, record.unanswered), (correct, 0));
-    expect(record.passed, correct >= 18);
-    expect(record.timedOut, isFalse);
+    expect(record.passed, isTrue);
+    expect(record.endReason, ExamEndReason.submitted);
     expect(find.text('$correct / 20 toʻgʻri · kerak: 18'), findsOneWidget);
-    expect(
-      find.text(
-        record.passed ? 'Imtihondan oʻtdingiz' : 'Imtihondan oʻta olmadingiz',
-      ),
-      findsOneWidget,
+    expect(find.text('Imtihondan oʻtdingiz'), findsOneWidget);
+  });
+
+  testWidgets('B exam fails automatically at the third mistake', (
+    tester,
+  ) async {
+    setScreen(tester);
+    final attempts = MemoryAttemptsRepository();
+    final exams = MemoryExamHistoryRepository();
+    await pumpApp(
+      tester,
+      location: Routes.learn,
+      attempts: attempts,
+      exams: exams,
     );
+    await openExam(tester);
+    final correctIds = await correctOptionIds(tester);
+    for (final correct in [true, false, false, false]) {
+      expect(find.text('Imtihondan oʻta olmadingiz'), findsNothing);
+      await tapAnswer(tester, correctIds, correct: correct);
+      final next = find.text('Keyingi javobsiz savol');
+      if (next.evaluate().isNotEmpty) {
+        await tester.tap(next);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+    await settle(tester);
+    expect(find.text('Imtihondan oʻta olmadingiz'), findsOneWidget);
+    expect(find.text('3 ta xato: imtihon toʻxtatildi'), findsOneWidget);
+    expect(find.byType(AnswerOption), findsNothing);
+
+    final r = exams.records.single;
+    expect(r.endReason, ExamEndReason.mistakeLimit);
+    expect((r.correct, r.incorrect, r.unanswered), (1, 3, 16));
+    expect(r.passed, isFalse);
+    expect(attempts.attempts, hasLength(4)); // unasked ones are not recorded
   });
 
   testWidgets('time-out ends the exam; unanswered are not correct', (
@@ -126,7 +164,7 @@ void main() {
     await settle(tester);
     expect(find.text('Vaqt tugadi'), findsWidgets);
     final r = exams.records.single;
-    expect(r.timedOut, isTrue);
+    expect(r.endReason, ExamEndReason.timeUp);
     expect(r.elapsed, const Duration(seconds: 1500));
     expect(r.unanswered, 19);
     expect(r.passed, isFalse);

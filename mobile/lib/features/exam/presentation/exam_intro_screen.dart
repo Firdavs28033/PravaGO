@@ -105,6 +105,10 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
                 const SizedBox(height: PgSpace.md),
                 for (final (icon, text) in [
                   (Icons.flag_rounded, l.examRulePass(c.minCorrect)),
+                  (
+                    Icons.cancel_rounded,
+                    l.examRuleMistakeLimit(c.maxIncorrect + 1),
+                  ),
                   if (c.freeAnswerOrder)
                     (Icons.swap_horiz_rounded, l.examRuleFreeOrder),
                   (Icons.visibility_off_rounded, l.examRuleNoFeedback),

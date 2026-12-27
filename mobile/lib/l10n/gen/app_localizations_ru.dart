@@ -580,6 +580,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String examRuleMistakeLimit(int count) {
+    return 'Экзамен прекращается, когда ошибок становится $count';
+  }
+
+  @override
   String get examRuleFreeOrder => 'Отвечать можно в любом порядке';
 
   @override
@@ -663,6 +668,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get examTimeUp => 'Время вышло';
+
+  @override
+  String examStoppedByMistakes(int count) {
+    return 'Экзамен остановлен, ошибок: $count';
+  }
 
   @override
   String get examUnanswered => 'Без ответа';

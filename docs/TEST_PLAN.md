@@ -21,7 +21,7 @@ Status: **Phase 0, v0.2** (2026-12-11). No application code exists yet, so **no 
 The adaptive learning engine is implemented in Dart (offline) and Python (server). `content/test-vectors/learning/*.json` holds inputs and expected outputs; both test suites load the same files.
 
 ## 2a. Mandatory test cases added by the architecture review
-- Exam configs: B pass at 18/20 and fail at 17/20; A1 pass at 16/20 and fail at 15/20; unanswered = incorrect; time-out at 1500 s; no config → simulator unavailable.
+- Exam configs: B pass at 18/20 and fail at 17/20; A1 pass at 16/20 and fail at 15/20; unanswered = incorrect; time-out at 1500 s; automatic fail at the 3rd (B) / 5th (A1) mistake; no config → simulator unavailable.
 - Sync idempotency: replayed batch = no-op; same `client_event_id` + different payload/user → 409; partial failure rolls back the batch.
 - Historical consistency: attempts render with their original revision after the question is revised/archived.
 - Content packs: tamper, rollback (lower version), expired, revoked key, wrong channel, synthetic in beta/prod, `minimum_app_version`.
