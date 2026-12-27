@@ -38,7 +38,7 @@ Facts taken from the text (Annex 21):
 | 31 | Pass if **≥ 18** correct within the time (**≥ 16 for category "A1"**); otherwise fail. | Unanswered questions count as not correct. Hence B: max 2 incorrect/unanswered; A1: max 4. |
 | 31¹ | For persons whose driving right was revoked, after the penalty period: **50** questions, **45 min**, pass with **≥ 46** correct. | Separate, not-in-MVP "re-examination" config (open decision). |
 
-**Stopping at the mistake limit** (items 20–34 re-read on lex.uz on 2026-12-28): the text provides for an automatic stop only when the time is up (item 27) and grades by the number of correct answers (item 31). It does not mention ending the exam after a number of mistakes. The Product Owner reports that the real exam software does so. The simulator follows this; the outcome is the same as under item 31, because a pass is no longer possible at that point.
+**Stopping at the mistake limit** (items 20–34 re-read on lex.uz on 2026-12-28): the text has no rule that ends the exam after a number of mistakes. Read literally, it points the other way: the result is shown once all questions are answered or the time is up (item 30); the other stops are time (item 27) and prohibited help (item 32). The Product Owner reports that the real exam software stops at the third mistake, and the simulator follows this at their request. The outcome is the same as under item 31, because a pass is no longer possible at that point.
 
 ## L3. Amending act
 
