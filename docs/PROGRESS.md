@@ -10,7 +10,8 @@ Last updated: 2026-12-27 (Phase 5b).
 | 3 | Examination simulator and progress analytics | ✅ Merged (PR #4, `9fcbecd`) |
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
 | 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items blocked (no VPS approved) |
-| 5b | MVP completion without AI | 🟡 **Implemented on `claude/project-thread-cij1ys` — awaiting PO review and merge approval** |
+| 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
+| 5b+ | Partner question bank import | 🟡 Import tooling: PR #9, merge approved by the PO 2026-12-27. The questions themselves are unreviewed drafts and are not in the repository |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -155,3 +156,16 @@ Known limitations:
 - Search matches word beginnings; it does not correct typing errors.
 - Push reminders wait for the Firebase project; product analytics and crash reports are not built.
 - The app DB of learners is unchanged (schema 4). Dev installs that synced answers for pack v2 keep them locally, but a server re-imported with the new stable ids does not know those old revisions.
+
+## Partner question bank import (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Permission recorded with date and limits | ✅ | `CONTENT_POLICY.md` §3.1 |
+| Bank converted and imported as drafts | ✅ Local PostgreSQL only: 1,385 questions, 139 tickets, 864 images, 0 rejected | `QUESTION_BANK_IMPORT.md` |
+| Nothing from the bank in Git | ✅ | public repository; content in the project's private files |
+| Unfinished items cannot be published | ✅ | `backend/apps/content/tests/test_question_bank.py` |
+| WebP pictures in practice and exam | ✅ widget tests; not yet seen on a phone with real questions | `mobile/test/widget/question_image_test.dart` |
+| Comparison with the Traffic Rules text | ⏳ In progress; until it is done every item is `not_checked` | |
+| Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
+| Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |

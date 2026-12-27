@@ -19,6 +19,7 @@ from ..models import (
     RevisionMedia,
 )
 from . import text as T
+from .validation import validate_license
 
 R = QuestionRevision.Status
 
@@ -43,6 +44,34 @@ def check_publishable(rev: QuestionRevision) -> None:
     unreviewed = [lang for lang, t in trs.items() if t.translation_status != "human_reviewed"]
     if unreviewed:
         raise ValidationError(f"Translations not human_reviewed: {unreviewed}")
+    if rev.rules_check == QuestionRevision.RulesCheck.CONFLICT:
+        raise ValidationError(f"Conflicts with the traffic rules: {rev.rules_check_note}")
+    problems = _content_problems(rev, trs, options)
+    if problems:
+        raise ValidationError(f"Content is incomplete: {'; '.join(problems)}")
+
+
+def _content_problems(rev, trs: dict, options: list) -> list[str]:
+    """What a draft import (importer `drafts=True`) let through as warnings."""
+    problems = []
+    today = timezone.localdate()
+    problems += [
+        i.message for i in validate_license(rev.question.source.license, on=today, what="source")
+    ]
+    for lang, t in trs.items():
+        fields = [("stem", t.stem, T.MAX_STEM), ("explanation", t.explanation, T.MAX_EXPLANATION)]
+        for o in options:
+            texts = {ot.lang: ot.text for ot in o.translations.all()}
+            fields.append((f"option {o.position}", texts.get(lang, ""), T.MAX_OPTION))
+        for name, value, max_len in fields:
+            problems += [f"{lang} {name}: {e}" for e in T.lint(value, lang=lang, max_len=max_len)]
+    for m in rev.media.select_related("asset__license"):
+        a = m.asset
+        alts = (a.alt_text_uz_latn, a.alt_text_uz_cyrl, a.alt_text_ru)
+        if not all(alt.strip() for alt in alts):
+            problems.append(f"{a.storage_key}: alt text missing")
+        problems += [i.message for i in validate_license(a.license, on=today, what=a.storage_key)]
+    return problems
 
 
 @transaction.atomic

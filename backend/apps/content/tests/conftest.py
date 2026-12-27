@@ -156,7 +156,7 @@ def users(db):
 
 @pytest.fixture
 def run_import(db, media_root):
-    def _run(payload, *, publish=False):
+    def _run(payload, *, publish=False, drafts=False):
         author, reviewer = importer.system_users()
         return importer.import_data(
             payload,
@@ -165,6 +165,7 @@ def run_import(db, media_root):
             media_root=media_root,
             publish_synthetic=publish,
             today=NOW.date(),
+            drafts=drafts,
         )
 
     return _run

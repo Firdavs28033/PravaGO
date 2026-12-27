@@ -31,6 +31,25 @@ Options considered:
 
 Chosen path: **C + B**. Option A only with written permission. Quoting legislation text in explanations is planned; legal counsel to confirm (O-06).
 
+### 3.1 Partner source: Complexprogrammer.uz (option B)
+
+| | |
+|---|---|
+| Material | About 1,385 questions with answers and explanations, and their 864 images, from `complexprogrammer.uz/avtotest` |
+| Permission | Written reply on Telegram from the account "Complexprogrammer.uz", 2026-12-28 00:14 (Tashkent), to a request that listed the texts, the images, editing and translation into Uzbek Cyrillic and Russian, and use in a paid app: "bemalol foydalanishingiz mumkin … Xalqimiz uchun pulli bo'lsa ham zo'r dastur …" |
+| Authorship | Asked at 00:16 whether they made the questions and images or took them from elsewhere; reply at 00:17: "O'zim tayyorlaganman. Bemalol foydalanishingiz mumkin." |
+| Conditions | None on payment or attribution. We offered to name the site as the source, and the app does so ("Savol manbasi"). They asked to be shown any animated versions; that is the PO's decision. |
+| Signed confirmation | Asked at 00:37; no document was signed. Reply at 00:39: "Men sizga ruxsat berayapmanku … xohlasangiz suhbatimizni o'zizga screenshot qilib oling …" (I am giving you permission; keep a screenshot of our chat if you like). |
+| Evidence | Three screenshots in the project's private files (not in this public repository) |
+| Licence code in the CMS | `COMPLEXPROGRAMMER-2026-12-28`, commercial use and modification allowed |
+
+Known limits of this permission:
+- It is written consent in Telegram, repeated three times, not a signed licence. The author was asked for a signature and pointed to the chat instead; the PO keeps the chat. Whether this is enough for the store release is a question for counsel (O-06).
+- The site's own preview banner advertises its tests as "YHXBB rasmiy imtihon biletlari" (official exam tickets), while the author says they prepared them. We rely on the author's statement; we never present these questions as official (rule 2), and §8 applies if anyone else claims rights.
+- Only items whose source address is on that site are covered; the importer refuses others.
+
+**This repository is public.** The questions, explanations and images are never committed, in any form, including test data. They live in the project's private files and, once a server exists, in the CMS database and object storage. See `QUESTION_BANK_IMPORT.md`.
+
 ## 4. Editorial workflow
 `draft → in_review → approved → published → archived`
 - **Author** creates/edits drafts; **reviewer** (qualified instructor) checks correctness, rule reference, language quality in all three scripts, and image clarity.
@@ -45,7 +64,11 @@ Chosen path: **C + B**. Option A only with written permission. Quoting legislati
 - Source and licence present; licence allows commercial use and is valid on the publish date.
 - Media assets exist, checksum matches, have alt text in all languages, and have a licence.
 - Text lint: length limits, forbidden characters, correct Uzbek apostrophes (ʻ ʼ), no HTML.
-- Duplicate detection by `content_hash` and fuzzy similarity (pg_trgm) to flag near-copies.
+- Duplicate detection by `content_hash` (same words and same picture) and fuzzy similarity (pg_trgm) to flag near-copies.
+
+**Draft imports** (`import_content --drafts`) may bring in items with unreviewed translations, empty or too long texts, or missing alt text. Such items stay drafts: submitting for review re-runs these checks and refuses until each one is fixed.
+
+**Check against the rules text.** Each revision records `rules_check` (`not_checked`, `confirmed`, `unconfirmed`, `conflict`) and a note. It is a desk comparison with the Traffic Rules text, done with AI help on the PO's decision of 2026-12-28. It is not the reviewer's approval (§4) and must not be reported as an instructor's check. A `conflict` blocks publication.
 
 ## 6. AI-generated content
 - AI explanations are stored separately from reviewed educational explanations and labelled in the UI as "AI izohi — tekshirilmagan".

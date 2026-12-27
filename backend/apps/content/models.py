@@ -209,6 +209,18 @@ class QuestionRevision(UUIDModel):
         PUBLISHED = "published"
         SUPERSEDED = "superseded"
 
+    class RulesCheck(models.TextChoices):
+        """Result of comparing the item with the text of the traffic rules.
+
+        It is a desk check against the law, not the instructor review that
+        `status`/`reviewer` record.
+        """
+
+        NOT_CHECKED = "not_checked"
+        CONFIRMED = "confirmed"
+        UNCONFIRMED = "unconfirmed"  # the rules text alone does not settle it
+        CONFLICT = "conflict"  # contradicts the rules text; blocks publication
+
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="revisions")
     revision_no = models.PositiveIntegerField()
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
@@ -217,6 +229,10 @@ class QuestionRevision(UUIDModel):
     effective_from = models.DateField(null=True, blank=True)
     effective_until = models.DateField(null=True, blank=True)
     change_note = models.CharField(max_length=500, blank=True)
+    rules_check = models.CharField(
+        max_length=16, choices=RulesCheck.choices, default=RulesCheck.NOT_CHECKED
+    )
+    rules_check_note = models.TextField(blank=True)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )

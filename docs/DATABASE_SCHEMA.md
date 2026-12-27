@@ -100,6 +100,7 @@ erDiagram
 | effective_until | date NULL | |
 | rule_doc_version_id | FK → knowledge_rule_document_version | |
 | change_note | text | |
+| rules_check, rules_check_note | enum, text | Desk check against the Traffic Rules text: `not_checked`, `confirmed`, `unconfirmed`, `conflict` (blocks publication); not an instructor review |
 | author_id / reviewer_id | FK → accounts_user | reviewer ≠ author (CHECK + service rule) |
 | reviewed_at | timestamptz NULL | |
 | content_hash | char(64) | SHA-256 of normalized content, for dedup |

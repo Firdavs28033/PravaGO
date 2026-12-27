@@ -108,7 +108,7 @@ class RuleClauseAdmin(admin.ModelAdmin):
 
 @admin.register(MediaAsset)
 class MediaAssetAdmin(admin.ModelAdmin):
-    list_display = ("storage_key", "kind", "license", "bytes")
+    list_display = ("storage_key", "kind", "license", "bytes", "alt_text_uz_latn")
     search_fields = ("storage_key",)
 
 
@@ -130,8 +130,10 @@ class RevisionMediaInline(DraftOnlyInlineMixin, admin.TabularInline):
 
 @admin.register(QuestionRevision)
 class QuestionRevisionAdmin(admin.ModelAdmin):
-    list_display = ("__str__", "status", "difficulty", "author", "reviewer", "created_at")
-    list_filter = ("status", "question__topic")
+    list_display = (
+        "__str__", "status", "rules_check", "difficulty", "author", "reviewer", "created_at",
+    )  # fmt: skip
+    list_filter = ("status", "rules_check", "question__topic")
     search_fields = ("question__public_code", "translations__stem")
     inlines = [QuestionTranslationInline, AnswerOptionInline, RevisionMediaInline]
     filter_horizontal = ("rule_clauses",)
