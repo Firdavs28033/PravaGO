@@ -1,0 +1,1568 @@
+{
+ "schema": 1,
+ "source": "in_house",
+ "review": "rules_text",
+ "rules": {
+  "act": "172/2022",
+  "edition": "2026-10-30"
+ },
+ "groups": [
+  {
+   "id": "speed",
+   "name": {
+    "uz": "Tezlik",
+    "uz_Cyrl": "Тезлик",
+    "ru": "Скорость"
+   }
+  },
+  {
+   "id": "distance",
+   "name": {
+    "uz": "Masofalar",
+    "uz_Cyrl": "Масофалар",
+    "ru": "Расстояния"
+   }
+  },
+  {
+   "id": "stopping",
+   "name": {
+    "uz": "Toʻxtash",
+    "uz_Cyrl": "Тўхташ",
+    "ru": "Остановка и стоянка"
+   }
+  },
+  {
+   "id": "priority",
+   "name": {
+    "uz": "Kim birinchi?",
+    "uz_Cyrl": "Ким биринчи?",
+    "ru": "Кто первый?"
+   }
+  },
+  {
+   "id": "signals",
+   "name": {
+    "uz": "Svetofor va ishoralar",
+    "uz_Cyrl": "Светофор ва ишоралар",
+    "ru": "Светофор и сигналы"
+   }
+  },
+  {
+   "id": "manoeuvres",
+   "name": {
+    "uz": "Manyovrlar",
+    "uz_Cyrl": "Манёврлар",
+    "ru": "Манёвры"
+   }
+  },
+  {
+   "id": "vehicle",
+   "name": {
+    "uz": "Yosh, yuk, texnika",
+    "uz_Cyrl": "Ёш, юк, техника",
+    "ru": "Возраст, груз, техника"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "speed-settlement",
+   "group": "speed",
+   "clauses": [
+    "78"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "70 · 60 · 30 · 20",
+    "uz_Cyrl": "70 · 60 · 30 · 20",
+    "ru": "70 · 60 · 30 · 20"
+   },
+   "title": {
+    "uz": "Aholi punktidagi eng yuqori tezliklar",
+    "uz_Cyrl": "Аҳоли пунктидаги энг юқори тезликлар",
+    "ru": "Максимальная скорость в населённом пункте"
+   },
+   "text": {
+    "uz": "70 — aholi punktlarida\n60 — shaharlarda, viloyat va tuman markazlarida\n30 — belgi oʻrnatilgan maktab va bogʻcha yaqinida\n20 — turar joy dahasi va hovlilarda.",
+    "uz_Cyrl": "70 — аҳоли пунктларида\n60 — шаҳарларда, вилоят ва туман марказларида\n30 — белги ўрнатилган мактаб ва боғча яқинида\n20 — турар жой даҳаси ва ҳовлиларда.",
+    "ru": "70 — в населённых пунктах\n60 — в городах, областных и районных центрах\n30 — у школ и детских садов, где стоят знаки\n20 — в жилых зонах и дворах."
+   },
+   "hook": {
+    "uz": "Odamga yaqinlashgan sari son kichrayadi: yoʻl 70, shahar 60, maktab 30, hovli 20.",
+    "uz_Cyrl": "Одамга яқинлашган сари сон кичраяди: йўл 70, шаҳар 60, мактаб 30, ҳовли 20.",
+    "ru": "Чем ближе к людям, тем меньше число: дорога 70, город 60, школа 30, двор 20."
+   }
+  },
+  {
+   "id": "speed-highway",
+   "group": "speed",
+   "clauses": [
+    "79"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "100 · 90 · 80 · 70",
+    "uz_Cyrl": "100 · 90 · 80 · 70",
+    "ru": "100 · 90 · 80 · 70"
+   },
+   "title": {
+    "uz": "Aholi punktidan tashqaridagi eng yuqori tezliklar",
+    "uz_Cyrl": "Аҳоли пунктидан ташқаридаги энг юқори тезликлар",
+    "ru": "Максимальная скорость вне населённого пункта"
+   },
+   "text": {
+    "uz": "100 — yengil avtomobil va 3,5 tonnagacha yuk avtomobili\n90 — shaharlararo avtobus va mikroavtobus\n80 — boshqa avtobuslar, tirkamali yengil avtomobil, mototsikl, 3,5 tonnadan ogʻir yuk avtomobili\n70 — tirkamali yuk avtomobili.",
+    "uz_Cyrl": "100 — енгил автомобиль ва 3,5 тоннагача юк автомобили\n90 — шаҳарлараро автобус ва микроавтобус\n80 — бошқа автобуслар, тиркамали енгил автомобиль, мотоцикл, 3,5 тоннадан оғир юк автомобили\n70 — тиркамали юк автомобили.",
+    "ru": "100 — легковые и грузовые до 3,5 т\n90 — междугородные автобусы и микроавтобусы\n80 — другие автобусы, легковые с прицепом, мотоциклы, грузовые свыше 3,5 т\n70 — грузовые с прицепом."
+   },
+   "hook": {
+    "uz": "100 dan boshlang va har pogʻonada 10 ni ayiring. Eng pastda — tirkamali yuk mashinasi.",
+    "uz_Cyrl": "100 дан бошланг ва ҳар поғонада 10 ни айиринг. Энг пастда — тиркамали юк машинаси.",
+    "ru": "Начните со 100 и на каждой ступеньке отнимайте 10. В самом низу — грузовик с прицепом."
+   }
+  },
+  {
+   "id": "speed-special",
+   "group": "speed",
+   "clauses": [
+    "80"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "60 · 60 · 50",
+    "uz_Cyrl": "60 · 60 · 50",
+    "ru": "60 · 60 · 50"
+   },
+   "title": {
+    "uz": "Har qanday yoʻldagi alohida cheklovlar",
+    "uz_Cyrl": "Ҳар қандай йўлдаги алоҳида чекловлар",
+    "ru": "Особые ограничения на любых дорогах"
+   },
+   "text": {
+    "uz": "60 — yukxonasida odam tashiyotgan yuk avtomobili\n60 — bolalar guruhini tashiyotgan transport\n50 — mexanik transportni shatakka olgan avtomobil.",
+    "uz_Cyrl": "60 — юкхонасида одам ташиётган юк автомобили\n60 — болалар гуруҳини ташиётган транспорт\n50 — механик транспортни шатакка олган автомобиль.",
+    "ru": "60 — грузовик, который везёт людей в кузове\n60 — организованная перевозка детей\n50 — буксировка механического транспорта."
+   },
+   "hook": {
+    "uz": "Orqada odamlar yoki bolalar boʻlsa — 60, orqada mashina boʻlsa — 50.",
+    "uz_Cyrl": "Орқада одамлар ёки болалар бўлса — 60, орқада машина бўлса — 50.",
+    "ru": "Везёте людей или детей — 60, тянете машину — 50."
+   }
+  },
+  {
+   "id": "speed-school",
+   "group": "speed",
+   "clauses": [
+    "78"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "300 m → 30 km/soat",
+    "uz_Cyrl": "300 м → 30 км/соат",
+    "ru": "300 м → 30 км/ч"
+   },
+   "title": {
+    "uz": "Maktab va bogʻcha yaqinidagi tezlik",
+    "uz_Cyrl": "Мактаб ва боғча яқинидаги тезлик",
+    "ru": "Скорость у школы и детского сада"
+   },
+   "text": {
+    "uz": "Belgi oʻrnatilgan maktab va maktabgacha taʼlim tashkilotiga 300 metrdan kam qolganda va undan 300 metr oʻtguncha tezlik 30 km/soatdan oshmaydi.",
+    "uz_Cyrl": "Белги ўрнатилган мактаб ва мактабгача таълим ташкилотига 300 метрдан кам қолганда ва ундан 300 метр ўтгунча тезлик 30 км/соатдан ошмайди.",
+    "ru": "Ближе 300 метров до школы или детского сада, где стоят знаки, и столько же после них — не быстрее 30 км/ч."
+   },
+   "hook": {
+    "uz": "Ikkala son ham 3 dan boshlanadi: 300 metr va 30 km/soat.",
+    "uz_Cyrl": "Иккала сон ҳам 3 дан бошланади: 300 метр ва 30 км/соат.",
+    "ru": "Оба числа начинаются с тройки: 300 метров и 30 км/ч."
+   }
+  },
+  {
+   "id": "speed-slow-right",
+   "group": "speed",
+   "clauses": [
+    "68"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "40 → oʻng qator",
+    "uz_Cyrl": "40 → ўнг қатор",
+    "ru": "40 → правый ряд"
+   },
+   "title": {
+    "uz": "Sekin yuradigan transport qaysi qatorda yuradi?",
+    "uz_Cyrl": "Секин юрадиган транспорт қайси қаторда юради?",
+    "ru": "В каком ряду едет медленный транспорт?"
+   },
+   "text": {
+    "uz": "Tezligi 40 km/soatdan oshmaydigan transport faqat chetki oʻng qatorda yuradi. Istisno: aylanib yoki quvib oʻtish, chapga burilish, qayrilish va chap tomonda ruxsat etilgan toʻxtash.",
+    "uz_Cyrl": "Тезлиги 40 км/соатдан ошмайдиган транспорт фақат четки ўнг қаторда юради. Истисно: айланиб ёки қувиб ўтиш, чапга бурилиш, қайрилиш ва чап томонда рухсат этилган тўхташ.",
+    "ru": "Транспорт, который не может ехать быстрее 40 км/ч, занимает только крайний правый ряд. Исключения: объезд, обгон, поворот налево, разворот и разрешённая остановка слева."
+   },
+   "hook": {
+    "uz": "Sekinmisan — oʻngda yur.",
+    "uz_Cyrl": "Секинмисан — ўнгда юр.",
+    "ru": "Медленный — значит, справа."
+   }
+  },
+  {
+   "id": "speed-motorway",
+   "group": "speed",
+   "clauses": [
+    "121"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Faqat oldinga",
+    "uz_Cyrl": "Фақат олдинга",
+    "ru": "Только вперёд"
+   },
+   "title": {
+    "uz": "Avtomagistralda nima qilib boʻlmaydi?",
+    "uz_Cyrl": "Автомагистралда нима қилиб бўлмайди?",
+    "ru": "Что запрещено на автомагистрали?"
+   },
+   "text": {
+    "uz": "Orqaga yurish, ajratuvchi mintaqadagi uzilish joyida qayrilish, maxsus maydonchadan boshqa joyda toʻxtash va boshqarishni oʻrgatish taqiqlanadi. Tezligi 40 km/soatdan kam transport ham kirmaydi.",
+    "uz_Cyrl": "Орқага юриш, ажратувчи минтақадаги узилиш жойида қайрилиш, махсус майдончадан бошқа жойда тўхташ ва бошқаришни ўргатиш тақиқланади. Тезлиги 40 км/соатдан кам транспорт ҳам кирмайди.",
+    "ru": "Движение задним ходом, разворот в разрывах разделительной полосы, остановка вне специальных площадок и учебная езда. Транспорту со скоростью ниже 40 км/ч въезд запрещён."
+   },
+   "hook": {
+    "uz": "Avtomagistralda uchta «yoʻq»: orqaga yoʻq, qayrilish yoʻq, toʻxtash yoʻq.",
+    "uz_Cyrl": "Автомагистралда учта «йўқ»: орқага йўқ, қайрилиш йўқ, тўхташ йўқ.",
+    "ru": "Три «нет» автомагистрали: нет заднему ходу, нет развороту, нет остановке."
+   }
+  },
+  {
+   "id": "distance-triangle",
+   "group": "distance",
+   "clauses": [
+    "51"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "15 va 30 m",
+    "uz_Cyrl": "15 ва 30 м",
+    "ru": "15 и 30 м"
+   },
+   "title": {
+    "uz": "Avariya belgisi qancha masofaga qoʻyiladi?",
+    "uz_Cyrl": "Авария белгиси қанча масофага қўйилади?",
+    "ru": "На каком расстоянии ставят знак аварийной остановки?"
+   },
+   "text": {
+    "uz": "Aholi punktida transportdan kamida 15 metr, aholi punktidan tashqarida kamida 30 metr masofaga.",
+    "uz_Cyrl": "Аҳоли пунктида транспортдан камида 15 метр, аҳоли пунктидан ташқарида камида 30 метр масофага.",
+    "ru": "В населённом пункте — не ближе 15 метров от машины, вне населённого пункта — не ближе 30 метров."
+   },
+   "hook": {
+    "uz": "Shahardan chiqdingiz — ikkiga koʻpaytiring: 15 × 2 = 30.",
+    "uz_Cyrl": "Шаҳардан чиқдингиз — иккига кўпайтиринг: 15 × 2 = 30.",
+    "ru": "Выехали за город — умножьте на два: 15 × 2 = 30."
+   }
+  },
+  {
+   "id": "distance-railway-stop",
+   "group": "distance",
+   "clauses": [
+    "119"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "5 va 10 m",
+    "uz_Cyrl": "5 ва 10 м",
+    "ru": "5 и 10 м"
+   },
+   "title": {
+    "uz": "Temir yoʻl kesishmasi oldida qayerda toʻxtaladi?",
+    "uz_Cyrl": "Темир йўл кесишмаси олдида қаерда тўхталади?",
+    "ru": "Где остановиться перед железнодорожным переездом?"
+   },
+   "text": {
+    "uz": "Toʻxtash chizigʻi, 2.5 belgisi yoki svetofor oldida. Ular boʻlmasa — shlagbaumga kamida 5 metr, shlagbaum ham boʻlmasa — birinchi izga kamida 10 metr qolganda.",
+    "uz_Cyrl": "Тўхташ чизиғи, 2.5 белгиси ёки светофор олдида. Улар бўлмаса — шлагбаумга камида 5 метр, шлагбаум ҳам бўлмаса — биринчи изга камида 10 метр қолганда.",
+    "ru": "У стоп-линии, знака 2.5 или светофора. Если их нет — не ближе 5 метров до шлагбаума, а без шлагбаума — не ближе 10 метров до первого рельса."
+   },
+   "hook": {
+    "uz": "Shlagbaum himoya qiladi — 5 yetadi. Himoya yoʻq — 10.",
+    "uz_Cyrl": "Шлагбаум ҳимоя қилади — 5 етади. Ҳимоя йўқ — 10.",
+    "ru": "Шлагбаум защищает — хватит 5. Защиты нет — 10."
+   }
+  },
+  {
+   "id": "distance-railway-stuck",
+   "group": "distance",
+   "clauses": [
+    "120"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Odam → signal → 1000 m",
+    "uz_Cyrl": "Одам → сигнал → 1000 м",
+    "ru": "Люди → сигнал → 1000 м"
+   },
+   "title": {
+    "uz": "Mashina temir yoʻl kesishmasida qolib ketsa",
+    "uz_Cyrl": "Машина темир йўл кесишмасида қолиб кетса",
+    "ru": "Если машина застряла на переезде"
+   },
+   "text": {
+    "uz": "Darhol odamlarni tushiring va kesishmani boʻshatishga harakat qiling. Imkon boʻlsa, ikki kishini izning ikki tomoniga 1000 metrga yuboring. Umumiy xatar signali: bitta uzun va uchta qisqa tovush.",
+    "uz_Cyrl": "Дарҳол одамларни туширинг ва кесишмани бўшатишга ҳаракат қилинг. Имкон бўлса, икки кишини изнинг икки томонига 1000 метрга юборинг. Умумий хатар сигнали: битта узун ва учта қисқа товуш.",
+    "ru": "Сразу высадите людей и попробуйте освободить переезд. Если можно, отправьте двух человек вдоль путей в обе стороны на 1000 метров. Сигнал общей тревоги: один длинный и три коротких."
+   },
+   "hook": {
+    "uz": "Avval odam, keyin mashina. Signal ham 1 va 3: bir uzun, uch qisqa.",
+    "uz_Cyrl": "Аввал одам, кейин машина. Сигнал ҳам 1 ва 3: бир узун, уч қисқа.",
+    "ru": "Сначала люди, потом машина. Сигнал — 1 и 3: один длинный, три коротких."
+   }
+  },
+  {
+   "id": "distance-warning-signs",
+   "group": "distance",
+   "clauses": [],
+   "annexes": [
+    "1"
+   ],
+   "key": {
+    "uz": "50–100 va 150–300 m",
+    "uz_Cyrl": "50–100 ва 150–300 м",
+    "ru": "50–100 и 150–300 м"
+   },
+   "title": {
+    "uz": "Ogohlantiruvchi belgi xavfdan qancha oldin turadi?",
+    "uz_Cyrl": "Огоҳлантирувчи белги хавфдан қанча олдин туради?",
+    "ru": "За сколько до опасности стоит предупреждающий знак?"
+   },
+   "text": {
+    "uz": "Aholi punktida 50–100 metr, aholi punktidan tashqarida 150–300 metr oldin. Boshqa masofa boʻlsa, u 7.1.1 qoʻshimcha belgisida yoziladi.",
+    "uz_Cyrl": "Аҳоли пунктида 50–100 метр, аҳоли пунктидан ташқарида 150–300 метр олдин. Бошқа масофа бўлса, у 7.1.1 қўшимча белгисида ёзилади.",
+    "ru": "В населённом пункте — за 50–100 метров, вне его — за 150–300 метров. Другое расстояние указывают на табличке 7.1.1."
+   },
+   "hook": {
+    "uz": "Shahar tashqarisida uch barobar uzoq: 50 × 3 = 150, 100 × 3 = 300.",
+    "uz_Cyrl": "Шаҳар ташқарисида уч баробар узоқ: 50 × 3 = 150, 100 × 3 = 300.",
+    "ru": "За городом втрое дальше: 50 × 3 = 150, 100 × 3 = 300."
+   }
+  },
+  {
+   "id": "distance-towing",
+   "group": "distance",
+   "clauses": [
+    "144"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Arqon 4–6, qattiq 4 m",
+    "uz_Cyrl": "Арқон 4–6, қаттиқ 4 м",
+    "ru": "Трос 4–6, жёсткая 4 м"
+   },
+   "title": {
+    "uz": "Shatakka olishda mashinalar orasidagi masofa",
+    "uz_Cyrl": "Шатакка олишда машиналар орасидаги масофа",
+    "ru": "Расстояние между машинами при буксировке"
+   },
+   "text": {
+    "uz": "Egiluvchan ulagichda (arqonda) 4–6 metr, qattiq ulagichda 4 metrdan koʻp emas.",
+    "uz_Cyrl": "Эгилувчан улагичда (арқонда) 4–6 метр, қаттиқ улагичда 4 метрдан кўп эмас.",
+    "ru": "На гибкой сцепке (тросе) — 4–6 метров, на жёсткой — не больше 4 метров."
+   },
+   "hook": {
+    "uz": "Arqon choʻziladi: 4 dan 6 gacha. Qattiq ulagich choʻzilmaydi: 4 da qoladi.",
+    "uz_Cyrl": "Арқон чўзилади: 4 дан 6 гача. Қаттиқ улагич чўзилмайди: 4 да қолади.",
+    "ru": "Трос тянется: от 4 до 6. Жёсткая сцепка не тянется: остаётся 4."
+   }
+  },
+  {
+   "id": "distance-high-beam",
+   "group": "distance",
+   "clauses": [
+    "135"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "150 m → yaqin chiroq",
+    "uz_Cyrl": "150 м → яқин чироқ",
+    "ru": "150 м → ближний"
+   },
+   "title": {
+    "uz": "Uzoqni yorituvchi chiroq qachon yaqiniga almashtiriladi?",
+    "uz_Cyrl": "Узоқни ёритувчи чироқ қачон яқинига алмаштирилади?",
+    "ru": "Когда дальний свет переключают на ближний?"
+   },
+   "text": {
+    "uz": "Qarshidagi transportga kamida 150 metr qolganda, yoʻl yoritilgan boʻlsa va boshqa haydovchining koʻzini qamashtirishi mumkin boʻlganda. Qarshidagi haydovchi chiroq bilan ishora qilsa — undan ham oldinroq.",
+    "uz_Cyrl": "Қаршидаги транспортга камида 150 метр қолганда, йўл ёритилган бўлса ва бошқа ҳайдовчининг кўзини қамаштириши мумкин бўлганда. Қаршидаги ҳайдовчи чироқ билан ишора қилса — ундан ҳам олдинроқ.",
+    "ru": "Не меньше чем за 150 метров до встречной машины, на освещённой дороге и когда можно ослепить другого водителя. Если встречный мигает фарами — ещё раньше."
+   },
+   "hook": {
+    "uz": "Bir yarim yuz — chiroqni tushir.",
+    "uz_Cyrl": "Бир ярим юз — чироқни тушир.",
+    "ru": "Полтораста метров — свет вниз."
+   }
+  },
+  {
+   "id": "distance-visibility",
+   "group": "distance",
+   "clauses": [
+    "6"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "300 m",
+    "uz_Cyrl": "300 м",
+    "ru": "300 м"
+   },
+   "title": {
+    "uz": "Qachon «yetarlicha koʻrinmaslik» deyiladi?",
+    "uz_Cyrl": "Қачон «етарлича кўринмаслик» дейилади?",
+    "ru": "Когда видимость считается недостаточной?"
+   },
+   "text": {
+    "uz": "Yomgʻir, qor, tuman yoki gʻira-shirada yoʻl 300 metrdan kam masofaga koʻrinsa.",
+    "uz_Cyrl": "Ёмғир, қор, туман ёки ғира-ширада йўл 300 метрдан кам масофага кўринса.",
+    "ru": "Когда из-за дождя, снега, тумана или сумерек дорога видна меньше чем на 300 метров."
+   },
+   "hook": {
+    "uz": "300 metr narini koʻrmayapsizmi — chiroqlarni eslang.",
+    "uz_Cyrl": "300 метр нарини кўрмаяпсизми — чироқларни эсланг.",
+    "ru": "Не видите дальше 300 метров — вспомните о фарах."
+   }
+  },
+  {
+   "id": "stopping-ladder",
+   "group": "stopping",
+   "clauses": [
+    "91",
+    "92"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "3 · 10 · 15 · 30 · 50 · 100",
+    "uz_Cyrl": "3 · 10 · 15 · 30 · 50 · 100",
+    "ru": "3 · 10 · 15 · 30 · 50 · 100"
+   },
+   "title": {
+    "uz": "Toʻxtash uchun oltita son (metrda)",
+    "uz_Cyrl": "Тўхташ учун олтита сон (метрда)",
+    "ru": "Шесть чисел об остановке (в метрах)"
+   },
+   "text": {
+    "uz": "3 — sidirgʻa chiziqqacha qoladigan joy\n10 — piyodalar oʻtish joyi oldidan\n15 — bekatdan\n30 — chorrahadan\n50 — temir yoʻl kesishmasidan (toʻxtab turish)\n100 — doʻnglik va xavfli burilishdagi koʻrinish. Bundan kam boʻlsa, mumkin emas (istisnolar — 91-bandda).",
+    "uz_Cyrl": "3 — сидирға чизиққача қоладиган жой\n10 — пиёдалар ўтиш жойи олдидан\n15 — бекатдан\n30 — чорраҳадан\n50 — темир йўл кесишмасидан (тўхтаб туриш)\n100 — дўнглик ва хавфли бурилишдаги кўриниш. Бундан кам бўлса, мумкин эмас (истиснолар — 91-бандда).",
+    "ru": "3 — до сплошной линии\n10 — перед пешеходным переходом\n15 — от остановки автобуса\n30 — от перекрёстка\n50 — от переезда (стоянка)\n100 — видимость у подъёма и опасного поворота. Меньше — нельзя (исключения — в пункте 91)."
+   },
+   "hook": {
+    "uz": "Zinapoya kabi ayting: chiziq 3, zebra 10, bekat 15, chorraha 30, temir yoʻl 50, doʻnglik 100.",
+    "uz_Cyrl": "Зинапоя каби айтинг: чизиқ 3, зебра 10, бекат 15, чорраҳа 30, темир йўл 50, дўнглик 100.",
+    "ru": "Считайте как ступеньки: линия 3, зебра 10, автобус 15, перекрёсток 30, переезд 50, подъём 100."
+   }
+  },
+  {
+   "id": "stopping-ten-minutes",
+   "group": "stopping",
+   "clauses": [
+    "6"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "10 daqiqa",
+    "uz_Cyrl": "10 дақиқа",
+    "ru": "10 минут"
+   },
+   "title": {
+    "uz": "Toʻxtash va toʻxtab turishning farqi",
+    "uz_Cyrl": "Тўхташ ва тўхтаб туришнинг фарқи",
+    "ru": "Чем остановка отличается от стоянки?"
+   },
+   "text": {
+    "uz": "Toʻxtash — 10 daqiqagacha. Toʻxtab turish — 10 daqiqadan koʻp, yoʻlovchi yoki yuk bilan bogʻliq boʻlmagan holda.",
+    "uz_Cyrl": "Тўхташ — 10 дақиқагача. Тўхтаб туриш — 10 дақиқадан кўп, йўловчи ёки юк билан боғлиқ бўлмаган ҳолда.",
+    "ru": "Остановка — до 10 минут. Стоянка — дольше 10 минут, если это не посадка, высадка или погрузка."
+   },
+   "hook": {
+    "uz": "Choy damlangunicha — toʻxtash. Choyxonada oʻtirib qolsangiz — toʻxtab turish.",
+    "uz_Cyrl": "Чой дамлангунича — тўхташ. Чойхонада ўтириб қолсангиз — тўхтаб туриш.",
+    "ru": "Пока заваривается чай — остановка. Засиделись в чайхане — стоянка."
+   }
+  },
+  {
+   "id": "stopping-cross-line",
+   "group": "stopping",
+   "clauses": [],
+   "annexes": [
+    "1"
+   ],
+   "key": {
+    "uz": "X va /",
+    "uz_Cyrl": "X ва /",
+    "ru": "X и /"
+   },
+   "title": {
+    "uz": "3.27 va 3.28 belgilarini qanday ajratish mumkin?",
+    "uz_Cyrl": "3.27 ва 3.28 белгиларини қандай ажратиш мумкин?",
+    "ru": "Как различить знаки 3.27 и 3.28?"
+   },
+   "text": {
+    "uz": "3.27 da ikkita chiziq (X): toʻxtash ham, toʻxtab turish ham taqiqlanadi. 3.28 da bitta chiziq (/): faqat toʻxtab turish taqiqlanadi.",
+    "uz_Cyrl": "3.27 да иккита чизиқ (X): тўхташ ҳам, тўхтаб туриш ҳам тақиқланади. 3.28 да битта чизиқ (/): фақат тўхтаб туриш тақиқланади.",
+    "ru": "На 3.27 две черты (X): запрещены и остановка, и стоянка. На 3.28 одна черта (/): запрещена только стоянка."
+   },
+   "hook": {
+    "uz": "Ikki chiziq — ikkita taqiq. Bir chiziq — bitta taqiq.",
+    "uz_Cyrl": "Икки чизиқ — иккита тақиқ. Бир чизиқ — битта тақиқ.",
+    "ru": "Две черты — два запрета. Одна черта — один запрет."
+   }
+  },
+  {
+   "id": "stopping-odd-even",
+   "group": "stopping",
+   "clauses": [],
+   "annexes": [
+    "1"
+   ],
+   "key": {
+    "uz": "I toq, II juft",
+    "uz_Cyrl": "I тоқ, II жуфт",
+    "ru": "I нечёт, II чёт"
+   },
+   "title": {
+    "uz": "3.29 va 3.30 belgilari qaysi kunlarda taʼsir qiladi?",
+    "uz_Cyrl": "3.29 ва 3.30 белгилари қайси кунларда таъсир қилади?",
+    "ru": "По каким дням действуют знаки 3.29 и 3.30?"
+   },
+   "text": {
+    "uz": "3.29 (bitta tik chiziq I) — oyning toq kunlarida, 3.30 (ikkita tik chiziq II) — juft kunlarida toʻxtab turish taqiqlanadi.",
+    "uz_Cyrl": "3.29 (битта тик чизиқ I) — ойнинг тоқ кунларида, 3.30 (иккита тик чизиқ II) — жуфт кунларида тўхтаб туриш тақиқланади.",
+    "ru": "3.29 (одна вертикальная черта I) запрещает стоянку по нечётным числам месяца, 3.30 (две черты II) — по чётным."
+   },
+   "hook": {
+    "uz": "Chiziqlarni sanang: 1 — toq son, 2 — juft son.",
+    "uz_Cyrl": "Чизиқларни сананг: 1 — тоқ сон, 2 — жуфт сон.",
+    "ru": "Посчитайте черты: 1 — нечётное, 2 — чётное."
+   }
+  },
+  {
+   "id": "stopping-railway",
+   "group": "stopping",
+   "clauses": [
+    "91",
+    "92"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Kesishmada 0, yonida 50 m",
+    "uz_Cyrl": "Кесишмада 0, ёнида 50 м",
+    "ru": "На переезде 0, рядом 50 м"
+   },
+   "title": {
+    "uz": "Temir yoʻl kesishmasi yaqinida toʻxtash",
+    "uz_Cyrl": "Темир йўл кесишмаси яқинида тўхташ",
+    "ru": "Остановка у железнодорожного переезда"
+   },
+   "text": {
+    "uz": "Kesishmaning oʻzida toʻxtash taqiqlanadi. Uning ikkala tomonida 50 metr yaqinida toʻxtab turish taqiqlanadi.",
+    "uz_Cyrl": "Кесишманинг ўзида тўхташ тақиқланади. Унинг иккала томонида 50 метр яқинида тўхтаб туриш тақиқланади.",
+    "ru": "На самом переезде остановка запрещена. Ближе 50 метров с обеих сторон запрещена стоянка."
+   },
+   "hook": {
+    "uz": "Poyezd uzun — unga ikki tomondan 50 metr qoldiring.",
+    "uz_Cyrl": "Поезд узун — унга икки томондан 50 метр қолдиринг.",
+    "ru": "Поезд длинный — оставьте ему по 50 метров с каждой стороны."
+   }
+  },
+  {
+   "id": "stopping-turnaround",
+   "group": "stopping",
+   "clauses": [
+    "91"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Burilish joyi — 30 m",
+    "uz_Cyrl": "Бурилиш жойи — 30 м",
+    "ru": "Где поворачивают — 30 м"
+   },
+   "title": {
+    "uz": "Chorraha va qayrilish joyi yaqinida toʻxtash",
+    "uz_Cyrl": "Чорраҳа ва қайрилиш жойи яқинида тўхташ",
+    "ru": "Остановка у перекрёстка и места разворота"
+   },
+   "text": {
+    "uz": "Kesishayotgan qatnov qismi chetiga 30 metrdan kam qolganda va qayrilib olish joyining ikki tomonida 30 metr ichida toʻxtash taqiqlanadi.",
+    "uz_Cyrl": "Кесишаётган қатнов қисми четига 30 метрдан кам қолганда ва қайрилиб олиш жойининг икки томонида 30 метр ичида тўхташ тақиқланади.",
+    "ru": "Нельзя останавливаться ближе 30 метров к краю пересекаемой проезжей части и ближе 30 метров до и после места разворота."
+   },
+   "hook": {
+    "uz": "Burilish bor joyda — 30: chorrahada ham, qayrilishda ham.",
+    "uz_Cyrl": "Бурилиш бор жойда — 30: чорраҳада ҳам, қайрилишда ҳам.",
+    "ru": "Где поворачивают, там 30: и на перекрёстке, и на развороте."
+   }
+  },
+  {
+   "id": "priority-order",
+   "group": "priority",
+   "clauses": [
+    "43"
+   ],
+   "annexes": [
+    "2"
+   ],
+   "key": {
+    "uz": "Odam → chiroq → belgi → chiziq",
+    "uz_Cyrl": "Одам → чироқ → белги → чизиқ",
+    "ru": "Человек → свет → знак → линия"
+   },
+   "title": {
+    "uz": "Koʻrsatmalar zid boʻlsa, qaysi biri ustun?",
+    "uz_Cyrl": "Кўрсатмалар зид бўлса, қайси бири устун?",
+    "ru": "Что главнее, если указания противоречат друг другу?"
+   },
+   "text": {
+    "uz": "Tartibga soluvchi hammasidan ustun. Svetofor imtiyoz belgilaridan ustun. Yoʻl belgisi yoʻl chizigʻidan ustun.",
+    "uz_Cyrl": "Тартибга солувчи ҳаммасидан устун. Светофор имтиёз белгиларидан устун. Йўл белгиси йўл чизиғидан устун.",
+    "ru": "Регулировщик главнее всего. Светофор главнее знаков приоритета. Дорожный знак главнее разметки."
+   },
+   "hook": {
+    "uz": "Tepadan pastga: odam gapiradi, chiroq yonadi, belgi turadi, chiziq yotadi.",
+    "uz_Cyrl": "Тепадан пастга: одам гапиради, чироқ ёнади, белги туради, чизиқ ётади.",
+    "ru": "Сверху вниз: человек говорит, свет горит, знак стоит, линия лежит."
+   }
+  },
+  {
+   "id": "priority-right-hand",
+   "group": "priority",
+   "clauses": [
+    "105"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Oʻngdagi birinchi",
+    "uz_Cyrl": "Ўнгдаги биринчи",
+    "ru": "Правый — первый"
+   },
+   "title": {
+    "uz": "Teng yoʻllar kesishgan chorrahada kim birinchi oʻtadi?",
+    "uz_Cyrl": "Тенг йўллар кесишган чорраҳада ким биринчи ўтади?",
+    "ru": "Кто первый на перекрёстке равнозначных дорог?"
+   },
+   "text": {
+    "uz": "Relssiz transport oʻngdan yaqinlashayotganga yoʻl beradi. Tramvay esa relssiz transportdan oldin oʻtadi.",
+    "uz_Cyrl": "Релссиз транспорт ўнгдан яқинлашаётганга йўл беради. Трамвай эса релссиз транспортдан олдин ўтади.",
+    "ru": "Безрельсовый транспорт уступает тому, кто приближается справа. Трамвай проезжает раньше безрельсового транспорта."
+   },
+   "hook": {
+    "uz": "Oʻng qoʻlingiz tomonda mashina bormi? Kuting.",
+    "uz_Cyrl": "Ўнг қўлингиз томонда машина борми? Кутинг.",
+    "ru": "Со стороны правой руки есть машина? Ждите."
+   }
+  },
+  {
+   "id": "priority-left-turn",
+   "group": "priority",
+   "clauses": [
+    "99",
+    "107"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Chapga = kutaman",
+    "uz_Cyrl": "Чапга = кутаман",
+    "ru": "Налево = жду"
+   },
+   "title": {
+    "uz": "Chapga burilish yoki qayrilishda kimga yoʻl beriladi?",
+    "uz_Cyrl": "Чапга бурилиш ёки қайрилишда кимга йўл берилади?",
+    "ru": "Кому уступают при повороте налево и развороте?"
+   },
+   "text": {
+    "uz": "Qarshidan toʻgʻriga yurayotgan va oʻngga burilayotgan transportga: yashil chiroqda ham, teng ahamiyatli yoʻlda ham.",
+    "uz_Cyrl": "Қаршидан тўғрига юраётган ва ўнгга бурилаётган транспортга: яшил чироқда ҳам, тенг аҳамиятли йўлда ҳам.",
+    "ru": "Встречным, которые едут прямо или направо: и на зелёный, и на равнозначной дороге."
+   },
+   "hook": {
+    "uz": "Chapga burilgan qarshi oqimni kesadi — kesgan kutadi.",
+    "uz_Cyrl": "Чапга бурилган қарши оқимни кесади — кесган кутади.",
+    "ru": "Поворот налево режет встречный поток — кто режет, тот и ждёт."
+   }
+  },
+  {
+   "id": "priority-tram",
+   "group": "priority",
+   "clauses": [
+    "101",
+    "104",
+    "105"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Tramvay oldin",
+    "uz_Cyrl": "Трамвай олдин",
+    "ru": "Трамвай первый"
+   },
+   "title": {
+    "uz": "Tramvay va avtomobil teng sharoitda",
+    "uz_Cyrl": "Трамвай ва автомобиль тенг шароитда",
+    "ru": "Трамвай и автомобиль в равных условиях"
+   },
+   "text": {
+    "uz": "Ikkalasiga bir vaqtda ruxsat boʻlsa yoki yoʻllar teng boʻlsa, tramvay oldin oʻtadi. Istisno: qizil yoki sariq bilan birga yongan qoʻshimcha strelkada tramvay boshqalarga yoʻl beradi.",
+    "uz_Cyrl": "Иккаласига бир вақтда рухсат бўлса ёки йўллар тенг бўлса, трамвай олдин ўтади. Истисно: қизил ёки сариқ билан бирга ёнган қўшимча стрелкада трамвай бошқаларга йўл беради.",
+    "ru": "Если движение разрешено обоим или дороги равнозначны, первым едет трамвай. Исключение: по дополнительной стрелке при красном или жёлтом трамвай уступает."
+   },
+   "hook": {
+    "uz": "Tramvay chetga burila olmaydi — sharoit teng boʻlsa, u birinchi.",
+    "uz_Cyrl": "Трамвай четга бурила олмайди — шароит тенг бўлса, у биринчи.",
+    "ru": "Трамвай не может свернуть — при равных условиях он первый."
+   }
+  },
+  {
+   "id": "priority-arrow-red",
+   "group": "priority",
+   "clauses": [
+    "100"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Strelka + qizil = yoʻl ber",
+    "uz_Cyrl": "Стрелка + қизил = йўл бер",
+    "ru": "Стрелка + красный = уступи"
+   },
+   "title": {
+    "uz": "Qizil yoki sariq bilan birga yashil strelka yonsa",
+    "uz_Cyrl": "Қизил ёки сариқ билан бирга яшил стрелка ёнса",
+    "ru": "Если зелёная стрелка горит вместе с красным или жёлтым"
+   },
+   "text": {
+    "uz": "Strelka tomonga yurish mumkin, lekin boshqa yoʻnalishlardan kelayotgan transportga yoʻl berish kerak.",
+    "uz_Cyrl": "Стрелка томонга юриш мумкин, лекин бошқа йўналишлардан келаётган транспортга йўл бериш керак.",
+    "ru": "По стрелке ехать можно, но нужно уступить транспорту с других направлений."
+   },
+   "hook": {
+    "uz": "Qizil yonib turibdimi — siz mehmonsiz, mezbonlarni oʻtkazing.",
+    "uz_Cyrl": "Қизил ёниб турибдими — сиз меҳмонсиз, мезбонларни ўтказинг.",
+    "ru": "Горит красный — вы гость, пропустите хозяев."
+   }
+  },
+  {
+   "id": "priority-roundabout",
+   "group": "priority",
+   "clauses": [
+    "98"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Ichkaridagi birinchi",
+    "uz_Cyrl": "Ичкаридаги биринчи",
+    "ru": "Кто внутри, тот первый"
+   },
+   "title": {
+    "uz": "Aylanma harakatda kim ustun?",
+    "uz_Cyrl": "Айланма ҳаракатда ким устун?",
+    "ru": "У кого преимущество на круге?"
+   },
+   "text": {
+    "uz": "Aylana boʻylab harakatlanayotgan transport aylanaga kirib kelayotganlardan ustun.",
+    "uz_Cyrl": "Айлана бўйлаб ҳаракатланаётган транспорт айланага кириб келаётганлардан устун.",
+    "ru": "У тех, кто уже едет по кругу, — перед теми, кто на него въезжает."
+   },
+   "hook": {
+    "uz": "Uyga kirayotgan eshik oldida kutadi: ichkaridagi birinchi.",
+    "uz_Cyrl": "Уйга кираётган эшик олдида кутади: ичкаридаги биринчи.",
+    "ru": "Входящий ждёт у двери: первый тот, кто внутри."
+   }
+  },
+  {
+   "id": "priority-yard",
+   "group": "priority",
+   "clauses": [
+    "54",
+    "126"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Hovlidan chiqdim — hammaga yoʻl",
+    "uz_Cyrl": "Ҳовлидан чиқдим — ҳаммага йўл",
+    "ru": "Выехал со двора — уступи всем"
+   },
+   "title": {
+    "uz": "Yondosh hududdan yoki turar joy dahasidan chiqishda",
+    "uz_Cyrl": "Ёндош ҳудуддан ёки турар жой даҳасидан чиқишда",
+    "ru": "Выезд с прилегающей территории и из жилой зоны"
+   },
+   "text": {
+    "uz": "Yoʻldagi transport va piyodalarga yoʻl beriladi. Yoʻldan hovliga kirishda esa yoʻlingizni kesib oʻtayotgan piyoda va velosipedchilarga.",
+    "uz_Cyrl": "Йўлдаги транспорт ва пиёдаларга йўл берилади. Йўлдан ҳовлига киришда эса йўлингизни кесиб ўтаётган пиёда ва велосипедчиларга.",
+    "ru": "Уступают транспорту и пешеходам на дороге. А при съезде с дороги во двор — пешеходам и велосипедистам, чей путь вы пересекаете."
+   },
+   "hook": {
+    "uz": "Eshikdan chiqqan salom beradi — hovlidan chiqqan yoʻl beradi.",
+    "uz_Cyrl": "Эшикдан чиққан салом беради — ҳовлидан чиққан йўл беради.",
+    "ru": "Кто выходит из двери, здоровается первым. Кто выезжает со двора — уступает."
+   }
+  },
+  {
+   "id": "priority-lane-change",
+   "group": "priority",
+   "clauses": [
+    "55"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Qator almashtirgan kutadi",
+    "uz_Cyrl": "Қатор алмаштирган кутади",
+    "ru": "Меняешь ряд — жди"
+   },
+   "title": {
+    "uz": "Qayta tizilishda kim yoʻl beradi?",
+    "uz_Cyrl": "Қайта тизилишда ким йўл беради?",
+    "ru": "Кто уступает при перестроении?"
+   },
+   "text": {
+    "uz": "Qatorini oʻzgartirayotgan haydovchi toʻgʻri ketayotganga yoʻl beradi. Ikkalasi bir vaqtda tizilsa, oʻng tomondagi ustun.",
+    "uz_Cyrl": "Қаторини ўзгартираётган ҳайдовчи тўғри кетаётганга йўл беради. Иккаласи бир вақтда тизилса, ўнг томондаги устун.",
+    "ru": "Тот, кто перестраивается, уступает едущему прямо. Если перестраиваются оба, преимущество у того, кто справа."
+   },
+   "hook": {
+    "uz": "Qimirlagan kutadi. Ikkalasi qimirlasa — oʻngdagi birinchi.",
+    "uz_Cyrl": "Қимирлаган кутади. Иккаласи қимирласа — ўнгдаги биринчи.",
+    "ru": "Кто двинулся вбок, тот ждёт. Двинулись оба — первый правый."
+   }
+  },
+  {
+   "id": "priority-emergency",
+   "group": "priority",
+   "clauses": [
+    "25",
+    "26"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Mayoq + ovoz",
+    "uz_Cyrl": "Маёқ + овоз",
+    "ru": "Маячок + сирена"
+   },
+   "title": {
+    "uz": "Tezkor xizmat mashinasi qachon imtiyozga ega?",
+    "uz_Cyrl": "Тезкор хизмат машинаси қачон имтиёзга эга?",
+    "ru": "Когда у машины спецслужбы есть преимущество?"
+   },
+   "text": {
+    "uz": "Koʻk yoki qizil mayoq va maxsus tovush birga yoqilganda. Unga yoʻl berish shart, quvib oʻtish taqiqlanadi.",
+    "uz_Cyrl": "Кўк ёки қизил маёқ ва махсус товуш бирга ёқилганда. Унга йўл бериш шарт, қувиб ўтиш тақиқланади.",
+    "ru": "Когда одновременно включены синий или красный маячок и сирена. Ей нужно уступить, обгонять её нельзя."
+   },
+   "hook": {
+    "uz": "Koʻrdim va eshitdim — yoʻl berdim.",
+    "uz_Cyrl": "Кўрдим ва эшитдим — йўл бердим.",
+    "ru": "Увидел и услышал — уступил."
+   }
+  },
+  {
+   "id": "priority-slope",
+   "group": "priority",
+   "clauses": [
+    "128"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Tushayotgan kutadi",
+    "uz_Cyrl": "Тушаётган кутади",
+    "ru": "Едешь вниз — жди"
+   },
+   "title": {
+    "uz": "Qiyalikda toʻsiq boʻlsa, kim yoʻl beradi?",
+    "uz_Cyrl": "Қияликда тўсиқ бўлса, ким йўл беради?",
+    "ru": "Кто уступает на уклоне, если есть препятствие?"
+   },
+   "text": {
+    "uz": "1.13 va 1.14 belgilari qoʻyilgan qiyalikda toʻsiq tufayli oʻtish qiyin boʻlsa, pastga tushayotgan haydovchi yoʻl beradi.",
+    "uz_Cyrl": "1.13 ва 1.14 белгилари қўйилган қияликда тўсиқ туфайли ўтиш қийин бўлса, пастга тушаётган ҳайдовчи йўл беради.",
+    "ru": "На уклоне со знаками 1.13 и 1.14, где препятствие мешает разъехаться, уступает тот, кто едет вниз."
+   },
+   "hook": {
+    "uz": "Tepaga chiqish qiyin — qiynalganni oʻtkazing.",
+    "uz_Cyrl": "Тепага чиқиш қийин — қийналганни ўтказинг.",
+    "ru": "Подниматься труднее — пропустите того, кому труднее."
+   }
+  },
+  {
+   "id": "priority-obstacle",
+   "group": "priority",
+   "clauses": [
+    "75"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Toʻsiq kimda — oʻsha kutadi",
+    "uz_Cyrl": "Тўсиқ кимда — ўша кутади",
+    "ru": "Чьё препятствие, тот и ждёт"
+   },
+   "title": {
+    "uz": "Toʻsiq tufayli yoʻl torayib qolsa",
+    "uz_Cyrl": "Тўсиқ туфайли йўл торайиб қолса",
+    "ru": "Если препятствие сузило дорогу"
+   },
+   "text": {
+    "uz": "Toʻsiq qaysi haydovchining tomonida boʻlsa, oʻsha qarshidan kelayotganga yoʻl beradi.",
+    "uz_Cyrl": "Тўсиқ қайси ҳайдовчининг томонида бўлса, ўша қаршидан келаётганга йўл беради.",
+    "ru": "Встречному уступает тот водитель, на чьей стороне находится препятствие."
+   },
+   "hook": {
+    "uz": "Mening tomonim — mening muammom.",
+    "uz_Cyrl": "Менинг томоним — менинг муаммом.",
+    "ru": "Моя сторона — моя забота."
+   }
+  },
+  {
+   "id": "priority-crossing",
+   "group": "priority",
+   "clauses": [
+    "109",
+    "110"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Qoʻshni toʻxtadi — men ham",
+    "uz_Cyrl": "Қўшни тўхтади — мен ҳам",
+    "ru": "Сосед встал — и я встал"
+   },
+   "title": {
+    "uz": "Tartibga solinmagan piyodalar oʻtish joyida",
+    "uz_Cyrl": "Тартибга солинмаган пиёдалар ўтиш жойида",
+    "ru": "На нерегулируемом пешеходном переходе"
+   },
+   "text": {
+    "uz": "Oʻtayotgan piyoda uchun tezlikni kamaytiring yoki toʻxtang. Yonma-yon qatordagi mashina sekinlashsa, uning oldida piyoda yoʻqligiga ishonch hosil qilib, keyin yuring.",
+    "uz_Cyrl": "Ўтаётган пиёда учун тезликни камайтиринг ёки тўхтанг. Ёнма-ён қатордаги машина секинлашса, унинг олдида пиёда йўқлигига ишонч ҳосил қилиб, кейин юринг.",
+    "ru": "Притормозите или остановитесь, чтобы пропустить пешехода. Если машина в соседнем ряду тормозит, поезжайте, только убедившись, что перед ней никого нет."
+   },
+   "hook": {
+    "uz": "Toʻxtagan mashina — parda. Orqasida piyoda boʻlishi mumkin.",
+    "uz_Cyrl": "Тўхтаган машина — парда. Орқасида пиёда бўлиши мумкин.",
+    "ru": "Стоящая машина — как занавес: за ней может быть пешеход."
+   }
+  },
+  {
+   "id": "priority-bus",
+   "group": "priority",
+   "clauses": [
+    "133"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Bekatdan chiqdi — yoʻl ber",
+    "uz_Cyrl": "Бекатдан чиқди — йўл бер",
+    "ru": "Отъезжает автобус — уступи"
+   },
+   "title": {
+    "uz": "Bekatdan yoʻlga chiqayotgan avtobus",
+    "uz_Cyrl": "Бекатдан йўлга чиқаётган автобус",
+    "ru": "Автобус отъезжает от остановки"
+   },
+   "text": {
+    "uz": "Aholi punktida bekatdan harakatni boshlayotgan avtobus va trolleybusga yoʻl beriladi.",
+    "uz_Cyrl": "Аҳоли пунктида бекатдан ҳаракатни бошлаётган автобус ва троллейбусга йўл берилади.",
+    "ru": "В населённом пункте уступают автобусу и троллейбусу, который начинает движение от остановки."
+   },
+   "hook": {
+    "uz": "Avtobusda koʻpchilik bor, sizda bir kishi — koʻpchilik oldin.",
+    "uz_Cyrl": "Автобусда кўпчилик бор, сизда бир киши — кўпчилик олдин.",
+    "ru": "В автобусе много людей, а вы один — большинство вперёд."
+   }
+  },
+  {
+   "id": "signals-hand-up",
+   "group": "signals",
+   "clauses": [
+    "38"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Qoʻl tepada — hamma toʻxtaydi",
+    "uz_Cyrl": "Қўл тепада — ҳамма тўхтайди",
+    "ru": "Рука вверх — стоят все"
+   },
+   "title": {
+    "uz": "Tartibga soluvchi qoʻlini yuqoriga koʻtarsa",
+    "uz_Cyrl": "Тартибга солувчи қўлини юқорига кўтарса",
+    "ru": "Регулировщик поднял руку вверх"
+   },
+   "text": {
+    "uz": "Barcha yoʻnalishlarda transport va piyodalar harakati taqiqlanadi. Keskin tormozsiz toʻxtay olmaydigan haydovchi davom etishi mumkin.",
+    "uz_Cyrl": "Барча йўналишларда транспорт ва пиёдалар ҳаракати тақиқланади. Кескин тормозсиз тўхтай олмайдиган ҳайдовчи давом этиши мумкин.",
+    "ru": "Движение запрещено всем во всех направлениях. Продолжить может только водитель, который не успевает остановиться без резкого торможения."
+   },
+   "hook": {
+    "uz": "Koʻtarilgan qoʻl — sariq chiroqning oʻzi.",
+    "uz_Cyrl": "Кўтарилган қўл — сариқ чироқнинг ўзи.",
+    "ru": "Поднятая рука — тот же жёлтый свет."
+   }
+  },
+  {
+   "id": "signals-arms-side",
+   "group": "signals",
+   "clauses": [
+    "38"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Koʻkrak va orqa — devor",
+    "uz_Cyrl": "Кўкрак ва орқа — девор",
+    "ru": "Грудь и спина — стена"
+   },
+   "title": {
+    "uz": "Qoʻllari yonga uzatilgan yoki tushirilgan",
+    "uz_Cyrl": "Қўллари ёнга узатилган ёки туширилган",
+    "ru": "Руки регулировщика вытянуты в стороны или опущены"
+   },
+   "text": {
+    "uz": "Yon tomonlaridan: relssiz transport toʻgʻriga va oʻngga, tramvay toʻgʻriga yuradi. Oldi va orqa tomonidan harakat taqiqlanadi.",
+    "uz_Cyrl": "Ён томонларидан: релссиз транспорт тўғрига ва ўнгга, трамвай тўғрига юради. Олди ва орқа томонидан ҳаракат тақиқланади.",
+    "ru": "Со стороны боков: безрельсовый транспорт едет прямо и направо, трамвай — прямо. Со стороны груди и спины движение запрещено."
+   },
+   "hook": {
+    "uz": "Koʻkragi va orqasi — devor, ikki yoni — ochiq yoʻl.",
+    "uz_Cyrl": "Кўкраги ва орқаси — девор, икки ёни — очиқ йўл.",
+    "ru": "Грудь и спина — стена, бока — открытая дорога."
+   }
+  },
+  {
+   "id": "signals-arm-forward",
+   "group": "signals",
+   "clauses": [
+    "38"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Chap yoni — hamma tomonga",
+    "uz_Cyrl": "Чап ёни — ҳамма томонга",
+    "ru": "Левый бок — во все стороны"
+   },
+   "title": {
+    "uz": "Oʻng qoʻli oldinga uzatilgan",
+    "uz_Cyrl": "Ўнг қўли олдинга узатилган",
+    "ru": "Правая рука регулировщика вытянута вперёд"
+   },
+   "text": {
+    "uz": "Chap yonidan: relssiz transport barcha yoʻnalishlarda, tramvay chapga yuradi. Oldidan: faqat oʻngga. Orqasi va oʻng yonidan: taqiqlanadi.",
+    "uz_Cyrl": "Чап ёнидан: релссиз транспорт барча йўналишларда, трамвай чапга юради. Олдидан: фақат ўнгга. Орқаси ва ўнг ёнидан: тақиқланади.",
+    "ru": "Со стороны левого бока: безрельсовый транспорт — во все стороны, трамвай — налево. Со стороны груди: только направо. Со спины и правого бока: запрещено."
+   },
+   "hook": {
+    "uz": "Chap yoni — katta darvoza, koʻkragi — faqat oʻngga eshik, qolgani — qulf.",
+    "uz_Cyrl": "Чап ёни — катта дарвоза, кўкраги — фақат ўнгга эшик, қолгани — қулф.",
+    "ru": "Левый бок — широкие ворота, грудь — дверь только направо, остальное — замок."
+   }
+  },
+  {
+   "id": "signals-yellow",
+   "group": "signals",
+   "clauses": [
+    "31",
+    "42"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Sariq ham — toʻxta",
+    "uz_Cyrl": "Сариқ ҳам — тўхта",
+    "ru": "Жёлтый — тоже стой"
+   },
+   "title": {
+    "uz": "Sariq chiroq nimani bildiradi?",
+    "uz_Cyrl": "Сариқ чироқ нимани билдиради?",
+    "ru": "Что означает жёлтый сигнал?"
+   },
+   "text": {
+    "uz": "Sariq chiroq harakatni taqiqlaydi. Yashildan keyin yonganda keskin tormozsiz toʻxtay olmaydigan haydovchi davom etishi mumkin. Qizil va sariq birga yonsa ham harakat taqiqlanadi.",
+    "uz_Cyrl": "Сариқ чироқ ҳаракатни тақиқлайди. Яшилдан кейин ёнганда кескин тормозсиз тўхтай олмайдиган ҳайдовчи давом этиши мумкин. Қизил ва сариқ бирга ёнса ҳам ҳаракат тақиқланади.",
+    "ru": "Жёлтый запрещает движение. Продолжить можно, только если он загорелся после зелёного и без резкого торможения не остановиться. Красный вместе с жёлтым тоже запрещает движение."
+   },
+   "hook": {
+    "uz": "Sariq — «tezlash» emas, «toʻxta» degani.",
+    "uz_Cyrl": "Сариқ — «тезлаш» эмас, «тўхта» дегани.",
+    "ru": "Жёлтый — это не «успей», а «стой»."
+   }
+  },
+  {
+   "id": "signals-blinking",
+   "group": "signals",
+   "clauses": [
+    "31",
+    "98"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Yashil tugaydi, sariq — belgiga qara",
+    "uz_Cyrl": "Яшил тугайди, сариқ — белгига қара",
+    "ru": "Зелёный кончается, жёлтый — смотри знаки"
+   },
+   "title": {
+    "uz": "Miltillovchi yashil va miltillovchi sariq",
+    "uz_Cyrl": "Милтилловчи яшил ва милтилловчи сариқ",
+    "ru": "Мигающий зелёный и мигающий жёлтый"
+   },
+   "text": {
+    "uz": "Miltillovchi yashil: yurish mumkin, lekin vaqti tugayapti. Miltillovchi sariq: chorraha tartibga solinmagan, imtiyoz belgilariga qarab ehtiyot boʻlib oʻting.",
+    "uz_Cyrl": "Милтилловчи яшил: юриш мумкин, лекин вақти тугаяпти. Милтилловчи сариқ: чорраҳа тартибга солинмаган, имтиёз белгиларига қараб эҳтиёт бўлиб ўтинг.",
+    "ru": "Мигающий зелёный: ехать можно, но время кончается. Мигающий жёлтый: перекрёсток нерегулируемый, проезжайте осторожно, по знакам приоритета."
+   },
+   "hook": {
+    "uz": "Yashil miltillasa — soatga, sariq miltillasa — belgiga qarang.",
+    "uz_Cyrl": "Яшил милтилласа — соатга, сариқ милтилласа — белгига қаранг.",
+    "ru": "Мигает зелёный — смотрите на время, мигает жёлтый — на знаки."
+   }
+  },
+  {
+   "id": "signals-by-hand",
+   "group": "signals",
+   "clauses": [
+    "45"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Uzatilgan — oʻz tomoni, bukilgan — teskari",
+    "uz_Cyrl": "Узатилган — ўз томони, букилган — тескари",
+    "ru": "Прямая — своя, согнутая — другая"
+   },
+   "title": {
+    "uz": "Qoʻl bilan burilish ishorasi",
+    "uz_Cyrl": "Қўл билан бурилиш ишораси",
+    "ru": "Сигналы поворота рукой"
+   },
+   "text": {
+    "uz": "Chapga: chap qoʻl yonga yoki oʻng qoʻl tirsakdan bukilib yuqoriga. Oʻngga: oʻng qoʻl yonga yoki chap qoʻl bukilib yuqoriga. Toʻxtash: qoʻl yuqoriga koʻtariladi.",
+    "uz_Cyrl": "Чапга: чап қўл ёнга ёки ўнг қўл тирсакдан букилиб юқорига. Ўнгга: ўнг қўл ёнга ёки чап қўл букилиб юқорига. Тўхташ: қўл юқорига кўтарилади.",
+    "ru": "Налево: левая рука в сторону или правая согнута в локте вверх. Направо: правая рука в сторону или левая согнута вверх. Остановка: рука поднята вверх."
+   },
+   "hook": {
+    "uz": "Uzatilgan qoʻl oʻz tomonini, bukilgan qoʻl teskari tomonni koʻrsatadi.",
+    "uz_Cyrl": "Узатилган қўл ўз томонини, букилган қўл тескари томонни кўрсатади.",
+    "ru": "Прямая рука показывает свою сторону, согнутая — противоположную."
+   }
+  },
+  {
+   "id": "signals-hazard",
+   "group": "signals",
+   "clauses": [
+    "50"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "5 barmoq — 5 holat",
+    "uz_Cyrl": "5 бармоқ — 5 ҳолат",
+    "ru": "5 пальцев — 5 случаев"
+   },
+   "title": {
+    "uz": "Avariya chirogʻi qachon yoqiladi?",
+    "uz_Cyrl": "Авария чироғи қачон ёқилади?",
+    "ru": "Когда включают аварийную сигнализацию?"
+   },
+   "text": {
+    "uz": "1) Yoʻl-transport hodisasida\n2) Toʻxtash taqiqlangan joyda majburiy toʻxtaganda\n3) Chiroq koʻzni qamashtirganda\n4) Shatakka olingan transportda\n5) «Bolalarni tashish» belgisi bor transportga bolalar chiqib-tushayotganda.",
+    "uz_Cyrl": "1) Йўл-транспорт ҳодисасида\n2) Тўхташ тақиқланган жойда мажбурий тўхтаганда\n3) Чироқ кўзни қамаштирганда\n4) Шатакка олинган транспортда\n5) «Болаларни ташиш» белгиси бор транспортга болалар чиқиб-тушаётганда.",
+    "ru": "1) При ДТП\n2) При вынужденной остановке там, где она запрещена\n3) Когда водителя ослепили фарами\n4) На буксируемой машине\n5) Когда дети садятся в транспорт со знаком «Перевозка детей» или выходят из него."
+   },
+   "hook": {
+    "uz": "Barmoqlarni buking: hodisa, majburiy toʻxtash, koʻz, shatak, bolalar.",
+    "uz_Cyrl": "Бармоқларни букинг: ҳодиса, мажбурий тўхташ, кўз, шатак, болалар.",
+    "ru": "Загибайте пальцы: авария, вынужденная остановка, глаза, буксир, дети."
+   }
+  },
+  {
+   "id": "signals-towing-lights",
+   "group": "signals",
+   "clauses": [
+    "50",
+    "138"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Oldingi — yaqin, orqadagi — avariya",
+    "uz_Cyrl": "Олдинги — яқин, орқадаги — авария",
+    "ru": "Передний — ближний, задний — аварийка"
+   },
+   "title": {
+    "uz": "Shatakka olishda qaysi chiroqlar yoqiladi?",
+    "uz_Cyrl": "Шатакка олишда қайси чироқлар ёқилади?",
+    "ru": "Какой свет включают при буксировке?"
+   },
+   "text": {
+    "uz": "Shatakka olgan avtomobilda kunduzi ham yaqinni yorituvchi chiroq, shatakdagisida avariya chirogʻi yoqiladi.",
+    "uz_Cyrl": "Шатакка олган автомобилда кундузи ҳам яқинни ёритувчи чироқ, шатакдагисида авария чироғи ёқилади.",
+    "ru": "На буксирующей машине — ближний свет даже днём, на буксируемой — аварийная сигнализация."
+   },
+   "hook": {
+    "uz": "Oldingisi yoʻlni yoritadi, orqadagisi yordam soʻraydi.",
+    "uz_Cyrl": "Олдингиси йўлни ёритади, орқадагиси ёрдам сўрайди.",
+    "ru": "Передний освещает дорогу, задний просит помощи."
+   }
+  },
+  {
+   "id": "signals-horn",
+   "group": "signals",
+   "clauses": [
+    "48"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Signal — 2 holatda",
+    "uz_Cyrl": "Сигнал — 2 ҳолатда",
+    "ru": "Гудок — в 2 случаях"
+   },
+   "title": {
+    "uz": "Tovushli signal qachon mumkin?",
+    "uz_Cyrl": "Товушли сигнал қачон мумкин?",
+    "ru": "Когда можно подать звуковой сигнал?"
+   },
+   "text": {
+    "uz": "Aholi punktidan tashqarida quvib oʻtish haqida ogohlantirish uchun va yoʻl-transport hodisasining oldini olish uchun. Boshqa hollarda taqiqlanadi.",
+    "uz_Cyrl": "Аҳоли пунктидан ташқарида қувиб ўтиш ҳақида огоҳлантириш учун ва йўл-транспорт ҳодисасининг олдини олиш учун. Бошқа ҳолларда тақиқланади.",
+    "ru": "Вне населённого пункта — чтобы предупредить об обгоне, и везде — чтобы предотвратить ДТП. В других случаях запрещено."
+   },
+   "hook": {
+    "uz": "Quvib oʻtish — shahar tashqarisida, xavf — hamma joyda.",
+    "uz_Cyrl": "Қувиб ўтиш — шаҳар ташқарисида, хавф — ҳамма жойда.",
+    "ru": "Обгон — только за городом, опасность — везде."
+   }
+  },
+  {
+   "id": "manoeuvres-overtaking",
+   "group": "manoeuvres",
+   "clauses": [
+    "86"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Chorraha, koʻprik, zebra, temir yoʻl, tepalik",
+    "uz_Cyrl": "Чорраҳа, кўприк, зебра, темир йўл, тепалик",
+    "ru": "Перекрёсток, мост, зебра, переезд, подъём"
+   },
+   "title": {
+    "uz": "Qayerda quvib oʻtish taqiqlanadi?",
+    "uz_Cyrl": "Қаерда қувиб ўтиш тақиқланади?",
+    "ru": "Где запрещён обгон?"
+   },
+   "text": {
+    "uz": "Tartibga solingan chorrahada (tartibga solinmaganida — asosiy boʻlmagan yoʻlda), koʻprikda va uning ostida, piyodalar oʻtish joyida, temir yoʻl kesishmasida va unga 100 metr qolganda, tepalik oxirida va koʻrinish cheklangan joyda.",
+    "uz_Cyrl": "Тартибга солинган чорраҳада (тартибга солинмаганида — асосий бўлмаган йўлда), кўприкда ва унинг остида, пиёдалар ўтиш жойида, темир йўл кесишмасида ва унга 100 метр қолганда, тепалик охирида ва кўриниш чекланган жойда.",
+    "ru": "На регулируемом перекрёстке (на нерегулируемом — если вы не на главной), на мосту и под ним, на пешеходном переходе, на переезде и ближе 100 метров до него, в конце подъёма и при ограниченной видимости."
+   },
+   "hook": {
+    "uz": "Bitta qoʻl — besh barmoq: har barmoqqa bitta joy.",
+    "uz_Cyrl": "Битта қўл — беш бармоқ: ҳар бармоққа битта жой.",
+    "ru": "Одна рука — пять пальцев: на каждый палец одно место."
+   }
+  },
+  {
+   "id": "manoeuvres-u-turn",
+   "group": "manoeuvres",
+   "clauses": [
+    "62"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Zebra, tunnel, koʻprik, temir yoʻl, 100 m",
+    "uz_Cyrl": "Зебра, туннель, кўприк, темир йўл, 100 м",
+    "ru": "Зебра, тоннель, мост, переезд, 100 м"
+   },
+   "title": {
+    "uz": "Qayerda qayrilib olish taqiqlanadi?",
+    "uz_Cyrl": "Қаерда қайрилиб олиш тақиқланади?",
+    "ru": "Где запрещён разворот?"
+   },
+   "text": {
+    "uz": "Piyodalar oʻtish joyida, tunnelda, koʻprik va estakadada hamda ularning ostida (belgi ruxsat bermagan boʻlsa), temir yoʻl kesishmasida, yoʻl biror tomonga 100 metrdan kam koʻrinadigan joyda.",
+    "uz_Cyrl": "Пиёдалар ўтиш жойида, туннелда, кўприк ва эстакадада ҳамда уларнинг остида (белги рухсат бермаган бўлса), темир йўл кесишмасида, йўл бирор томонга 100 метрдан кам кўринадиган жойда.",
+    "ru": "На пешеходном переходе, в тоннеле, на мосту и эстакаде и под ними (если знаки не разрешают), на переезде и там, где дорога видна меньше чем на 100 метров хотя бы в одну сторону."
+   },
+   "hook": {
+    "uz": "Chorraha roʻyxatda yoʻq: unda taqiqlovchi belgi boʻlmasa, qayrilish mumkin.",
+    "uz_Cyrl": "Чорраҳа рўйхатда йўқ: унда тақиқловчи белги бўлмаса, қайрилиш мумкин.",
+    "ru": "Перекрёстка в списке нет: там разворот возможен, если его не запрещает знак."
+   }
+  },
+  {
+   "id": "manoeuvres-reverse",
+   "group": "manoeuvres",
+   "clauses": [
+    "63"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Qayrilish yoʻq + chorraha",
+    "uz_Cyrl": "Қайрилиш йўқ + чорраҳа",
+    "ru": "Нет разворота + перекрёсток"
+   },
+   "title": {
+    "uz": "Qayerda orqaga yurish taqiqlanadi?",
+    "uz_Cyrl": "Қаерда орқага юриш тақиқланади?",
+    "ru": "Где запрещён задний ход?"
+   },
+   "text": {
+    "uz": "Chorrahalarda va qayrilib olish taqiqlangan barcha joylarda.",
+    "uz_Cyrl": "Чорраҳаларда ва қайрилиб олиш тақиқланган барча жойларда.",
+    "ru": "На перекрёстках и везде, где запрещён разворот."
+   },
+   "hook": {
+    "uz": "Qayrilish roʻyxatini oling va chorrahani qoʻshing.",
+    "uz_Cyrl": "Қайрилиш рўйхатини олинг ва чорраҳани қўшинг.",
+    "ru": "Возьмите список для разворота и добавьте перекрёсток."
+   }
+  },
+  {
+   "id": "manoeuvres-lanes",
+   "group": "manoeuvres",
+   "clauses": [
+    "65",
+    "66"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "3 tasma — oʻrta, 4 tasma — yoʻq",
+    "uz_Cyrl": "3 тасма — ўрта, 4 тасма — йўқ",
+    "ru": "3 полосы — средняя, 4 — нельзя"
+   },
+   "title": {
+    "uz": "Ikki tomonlama yoʻlda qarshi tomonga chiqish",
+    "uz_Cyrl": "Икки томонлама йўлда қарши томонга чиқиш",
+    "ru": "Выезд на встречную сторону двусторонней дороги"
+   },
+   "text": {
+    "uz": "Uch tasmali yoʻlda oʻrta tasmaga faqat quvib oʻtish, aylanib oʻtish, chapga burilish va qayrilish uchun chiqiladi. Toʻrt va undan koʻp tasmada qarshi yoʻnalish tasmalariga chiqish taqiqlanadi.",
+    "uz_Cyrl": "Уч тасмали йўлда ўрта тасмага фақат қувиб ўтиш, айланиб ўтиш, чапга бурилиш ва қайрилиш учун чиқилади. Тўрт ва ундан кўп тасмада қарши йўналиш тасмаларига чиқиш тақиқланади.",
+    "ru": "На трёхполосной дороге на среднюю полосу выезжают только для обгона, объезда, поворота налево и разворота. Если полос четыре и больше, выезд на встречные полосы запрещён."
+   },
+   "hook": {
+    "uz": "Uchta boʻlsa, oʻrtasi umumiy. Toʻrtta boʻlsa, ikkitasi begona.",
+    "uz_Cyrl": "Учта бўлса, ўртаси умумий. Тўртта бўлса, иккитаси бегона.",
+    "ru": "Три полосы — средняя общая. Четыре — две чужие."
+   }
+  },
+  {
+   "id": "manoeuvres-edge-lane",
+   "group": "manoeuvres",
+   "clauses": [
+    "56"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "Burilishdan oldin — chetga",
+    "uz_Cyrl": "Бурилишдан олдин — четга",
+    "ru": "Перед поворотом — к краю"
+   },
+   "title": {
+    "uz": "Burilishdan oldin qaysi qatorni egallash kerak?",
+    "uz_Cyrl": "Бурилишдан олдин қайси қаторни эгаллаш керак?",
+    "ru": "Какой ряд занять перед поворотом?"
+   },
+   "text": {
+    "uz": "Oʻngga — chetki oʻng, chapga va qayrilishga — chetki chap holat. Istisno: aylanma harakatli chorrahaga kirish yoki belgi va chiziqlar boshqacha koʻrsatganda.",
+    "uz_Cyrl": "Ўнгга — четки ўнг, чапга ва қайрилишга — четки чап ҳолат. Истисно: айланма ҳаракатли чорраҳага кириш ёки белги ва чизиқлар бошқача кўрсатганда.",
+    "ru": "Направо — крайнее правое положение, налево и на разворот — крайнее левое. Исключения: въезд на круг и случаи, когда знаки или разметка указывают иначе."
+   },
+   "hook": {
+    "uz": "Qayerga burilsang, oʻsha chetga bor. Aylanaga kirishda bu shart emas.",
+    "uz_Cyrl": "Қаерга бурилсанг, ўша четга бор. Айланага киришда бу шарт эмас.",
+    "ru": "Куда поворачиваешь, к тому краю и прижмись. При въезде на круг это не обязательно."
+   }
+  },
+  {
+   "id": "vehicle-ages",
+   "group": "vehicle",
+   "clauses": [
+    "149",
+    "165"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "14 · 16 · 18 · 19 · 21",
+    "uz_Cyrl": "14 · 16 · 18 · 19 · 21",
+    "ru": "14 · 16 · 18 · 19 · 21"
+   },
+   "title": {
+    "uz": "Necha yoshdan nimani boshqarish mumkin?",
+    "uz_Cyrl": "Неча ёшдан нимани бошқариш мумкин?",
+    "ru": "Со скольких лет чем можно управлять?"
+   },
+   "text": {
+    "uz": "14 — velosiped\n16 — moped, skuter va A toifasi\n18 — B va C\n19 — BE va CE\n21 — D, DE, tramvay va trolleybus.",
+    "uz_Cyrl": "14 — велосипед\n16 — мопед, скутер ва A тоифаси\n18 — B ва C\n19 — BE ва CE\n21 — D, DE, трамвай ва троллейбус.",
+    "ru": "14 — велосипед\n16 — мопед, скутер и категория A\n18 — B и C\n19 — BE и CE\n21 — D, DE, трамвай и троллейбус."
+   },
+   "hook": {
+    "uz": "Gʻildirak kattalashsa, yosh ham kattalashadi: velosipeddan avtobusgacha.",
+    "uz_Cyrl": "Ғилдирак катталашса, ёш ҳам катталашади: велосипеддан автобусгача.",
+    "ru": "Чем больше машина, тем больше лет: от велосипеда до автобуса."
+   }
+  },
+  {
+   "id": "vehicle-child-12",
+   "group": "vehicle",
+   "clauses": [
+    "159"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "12 yosh",
+    "uz_Cyrl": "12 ёш",
+    "ru": "12 лет"
+   },
+   "title": {
+    "uz": "Bola qachon old oʻrindiqda oʻtira oladi?",
+    "uz_Cyrl": "Бола қачон олд ўриндиқда ўтира олади?",
+    "ru": "Когда ребёнок может сидеть спереди?"
+   },
+   "text": {
+    "uz": "12 yoshga toʻlmagan bolani maxsus ushlab turuvchi qurilmasiz old oʻrindiqda, shuningdek mototsikl, moped va skuterning orqa oʻrindigʻida tashish taqiqlanadi.",
+    "uz_Cyrl": "12 ёшга тўлмаган болани махсус ушлаб турувчи қурилмасиз олд ўриндиқда, шунингдек мотоцикл, мопед ва скутернинг орқа ўриндиғида ташиш тақиқланади.",
+    "ru": "Детей до 12 лет нельзя возить на переднем сиденье без детского удерживающего устройства, а также на заднем сиденье мотоцикла, мопеда и скутера."
+   },
+   "hook": {
+    "uz": "12 ga toʻldi — oldinga oʻtdi.",
+    "uz_Cyrl": "12 га тўлди — олдинга ўтди.",
+    "ru": "Исполнилось 12 — можно вперёд."
+   }
+  },
+  {
+   "id": "vehicle-tread",
+   "group": "vehicle",
+   "clauses": [],
+   "annexes": [
+    "3"
+   ],
+   "key": {
+    "uz": "0,8 · 1 · 1,6 · 2 mm",
+    "uz_Cyrl": "0,8 · 1 · 1,6 · 2 мм",
+    "ru": "0,8 · 1 · 1,6 · 2 мм"
+   },
+   "title": {
+    "uz": "Shina naqshining eng kam balandligi",
+    "uz_Cyrl": "Шина нақшининг энг кам баландлиги",
+    "ru": "Минимальная высота рисунка протектора"
+   },
+   "text": {
+    "uz": "0,8 — mototsikl va moped\n1,0 — 3,5 tonnadan ogʻir yuk avtomobili\n1,6 — yengil avtomobil va 3,5 tonnagacha yuk avtomobili\n2,0 — avtobus.",
+    "uz_Cyrl": "0,8 — мотоцикл ва мопед\n1,0 — 3,5 тоннадан оғир юк автомобили\n1,6 — енгил автомобиль ва 3,5 тоннагача юк автомобили\n2,0 — автобус.",
+    "ru": "0,8 — мотоциклы и мопеды\n1,0 — грузовые свыше 3,5 т\n1,6 — легковые и грузовые до 3,5 т\n2,0 — автобусы."
+   },
+   "hook": {
+    "uz": "Eng kichik son — mototsiklga, eng kattasi — koʻp odam tashiydigan avtobusga. Yengil avtomobil — 1,6.",
+    "uz_Cyrl": "Энг кичик сон — мотоциклга, энг каттаси — кўп одам ташийдиган автобусга. Енгил автомобиль — 1,6.",
+    "ru": "Самое маленькое число — мотоциклу, самое большое — автобусу с людьми. Легковой — 1,6."
+   }
+  },
+  {
+   "id": "vehicle-steering",
+   "group": "vehicle",
+   "clauses": [],
+   "annexes": [
+    "3"
+   ],
+   "key": {
+    "uz": "10° · 20° · 25°",
+    "uz_Cyrl": "10° · 20° · 25°",
+    "ru": "10° · 20° · 25°"
+   },
+   "title": {
+    "uz": "Rul lyuftining eng katta miqdori",
+    "uz_Cyrl": "Рул люфтининг энг катта миқдори",
+    "ru": "Наибольший люфт руля"
+   },
+   "text": {
+    "uz": "10° — yengil avtomobil. 20° — avtobus va 3,5 tonnagacha yuk avtomobili. 25° — 3,5 tonnadan ogʻir yuk avtomobili.",
+    "uz_Cyrl": "10° — енгил автомобиль. 20° — автобус ва 3,5 тоннагача юк автомобили. 25° — 3,5 тоннадан оғир юк автомобили.",
+    "ru": "10° — легковые. 20° — автобусы и грузовые до 3,5 т. 25° — грузовые свыше 3,5 т."
+   },
+   "hook": {
+    "uz": "Mashina ogʻirlashgan sari son oʻsadi: 10, 20, 25.",
+    "uz_Cyrl": "Машина оғирлашган сари сон ўсади: 10, 20, 25.",
+    "ru": "Тяжелее машина — больше число: 10, 20, 25."
+   }
+  },
+  {
+   "id": "vehicle-kit",
+   "group": "vehicle",
+   "clauses": [],
+   "annexes": [
+    "3"
+   ],
+   "key": {
+    "uz": "Quticha, oʻt oʻchirgich, belgi, jilet",
+    "uz_Cyrl": "Қутича, ўт ўчиргич, белги, жилет",
+    "ru": "Аптечка, огнетушитель, знак, жилет"
+   },
+   "title": {
+    "uz": "Yengil avtomobilda nimalar boʻlishi shart?",
+    "uz_Cyrl": "Енгил автомобилда нималар бўлиши шарт?",
+    "ru": "Что обязательно должно быть в легковой машине?"
+   },
+   "text": {
+    "uz": "Tibbiyot qutichasi, oʻt oʻchirgich, majburiy toʻxtash belgisi (yoki miltillovchi qizil chiroq) va nur qaytargichli jilet.",
+    "uz_Cyrl": "Тиббиёт қутичаси, ўт ўчиргич, мажбурий тўхташ белгиси (ёки милтилловчи қизил чироқ) ва нур қайтаргичли жилет.",
+    "ru": "Аптечка, огнетушитель, знак аварийной остановки (или мигающий красный фонарь) и светоотражающий жилет."
+   },
+   "hook": {
+    "uz": "Toʻrtta narsa — toʻrtta gʻildirak: gʻildiraklarni sanab, ularni ayting.",
+    "uz_Cyrl": "Тўртта нарса — тўртта ғилдирак: ғилдиракларни санаб, уларни айтинг.",
+    "ru": "Четыре предмета — четыре колеса: считайте колёса и называйте их."
+   }
+  },
+  {
+   "id": "vehicle-load",
+   "group": "vehicle",
+   "clauses": [
+    "163"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "1 m va 0,4 m",
+    "uz_Cyrl": "1 м ва 0,4 м",
+    "ru": "1 м и 0,4 м"
+   },
+   "title": {
+    "uz": "Chiqib turgan yuk qachon belgilanadi?",
+    "uz_Cyrl": "Чиқиб турган юк қачон белгиланади?",
+    "ru": "Когда выступающий груз нужно обозначить?"
+   },
+   "text": {
+    "uz": "Yuk oldi yoki orqa tomonga 1 metrdan, yon tomonga 0,4 metrdan ortiq chiqsa, «Katta oʻlchamli yuk» belgisi qoʻyiladi. Qorongʻida oldiga oq, orqasiga qizil chiroq yoki nur qaytargich qoʻshiladi.",
+    "uz_Cyrl": "Юк олди ёки орқа томонга 1 метрдан, ён томонга 0,4 метрдан ортиқ чиқса, «Катта ўлчамли юк» белгиси қўйилади. Қоронғида олдига оқ, орқасига қизил чироқ ёки нур қайтаргич қўшилади.",
+    "ru": "Если груз выступает спереди или сзади больше чем на 1 метр или сбоку больше чем на 0,4 метра, ставят знак «Крупногабаритный груз». В темноте добавляют спереди белый, сзади красный фонарь или отражатель."
+   },
+   "hook": {
+    "uz": "Boʻyiga bir metr, yoniga qirq santimetr.",
+    "uz_Cyrl": "Бўйига бир метр, ёнига қирқ сантиметр.",
+    "ru": "Вдоль — метр, вбок — сорок сантиметров."
+   }
+  },
+  {
+   "id": "vehicle-towing-limits",
+   "group": "vehicle",
+   "clauses": [
+    "145"
+   ],
+   "annexes": [],
+   "key": {
+    "uz": "1 ta · 20 m · muzda arqonsiz",
+    "uz_Cyrl": "1 та · 20 м · музда арқонсиз",
+    "ru": "1 машина · 20 м · в гололёд без троса"
+   },
+   "title": {
+    "uz": "Shatakka olishda nima taqiqlanadi?",
+    "uz_Cyrl": "Шатакка олишда нима тақиқланади?",
+    "ru": "Что запрещено при буксировке?"
+   },
+   "text": {
+    "uz": "Ikki va undan koʻp transportni shatakka olish; umumiy uzunlik 20 metrdan oshishi; sirpanchiq yoʻlda egiluvchan ulagich; ruli ishlamaydigan transport (qisman ortib olib ketishdan tashqari).",
+    "uz_Cyrl": "Икки ва ундан кўп транспортни шатакка олиш; умумий узунлик 20 метрдан ошиши; сирпанчиқ йўлда эгилувчан улагич; рули ишламайдиган транспорт (қисман ортиб олиб кетишдан ташқари).",
+    "ru": "Буксировать две машины и больше; общая длина больше 20 метров; гибкая сцепка на скользкой дороге; машина с неисправным рулём (кроме частичной погрузки)."
+   },
+   "hook": {
+    "uz": "Bitta mashina, yigirma metr, muzda arqon yoʻq.",
+    "uz_Cyrl": "Битта машина, йигирма метр, музда арқон йўқ.",
+    "ru": "Одна машина, двадцать метров, в гололёд без троса."
+   }
+  }
+ ]
+}

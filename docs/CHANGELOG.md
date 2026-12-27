@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — keywords section (2026-12-28)
+- Oʻqish → Kalit soʻzlar: 53 memory cards with a short key, meaning, memory hook and rule clause, filtered by 7 topics, in three languages, offline; a memorising mode where forgotten cards come back (`docs/KEYWORDS.md`).
+- The cards are compared with the rules text but not checked by an instructor, so staging and production hide the section.
+
 ### Added — animated explanations (2026-12-28)
 - After an answer the question's picture is replaced by an animated scene that starts by itself: pause, seek, replay, direction chips, and a switch back to the original picture. In the exam it is only in the answer review. Questions without an animation, the design, scoring and saved attempts are unchanged. Works offline (`docs/QUESTION_ANIMATIONS.md`).
 - `build_content_pack --animations`: scenes are matched by permanent question code and left out when the question or its right answer has changed. Dev channel only.

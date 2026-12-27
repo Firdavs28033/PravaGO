@@ -13,6 +13,7 @@ Last updated: 2026-12-28 (animated explanations).
 | 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | 🔎 In review. Code complete; the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
+| 5b+ | Keywords section ("Kalit soʻzlar") | 🟡 Built, awaiting PO review of the design and texts. No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -170,3 +171,15 @@ Known limitations:
 | Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
+
+## Keywords section (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 53 cards in 3 languages, each with its rule clause | ✅ | `mobile/test/unit/keywords_test.dart` |
+| Topic filter, memorising mode, progress kept on the device, offline | ✅ | `mobile/test/widget/keywords_flow_test.dart` |
+| Hidden in production until an instructor approves the cards | ✅ | same file |
+| Instructor check; human review of the Uzbek Cyrillic and Russian texts | ⏳ Not done | `KEYWORDS.md` |
+| Phone run | ⏳ Not done | |
+
+Test results (local, 2026-12-28): Flutter analyze 0 issues, 603 tests passed (19 new, 4 of them goldens). The backend is unchanged and its tests were not run. Security: the section reads one bundled file, sends nothing over the network and stores only card ids.

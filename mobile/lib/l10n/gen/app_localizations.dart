@@ -1926,6 +1926,114 @@ abstract class AppLocalizations {
   /// **'Oʻzingiz belgilagan savollar'**
   String get learnSavedDesc;
 
+  /// No description provided for @learnKeywords.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kalit soʻzlar'**
+  String get learnKeywords;
+
+  /// No description provided for @learnKeywordsDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqam va qoidalarni oson eslab qolish'**
+  String get learnKeywordsDesc;
+
+  /// No description provided for @keywordsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kalit soʻzlar'**
+  String get keywordsTitle;
+
+  /// No description provided for @keywordsAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get keywordsAll;
+
+  /// No description provided for @keywordsProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'{total} tadan {known} tasi yodlandi'**
+  String keywordsProgress(int known, int total);
+
+  /// No description provided for @keywordsStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yodlashni boshlash'**
+  String get keywordsStart;
+
+  /// No description provided for @keywordsRepeatAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasini takrorlash'**
+  String get keywordsRepeatAll;
+
+  /// No description provided for @keywordsKnown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yodlandi'**
+  String get keywordsKnown;
+
+  /// No description provided for @keywordsClause.
+  ///
+  /// In uz, this message translates to:
+  /// **'YHQ, {numbers}-band'**
+  String keywordsClause(String numbers);
+
+  /// No description provided for @keywordsAnnex.
+  ///
+  /// In uz, this message translates to:
+  /// **'YHQ, {numbers}-ilova'**
+  String keywordsAnnex(String numbers);
+
+  /// No description provided for @keywordsReviewNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl harakati qoidalari matni ({date} tahriri) bilan solishtirilgan. Instruktor hali tekshirmagan'**
+  String keywordsReviewNote(String date);
+
+  /// No description provided for @keywordsDrillTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yodlash'**
+  String get keywordsDrillTitle;
+
+  /// No description provided for @keywordsRecallHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kalitini eslang, keyin javobni oching'**
+  String get keywordsRecallHint;
+
+  /// No description provided for @keywordsReveal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobni koʻrsatish'**
+  String get keywordsReveal;
+
+  /// No description provided for @keywordsAgain.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yana takrorlash'**
+  String get keywordsAgain;
+
+  /// No description provided for @keywordsRemembered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Esladim'**
+  String get keywordsRemembered;
+
+  /// No description provided for @keywordsDoneTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barakalla!'**
+  String get keywordsDoneTitle;
+
+  /// No description provided for @keywordsDoneBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta kalit soʻzni esladingiz. Ertaga yana bir marta takrorlang.'**
+  String keywordsDoneBody(int count);
+
   /// No description provided for @topicLengthTitle.
   ///
   /// In uz, this message translates to:
