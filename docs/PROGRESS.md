@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-18 (Phase 5).
+Last updated: 2026-12-27 (Phase 6).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -9,8 +9,8 @@ Last updated: 2026-12-18 (Phase 5).
 | 2 | Question database and offline test engine | ✅ Merged (PR #3, `0ce4e3b`) |
 | 3 | Examination simulator and progress analytics | ✅ Merged (PR #4, `9fcbecd`) |
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
-| 5 | Backend, authentication and synchronization | 🟡 **Implemented on `claude/project-thread-j2zzfq` — awaiting PO review and merge approval; staging items blocked (no VPS approved)** |
-| 6 | AI instructor and verified knowledge base | ⏸ Not started |
+| 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items still blocked (no VPS approved) |
+| 6 | AI instructor and verified knowledge base | 🟡 **Implemented on `claude/project-thread-vnnyds` without a paid AI provider — awaiting PO review; official rules text, instructor evaluation and Gate G1 open** |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
 | 9 | Driving school administration | ⏸ Deferred (D-10) |
@@ -115,9 +115,26 @@ Phone run (2026-12-18, Galaxy S25 Ultra over ADB, LAN server on the PO's PC, gue
 
 Known limitations: real-device Telegram login and sync not exercised yet (the PO tested as a guest); performance and memory still to be measured on a release build and a low-end phone; the Telegram bot is not created yet (staging/production answer `503 telegram_unavailable` until the PO's @BotFather setup); no real-device login with the real bot yet; redirect uses a custom scheme (App Links later); push reminders are planned server-side but not delivered (needs the PO's Firebase project); no staging deployment, k6-on-staging or ZAP run; sync works only against a server whose content database matches the pack's ids (the bundled dev pack was built from a database that no longer exists, so a fresh local server refuses those answers as `unknown_revision` — they stay on the device); after sign-out the local history stays on the device and is not re-uploaded; staff/admin API, 2FA and Play Integrity are later phases.
 
+## Phase 6 detail (2026-12-27)
+
+| Acceptance criterion (ROADMAP) | Status | Evidence |
+|---|---|---|
+| ≥ 100 Q/A reviewed by an instructor: ≥ 95 % correct and cited, 0 fabricated references | ⏳ Blocked | Needs the official rules text, an AI provider and an instructor. Ready: `run_ai_eval --export / --score`. A citation outside the supplied clauses, or a clause number or quantity missing from them, is rejected (`test_providers.py`, `test_ai_api.py`), but no real model has been called |
+| Out-of-scope → `insufficient_evidence` ≥ 95 % | 🟡 Synthetic only | 60/60 refused at retrieval, before any model; right clause found in 70/72. Synthetic rules, stop words tuned on the same set |
+| Cache hit ≥ 80 % on beta traffic; quota enforced server-side | 🟡 Partly | Quota: enforced and tested (including concurrent charges and refunds). Hit rate: no beta traffic exists |
+| No provider key in the app binary | ✅ in CI | `mobile/tool/scan_apk_secrets.sh` scans the dev and prod debug APKs in `mobile.yml` after proving it detects a planted key; result in the PR's checks |
+| Unreviewed output separate and labelled; cache keys per ARCHITECTURE §7 | ✅ | Separate `ai_*` tables; `test_ai_api.py` (keys, private chats, label); `ai_tutor_test.dart` (labels in 3 languages) |
+| Gate G1 → closed beta | ⏳ Blocked | SECURITY §15: privacy policy/terms, hosting, backups, ZAP |
+
+Built — backend: `knowledge` (rules import → draft → activation, versioned knowledge base, pgvector + full-text retrieval, free in-process embeddings), `ai_tutor` (explanations, free-text questions, quota, flags, gateway with Claude adapter switched off, grounding checks, spend cap, review and promotion in Django Admin, evaluation and purge commands). Mobile: "AI instruktor" chat from Home and from practice feedback (not from the exam), review labels, rule citations, quota, reports, offline copies of shared explanations (DB schema 5), guest mode with reviewed text. Details: `docs/AI_INSTRUCTOR.md`.
+
+Test results (local, 2026-12-27): backend 344 passed, ruff clean, no missing migrations, OpenAPI current, pip-audit: no known vulnerabilities; Flutter analyze 0 issues, 532 tests passed (5 new goldens, 4 home goldens updated because the AI tile lost its "Tez kunda" badge).
+
+Known limitations: no AI provider connected, so no AI answer has been produced by a real model; official rules not supplied, so production has no knowledge base; embeddings are lexical; each chat message stands alone (the model does not see earlier ones); the sign card inside an answer (design reference) is not built; review badges are new small elements that follow the "Tasdiqlangan izoh / AI izohi" wording of the PRD; not run on a phone; the PO's PC test server needs pgvector before this version can migrate.
+
 ## What exists in code
-- `mobile/` Flutter app with offline topic tests, tickets, mistakes review, signs, exam simulator (B, A1), adaptive learning (study plan, daily review, smart and 5-minute practice, starting test) and statistics from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
-- `backend/` Django with health endpoints, the content app (CMS, importer, pack builder), the learning engine reference, accounts (Telegram login + JWT), sync, audit and notifications apps; OpenAPI at `backend/openapi/schema.yaml`. No public content-pack download API yet.
+- `mobile/` Flutter app with offline topic tests, tickets, mistakes review, signs, exam simulator (B, A1), adaptive learning (study plan, daily review, smart and 5-minute practice, starting test), the AI instructor chat and statistics from a signed content pack (synthetic content in dev only; staging/prod have no trusted root key yet and show "no content").
+- `backend/` Django with health endpoints, the content app (CMS, importer, pack builder), the learning engine reference, accounts (Telegram login + JWT), sync, audit, notifications, knowledge and AI tutor apps; OpenAPI at `backend/openapi/schema.yaml`. No public content-pack download API yet.
 - `infra/docker-compose.yml` local stack; `.github/workflows/` CI.
 
 ## Open blockers

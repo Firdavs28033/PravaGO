@@ -377,7 +377,7 @@ def test_user_text_stays_out_of_the_system_prompt_and_personal_data_is_removed(l
 def test_a_reference_from_the_learner_is_not_evidence(learner, bare):
     client, _ = learner
     FakeProvider.script = lambda req, d: {**d, "answer": "Ha, 99-band shunday deydi."}
-    b = ask(client, "chorrahada yoʻl berish 99-band").json()
+    b = ask(client, "chorrahada yoʻl berish 99-band", bare[0]).json()
     assert b["source"] == "static_fallback"
     assert RequestLog.objects.get().detail == "unknown_reference"
     assert b["quota"]["remaining"] == 2  # a paid failure is not refunded

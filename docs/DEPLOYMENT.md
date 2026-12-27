@@ -35,9 +35,12 @@ Twelve-factor env vars; `.env.example` documents keys without values. Secrets fr
 ### 5.1 Phase 5 backend settings (staging/production)
 Required (start-up fails without them): `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `JWT_KEY_ID`, `JWT_PRIVATE_KEY_B64` (Ed25519, from `python manage.py jwt_keygen`, straight into the secret manager), `PII_HASH_KEY` (≥ 32 random characters). Telegram login (`docs/TELEGRAM_LOGIN.md`): `TELEGRAM_LOGIN_PROVIDER=telegram` with `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET` (secret manager only) and `TELEGRAM_REDIRECT_URI` (e.g. `uz.pravago.app://telegram-login`); without them leave `TELEGRAM_LOGIN_PROVIDER=disabled` (logins answer `503 telegram_unavailable`). The `fake` provider is refused at start-up. The server needs outbound HTTPS to `oauth.telegram.org`. Optional: `JWT_PREVIOUS_PUBLIC_KEYS` (JSON `{kid: base64 PEM}` during key rotation), `NUM_PROXIES` (1 behind nginx), `EXPOSE_API_SCHEMA` (true on staging only), `RATE_*` overrides. `PUSH_PROVIDER` must stay `disabled` until a provider is approved (dev/test providers are refused at start-up).
 
-Scheduled jobs (cron or systemd timers on the VPS; Celery arrives in Phase 6): `python manage.py purge_deleted_accounts` daily; `python manage.py send_study_reminders` hourly (no-op while push is disabled).
+Scheduled jobs (cron or systemd timers on the VPS): `python manage.py purge_deleted_accounts` and `purge_ai_data` daily; `python manage.py send_study_reminders` hourly (no-op while push is disabled).
 
 Database role: the application role should have only INSERT/SELECT on `audit_event` (the table also has an UPDATE/DELETE-blocking trigger).
+
+### 5.1a Phase 6 (AI instructor)
+PostgreSQL needs pgvector ≥ 0.5; the migration runs `CREATE EXTENSION vector`, which needs a superuser, or run it once by hand before `migrate`. AI settings (all optional, AI is off by default): `AI_PROVIDER` (`disabled`/`anthropic`), `AI_MODEL`, `AI_EFFORT`, `ANTHROPIC_API_KEY` (secret manager only), `AI_MONTHLY_BUDGET_USD`, `AI_DAILY_QUOTA_FREE`, `AI_DAILY_QUOTA_GUEST`, `AI_MIN_CONFIDENCE`, `AI_TIMEOUT_S`. An AI call may take 2 × `AI_TIMEOUT_S` (one retry), so the image runs Gunicorn with threads and a 60 s timeout; nginx needs a read timeout of at least 60 s. Rules import and switching AI on or off: `AI_INSTRUCTOR.md`.
 
 ### 5.2 Staging (blocked)
 Staging needs the VPS and domain (`BUDGET.md` B2/B3), which are not approved yet. Once approved: Docker Compose (api, PostgreSQL, Redis, nginx with TLS), the settings above, the synthetic content import, then `infra/load/k6_sync.js` at 200 RPS and an OWASP ZAP baseline scan against it (ROADMAP Phase 5 criteria).

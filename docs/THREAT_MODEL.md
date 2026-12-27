@@ -42,8 +42,8 @@ Status: **Phase 0, v0.2** (2026-12-11). Method: STRIDE per data-flow element, sc
 | T8 | I | PII leaks in logs, Sentry, analytics | 2 | 2 | Redaction processors, Sentry `send_default_pii=False`, allow-listed analytics props | 1+ |
 | T9 | I | Scraping of licensed question bank via API or APK | 3 | 2 | Content delivered as signed pack (cannot fully prevent offline extraction — accepted residual risk); per-user rate limits; watermarking pack per channel; licence terms with partner must acknowledge offline distribution | 2/5 |
 | T10 | D | Login endpoint flooding (stored login requests) | 2 | 1 | Per-IP limits, 10-min TTL, daily purge; no SMS, so no toll-fraud cost (SMS removed by PO decision 2026-12-17) | 5 |
-| T11 | D | AI cost exhaustion | 3 | 2 | Quotas, caching, pre-generated reviewed explanations, global budget kill-switch, per-minute limits | 6 |
-| T12 | E | Prompt injection makes AI produce fake rules or harmful content | 2 | 2 | Grounding check (citations ⊆ retrieved), schema validation, no tools/actions for the model, low-confidence fallback, user flagging | 6 |
+| T11 | D | AI cost exhaustion | 3 | 2 | Quotas, caching, pre-generated reviewed explanations, monthly cap reserved before each call, single call per shared answer, billed failures keep the quota charge, per-minute limits | 6 |
+| T12 | E | Prompt injection makes AI produce fake rules or harmful content | 2 | 2 | Grounding check (citations ⊆ retrieved; clause numbers and quantities must occur in the cited text; learner text is never evidence), schema validation, no tools/actions for the model, low-confidence fallback, user flagging | 6 |
 | T13 | E | Staff account compromise → mass content tampering | 1 | 3 | 2FA, least privilege, four-eyes publish, audit alerts, IP allow-list for admin (optional) | 2/10 |
 | T14 | E | Vulnerable dependency / CI supply chain | 2 | 3 | Lockfiles with hashes, scanners, SHA-pinned actions, minimal token permissions | 1 |
 | T18 | S | Forged Telegram Mini App `initData` to impersonate a user | 2 | 3 | HMAC validation with bot token server-side, `auth_date` freshness, explicit account linking via a Telegram login | P2 |

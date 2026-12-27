@@ -72,23 +72,26 @@ Event types (Phase 5). Payloads are strict (unknown or missing fields → `rejec
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/ai/explanations` | user (guest limited) | `{question_revision_id, lang, selected_option_id?}` → reviewed explanation if one exists, else universal or option-specific AI explanation (shared caches). |
-| POST | `/ai/messages` | user | Free-text follow-up about a question; user-specific cache only, 30-day retention. |
-| GET | `/ai/quota` | user | Remaining daily quota. |
-| POST | `/ai/explanations/{id}/flags` | user | Report a wrong/unclear explanation. |
+| POST | `/ai/messages` | learner | `{message ≤ 500, lang, question_revision_id?, selected_option_id?}` → `{message_id, target_type, source, answer, explanation, rule_refs, …}`. Private cache only, 30-day retention. |
+| GET | `/ai/quota` | user | `{limit, remaining, resets_at, ai_available}`. |
+| POST | `/ai/explanations/{id}/flags` | learner | `{target_type, reason: wrong\|unclear\|outdated\|other, comment?}` → 204. |
+
+Both POSTs that ask for an answer need an `Idempotency-Key`. A `static_fallback` carries `fallback_reason`: `insufficient_evidence`, `ai_unavailable` or `quota_exceeded`. `503 ai_busy`: the same answer is being generated, retry shortly. The app adds the label for `source`; the server does not send one. Source of truth: `backend/openapi/schema.yaml`.
 
 Response shape (`200`):
 ```json
 {
   "explanation_id": "uuid",
+  "target_type": "educational | ai_universal | ai_option",
   "source": "reviewed | ai_unreviewed | static_fallback",
   "cache": "hit | miss",
   "insufficient_evidence": false,
+  "fallback_reason": null,
   "correct_reasoning": "…",
   "per_option": [{"option_id": "uuid", "is_correct": false, "reason": "…"}],
   "rule_refs": [{"document": "YHQ", "clause": "8.3", "version_label": "…", "excerpt": "…"}],
   "simple_summary": "…",
-  "label": "AI izohi — tekshirilmagan (AI explanation, not reviewed)",
-  "quota": {"remaining": 4, "resets_at": "2026-12-12T00:00:00+05:00"}
+  "quota": {"limit": 3, "remaining": 2, "resets_at": "2026-12-12T00:00:00+05:00"}
 }
 ```
 

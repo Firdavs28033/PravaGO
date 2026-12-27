@@ -229,6 +229,7 @@ sequenceDiagram
   The model id is stored with each row but is not a key part; instead, any change of provider or model **must** bump `prompt_version` (enforced by config validation), so outputs from different models are never mixed under one key. Any `kb_version` change invalidates AI caches automatically. Only the reviewed educational explanation is bundled offline; AI caches are online-only plus a small on-device cache.
 - **Provider-independent gateway (D-08):** `LLMProvider` interface (`generate_structured(prompt, schema, params)`) with adapters per vendor, configured by settings; timeouts, retries, circuit breaker, cost accounting per call.
 - **Structured output** (JSON Schema): `correct_reasoning`, `per_option[]`, `rule_refs[]`, `simple_summary`, `confidence`, `insufficient_evidence`.
+- **As built (Phase 6):** embeddings are lexical and in-process, no paid provider is connected, background work runs as management commands; see `AI_INSTRUCTOR.md`.
 - **Guardrails:** citations must match retrieved chunk IDs, otherwise the answer is discarded; prompts are versioned; prompt-injection text in user input is never placed in the system role; output is rendered as plain text/Markdown subset, never HTML.
 - **Cost control:** pre-generate and human-review explanations for all published questions in the background; live calls only for cache misses; per-user daily quotas per plan; global monthly budget kill-switch.
 

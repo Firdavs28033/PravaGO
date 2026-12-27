@@ -104,11 +104,11 @@ Acceptance criteria:
 ## Phase 6 — AI instructor and verified knowledge base (est. 3 weeks)
 Scope: knowledge ingestion of the official rules text (once supplied), chunking + embeddings (pgvector), LLM gateway (provider-agnostic), structured explanations, caching, quotas, flagging, review queue, AI chat UI.
 Acceptance criteria:
-- [ ] Evaluation set of ≥ 100 question/answer pairs reviewed by an instructor: ≥ 95 % judged correct and correctly cited; 0 fabricated rule references.
-- [ ] Out-of-scope / no-evidence prompts return `insufficient_evidence` ≥ 95 % of the time.
-- [ ] Cache hit rate ≥ 80 % on replayed beta traffic; per-user quota enforced server-side.
-- [ ] No provider key in the app binary (automated APK string scan).
-- [ ] Unreviewed AI output is stored separately and labelled; cache keys follow ARCHITECTURE §7.
+- [ ] Evaluation set of ≥ 100 question/answer pairs reviewed by an instructor: ≥ 95 % judged correct and correctly cited; 0 fabricated rule references. — blocked: rules text, provider, instructor
+- [ ] Out-of-scope / no-evidence prompts return `insufficient_evidence` ≥ 95 % of the time. — 60/60 on synthetic rules; repeat on the official text
+- [ ] Cache hit rate ≥ 80 % on replayed beta traffic; per-user quota enforced server-side. — quota done; hit rate needs beta traffic
+- [x] No provider key in the app binary (automated APK string scan in `mobile.yml`).
+- [x] Unreviewed AI output is stored separately and labelled; cache keys follow ARCHITECTURE §7.
 - [ ] **Gate G1 passed → closed beta (free) may start.**
 
 ## Phase 7 — Interactive traffic scenarios and gamification (est. 3 weeks)

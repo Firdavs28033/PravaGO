@@ -20,6 +20,7 @@ Status: **Phase 0, v0.1** (2026-12-11).
 | 2026-12-15 | Phase 4: no new dependencies, no services, no paid APIs | $0 | 4 | — | — |
 | 2026-12-16 | Phase 5: open-source dependencies only (PyJWT, drf-spectacular); k6 (open source) for a local load test. **No SMS provider, no VPS, no Firebase project created** | $0 | 5 | — | — |
 | 2026-12-17 | Phase 5: SMS replaced by the free "Log In With Telegram" (PO decision); new open-source dependency flutter_web_auth_2. No paid service | $0 | 5 | — | — |
+| 2026-12-27 | Phase 6: open-source dependencies only (pgvector, anthropic SDK); embeddings run in-process. **No AI provider account, key or paid call** | $0 | 6 | — | — |
 
 **Total spent: $0 of $200.**
 
@@ -43,6 +44,17 @@ Not in the $200 target (decide later): Apple Developer Program ($99/year public 
 - **B2 + B3 (VPS + domain)** are needed for the staging deployment, the k6 run on staging and the OWASP ZAP baseline (ROADMAP Phase 5). Not purchased.
 - **Telegram login (replaces B5, free)**: the PO creates the bot in @BotFather and registers the redirect URIs (steps in `docs/TELEGRAM_LOGIN.md`). Until then staging/production answer `503 telegram_unavailable`.
 - **Firebase (FCM push)**: free tier, but the project must be created by the PO under their Google account; its config files must never be committed.
+
+### Waiting for a PO decision (Phase 6): AI provider (B4)
+Public list prices as of 2026-12-10, verify before activation; per-answer costs are estimates, no paid call was made.
+
+| Option | Estimated cost per new explanation | Proposed monthly cap |
+|---|---|---|
+| Stay without a provider (current) | $0 | — |
+| Claude Haiku 5.5 | ≈ $0.001 | $10 |
+| Claude Sonnet 5.6 | ≈ $0.02 | $25 (≈ 1,200 new explanations) |
+
+A shared explanation is paid for once and then served from the cache. The PO creates the API key; it goes only into the secret manager.
 
 ## 5. Cost controls built into the architecture
 - Offline-first app: Phases 1–4 need no server.
