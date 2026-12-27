@@ -42,7 +42,7 @@ class FakeSettingsRepository implements SettingsRepository {
 /// Reads the signed dev starter pack straight from `assets/` (flavour
 /// assets are not bundled under `flutter test`).
 class FilePackSource implements BundledPackSource {
-  FilePackSource([this.basePath = 'assets/content/dev/2']);
+  FilePackSource([this.basePath = 'assets/content/dev/3']);
 
   final String basePath;
 

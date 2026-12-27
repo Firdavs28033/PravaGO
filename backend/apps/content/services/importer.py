@@ -8,6 +8,7 @@ and that still goes through the normal workflow with a separate reviewer.
 
 import datetime as dt
 import json
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -60,9 +61,31 @@ def _date(value):
     return dt.date.fromisoformat(value) if value else None
 
 
-def _upsert_reference_data(data: dict) -> Source | None:
+def _random_ids(*_parts) -> dict:
+    return {}  # real content: the model's random UUIDs
+
+
+_FIXTURE_NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://pravago.uz/fixtures/synthetic")
+
+
+def _stable_ids(*parts) -> dict:
+    """Same ids on every import of the synthetic fixtures, so a freshly
+    imported dev server knows the revisions of the bundled dev pack."""
+    return {"id": uuid.uuid5(_FIXTURE_NS, ":".join(str(p) for p in parts))}
+
+
+def _upsert(model, ids, *, defaults: dict, **lookup):
+    key = (model.__name__.lower(), *(getattr(v, "pk", v) for v in lookup.values()))
+    return model.objects.update_or_create(
+        **lookup, defaults=defaults, create_defaults={**defaults, **ids(*key)}
+    )
+
+
+def _upsert_reference_data(data: dict, ids=_random_ids) -> Source | None:
     for lic in data.get("licenses", []):
-        License.objects.update_or_create(
+        _upsert(
+            License,
+            ids,
             code=lic["code"],
             defaults={
                 "allows_commercial_use": lic.get("allows_commercial_use", False),
@@ -72,7 +95,9 @@ def _upsert_reference_data(data: dict) -> Source | None:
             },
         )
     for c in data.get("categories", []):
-        Category.objects.update_or_create(
+        _upsert(
+            Category,
+            ids,
             slug=c["slug"],
             defaults={
                 "name_uz_latn": c["name"]["uz_latn"],
@@ -82,7 +107,9 @@ def _upsert_reference_data(data: dict) -> Source | None:
             },
         )
     for t in data.get("topics", []):
-        Topic.objects.update_or_create(
+        _upsert(
+            Topic,
+            ids,
             slug=t["slug"],
             defaults={
                 "category": Category.objects.get(slug=t["category"]),
@@ -94,11 +121,13 @@ def _upsert_reference_data(data: dict) -> Source | None:
             },
         )
     for d in data.get("rule_documents", []):
-        doc, _ = RuleDocument.objects.update_or_create(
-            code=d["code"], defaults={"title": d.get("title", d["code"])}
+        doc, _ = _upsert(
+            RuleDocument, ids, code=d["code"], defaults={"title": d.get("title", d["code"])}
         )
         for v in d.get("versions", []):
-            ver, _ = RuleDocumentVersion.objects.update_or_create(
+            ver, _ = _upsert(
+                RuleDocumentVersion,
+                ids,
                 document=doc,
                 version_label=v["label"],
                 defaults={
@@ -108,7 +137,9 @@ def _upsert_reference_data(data: dict) -> Source | None:
                 },
             )
             for cl in v.get("clauses", []):
-                RuleClause.objects.update_or_create(
+                _upsert(
+                    RuleClause,
+                    ids,
                     document_version=ver,
                     clause_ref=cl["ref"],
                     lang=cl["lang"],
@@ -117,7 +148,9 @@ def _upsert_reference_data(data: dict) -> Source | None:
     src = data.get("source")
     if not src or not License.objects.filter(code=src.get("license")).exists():
         return None
-    source, _ = Source.objects.update_or_create(
+    source, _ = _upsert(
+        Source,
+        ids,
         name=src["name"],
         kind=src["kind"],
         defaults={"license": License.objects.get(code=src["license"])},
@@ -132,8 +165,9 @@ def _hash(q: dict) -> str | None:
     return T.content_hash({lang: tr[lang].get("stem", "") for lang in LANGS}, q["options"])
 
 
-def _create_revision(q: dict, question: Question, revision_no: int, author, media_by_key):
+def _create_revision(q: dict, question: Question, revision_no: int, author, media_by_key, ids):
     rev = QuestionRevision.objects.create(
+        **ids("revision", q["code"], revision_no, _hash(q)),
         content_hash=_hash(q) or "",
         question=question,
         revision_no=revision_no,
@@ -160,7 +194,9 @@ def _create_revision(q: dict, question: Question, revision_no: int, author, medi
             translation_status=t["status"],
         )
     for pos, o in enumerate(q["options"], start=1):
-        opt = AnswerOption.objects.create(revision=rev, position=pos, is_correct=o["correct"])
+        opt = AnswerOption.objects.create(
+            **ids("option", rev.id, pos), revision=rev, position=pos, is_correct=o["correct"]
+        )
         for lang in LANGS:
             AnswerOptionTranslation.objects.create(
                 option=opt,
@@ -229,7 +265,8 @@ def _import_data(
     if data.get("format") != FORMAT:
         raise ImportFailed([Issue("format", f"Unsupported format: {data.get('format')!r}")])
 
-    source = _upsert_reference_data(data)
+    ids = _stable_ids if publish_synthetic else _random_ids
+    source = _upsert_reference_data(data, ids)
     media_index = {m["key"]: m for m in data.get("media", [])}
 
     issues: list[Issue] = []
@@ -279,7 +316,9 @@ def _import_data(
     result = ImportResult(warnings=[i for i in issues if i.severity == "warning"])
     media_by_key = {}
     for key, m in media_index.items():
-        asset, _ = MediaAsset.objects.update_or_create(
+        asset, _ = _upsert(
+            MediaAsset,
+            ids,
             storage_key=m["file"],
             defaults={
                 "kind": m.get("kind", "svg"),
@@ -299,11 +338,15 @@ def _import_data(
     for q in data.get("questions", []):
         question, _created = Question.objects.get_or_create(
             public_code=q["code"],
-            defaults={"topic": Topic.objects.get(slug=q["topic"]), "source": source},
+            defaults={
+                "topic": Topic.objects.get(slug=q["topic"]),
+                "source": source,
+                **ids("question", q["code"]),
+            },
         )
         last = question.revisions.order_by("-revision_no").first()
         rev = _create_revision(
-            q, question, (last.revision_no + 1) if last else 1, author, media_by_key
+            q, question, (last.revision_no + 1) if last else 1, author, media_by_key, ids
         )
         if publish_synthetic:
             workflow.submit_for_review(rev)
@@ -312,7 +355,9 @@ def _import_data(
         result.questions += 1
 
     for order, sg in enumerate(data.get("signs", [])):
-        Sign.objects.update_or_create(
+        _upsert(
+            Sign,
+            ids,
             code=sg["code"],
             defaults={
                 "group": sg["group"],
@@ -330,7 +375,9 @@ def _import_data(
         result.signs += 1
 
     for t in data.get("tickets", []):
-        ticket, _ = Ticket.objects.update_or_create(
+        ticket, _ = _upsert(
+            Ticket,
+            ids,
             code=t["code"],
             defaults={
                 "name_uz_latn": t["name"]["uz_latn"],

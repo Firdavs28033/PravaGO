@@ -19,6 +19,7 @@ TELEGRAM_CLIENT_ID = "1234567"
 TELEGRAM_REDIRECT_URI = "uz.pravago.app.dev://telegram-login"
 PUSH_PROVIDER = "memory"
 EXPOSE_API_SCHEMA = True
+CONTENT_CHANNELS = ["dev", "production"]
 # Separate Redis database so tests never clobber a dev cache.
 REDIS_URL = env("TEST_REDIS_URL", default="redis://localhost:6379/15")  # noqa: F405
 CACHES["default"]["LOCATION"] = REDIS_URL  # noqa: F405

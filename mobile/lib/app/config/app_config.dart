@@ -80,14 +80,14 @@ class AppConfig {
   /// until then those builds trust no pack at all.
   Map<String, String> get contentRootKeys => switch (flavor) {
     Flavor.dev => const {
-      'root-dev-1': 'YFY+2aBstnL3WymfRNnTFIsudgDeKt8QHkhwTujQtR4=',
+      'root-dev-2': 'Mj9EBQf8beYXKbuddEzKA+ksZA9ONJeL0XL6sIYMMuY=',
     },
     Flavor.staging || Flavor.prod => const {},
   };
 
   /// Starter pack bundled as Flutter assets (dev flavour only).
   String? get bundledPackPath =>
-      flavor == Flavor.dev ? 'assets/content/dev/2' : null;
+      flavor == Flavor.dev ? 'assets/content/dev/3' : null;
 }
 
 /// Must equal `version:` in pubspec.yaml (checked by test/unit/config_test.dart).

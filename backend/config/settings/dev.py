@@ -27,5 +27,6 @@ TELEGRAM_REDIRECT_URI = env("TELEGRAM_REDIRECT_URI", default="uz.pravago.app.dev
 TELEGRAM_FAKE_DEV_SUB = "dev-learner-1"
 TELEGRAM_FAKE_DEV_PHONE = "998900000001"
 EXPOSE_API_SCHEMA = True
+CONTENT_CHANNELS = env.list("CONTENT_CHANNELS", default=["dev"])
 
 LOGGING = build_logging(level=LOG_LEVEL, json=env.bool("LOG_JSON", default=False))

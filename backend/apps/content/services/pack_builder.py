@@ -31,9 +31,11 @@ from ..models import (
     Topic,
 )
 from . import signing
+from .text import search_key
 
 PACK_FORMAT = "pravago-content-pack/1"
-SCHEMA_VERSION = 2  # 2: exam_configs table
+# 2: exam_configs table. 3: sources, rule document titles, search index.
+SCHEMA_VERSION = 3
 NON_SYNTHETIC_CHANNELS = {Channel.BETA, Channel.PRODUCTION}
 
 SCHEMA = """
@@ -45,7 +47,9 @@ CREATE TABLE topics (id TEXT PRIMARY KEY, category_id TEXT NOT NULL, slug TEXT N
   exam_weight REAL NOT NULL, sort_order INTEGER NOT NULL);
 CREATE TABLE questions (revision_id TEXT PRIMARY KEY, question_id TEXT NOT NULL,
   public_code TEXT NOT NULL, topic_id TEXT NOT NULL, revision_no INTEGER NOT NULL,
-  difficulty INTEGER NOT NULL, content_hash TEXT NOT NULL, synthetic INTEGER NOT NULL);
+  difficulty INTEGER NOT NULL, content_hash TEXT NOT NULL, synthetic INTEGER NOT NULL,
+  source_id TEXT NOT NULL);
+CREATE TABLE sources (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL);
 CREATE TABLE question_texts (revision_id TEXT NOT NULL, lang TEXT NOT NULL, stem TEXT NOT NULL,
   explanation TEXT NOT NULL, PRIMARY KEY (revision_id, lang));
 CREATE TABLE options (id TEXT PRIMARY KEY, revision_id TEXT NOT NULL, position INTEGER NOT NULL,
@@ -57,7 +61,9 @@ CREATE TABLE media (id TEXT PRIMARY KEY, storage_key TEXT NOT NULL, kind TEXT NO
   alt_uz_cyrl TEXT NOT NULL, alt_ru TEXT NOT NULL, data BLOB NOT NULL);
 CREATE TABLE question_media (revision_id TEXT NOT NULL, media_id TEXT NOT NULL, role TEXT NOT NULL);
 CREATE TABLE rule_refs (revision_id TEXT NOT NULL, document_code TEXT NOT NULL,
-  version_label TEXT NOT NULL, clause_ref TEXT NOT NULL);
+  document_title TEXT NOT NULL, version_label TEXT NOT NULL, clause_ref TEXT NOT NULL);
+CREATE VIRTUAL TABLE search USING fts5(kind UNINDEXED, ref UNINDEXED, title, body,
+  detail=column, tokenize='ascii');
 CREATE TABLE tickets (id TEXT PRIMARY KEY, code TEXT NOT NULL, name_uz_latn TEXT NOT NULL,
   name_uz_cyrl TEXT NOT NULL, name_ru TEXT NOT NULL, kind TEXT NOT NULL,
   category_code TEXT NOT NULL);
@@ -90,6 +96,13 @@ class BuiltPack:
     signature_path: Path
 
 
+def _index(con, kind: str, ref, titles: list[str], bodies: list[str]) -> None:
+    con.execute(
+        "INSERT INTO search VALUES (?,?,?,?)",
+        (kind, str(ref), search_key(" ".join(titles)), search_key(" ".join(bodies))),
+    )
+
+
 def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
     con = sqlite3.connect(path)
     try:
@@ -117,10 +130,10 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
             rev = q.current_published_revision
             included_questions.add(q.id)
             con.execute(
-                "INSERT INTO questions VALUES (?,?,?,?,?,?,?,?)",
+                "INSERT INTO questions VALUES (?,?,?,?,?,?,?,?,?)",
                 (
                     str(rev.id), str(q.id), q.public_code, str(q.topic_id), rev.revision_no,
-                    rev.difficulty, rev.content_hash, int(q.is_synthetic),
+                    rev.difficulty, rev.content_hash, int(q.is_synthetic), str(q.source_id),
                 ),
             )  # fmt: skip
             for t in rev.translations.all():
@@ -138,6 +151,15 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                         "INSERT INTO option_texts VALUES (?,?,?,?)",
                         (str(o.id), ot.lang, ot.text, ot.why_incorrect),
                     )
+            texts = list(rev.translations.all())
+            _index(
+                con,
+                "question",
+                rev.id,
+                [t.stem for t in texts],
+                [ot.text for o in rev.options.all() for ot in o.translations.all()]
+                + [t.explanation for t in texts],
+            )
             for m in rev.media.all():
                 media_ids.add(m.asset_id)
                 con.execute(
@@ -146,10 +168,11 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                 )
             for cl in rev.rule_clauses.select_related("document_version__document").distinct():
                 con.execute(
-                    "INSERT INTO rule_refs VALUES (?,?,?,?)",
+                    "INSERT INTO rule_refs VALUES (?,?,?,?,?)",
                     (
                         str(rev.id),
                         cl.document_version.document.code,
+                        cl.document_version.document.title,
                         cl.document_version.version_label,
                         cl.clause_ref,
                     ),
@@ -164,6 +187,15 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                     str(sg.media_id), int(sg.source.kind == "synthetic"), sg.sort_order,
                 ),
             )  # fmt: skip
+            _index(
+                con,
+                "sign",
+                sg.code,
+                [sg.code, sg.name_uz_latn, sg.name_uz_cyrl, sg.name_ru],
+                [sg.description_uz_latn, sg.description_uz_cyrl, sg.description_ru],
+            )
+        for s in {q.source_id: q.source for q in questions}.values():
+            con.execute("INSERT INTO sources VALUES (?,?,?)", (str(s.id), s.kind, s.name))
         for a in MediaAsset.objects.filter(id__in=media_ids):
             root = Path(media_root).resolve()
             path = (root / a.storage_key).resolve()
