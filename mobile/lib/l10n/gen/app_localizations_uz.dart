@@ -546,7 +546,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get contentUnavailableBody =>
-      'Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.';
+      'Tasdiqlangan kontent paketi topilmadi. Internetga ulanib, yuklab oling.';
 
   @override
   String get contentExpiredBanner =>
@@ -1042,6 +1042,188 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get errServer => 'Xatolik yuz berdi. Keyinroq urinib koʻring.';
+
+  @override
+  String get learnMarathon => 'Marafon';
+
+  @override
+  String get learnMarathonDesc => 'Barcha savollar ketma-ket';
+
+  @override
+  String get learnSaved => 'Saqlangan savollar';
+
+  @override
+  String get learnSavedDesc => 'Oʻzingiz belgilagan savollar';
+
+  @override
+  String get topicLengthTitle => 'Nechta savol yechasiz?';
+
+  @override
+  String topicLengthCount(int count) {
+    return '$count ta savol';
+  }
+
+  @override
+  String topicLengthAll(int count) {
+    return 'Hammasi ($count ta)';
+  }
+
+  @override
+  String get savedTitle => 'Saqlangan savollar';
+
+  @override
+  String get savedEmptyTitle => 'Saqlangan savol yoʻq';
+
+  @override
+  String get savedEmptyBody =>
+      'Test paytida belgi tugmasini bossangiz, savol shu yerda saqlanadi.';
+
+  @override
+  String savedStart(int count) {
+    return 'Mashqni boshlash ($count)';
+  }
+
+  @override
+  String get savedAdd => 'Savolni saqlash';
+
+  @override
+  String get savedRemove => 'Saqlanganlardan olib tashlash';
+
+  @override
+  String get marathonTitle => 'Marafon';
+
+  @override
+  String marathonProgress(int done, int total) {
+    return '$done / $total savol yechildi';
+  }
+
+  @override
+  String marathonScore(int correct, int answered) {
+    return 'Toʻgʻri javoblar: $correct / $answered';
+  }
+
+  @override
+  String marathonHint(int count) {
+    return 'Barcha savollar bir martadan beriladi, har bosqichda $count tagacha savol. Istagan payt toʻxtab, keyin davom ettirishingiz mumkin.';
+  }
+
+  @override
+  String get marathonStart => 'Marafonni boshlash';
+
+  @override
+  String get marathonContinue => 'Davom ettirish';
+
+  @override
+  String get marathonFinished => 'Marafon yakunlandi!';
+
+  @override
+  String get marathonRestart => 'Boshidan boshlash';
+
+  @override
+  String get marathonRestartTitle => 'Marafon boshidan boshlansinmi?';
+
+  @override
+  String get marathonRestartBody =>
+      'Marafon hisobi noldan boshlanadi. Javoblaringiz statistikada saqlanib qoladi.';
+
+  @override
+  String get searchTitle => 'Qidiruv';
+
+  @override
+  String get searchHint => 'Savol yoki belgi…';
+
+  @override
+  String get searchClear => 'Tozalash';
+
+  @override
+  String get searchIntro =>
+      'Lotin, kirill yoki rus tilida yozing. Qidiruv internetsiz ishlaydi.';
+
+  @override
+  String get searchNothingTitle => 'Hech narsa topilmadi';
+
+  @override
+  String get searchNothingBody =>
+      'Boshqa soʻz bilan yoki qisqaroq yozib koʻring.';
+
+  @override
+  String get searchQuestions => 'Savollar';
+
+  @override
+  String get quizOtherOptions => 'Boshqa variantlar nega notoʻgʻri';
+
+  @override
+  String get questionSourceAction => 'Manba va qoida';
+
+  @override
+  String get questionSourceTitle => 'Savol manbasi';
+
+  @override
+  String get questionSourceOrigin => 'Kelib chiqishi';
+
+  @override
+  String get questionSourceRules => 'Asos boʻlgan qoida';
+
+  @override
+  String questionSourceRule(String document, String version, String clause) {
+    return '$document ($version), $clause-band';
+  }
+
+  @override
+  String get questionSourceCode => 'Savol kodi';
+
+  @override
+  String get sourceKindOfficial => 'Rasmiy manba';
+
+  @override
+  String get sourceKindPartner => 'Hamkor litsenziyasi asosida';
+
+  @override
+  String get sourceKindInHouse => 'PravaGO mualliflari tuzgan';
+
+  @override
+  String get sourceKindSynthetic => 'Faqat sinov uchun';
+
+  @override
+  String updateVersion(int version) {
+    return 'Savollar bazasi: $version-versiya';
+  }
+
+  @override
+  String get updateNoContent => 'Savollar bazasi yuklanmagan';
+
+  @override
+  String get updateCheck => 'Yangilanishni tekshirish';
+
+  @override
+  String get updateChecking => 'Tekshirilmoqda…';
+
+  @override
+  String get updateDownload => 'Yuklab olish';
+
+  @override
+  String get updateUpToDate => 'Sizda eng yangi savollar bazasi bor.';
+
+  @override
+  String get updateNothingYet => 'Hozircha yuklab olinadigan material yoʻq.';
+
+  @override
+  String get updateReady =>
+      'Yangi savollar yuklandi. Ilovani qayta ochganingizda ishlaydi.';
+
+  @override
+  String get updateInstalled => 'Savollar bazasi yuklandi.';
+
+  @override
+  String get updateFailed => 'Yangilab boʻlmadi. Keyinroq urinib koʻring.';
+
+  @override
+  String get updateLargeTitle => 'Katta hajmli yangilanish';
+
+  @override
+  String updateLargeBody(int megabytes) {
+    return 'Hajmi taxminan $megabytes MB. Wi-Fi orqali yuklab olish tavsiya etiladi.';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -1583,7 +1765,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get contentUnavailableBody =>
-      'Тасдиқланган контент пакети топилмади. У илованинг кейинги янгиланишида қўшилади.';
+      'Тасдиқланган контент пакети топилмади. Интернетга уланиб, юклаб олинг.';
 
   @override
   String get contentExpiredBanner =>
@@ -2078,4 +2260,185 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get errServer => 'Хатолик юз берди. Кейинроқ уриниб кўринг.';
+
+  @override
+  String get learnMarathon => 'Марафон';
+
+  @override
+  String get learnMarathonDesc => 'Барча саволлар кетма-кет';
+
+  @override
+  String get learnSaved => 'Сақланган саволлар';
+
+  @override
+  String get learnSavedDesc => 'Ўзингиз белгилаган саволлар';
+
+  @override
+  String get topicLengthTitle => 'Нечта савол ечасиз?';
+
+  @override
+  String topicLengthCount(int count) {
+    return '$count та савол';
+  }
+
+  @override
+  String topicLengthAll(int count) {
+    return 'Ҳаммаси ($count та)';
+  }
+
+  @override
+  String get savedTitle => 'Сақланган саволлар';
+
+  @override
+  String get savedEmptyTitle => 'Сақланган савол йўқ';
+
+  @override
+  String get savedEmptyBody =>
+      'Тест пайтида белги тугмасини боссангиз, савол шу ерда сақланади.';
+
+  @override
+  String savedStart(int count) {
+    return 'Машқни бошлаш ($count)';
+  }
+
+  @override
+  String get savedAdd => 'Саволни сақлаш';
+
+  @override
+  String get savedRemove => 'Сақланганлардан олиб ташлаш';
+
+  @override
+  String get marathonTitle => 'Марафон';
+
+  @override
+  String marathonProgress(int done, int total) {
+    return '$done / $total савол ечилди';
+  }
+
+  @override
+  String marathonScore(int correct, int answered) {
+    return 'Тўғри жавоблар: $correct / $answered';
+  }
+
+  @override
+  String marathonHint(int count) {
+    return 'Барча саволлар бир мартадан берилади, ҳар босқичда $count тагача савол. Истаган пайт тўхтаб, кейин давом эттиришингиз мумкин.';
+  }
+
+  @override
+  String get marathonStart => 'Марафонни бошлаш';
+
+  @override
+  String get marathonContinue => 'Давом эттириш';
+
+  @override
+  String get marathonFinished => 'Марафон якунланди!';
+
+  @override
+  String get marathonRestart => 'Бошидан бошлаш';
+
+  @override
+  String get marathonRestartTitle => 'Марафон бошидан бошлансинми?';
+
+  @override
+  String get marathonRestartBody =>
+      'Марафон ҳисоби нолдан бошланади. Жавобларингиз статистикада сақланиб қолади.';
+
+  @override
+  String get searchTitle => 'Қидирув';
+
+  @override
+  String get searchHint => 'Савол ёки белги…';
+
+  @override
+  String get searchClear => 'Тозалаш';
+
+  @override
+  String get searchIntro =>
+      'Лотин, кирилл ёки рус тилида ёзинг. Қидирув интернетсиз ишлайди.';
+
+  @override
+  String get searchNothingTitle => 'Ҳеч нарса топилмади';
+
+  @override
+  String get searchNothingBody => 'Бошқа сўз билан ёки қисқароқ ёзиб кўринг.';
+
+  @override
+  String get searchQuestions => 'Саволлар';
+
+  @override
+  String get quizOtherOptions => 'Бошқа вариантлар нега нотўғри';
+
+  @override
+  String get questionSourceAction => 'Манба ва қоида';
+
+  @override
+  String get questionSourceTitle => 'Савол манбаси';
+
+  @override
+  String get questionSourceOrigin => 'Келиб чиқиши';
+
+  @override
+  String get questionSourceRules => 'Асос бўлган қоида';
+
+  @override
+  String questionSourceRule(String document, String version, String clause) {
+    return '$document ($version), $clause-банд';
+  }
+
+  @override
+  String get questionSourceCode => 'Савол коди';
+
+  @override
+  String get sourceKindOfficial => 'Расмий манба';
+
+  @override
+  String get sourceKindPartner => 'Ҳамкор лицензияси асосида';
+
+  @override
+  String get sourceKindInHouse => 'PravaGO муаллифлари тузган';
+
+  @override
+  String get sourceKindSynthetic => 'Фақат синов учун';
+
+  @override
+  String updateVersion(int version) {
+    return 'Саволлар базаси: $version-версия';
+  }
+
+  @override
+  String get updateNoContent => 'Саволлар базаси юкланмаган';
+
+  @override
+  String get updateCheck => 'Янгиланишни текшириш';
+
+  @override
+  String get updateChecking => 'Текширилмоқда…';
+
+  @override
+  String get updateDownload => 'Юклаб олиш';
+
+  @override
+  String get updateUpToDate => 'Сизда энг янги саволлар базаси бор.';
+
+  @override
+  String get updateNothingYet => 'Ҳозирча юклаб олинадиган материал йўқ.';
+
+  @override
+  String get updateReady =>
+      'Янги саволлар юкланди. Иловани қайта очганингизда ишлайди.';
+
+  @override
+  String get updateInstalled => 'Саволлар базаси юкланди.';
+
+  @override
+  String get updateFailed => 'Янгилаб бўлмади. Кейинроқ уриниб кўринг.';
+
+  @override
+  String get updateLargeTitle => 'Катта ҳажмли янгиланиш';
+
+  @override
+  String updateLargeBody(int megabytes) {
+    return 'Ҳажми тахминан $megabytes МБ. Wi-Fi орқали юклаб олиш тавсия этилади.';
+  }
 }

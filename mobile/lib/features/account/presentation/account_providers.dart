@@ -160,6 +160,8 @@ class SyncController extends Notifier<SyncStatus> {
       ..invalidate(bestTicketScoresProvider)
       ..invalidate(mistakesProvider)
       ..invalidate(examHistoryProvider)
-      ..invalidate(planSettingsProvider);
+      ..invalidate(planSettingsProvider)
+      ..invalidate(savedQuestionIdsProvider)
+      ..invalidate(marathonProvider);
   }
 }

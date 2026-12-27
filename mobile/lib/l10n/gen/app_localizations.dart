@@ -1083,7 +1083,7 @@ abstract class AppLocalizations {
   /// No description provided for @contentUnavailableBody.
   ///
   /// In uz, this message translates to:
-  /// **'Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.'**
+  /// **'Tasdiqlangan kontent paketi topilmadi. Internetga ulanib, yuklab oling.'**
   String get contentUnavailableBody;
 
   /// No description provided for @contentExpiredBanner.
@@ -1895,6 +1895,324 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xatolik yuz berdi. Keyinroq urinib koʻring.'**
   String get errServer;
+
+  /// No description provided for @learnMarathon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafon'**
+  String get learnMarathon;
+
+  /// No description provided for @learnMarathonDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha savollar ketma-ket'**
+  String get learnMarathonDesc;
+
+  /// No description provided for @learnSaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan savollar'**
+  String get learnSaved;
+
+  /// No description provided for @learnSavedDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻzingiz belgilagan savollar'**
+  String get learnSavedDesc;
+
+  /// No description provided for @topicLengthTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nechta savol yechasiz?'**
+  String get topicLengthTitle;
+
+  /// No description provided for @topicLengthCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta savol'**
+  String topicLengthCount(int count);
+
+  /// No description provided for @topicLengthAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi ({count} ta)'**
+  String topicLengthAll(int count);
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan savollar'**
+  String get savedTitle;
+
+  /// No description provided for @savedEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan savol yoʻq'**
+  String get savedEmptyTitle;
+
+  /// No description provided for @savedEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Test paytida belgi tugmasini bossangiz, savol shu yerda saqlanadi.'**
+  String get savedEmptyBody;
+
+  /// No description provided for @savedStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mashqni boshlash ({count})'**
+  String savedStart(int count);
+
+  /// No description provided for @savedAdd.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savolni saqlash'**
+  String get savedAdd;
+
+  /// No description provided for @savedRemove.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlanganlardan olib tashlash'**
+  String get savedRemove;
+
+  /// No description provided for @marathonTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafon'**
+  String get marathonTitle;
+
+  /// No description provided for @marathonProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'{done} / {total} savol yechildi'**
+  String marathonProgress(int done, int total);
+
+  /// No description provided for @marathonScore.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri javoblar: {correct} / {answered}'**
+  String marathonScore(int correct, int answered);
+
+  /// No description provided for @marathonHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha savollar bir martadan beriladi, har bosqichda {count} tagacha savol. Istagan payt toʻxtab, keyin davom ettirishingiz mumkin.'**
+  String marathonHint(int count);
+
+  /// No description provided for @marathonStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafonni boshlash'**
+  String get marathonStart;
+
+  /// No description provided for @marathonContinue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom ettirish'**
+  String get marathonContinue;
+
+  /// No description provided for @marathonFinished.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafon yakunlandi!'**
+  String get marathonFinished;
+
+  /// No description provided for @marathonRestart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshidan boshlash'**
+  String get marathonRestart;
+
+  /// No description provided for @marathonRestartTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafon boshidan boshlansinmi?'**
+  String get marathonRestartTitle;
+
+  /// No description provided for @marathonRestartBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Marafon hisobi noldan boshlanadi. Javoblaringiz statistikada saqlanib qoladi.'**
+  String get marathonRestartBody;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qidiruv'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol yoki belgi…'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalash'**
+  String get searchClear;
+
+  /// No description provided for @searchIntro.
+  ///
+  /// In uz, this message translates to:
+  /// **'Lotin, kirill yoki rus tilida yozing. Qidiruv internetsiz ishlaydi.'**
+  String get searchIntro;
+
+  /// No description provided for @searchNothingTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hech narsa topilmadi'**
+  String get searchNothingTitle;
+
+  /// No description provided for @searchNothingBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa soʻz bilan yoki qisqaroq yozib koʻring.'**
+  String get searchNothingBody;
+
+  /// No description provided for @searchQuestions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar'**
+  String get searchQuestions;
+
+  /// No description provided for @quizOtherOptions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa variantlar nega notoʻgʻri'**
+  String get quizOtherOptions;
+
+  /// No description provided for @questionSourceAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Manba va qoida'**
+  String get questionSourceAction;
+
+  /// No description provided for @questionSourceTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol manbasi'**
+  String get questionSourceTitle;
+
+  /// No description provided for @questionSourceOrigin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kelib chiqishi'**
+  String get questionSourceOrigin;
+
+  /// No description provided for @questionSourceRules.
+  ///
+  /// In uz, this message translates to:
+  /// **'Asos boʻlgan qoida'**
+  String get questionSourceRules;
+
+  /// No description provided for @questionSourceRule.
+  ///
+  /// In uz, this message translates to:
+  /// **'{document} ({version}), {clause}-band'**
+  String questionSourceRule(String document, String version, String clause);
+
+  /// No description provided for @questionSourceCode.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol kodi'**
+  String get questionSourceCode;
+
+  /// No description provided for @sourceKindOfficial.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmiy manba'**
+  String get sourceKindOfficial;
+
+  /// No description provided for @sourceKindPartner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamkor litsenziyasi asosida'**
+  String get sourceKindPartner;
+
+  /// No description provided for @sourceKindInHouse.
+  ///
+  /// In uz, this message translates to:
+  /// **'PravaGO mualliflari tuzgan'**
+  String get sourceKindInHouse;
+
+  /// No description provided for @sourceKindSynthetic.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faqat sinov uchun'**
+  String get sourceKindSynthetic;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar bazasi: {version}-versiya'**
+  String updateVersion(int version);
+
+  /// No description provided for @updateNoContent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar bazasi yuklanmagan'**
+  String get updateNoContent;
+
+  /// No description provided for @updateCheck.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangilanishni tekshirish'**
+  String get updateCheck;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilmoqda…'**
+  String get updateChecking;
+
+  /// No description provided for @updateDownload.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklab olish'**
+  String get updateDownload;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizda eng yangi savollar bazasi bor.'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateNothingYet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha yuklab olinadigan material yoʻq.'**
+  String get updateNothingYet;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi savollar yuklandi. Ilovani qayta ochganingizda ishlaydi.'**
+  String get updateReady;
+
+  /// No description provided for @updateInstalled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar bazasi yuklandi.'**
+  String get updateInstalled;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangilab boʻlmadi. Keyinroq urinib koʻring.'**
+  String get updateFailed;
+
+  /// No description provided for @updateLargeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Katta hajmli yangilanish'**
+  String get updateLargeTitle;
+
+  /// No description provided for @updateLargeBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hajmi taxminan {megabytes} MB. Wi-Fi orqali yuklab olish tavsiya etiladi.'**
+  String updateLargeBody(int megabytes);
 }
 
 class _AppLocalizationsDelegate

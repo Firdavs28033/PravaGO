@@ -12,6 +12,7 @@ import 'package:pravago/app/providers.dart';
 import 'package:pravago/app/router/app_router.dart';
 import 'package:pravago/core/content/content_pack_service.dart';
 import 'package:pravago/core/content/content_providers.dart';
+import 'package:pravago/core/content/content_updater.dart';
 import 'package:pravago/core/content/pack_verifier.dart';
 import 'package:pravago/core/network/api_client.dart';
 import 'package:pravago/features/account/data/token_store.dart';
@@ -23,6 +24,8 @@ import 'package:pravago/features/exam/presentation/exam_screen.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/learning/presentation/learning_providers.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
+import 'package:pravago/features/practice/data/marathon_repository.dart';
+import 'package:pravago/features/practice/data/saved_questions_repository.dart';
 import 'package:pravago/features/practice/presentation/practice_providers.dart';
 import 'package:pravago/features/settings/data/settings_repository.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
@@ -96,6 +99,28 @@ class _NoNetworkAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Answers update checks from a script, without file or network I/O.
+class FakeContentUpdater implements ContentUpdater {
+  FakeContentUpdater([
+    this.results = const [ContentUpdateResult(ContentUpdateOutcome.offline)],
+  ]);
+
+  /// One per call; the last one repeats.
+  final List<ContentUpdateResult> results;
+
+  /// `allowLarge` of every call.
+  final List<bool> calls = [];
+
+  @override
+  Future<ContentUpdateResult> check({
+    required int currentVersion,
+    required bool allowLarge,
+  }) async {
+    calls.add(allowLarge);
+    return results[min(calls.length, results.length) - 1];
+  }
+}
+
 /// Sets a phone-sized logical viewport for the test.
 void setScreen(
   WidgetTester tester, {
@@ -123,6 +148,9 @@ Future<FakeSettingsRepository> pumpApp(
   ContentPackService? packService,
   ExamHistoryRepository? exams,
   PlanRepository? plans,
+  SavedQuestionsRepository? saved,
+  MarathonRepository? marathon,
+  ContentUpdater? updater,
   DateTime Function()? now,
   Dio? api,
   TokenStore? tokens,
@@ -156,6 +184,15 @@ Future<FakeSettingsRepository> pumpApp(
         tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
         examHistoryRepositoryProvider.overrideWithValue(
           exams ?? MemoryExamHistoryRepository(),
+        ),
+        savedQuestionsRepositoryProvider.overrideWithValue(
+          saved ?? MemorySavedQuestionsRepository(),
+        ),
+        marathonRepositoryProvider.overrideWithValue(
+          marathon ?? MemoryMarathonRepository(),
+        ),
+        contentUpdaterProvider.overrideWithValue(
+          updater ?? FakeContentUpdater(),
         ),
         planRepositoryProvider.overrideWithValue(
           plans ?? MemoryPlanRepository(),

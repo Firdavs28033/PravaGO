@@ -99,6 +99,13 @@ class LearnScreen extends ConsumerWidget {
         Routes.tickets,
       ),
       (
+        Icons.all_inclusive_rounded,
+        context.pg.info,
+        l.learnMarathon,
+        l.learnMarathonDesc,
+        Routes.marathon,
+      ),
+      (
         Icons.signpost_rounded,
         context.pg.errorText,
         l.learnSigns,
@@ -111,6 +118,13 @@ class LearnScreen extends ConsumerWidget {
         l.learnMistakes,
         l.learnMistakesDesc,
         Routes.mistakes,
+      ),
+      (
+        Icons.bookmark_rounded,
+        context.colors.primary,
+        l.learnSaved,
+        l.learnSavedDesc,
+        Routes.saved,
       ),
       (
         Icons.route_rounded,
@@ -128,7 +142,18 @@ class LearnScreen extends ConsumerWidget {
       ),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l.learnTitle)),
+      appBar: AppBar(
+        title: Text(l.learnTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('learn-search'),
+            icon: const Icon(Icons.search_rounded),
+            tooltip: l.searchTitle,
+            onPressed: () => context.go(Routes.search),
+          ),
+          const SizedBox(width: PgSpace.sm),
+        ],
+      ),
       body: MaxWidth(
         child: ListView(
           padding: const EdgeInsets.all(PgSpace.screen),

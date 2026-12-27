@@ -21,6 +21,7 @@ import '../domain/content.dart';
 import 'practice_providers.dart';
 import 'practice_session.dart';
 import 'widgets/content_gate.dart';
+import 'widgets/question_details.dart';
 
 PracticeMode? practiceModeFromPath(String? value) => switch (value) {
   'topic' => PracticeMode.topic,
@@ -31,6 +32,9 @@ PracticeMode? practiceModeFromPath(String? value) => switch (value) {
   'quick' => PracticeMode.quick,
   'repeated' => PracticeMode.repeated,
   'placement' => PracticeMode.placement,
+  'marathon' => PracticeMode.marathon,
+  'saved' => PracticeMode.saved,
+  'search' => PracticeMode.search,
   _ => null,
 };
 
@@ -42,11 +46,15 @@ class QuizScreen extends ConsumerStatefulWidget {
     required this.mode,
     required this.sourceId,
     required this.title,
+    this.limit,
   });
 
   final PracticeMode mode;
   final String sourceId;
   final String title;
+
+  /// Number of questions of a short topic test; null = the whole topic.
+  final int? limit;
 
   @override
   ConsumerState<QuizScreen> createState() => _QuizScreenState();
@@ -56,7 +64,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   PracticeSession? _session;
   int _run = 0;
 
-  PracticeSource get _source => (mode: widget.mode, id: widget.sourceId);
+  PracticeSource get _source =>
+      (mode: widget.mode, id: widget.sourceId, limit: widget.limit);
 
   PracticeSession _sessionFor(List<PracticeQuestion> questions) {
     return _session ??= PracticeSession(
@@ -159,7 +168,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             overflow: TextOverflow.ellipsis,
           ),
           actions: [
-            if (session != null && !session.finished)
+            if (session != null && !session.finished) ...[
+              SaveQuestionButton(questionId: session.current.questionId),
               Padding(
                 // Clear of the dev-build corner banner.
                 padding: const EdgeInsets.only(right: PgSpace.huge),
@@ -177,6 +187,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   ),
                 ),
               ),
+            ],
           ],
         ),
         body: ContentGate(
@@ -189,7 +200,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             AsyncData() when session!.finished => _ResultView(
               key: ValueKey('result-$_run'),
               session: session,
-              onRetry: _restart,
+              // A finished marathon leg continues from the marathon screen.
+              onRetry: widget.mode == PracticeMode.marathon ? null : _restart,
               onDone: _close,
             ),
             AsyncData() => _QuestionView(
@@ -281,8 +293,15 @@ class _QuestionView extends StatelessWidget {
                     const SizedBox(height: PgSpace.md),
                     _Feedback(
                       correct: correct,
-                      explanation: q.explanation,
+                      question: q,
                       whyIncorrect: correct ? '' : chosen!.whyIncorrect,
+                      others: [
+                        for (final c in q.choices)
+                          if (!c.isCorrect &&
+                              c.id != selected &&
+                              c.whyIncorrect.isNotEmpty)
+                            c,
+                      ],
                     ),
                   ],
                 ],
@@ -318,13 +337,17 @@ class _QuestionView extends StatelessWidget {
 class _Feedback extends StatelessWidget {
   const _Feedback({
     required this.correct,
-    required this.explanation,
+    required this.question,
     required this.whyIncorrect,
+    required this.others,
   });
 
   final bool correct;
-  final String explanation;
+  final PracticeQuestion question;
   final String whyIncorrect;
+
+  /// Wrong options the learner did not pick; their explanations are folded.
+  final List<AnswerChoice> others;
 
   @override
   Widget build(BuildContext context) {
@@ -362,7 +385,20 @@ class _Feedback extends StatelessWidget {
             const SizedBox(height: PgSpace.md),
             Text(l.quizExplanation, style: context.text.labelLarge),
             const SizedBox(height: PgSpace.xs),
-            Text(explanation, style: context.text.bodyMedium),
+            Text(question.explanation, style: context.text.bodyMedium),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: PgSpace.sm),
+              OtherOptions(options: others),
+            ],
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('question-source'),
+                onPressed: () => showQuestionSource(context, question),
+                icon: const Icon(Icons.menu_book_rounded),
+                label: Text(l.questionSourceAction),
+              ),
+            ),
           ],
         ),
       ),
@@ -379,7 +415,7 @@ class _ResultView extends StatelessWidget {
   });
 
   final PracticeSession session;
-  final VoidCallback onRetry;
+  final VoidCallback? onRetry;
   final VoidCallback onDone;
 
   @override
@@ -472,8 +508,10 @@ class _ResultView extends StatelessWidget {
                 label: Text(l.resultReviewMistakes),
               ),
             ),
-          OutlinedButton(onPressed: onRetry, child: Text(l.resultRetry)),
-          const SizedBox(height: PgSpace.sm),
+          if (onRetry != null) ...[
+            OutlinedButton(onPressed: onRetry, child: Text(l.resultRetry)),
+            const SizedBox(height: PgSpace.sm),
+          ],
           FilledButton(onPressed: onDone, child: Text(l.resultDone)),
         ],
       ),

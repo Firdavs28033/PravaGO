@@ -5,6 +5,7 @@ import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/tokens.dart';
 import '../../../../core/content/content_providers.dart';
 import '../../../../l10n/gen/app_localizations.dart';
+import 'content_update.dart';
 
 /// Shows [child] only when a verified content pack is loaded; otherwise a
 /// loading or "no content yet" state. Adds the expiry banner and, for
@@ -40,6 +41,7 @@ class ContentGate extends ConsumerWidget {
         icon: Icons.cloud_off_rounded,
         title: l.contentUnavailableTitle,
         body: l.contentUnavailableBody,
+        action: const ContentUpdateButton(),
       ),
       _ => Center(
         child: Semantics(
