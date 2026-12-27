@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/tokens.dart';
+import '../../../../l10n/gen/app_localizations.dart';
 import '../../domain/content.dart';
 
 /// Picture of a question: our own SVG scenes or a partner's WebP photo.
@@ -18,15 +19,21 @@ class QuestionImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(PgRadius.md),
-    child: isWebp(media.bytes) ? _raster(context) : _svg(),
+    child: isWebp(media.bytes) ? _raster(context) : _svg(context),
   );
 
-  Widget _svg() => SizedBox(
+  /// A preview may have pictures nobody has described yet; a screen reader
+  /// must still hear that there is one.
+  String _label(BuildContext context) => media.alt.isNotEmpty
+      ? media.alt
+      : AppLocalizations.of(context).questionImageUndescribed;
+
+  Widget _svg(BuildContext context) => SizedBox(
     height: _svgHeight,
     child: SvgPicture.memory(
       media.bytes,
       fit: BoxFit.cover,
-      semanticsLabel: media.alt,
+      semanticsLabel: _label(context),
     ),
   );
 
@@ -42,10 +49,10 @@ class QuestionImage extends StatelessWidget {
         cacheWidth: (box.maxWidth * MediaQuery.devicePixelRatioOf(context))
             .round(),
         gaplessPlayback: true,
-        semanticLabel: media.alt,
+        semanticLabel: _label(context),
         errorBuilder: (context, _, _) => Padding(
           padding: const EdgeInsets.all(PgSpace.md),
-          child: Text(media.alt, textAlign: TextAlign.center),
+          child: Text(_label(context), textAlign: TextAlign.center),
         ),
       ),
     ),

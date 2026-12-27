@@ -1098,6 +1098,12 @@ abstract class AppLocalizations {
   /// **'Sinov kontenti: bu haqiqiy imtihon savollari emas'**
   String get syntheticContentNote;
 
+  /// No description provided for @unreviewedContentNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar yoʻl harakati qoidalari matni bilan solishtirilgan. Instruktor hali tekshirmagan'**
+  String get unreviewedContentNote;
+
   /// No description provided for @examIntroTitle.
   ///
   /// In uz, this message translates to:
@@ -2117,6 +2123,36 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Savol kodi'**
   String get questionSourceCode;
+
+  /// No description provided for @questionReviewTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshiruv'**
+  String get questionReviewTitle;
+
+  /// No description provided for @questionReviewInstructor.
+  ///
+  /// In uz, this message translates to:
+  /// **'Malakali instruktor tekshirgan'**
+  String get questionReviewInstructor;
+
+  /// No description provided for @questionReviewRulesText.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl harakati qoidalari matni bilan solishtirilgan. Instruktor tekshirmagan'**
+  String get questionReviewRulesText;
+
+  /// No description provided for @questionReviewNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali tekshirilmagan'**
+  String get questionReviewNone;
+
+  /// No description provided for @questionImageUndescribed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol rasmi, tavsifi hali yoʻq'**
+  String get questionImageUndescribed;
 
   /// No description provided for @sourceKindOfficial.
   ///

@@ -14,6 +14,7 @@ enum PackRejection {
   hashMismatch('hash_mismatch'),
   wrongChannel('wrong_channel'),
   syntheticNotAllowed('synthetic_not_allowed'),
+  unreviewedNotAllowed('unreviewed_not_allowed'),
   unsupportedSchema('unsupported_schema'),
   appTooOld('app_too_old'),
   rollback('rollback'),
@@ -38,6 +39,9 @@ class PackManifest {
   DateTime get issuedAt => DateTime.parse(json['issued_at']! as String);
   DateTime get expiresAt => DateTime.parse(json['expires_at']! as String);
   bool get containsSynthetic => json['contains_synthetic']! as bool;
+
+  /// Real questions that no instructor has reviewed (dev previews only).
+  bool get containsUnreviewed => json['contains_unreviewed']! as bool;
   String get signingKeyId => json['signing_key_id']! as String;
   String get keyCertificate => json['key_certificate']! as String;
 }
@@ -90,7 +94,7 @@ class RevocationList {
 class PackVerifier {
   PackVerifier({required this.rootPublicKeys});
 
-  static const supportedSchemaVersions = {3};
+  static const supportedSchemaVersions = {4};
   static const _certFormat = 'pravago-key-certificate/1';
   static const _revocationFormat = 'pravago-revocation-list/1';
 
@@ -164,6 +168,7 @@ class PackVerifier {
     required List<int> packBytes,
     required String channel,
     required bool allowSynthetic,
+    required bool allowUnreviewed,
     required String appVersion,
     required int highestAcceptedVersion,
     RevocationList revocations = RevocationList.empty,
@@ -176,6 +181,7 @@ class PackVerifier {
         packBytes: packBytes,
         channel: channel,
         allowSynthetic: allowSynthetic,
+        allowUnreviewed: allowUnreviewed,
         appVersion: appVersion,
         highestAcceptedVersion: highestAcceptedVersion,
         revocations: revocations,
@@ -192,6 +198,7 @@ class PackVerifier {
     required List<int> packBytes,
     required String channel,
     required bool allowSynthetic,
+    required bool allowUnreviewed,
     required String appVersion,
     required int highestAcceptedVersion,
     required RevocationList revocations,
@@ -238,6 +245,9 @@ class PackVerifier {
     }
     if (!supportedSchemaVersions.contains(m.schemaVersion)) {
       return PackVerdict.rejected(PackRejection.unsupportedSchema, m);
+    }
+    if (m.containsUnreviewed && !allowUnreviewed) {
+      return PackVerdict.rejected(PackRejection.unreviewedNotAllowed, m);
     }
     if (compareVersions(appVersion, m.minimumAppVersion) < 0) {
       return PackVerdict.rejected(PackRejection.appTooOld, m);

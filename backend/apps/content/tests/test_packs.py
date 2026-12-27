@@ -6,7 +6,7 @@ from datetime import timedelta
 
 import pytest
 
-from apps.content.models import ContentPack, SigningKey
+from apps.content.models import ContentPack, License, Question, SigningKey
 from apps.content.services import pack_builder, signing
 from apps.content.services.pack_builder import PackBuildRefused, build_pack
 from apps.content.services.pack_verifier import (
@@ -91,7 +91,7 @@ def test_pack_sqlite_contents(built):
         assert con.execute("SELECT count(*) FROM signs").fetchone() == (1,)
         assert con.execute("SELECT count(*) FROM ticket_items").fetchone() == (3,)
         assert con.execute("SELECT count(*) FROM rule_refs").fetchone() == (3,)
-        assert con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() == ("3",)
+        assert con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() == ("4",)
     finally:
         con.close()
 
@@ -300,7 +300,7 @@ def test_certificate_must_cover_issue_time(content, keys, media_root, tmp_path):
 
 
 def test_schema_version_constant():
-    assert pack_builder.SCHEMA_VERSION == 3
+    assert pack_builder.SCHEMA_VERSION == 4
 
 
 def test_pack_ships_only_active_exam_configs(built):
@@ -314,3 +314,95 @@ def test_pack_ships_only_active_exam_configs(built):
     finally:
         con.close()
     assert rows == [("A1", 20, 1500, 16, 4, 1, 1), ("B", 20, 1500, 18, 2, 1, 1)]
+
+
+# --- Preview of real questions that have no instructor review ----------------------
+
+
+@pytest.fixture
+def drafts(run_import):
+    """Real (non-synthetic) drafts: 1 and 2 agree with the rules, 3 does not."""
+    payload = make_payload(kind="partner", n_questions=3)
+    for q, result in zip(
+        payload["questions"], ["confirmed", "confirmed", "unconfirmed"], strict=True
+    ):
+        q["rules_check"] = {"result": result}
+        for t in q["translations"].values():
+            t["status"] = "machine_draft"
+    payload["media"][0]["alt"] = {"uz_latn": "", "uz_cyrl": "", "ru": ""}
+    payload["tickets"][0]["questions"] = ["Q-001", "Q-002"]
+    payload["tickets"].append({**payload["tickets"][0], "code": "T-2", "questions": ["Q-003"]})
+    return run_import(payload, drafts=True)
+
+
+def test_preview_pack_has_only_questions_that_agree_with_the_rules(
+    drafts, keys, media_root, tmp_path
+):
+    b = _build(keys, media_root, tmp_path, preview=True)
+    m = json.loads(b.manifest_path.read_bytes())
+    assert (m["contains_unreviewed"], m["contains_synthetic"]) == (True, False)
+    con = sqlite3.connect(b.sqlite_path)
+    try:
+        rows = con.execute("SELECT public_code, review FROM questions ORDER BY 1").fetchall()
+        assert rows == [("Q-001", "rules_text"), ("Q-002", "rules_text")]
+        assert con.execute("SELECT code FROM tickets").fetchall() == [("T-1",)]
+    finally:
+        con.close()
+    # Nothing was published on the way.
+    assert not Question.objects.exclude(status=Question.Status.DRAFT).exists()
+
+
+def test_preview_pack_is_refused_unless_allowed(drafts, keys, media_root, tmp_path):
+    b = _build(keys, media_root, tmp_path, preview=True)
+    files = {
+        "manifest": b.manifest_path.read_bytes(),
+        "sig": b.signature_path.read_text(),
+        "pack": b.sqlite_path.read_bytes(),
+    }
+    assert _verify(files, keys).reason == Rejection.UNREVIEWED_NOT_ALLOWED
+    assert _verify(files, keys, allow_unreviewed=True).accepted
+
+
+@pytest.mark.parametrize("channel", ["staging", "beta", "production"])
+def test_preview_is_for_the_dev_channel_only(drafts, keys, media_root, tmp_path, channel):
+    with pytest.raises(PackBuildRefused, match="dev channel"):
+        _build(keys, media_root, tmp_path, channel=channel, preview=True)
+    with pytest.raises(PackBuildRefused, match="No published"):
+        _build(keys, media_root, tmp_path, channel=channel)
+
+
+def test_db_constraint_keeps_unreviewed_packs_in_dev(drafts, keys, media_root, tmp_path):
+    from django.db import IntegrityError, transaction
+
+    _build(keys, media_root, tmp_path, preview=True)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        ContentPack.objects.update(channel="beta")
+
+
+def test_preview_refuses_an_incomplete_question(run_import, keys, media_root, tmp_path):
+    payload = make_payload(kind="partner", n_questions=1)
+    payload["questions"][0]["rules_check"] = {"result": "confirmed"}
+    payload["questions"][0]["translations"]["ru"]["explanation"] = ""
+    run_import(payload, drafts=True)
+    with pytest.raises(PackBuildRefused, match="Q-001: incomplete"):
+        _build(keys, media_root, tmp_path, preview=True)
+
+
+def test_preview_refuses_an_expired_licence(drafts, keys, media_root, tmp_path):
+    License.objects.filter(code="TEST-OK").update(valid_until=NOW.date() - timedelta(days=1))
+    with pytest.raises(PackBuildRefused, match="licence"):
+        _build(keys, media_root, tmp_path, preview=True)
+
+
+def test_preview_never_contains_synthetic_content(content, keys, media_root, tmp_path):
+    with pytest.raises(PackBuildRefused, match="Nothing to preview"):
+        _build(keys, media_root, tmp_path, preview=True)
+
+
+def test_synthetic_pack_is_not_called_unreviewed(built):
+    assert json.loads(built["manifest"])["contains_unreviewed"] is False
+    con = sqlite3.connect(built["built"].sqlite_path)
+    try:
+        assert con.execute("SELECT DISTINCT review FROM questions").fetchall() == [("none",)]
+    finally:
+        con.close()

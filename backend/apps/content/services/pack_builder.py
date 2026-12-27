@@ -11,11 +11,12 @@ import json
 import sqlite3
 import tempfile
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from django.db import transaction
-from django.db.models import Max
+from django.db.models import Max, Prefetch
+from django.utils import timezone
 
 from ..models import (
     LANGS,
@@ -25,6 +26,7 @@ from ..models import (
     ExamConfig,
     MediaAsset,
     Question,
+    QuestionRevision,
     Sign,
     SigningKey,
     Ticket,
@@ -35,7 +37,8 @@ from .text import search_key
 
 PACK_FORMAT = "pravago-content-pack/1"
 # 2: exam_configs table. 3: sources, rule document titles, search index.
-SCHEMA_VERSION = 3
+# 4: questions.review.
+SCHEMA_VERSION = 4
 NON_SYNTHETIC_CHANNELS = {Channel.BETA, Channel.PRODUCTION}
 
 SCHEMA = """
@@ -48,7 +51,7 @@ CREATE TABLE topics (id TEXT PRIMARY KEY, category_id TEXT NOT NULL, slug TEXT N
 CREATE TABLE questions (revision_id TEXT PRIMARY KEY, question_id TEXT NOT NULL,
   public_code TEXT NOT NULL, topic_id TEXT NOT NULL, revision_no INTEGER NOT NULL,
   difficulty INTEGER NOT NULL, content_hash TEXT NOT NULL, synthetic INTEGER NOT NULL,
-  source_id TEXT NOT NULL);
+  source_id TEXT NOT NULL, review TEXT NOT NULL);
 CREATE TABLE sources (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL);
 CREATE TABLE question_texts (revision_id TEXT NOT NULL, lang TEXT NOT NULL, stem TEXT NOT NULL,
   explanation TEXT NOT NULL, PRIMARY KEY (revision_id, lang));
@@ -96,6 +99,75 @@ class BuiltPack:
     signature_path: Path
 
 
+def review_level(question: Question, rev: QuestionRevision) -> str:
+    """Who checked the question; the app shows it to the learner."""
+    if question.is_synthetic:
+        return "none"
+    if rev.reviewer_id is not None:
+        return "instructor"
+    if rev.rules_check == QuestionRevision.RulesCheck.CONFIRMED:
+        return "rules_text"
+    return "none"
+
+
+def _with_content(prefix: str = "") -> list[str]:
+    return [f"{prefix}translations", f"{prefix}options__translations", f"{prefix}media"]
+
+
+def _published_items() -> list[tuple[Question, QuestionRevision]]:
+    questions = (
+        Question.objects.filter(
+            status=Question.Status.PUBLISHED, current_published_revision__isnull=False
+        )
+        .select_related("source", "current_published_revision")
+        .prefetch_related(*_with_content("current_published_revision__"))
+    )
+    return [(q, q.current_published_revision) for q in questions]
+
+
+def _preview_items(on: date) -> list[tuple[Question, QuestionRevision]]:
+    """Newest revision of every real question that agrees with the rules text.
+
+    Unreviewed translations and missing picture descriptions are allowed here;
+    a missing text, a broken answer key or a missing licence is not.
+    """
+    revisions = QuestionRevision.objects.order_by("-revision_no").prefetch_related(
+        "translations", "options__translations", "media__asset__license"
+    )
+    items = []
+    problems = []
+    for q in (
+        Question.objects.exclude(source__kind="synthetic")
+        .exclude(status=Question.Status.ARCHIVED)
+        .select_related("source__license")
+        .prefetch_related(Prefetch("revisions", queryset=revisions))
+    ):
+        rev = next(iter(q.revisions.all()), None)
+        if rev is None or rev.rules_check != QuestionRevision.RulesCheck.CONFIRMED:
+            continue
+        options = list(rev.options.all())
+        texts = list(rev.translations.all())
+        option_texts = [ot for o in options for ot in o.translations.all()]
+        complete = (
+            {t.lang for t in texts if t.stem.strip() and t.explanation.strip()} == set(LANGS)
+            and 2 <= len(options) <= 5
+            and sum(o.is_correct for o in options) == 1
+            and sum(bool(ot.text.strip()) for ot in option_texts) == len(options) * len(LANGS)
+        )
+        licences = [q.source.license, *(m.asset.license for m in rev.media.all())]
+        if not complete:
+            problems.append(f"{q.public_code}: incomplete")
+        elif not all(lic.allows_commercial_use and lic.is_valid_on(on) for lic in licences):
+            problems.append(f"{q.public_code}: licence")
+        else:
+            items.append((q, rev))
+    if problems:
+        raise PackBuildRefused(
+            f"{len(problems)} questions cannot be previewed: " + ", ".join(problems[:20])
+        )
+    return items
+
+
 def _index(con, kind: str, ref, titles: list[str], bodies: list[str]) -> None:
     con.execute(
         "INSERT INTO search VALUES (?,?,?,?)",
@@ -103,7 +175,7 @@ def _index(con, kind: str, ref, titles: list[str], bodies: list[str]) -> None:
     )
 
 
-def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
+def _write_sqlite(path: Path, items, signs, *, media_root: Path, tickets) -> None:
     con = sqlite3.connect(path)
     try:
         con.executescript(SCHEMA)
@@ -125,15 +197,14 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                 ),
             )  # fmt: skip
         media_ids = set()
-        included_questions = set()
-        for q in questions:
-            rev = q.current_published_revision
-            included_questions.add(q.id)
+        revision_ids = {q.id: rev.id for q, rev in items}
+        for q, rev in items:
             con.execute(
-                "INSERT INTO questions VALUES (?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO questions VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (
                     str(rev.id), str(q.id), q.public_code, str(q.topic_id), rev.revision_no,
                     rev.difficulty, rev.content_hash, int(q.is_synthetic), str(q.source_id),
+                    review_level(q, rev),
                 ),
             )  # fmt: skip
             for t in rev.translations.all():
@@ -194,7 +265,7 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                 [sg.code, sg.name_uz_latn, sg.name_uz_cyrl, sg.name_ru],
                 [sg.description_uz_latn, sg.description_uz_cyrl, sg.description_ru],
             )
-        for s in {q.source_id: q.source for q in questions}.values():
+        for s in {q.source_id: q.source for q, _ in items}.values():
             con.execute("INSERT INTO sources VALUES (?,?,?)", (str(s.id), s.kind, s.name))
         for a in MediaAsset.objects.filter(id__in=media_ids):
             root = Path(media_root).resolve()
@@ -223,11 +294,9 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                     ec.legal_reference,
                 ),
             )  # fmt: skip
-        for tk in Ticket.objects.filter(status=Question.Status.PUBLISHED).prefetch_related(
-            "items__question"
-        ):
-            items = list(tk.items.all())
-            if not items or any(i.question_id not in included_questions for i in items):
+        for tk in tickets.prefetch_related("items"):
+            ticket_items = list(tk.items.all())
+            if not ticket_items or any(i.question_id not in revision_ids for i in ticket_items):
                 continue
             con.execute(
                 "INSERT INTO tickets VALUES (?,?,?,?,?,?,?)",
@@ -236,10 +305,10 @@ def _write_sqlite(path: Path, questions, signs, *, media_root: Path) -> None:
                     tk.kind, tk.category_code,
                 ),
             )  # fmt: skip
-            for i in items:
+            for i in ticket_items:
                 con.execute(
                     "INSERT INTO ticket_items VALUES (?,?,?)",
-                    (str(tk.id), str(i.question.current_published_revision_id), i.position),
+                    (str(tk.id), str(revision_ids[i.question_id]), i.position),
                 )
         con.commit()
         con.execute("VACUUM")
@@ -260,8 +329,17 @@ def build_pack(
     expires_in: timedelta = timedelta(days=90),
     now: datetime | None = None,
     base_url: str = "",
+    preview: bool = False,
 ) -> BuiltPack:
+    """Build and sign a pack of the published questions.
+
+    With `preview`, build one of real questions that nobody qualified has
+    reviewed yet, so the PO can look at them in the dev app. Only the dev
+    channel may carry it, and the manifest says `contains_unreviewed`.
+    """
     now = now or datetime.now(UTC)
+    if preview and channel != Channel.DEV:
+        raise PackBuildRefused("Unreviewed questions can only be packed for the dev channel")
     if channel not in Channel.values:
         raise PackBuildRefused(f"Unknown channel {channel!r}")
 
@@ -279,22 +357,23 @@ def build_pack(
     if signing.public_b64(signing_private_key) != key.public_key:
         raise PackBuildRefused("Private key does not match the registered public key")
 
-    questions = list(
-        Question.objects.filter(
-            status=Question.Status.PUBLISHED, current_published_revision__isnull=False
-        )
-        .select_related("source", "current_published_revision")
-        .prefetch_related(
-            "current_published_revision__translations",
-            "current_published_revision__options__translations",
-            "current_published_revision__media",
-        )
-    )
-    if not questions:
-        raise PackBuildRefused("No published questions")
-    signs = list(Sign.objects.select_related("source"))
-    contains_synthetic = any(q.is_synthetic for q in questions) or any(
+    signs = Sign.objects.select_related("source")
+    tickets = Ticket.objects.all()
+    if preview:
+        items = _preview_items(timezone.localdate(now))
+        signs = signs.exclude(source__kind="synthetic")
+        tickets = tickets.exclude(status=Question.Status.ARCHIVED)
+    else:
+        items = _published_items()
+        tickets = tickets.filter(status=Question.Status.PUBLISHED)
+    signs = list(signs)
+    if not items:
+        raise PackBuildRefused("No published questions" if not preview else "Nothing to preview")
+    contains_synthetic = any(q.is_synthetic for q, _ in items) or any(
         s.source.kind == "synthetic" for s in signs
+    )
+    contains_unreviewed = any(
+        not q.is_synthetic and review_level(q, rev) != "instructor" for q, rev in items
     )
     if contains_synthetic and channel in NON_SYNTHETIC_CHANNELS:
         raise PackBuildRefused(f"Synthetic content cannot be packed for the {channel} channel")
@@ -306,7 +385,7 @@ def build_pack(
         tmp_path = Path(tmp.name)
     try:
         tmp_path.unlink()
-        _write_sqlite(tmp_path, questions, signs, media_root=media_root)
+        _write_sqlite(tmp_path, items, signs, media_root=media_root, tickets=tickets)
         data = tmp_path.read_bytes()
         tmp_path.replace(final)
     finally:
@@ -326,6 +405,7 @@ def build_pack(
         "issued_at": signing.iso(now),
         "expires_at": signing.iso(now + expires_in),
         "contains_synthetic": contains_synthetic,
+        "contains_unreviewed": contains_unreviewed,
         "signing_key_id": key.key_id,
         "key_certificate": key.key_certificate,
     }
@@ -351,7 +431,8 @@ def build_pack(
         expires_at=now + expires_in,
         storage_key=f"packs/{channel}/{pack_version}.sqlite",
         contains_synthetic=contains_synthetic,
+        contains_unreviewed=contains_unreviewed,
         status=ContentPack.Status.PUBLISHED,
     )
-    pack.revisions.set([q.current_published_revision for q in questions])
+    pack.revisions.set([rev for _, rev in items])
     return BuiltPack(pack, final, manifest_path, signature_path)

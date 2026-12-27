@@ -26,6 +26,8 @@ EXPECTED = {
     "manifest_edited_after_signing": (False, "bad_signature"),
     "certificate_expired_at_issue": (False, "certificate_expired"),
     "unsupported_schema": (False, "unsupported_schema"),
+    "unreviewed_allowed": (True, None),
+    "unreviewed_not_allowed": (False, "unreviewed_not_allowed"),
     "malformed_manifest": (False, "malformed"),
 }
 

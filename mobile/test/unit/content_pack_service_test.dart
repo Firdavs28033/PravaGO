@@ -92,7 +92,7 @@ void main() {
   );
 
   test('rollback below the stored floor is refused', () async {
-    await floor.write('dev', 4);
+    await floor.write('dev', 5);
     final state = await load(AppConfig.dev());
     expect(state.rejection, PackRejection.rollback);
   });
@@ -106,7 +106,7 @@ void main() {
   test('a revoked pack version is refused', () async {
     final state = await load(
       AppConfig.dev(),
-      revocations: const RevocationList(revokedPackVersions: {3}),
+      revocations: const RevocationList(revokedPackVersions: {4}),
     );
     expect(state.rejection, PackRejection.packRevoked);
   });
@@ -114,7 +114,7 @@ void main() {
   test('a revoked signing key is refused', () async {
     final state = await load(
       AppConfig.dev(),
-      revocations: const RevocationList(revokedKeyIds: {'cpk-dev-3'}),
+      revocations: const RevocationList(revokedKeyIds: {'cpk-dev-4'}),
     );
     expect(state.rejection, PackRejection.keyRevoked);
   });

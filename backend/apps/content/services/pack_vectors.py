@@ -29,7 +29,7 @@ def _manifest(pk, cert, *, pack: bytes, **over) -> tuple[bytes, str]:
         "format": "pravago-content-pack/1",
         "channel": "dev",
         "pack_version": 5,
-        "schema_version": 3,
+        "schema_version": 4,
         "kb_version": 0,
         "languages": ["uz_latn", "uz_cyrl", "ru"],
         "sha256": hashlib.sha256(pack).hexdigest(),
@@ -39,6 +39,7 @@ def _manifest(pk, cert, *, pack: bytes, **over) -> tuple[bytes, str]:
         "issued_at": signing.iso(T0),
         "expires_at": signing.iso(T0 + timedelta(days=90)),
         "contains_synthetic": True,
+        "contains_unreviewed": False,
         "signing_key_id": "cpk-vec-1",
         "key_certificate": cert,
     }
@@ -95,6 +96,7 @@ def build_vectors() -> dict:
         "pack": pack,
         "channel": "dev",
         "allow_synthetic": True,
+        "allow_unreviewed": True,
         "app_version": "0.1.0+1",
         "highest_accepted_version": 0,
         "revocation_list": None,
@@ -146,6 +148,15 @@ def build_vectors() -> dict:
             "manifest": _manifest(pk, cert, pack=pack, schema_version=99)[0],
             "signature": _manifest(pk, cert, pack=pack, schema_version=99)[1],
         },
+        "unreviewed_allowed": {
+            "manifest": _manifest(pk, cert, pack=pack, contains_unreviewed=True)[0],
+            "signature": _manifest(pk, cert, pack=pack, contains_unreviewed=True)[1],
+        },
+        "unreviewed_not_allowed": {
+            "manifest": _manifest(pk, cert, pack=pack, contains_unreviewed=True)[0],
+            "signature": _manifest(pk, cert, pack=pack, contains_unreviewed=True)[1],
+            "allow_unreviewed": False,
+        },
         "malformed_manifest": {"manifest": b"not json"},
     }
     out = []
@@ -166,6 +177,7 @@ def build_vectors() -> dict:
             root_public_keys=roots,
             channel=c["channel"],
             allow_synthetic=c["allow_synthetic"],
+            allow_unreviewed=c["allow_unreviewed"],
             app_version=c["app_version"],
             highest_accepted_version=c["highest_accepted_version"],
             revocations=revocations,
@@ -179,6 +191,7 @@ def build_vectors() -> dict:
                 "pack_b64": signing.b64(c["pack"]),
                 "channel": c["channel"],
                 "allow_synthetic": c["allow_synthetic"],
+                "allow_unreviewed": c["allow_unreviewed"],
                 "app_version": c["app_version"],
                 "highest_accepted_version": c["highest_accepted_version"],
                 "revocation_list": c["revocation_list"],

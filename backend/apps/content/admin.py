@@ -283,7 +283,14 @@ class SigningKeyAdmin(ReadOnlyAdminMixin, admin.ModelAdmin):
 class ContentPackAdmin(ReadOnlyAdminMixin, admin.ModelAdmin):
     """Packs are built by `manage.py build_content_pack` only."""
 
-    list_display = ("channel", "pack_version", "status", "contains_synthetic", "issued_at")
+    list_display = (
+        "channel",
+        "pack_version",
+        "status",
+        "contains_synthetic",
+        "contains_unreviewed",
+        "issued_at",
+    )
     list_filter = ("channel", "status")
     exclude = ("revisions",)
 

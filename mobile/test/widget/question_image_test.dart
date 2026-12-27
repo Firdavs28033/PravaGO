@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pravago/features/practice/domain/content.dart';
 import 'package:pravago/features/practice/presentation/widgets/question_image.dart';
+import 'package:pravago/l10n/gen/app_localizations.dart';
 
 /// 96x54 plain-colour WebP.
 final _webp = base64Decode(
@@ -15,15 +16,21 @@ final _svg = Uint8List.fromList(
   utf8.encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"/>'),
 );
 
-Future<void> _pump(WidgetTester tester, Uint8List bytes) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Uint8List bytes, {
+  String alt = 'Rasm tavsifi',
+}) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: Center(
           child: SizedBox(
             width: 320,
             child: QuestionImage(
-              media: MediaItem(id: 'm', bytes: bytes, alt: 'Rasm tavsifi'),
+              media: MediaItem(id: 'm', bytes: bytes, alt: alt),
             ),
           ),
         ),
@@ -59,6 +66,16 @@ void main() {
     // 16:9 at full width: no cropping, no letterbox.
     expect(tester.getSize(find.byType(Image)), const Size(320, 180));
     expect(find.bySemanticsLabel('Rasm tavsifi'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('a picture without a description is still announced', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, _webp, alt: '');
+    final l = AppLocalizations.of(tester.element(find.byType(QuestionImage)));
+    expect(find.bySemanticsLabel(l.questionImageUndescribed), findsOneWidget);
     semantics.dispose();
   });
 

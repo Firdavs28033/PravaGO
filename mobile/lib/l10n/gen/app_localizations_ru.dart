@@ -555,6 +555,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Тестовые материалы: это не настоящие экзаменационные вопросы';
 
   @override
+  String get unreviewedContentNote =>
+      'Вопросы сверены с текстом правил дорожного движения. Инструктор их ещё не проверял';
+
+  @override
   String get examIntroTitle => 'Симулятор экзамена';
 
   @override
@@ -1165,6 +1169,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questionSourceCode => 'Код вопроса';
+
+  @override
+  String get questionReviewTitle => 'Проверка';
+
+  @override
+  String get questionReviewInstructor =>
+      'Проверен квалифицированным инструктором';
+
+  @override
+  String get questionReviewRulesText =>
+      'Сверен с текстом правил дорожного движения. Инструктор не проверял';
+
+  @override
+  String get questionReviewNone => 'Ещё не проверен';
+
+  @override
+  String get questionImageUndescribed => 'Рисунок к вопросу, описания пока нет';
 
   @override
   String get sourceKindOfficial => 'Официальный источник';

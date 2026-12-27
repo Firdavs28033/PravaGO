@@ -18,6 +18,12 @@ class Command(BaseCommand):
         parser.add_argument("--media-root", required=True)
         parser.add_argument("--min-app-version", default="0.1.0")
         parser.add_argument("--expires-days", type=int, default=90)
+        parser.add_argument(
+            "--preview",
+            action="store_true",
+            help="Pack real questions that agree with the traffic rules but have no "
+            "instructor review yet. Dev channel only; keep the files private.",
+        )
 
     def handle(self, *args, **o):
         from datetime import timedelta
@@ -32,6 +38,7 @@ class Command(BaseCommand):
                 media_root=Path(o["media_root"]),
                 minimum_app_version=o["min_app_version"],
                 expires_in=timedelta(days=o["expires_days"]),
+                preview=o["preview"],
             )
         except PackBuildRefused as e:
             raise CommandError(f"Pack build refused: {e}") from e
@@ -39,5 +46,6 @@ class Command(BaseCommand):
         self.stdout.write(
             f"Built {p.channel} pack {p.pack_version}: {p.size_bytes} bytes, "
             f"{p.revisions.count()} questions, synthetic={p.contains_synthetic}, "
+            f"unreviewed={p.contains_unreviewed}, "
             f"sha256={p.sha256}"
         )

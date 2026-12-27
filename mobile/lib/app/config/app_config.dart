@@ -52,6 +52,10 @@ class AppConfig {
   /// Staging and prod must refuse it (docs/CONTENT_POLICY.md).
   bool get allowsSyntheticContent => flavor == Flavor.dev;
 
+  /// Previews of real questions without an instructor review are for the PO's
+  /// dev build only (docs/CONTENT_PACKS.md).
+  bool get allowsUnreviewedContent => flavor == Flavor.dev;
+
   /// The developer component gallery is reachable only in dev.
   bool get showsDevGallery => flavor == Flavor.dev;
 
@@ -80,14 +84,14 @@ class AppConfig {
   /// until then those builds trust no pack at all.
   Map<String, String> get contentRootKeys => switch (flavor) {
     Flavor.dev => const {
-      'root-dev-2': 'Mj9EBQf8beYXKbuddEzKA+ksZA9ONJeL0XL6sIYMMuY=',
+      'root-dev-3': 'crXCYs4ArMH/Vynv6kNlc3GYckCrjk7KQ5mqMR2qSSQ=',
     },
     Flavor.staging || Flavor.prod => const {},
   };
 
   /// Starter pack bundled as Flutter assets (dev flavour only).
   String? get bundledPackPath =>
-      flavor == Flavor.dev ? 'assets/content/dev/3' : null;
+      flavor == Flavor.dev ? 'assets/content/dev/4' : null;
 }
 
 /// Must equal `version:` in pubspec.yaml (checked by test/unit/config_test.dart).

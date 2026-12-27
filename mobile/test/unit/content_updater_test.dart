@@ -24,7 +24,7 @@ void main() {
 
   setUpAll(() async {
     signer = await PackSigner.create();
-    sqlite = File('assets/content/dev/3.sqlite').readAsBytesSync();
+    sqlite = File('assets/content/dev/4.sqlite').readAsBytesSync();
   });
 
   Future<ContentState> restart() async {
@@ -42,6 +42,7 @@ void main() {
       ),
       channel: 'dev',
       allowSynthetic: true,
+      allowUnreviewed: true,
       appVersion: '0.1.0+1',
       floorStore: floor,
       directory: () async => dir,
@@ -81,7 +82,7 @@ void main() {
     expect((await restart()).manifest!.packVersion, 4);
     expect(server.query, {
       'channel': 'dev',
-      'schema_version': '3',
+      'schema_version': '4',
       'app_version': '0.1.0',
     });
     expect(await service.lastUpdateCheck(), testNow);
