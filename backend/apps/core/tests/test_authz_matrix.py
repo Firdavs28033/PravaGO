@@ -36,6 +36,7 @@ LEARNER = {
     "pending_deletion": False,
     "staff_session": False,
 }
+ACTIVE = {**LEARNER, "guest": True}
 LEARNER_ANY = {**LEARNER, "pending_deletion": True}
 
 # (path, method) -> roles allowed past authentication/authorization.
@@ -58,6 +59,10 @@ MATRIX: dict[tuple[str, str], dict[str, bool]] = {
     ("sync/events", "POST"): LEARNER,
     ("sync/state", "GET"): LEARNER,
     ("progress/summary", "GET"): LEARNER,
+    ("ai/explanations", "POST"): ACTIVE,
+    ("ai/quota", "GET"): ACTIVE,
+    ("ai/messages", "POST"): LEARNER,
+    ("ai/explanations/<uuid:explanation_id>/flags", "POST"): LEARNER,
 }
 
 
@@ -144,7 +149,8 @@ def test_authz_matrix(clients, role):
             kwargs["data"] = BODIES.get(path, {})
         if path == "sync/events":
             kwargs["HTTP_IDEMPOTENCY_KEY"] = uuid.uuid4().hex
-        resp = getattr(client, method.lower())(f"/api/v1/{path}", **kwargs)
+        url = path.replace("<uuid:explanation_id>", str(uuid.uuid4()))
+        resp = getattr(client, method.lower())(f"/api/v1/{url}", **kwargs)
         denied = resp.status_code in (401, 403)
         if allowed and denied:
             failures.append(f"{method} {path}: {role} wrongly denied ({resp.status_code})")

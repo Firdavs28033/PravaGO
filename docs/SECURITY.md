@@ -65,7 +65,9 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 ## 10. AI-specific
 - Prompt-injection resilience: user text never in system role, retrieved chunks quoted and delimited, output schema-validated, citations checked against retrieved IDs.
 - Per-user quotas + global budget kill-switch.
-- No personal data sent to LLM providers (only question/rule text and language). Provider data-retention settings reviewed (D-08).
+- Data sent to an LLM provider: question and rule text, language and, for free-text questions, the learner's message after phone numbers, e-mails and @usernames are removed. No name, account id or device data. A learner can still type personal details in words, so the app warns against it; the privacy policy must name the provider before one is connected. Provider data-retention settings reviewed then (D-08).
+- Messages are kept 30 days, are private to the learner, never appear in logs, and are part of export and deletion.
+- Implementation: `AI_INSTRUCTOR.md`.
 
 ## 11. Audit logging
 - Append-only `audit_event` for: login, token reuse detection, role changes, content publish/archive, imports, entitlement changes, data export/deletion, admin actions. DB role has INSERT-only privilege.
@@ -92,7 +94,7 @@ Minimum security and privacy controls are **moved before any external release**,
 - [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
 - [x] Auth: Telegram login (state single use, binding, ID token checks), JWT expiry, refresh rotation + reuse detection tested (Phase 5).
 - [x] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass (Phase 5; cross-user sync/export tests).
-- [ ] Rate limits on login, AI and sync endpoints active; AI spend caps configured. (Login and sync limits: done in Phase 5.)
+- [ ] Rate limits on login, AI and sync endpoints active; AI spend caps configured. (Login and sync limits: Phase 5. AI: 10/min, daily quota and monthly cap done in Phase 6; no provider connected.)
 - [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs.
 - [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed. (Logs: done in Phase 5, `test_redaction.py`; Sentry/analytics not added yet.)
 - [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end.
@@ -100,7 +102,7 @@ Minimum security and privacy controls are **moved before any external release**,
 - [ ] Dependency and container scans: no unresolved High/Critical.
 - [ ] Encrypted backups configured and one restore test performed.
 - [ ] OWASP ZAP baseline on staging: no High findings.
-- [ ] AI: no provider key in the APK (automated scan); unreviewed AI output labelled.
+- [x] AI: no provider key in the APK (automated scan in CI); unreviewed AI output labelled (Phase 6).
 
 ### Gate G2 — before the commercial release
 Everything in G1, plus: external penetration test with all High/Critical fixed; Play Integrity / App Attest enforced on sensitive endpoints; server-side purchase verification and webhook tests; WCAG 2.2 AA audit; incident-response and key-compromise runbooks rehearsed; data-processing agreements with SMS, AI, Sentry and FCM providers; quarterly restore drill on schedule.

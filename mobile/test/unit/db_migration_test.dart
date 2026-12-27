@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/core/db/app_database.dart';
 import 'package:pravago/features/account/data/sync_store.dart';
 
-/// Schema 3 (Phase 3/4) -> 4 (Phase 5 outbox): existing history is kept and
+/// Schema 3 (Phase 3/4) -> 4 (Phase 5 outbox) -> 5 (Phase 6 AI cache): existing history is kept and
 /// becomes "pending upload".
 void main() {
-  test('v3 database upgrades to v4 with history pending sync', () async {
-    const v3 = '''
+  test(
+    'v3 database upgrades to the current version with history pending sync',
+    () async {
+      const v3 = '''
         CREATE TABLE key_values (key TEXT NOT NULL, value TEXT NOT NULL,
           PRIMARY KEY (key));
         CREATE TABLE attempts (client_event_id TEXT NOT NULL,
@@ -34,15 +36,18 @@ void main() {
           18, 2, 0, 1, 'submitted', 900, 1765792800, 1765793700);
         PRAGMA user_version = 3;
       ''';
-    final db = AppDatabase(
-      NativeDatabase.memory(setup: (raw) => raw.execute(v3)),
-    );
-    final attempts = await db.select(db.attempts).get();
-    expect(attempts.single.clientEventId, 'a1');
-    expect(attempts.single.syncState, SyncState.pending);
-    expect((await db.select(db.examSessions).get()).single.syncState, 0);
-    expect(await db.select(db.pendingSettings).get(), isEmpty);
-    expect(await SyncStore(db).pendingCount(), 2);
-    await db.close();
-  });
+      final db = AppDatabase(
+        NativeDatabase.memory(setup: (raw) => raw.execute(v3)),
+      );
+      final attempts = await db.select(db.attempts).get();
+      expect(attempts.single.clientEventId, 'a1');
+      expect(attempts.single.syncState, SyncState.pending);
+      expect((await db.select(db.examSessions).get()).single.syncState, 0);
+      expect(await db.select(db.pendingSettings).get(), isEmpty);
+      expect(await SyncStore(db).pendingCount(), 2);
+      // Schema 5 (Phase 6): explanations kept for reading offline.
+      expect(await db.select(db.aiCache).get(), isEmpty);
+      await db.close();
+    },
+  );
 }

@@ -56,8 +56,11 @@ Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/a
 | PyJWT | 2.15.1 | Access tokens (EdDSA via `cryptography`); algorithm pinned on decode (Phase 5) |
 | drf-spectacular | 0.30.0 | OpenAPI 3.1 schema, committed at `backend/openapi/schema.yaml` (Phase 5) |
 | PyYAML, jsonschema, jsonschema-specifications, referencing, rpds-py, attrs, inflection, uritemplate, typing_extensions | pinned | Transitive (drf-spectacular) |
+| pgvector | 0.5.1 | Vector field and HNSW index for the knowledge base (Phase 6) |
+| anthropic | 2.25.0 | Official SDK behind the provider interface; not called while `AI_PROVIDER=disabled` (Phase 6) |
+| pydantic, pydantic_core, httpx2, httpcore2, h11, anyio, sniffio, idna, jiter, truststore, annotated-types, typing-inspection, docstring_parser, opentelemetry-api | pinned | Transitive (anthropic) |
 
-Deferred until needed: Celery (Phase 6 background jobs; Phase 5 jobs are management commands run by cron/systemd timers: `purge_deleted_accounts`, `send_study_reminders`), pgvector Python client (Phase 6), firebase-admin/google-auth (when the PO creates the Firebase project).
+Deferred until needed: Celery (jobs are management commands run by cron/systemd timers: `purge_deleted_accounts`, `purge_ai_data`, `send_study_reminders`), firebase-admin/google-auth (when the PO creates the Firebase project).
 
 Tooling (not a dependency, not committed): k6 v1.4.2 from GitHub releases for load tests (`infra/load/k6_sync.js`).
 

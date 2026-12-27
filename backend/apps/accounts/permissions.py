@@ -15,6 +15,14 @@ class IsGuestOrLearner(BasePermission):
         return bool(u and getattr(u, "is_authenticated", False))
 
 
+class IsActiveGuestOrLearner(BasePermission):
+    """Like IsGuestOrLearner, but not while the account awaits deletion."""
+
+    def has_permission(self, request, view):
+        u = request.user
+        return bool(u and getattr(u, "is_authenticated", False) and u.status == UserStatus.ACTIVE)
+
+
 class IsLearner(BasePermission):
     """A phone-verified account (not a guest) that is not pending deletion."""
 

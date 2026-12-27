@@ -1036,4 +1036,129 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errServer => 'Произошла ошибка. Попробуйте позже.';
+
+  @override
+  String get aiAskButton => 'Спросить ИИ-инструктора';
+
+  @override
+  String get aiBadgeReviewed => 'Проверенное пояснение';
+
+  @override
+  String get aiBadgeUnreviewed => 'Ответ ИИ — не проверен';
+
+  @override
+  String get aiIntroTitle => 'Задайте вопрос о правилах дорожного движения';
+
+  @override
+  String get aiIntroBody =>
+      'Ответы опираются только на проверенный текст правил. Если основания нет, ИИ честно скажет об этом.';
+
+  @override
+  String get aiPrivacyNote =>
+      'Не указывайте в сообщении личные данные: имя, номер телефона.';
+
+  @override
+  String get aiSignInBody =>
+      'Чтобы задать вопрос ИИ-инструктору, войдите в аккаунт.';
+
+  @override
+  String get aiAboutQuestion => 'Вопрос';
+
+  @override
+  String get aiAskWhyWrong => 'Почему мой ответ неверный?';
+
+  @override
+  String get aiAskWhyCorrect => 'Почему этот ответ правильный?';
+
+  @override
+  String get aiInputHint => 'Напишите ваш вопрос…';
+
+  @override
+  String get aiSend => 'Отправить';
+
+  @override
+  String get aiThinking => 'Готовлю ответ…';
+
+  @override
+  String get aiSectionAnswer => 'Ответ';
+
+  @override
+  String get aiSectionExplanation => 'Объяснение';
+
+  @override
+  String get aiSectionSummary => 'Коротко';
+
+  @override
+  String get aiSectionOptions => 'Почему другие ответы неверны';
+
+  @override
+  String get aiSectionBasis => 'Основание';
+
+  @override
+  String aiRuleRef(String document, String clause) {
+    return '$document, п. $clause';
+  }
+
+  @override
+  String get aiFallbackInsufficient =>
+      'В проверенной базе правил нет надёжного основания для ответа, поэтому ИИ не ответил.';
+
+  @override
+  String get aiFallbackUnavailable => 'ИИ сейчас не может ответить.';
+
+  @override
+  String get aiFallbackQuota =>
+      'Лимит вопросов ИИ на сегодня исчерпан. Он обновится завтра.';
+
+  @override
+  String get aiFallbackOffline =>
+      'Нет интернета. Показано пояснение, сохранённое на устройстве.';
+
+  @override
+  String get aiMatchingRules => 'Правила, близкие к вашему вопросу:';
+
+  @override
+  String get aiNotConnected =>
+      'ИИ пока не подключён. Показываются подходящие правила и проверенные пояснения.';
+
+  @override
+  String aiQuota(int remaining, int limit) {
+    return 'Осталось вопросов ИИ сегодня: $remaining/$limit';
+  }
+
+  @override
+  String get aiBusy => 'Ответ ещё готовится. Попробуйте чуть позже.';
+
+  @override
+  String get aiRetry => 'Повторить';
+
+  @override
+  String get aiReport => 'Сообщить об ошибке';
+
+  @override
+  String get aiReportTitle => 'Что не так с этим ответом?';
+
+  @override
+  String get aiReportWrong => 'Информация неверна';
+
+  @override
+  String get aiReportUnclear => 'Непонятно написано';
+
+  @override
+  String get aiReportOutdated => 'Правило устарело';
+
+  @override
+  String get aiReportOther => 'Другая причина';
+
+  @override
+  String get aiReportComment => 'Комментарий (необязательно)';
+
+  @override
+  String get aiReportSend => 'Отправить';
+
+  @override
+  String get aiReportDone => 'Спасибо! Сообщение отправлено на проверку.';
+
+  @override
+  String get aiReported => 'Сообщение отправлено';
 }

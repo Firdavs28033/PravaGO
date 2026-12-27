@@ -157,6 +157,9 @@ id, document_version_id, clause_ref (e.g. `8.3`), lang, text, parent_clause_id. 
 ### `content_rule_reference`
 revision_id, clause_id. Links questions to exact clauses.
 
+### `knowledge_base` (Phase 6)
+version (int PK, the `kb_version`), status CHECK in (`active`,`superseded`; one active), embedder, fingerprint (same inputs → no rebuild), contains_synthetic, chunk_count, documents jsonb, created_at.
+
 ### `knowledge_chunk`
 | Column | Type | Notes |
 |---|---|---|
@@ -164,7 +167,7 @@ revision_id, clause_id. Links questions to exact clauses.
 | clause_id | FK | |
 | lang | text | |
 | text | text | |
-| embedding | vector(N) | N fixed by chosen embedding model; HNSW index |
+| embedding | vector(384) | `hashed-ngram-v1`; HNSW index. Another size needs a migration |
 | tsv | tsvector | full-text, GIN index |
 | kb_version | int | equals active document version set |
 
@@ -323,6 +326,9 @@ id, user_id, kind, question_revision_id NULL, cache_hit bool, provider, model_id
 ### `ai_quota_usage`
 PK (user_id, date); used int. Redis is the fast path; this table is the durable ledger.
 
+### `ai_monthly_spend` (Phase 6)
+month (date PK), committed_micro_usd. Worst-case cost is reserved before a call and settled after it.
+
 ### `ai_flag`
 id, target_type CHECK in (`educational`,`ai_universal`,`ai_option`,`ai_user`), target_id, user_id, reason, comment, status.
 
@@ -348,7 +354,7 @@ user_id PK, forgetting_multiplier, fitted_on_reviews, fitted_at, config_version.
 
 **content.db (read-only, replaced atomically per pack):** `meta(pack_version, schema_version, kb_version, channel, contains_synthetic, signing_key_id, expires_at)`; previous pack kept until the new one verifies. **Revision history on device:** a pack contains current revisions plus any older revisions still referenced by the user's local attempts (the server includes them via a per-user `revisions` endpoint when needed), so local history renders correctly., `categories`, `topics`, `questions`(id, public_code, topic_id, revision_id, difficulty, source_kind), `question_texts`(revision_id, lang, stem, explanation), `options`, `option_texts`, `media`(id, path, sha256), `question_media`, `rule_clauses`, `question_rules`, `tickets`, `ticket_items`, `signs`, `sign_texts`, `exam_configs`, `learning_config`. FTS5 virtual table for sign/question search.
 
-**user.db (read/write):** `sessions`, `attempts`, `srs_cards`, `topic_mastery`, `plan`, `plan_tasks`, `readiness_snapshots`, `ai_cache`(cache_key, kind, payload, review_status, fetched_at), `outbox`(client_event_id UUIDv7 PK, event_type, payload, payload_sha256, created_at, sent_at, retry_count); `attempts` store `revision_id` and `selected_option_id`, `settings`, `kv`.
+**user.db (read/write):** `sessions`, `attempts`, `srs_cards`, `topic_mastery`, `plan`, `plan_tasks`, `readiness_snapshots`, `ai_cache`(cache_key, payload, fetched_at; shared explanations only, newest 200), `outbox`(client_event_id UUIDv7 PK, event_type, payload, payload_sha256, created_at, sent_at, retry_count); `attempts` store `revision_id` and `selected_option_id`, `settings`, `kv`.
 
 Tokens are stored in **flutter_secure_storage** (Android Keystore / iOS Keychain), never in SQLite.
 

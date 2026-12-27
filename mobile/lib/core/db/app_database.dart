@@ -83,13 +83,26 @@ class PendingSettings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [KeyValues, Attempts, ExamSessions, PendingSettings])
+/// Explanations already seen, for reading offline. Shared texts only; the
+/// learner's own AI messages are never stored on the device.
+class AiCache extends Table {
+  TextColumn get cacheKey => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {cacheKey};
+}
+
+@DriftDatabase(
+  tables: [KeyValues, Attempts, ExamSessions, PendingSettings, AiCache],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'pravago'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -103,6 +116,7 @@ class AppDatabase extends _$AppDatabase {
         if (from >= 3) await m.addColumn(examSessions, examSessions.syncState);
         await m.createTable(pendingSettings);
       }
+      if (from < 5) await m.createTable(aiCache);
     },
     beforeOpen: (details) async {
       await customStatement(

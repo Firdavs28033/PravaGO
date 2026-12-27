@@ -44,9 +44,8 @@ void main() {
       find.text('Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas'),
       findsOneWidget,
     );
-    // Topic tests, tickets and the exam simulator work; only the AI mentor
-    // is still marked "Tez kunda".
-    expect(find.text('Tez kunda'), findsOneWidget);
+    // Every tile on Home works since Phase 6.
+    expect(find.text('Tez kunda'), findsNothing);
   });
 
   testWidgets('dev gallery is reachable in dev and labelled synthetic', (

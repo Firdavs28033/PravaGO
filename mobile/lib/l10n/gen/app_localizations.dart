@@ -1895,6 +1895,234 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xatolik yuz berdi. Keyinroq urinib koʻring.'**
   String get errServer;
+
+  /// No description provided for @aiAskButton.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI instruktordan soʻrash'**
+  String get aiAskButton;
+
+  /// No description provided for @aiBadgeReviewed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan izoh'**
+  String get aiBadgeReviewed;
+
+  /// No description provided for @aiBadgeUnreviewed.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI izohi — tekshirilmagan'**
+  String get aiBadgeUnreviewed;
+
+  /// No description provided for @aiIntroTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoʻl harakati qoidalari boʻyicha savol bering'**
+  String get aiIntroTitle;
+
+  /// No description provided for @aiIntroBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblar faqat tasdiqlangan qoidalar matniga tayanadi. Asos topilmasa, AI buni ochiq aytadi.'**
+  String get aiIntroBody;
+
+  /// No description provided for @aiPrivacyNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xabaringizda ism, telefon raqami kabi shaxsiy maʼlumotlarni yozmang.'**
+  String get aiPrivacyNote;
+
+  /// No description provided for @aiSignInBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI instruktorga savol berish uchun hisobingizga kiring.'**
+  String get aiSignInBody;
+
+  /// No description provided for @aiAboutQuestion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol'**
+  String get aiAboutQuestion;
+
+  /// No description provided for @aiAskWhyWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega mening javobim notoʻgʻri?'**
+  String get aiAskWhyWrong;
+
+  /// No description provided for @aiAskWhyCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega bu javob toʻgʻri?'**
+  String get aiAskWhyCorrect;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savolingizni yozing…'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborish'**
+  String get aiSend;
+
+  /// No description provided for @aiThinking.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob tayyorlanmoqda…'**
+  String get aiThinking;
+
+  /// No description provided for @aiSectionAnswer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob'**
+  String get aiSectionAnswer;
+
+  /// No description provided for @aiSectionExplanation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tushuntirish'**
+  String get aiSectionExplanation;
+
+  /// No description provided for @aiSectionSummary.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qisqasi'**
+  String get aiSectionSummary;
+
+  /// No description provided for @aiSectionOptions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega boshqa javoblar notoʻgʻri'**
+  String get aiSectionOptions;
+
+  /// No description provided for @aiSectionBasis.
+  ///
+  /// In uz, this message translates to:
+  /// **'Asos'**
+  String get aiSectionBasis;
+
+  /// No description provided for @aiRuleRef.
+  ///
+  /// In uz, this message translates to:
+  /// **'{document}, {clause}-band'**
+  String aiRuleRef(String document, String clause);
+
+  /// No description provided for @aiFallbackInsufficient.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan qoidalar bazasida bu savolga ishonchli asos topilmadi, shuning uchun AI javob bermadi.'**
+  String get aiFallbackInsufficient;
+
+  /// No description provided for @aiFallbackUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI hozircha javob bera olmayapti.'**
+  String get aiFallbackUnavailable;
+
+  /// No description provided for @aiFallbackQuota.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi AI savollar limiti tugadi. Limit ertaga yangilanadi.'**
+  String get aiFallbackQuota;
+
+  /// No description provided for @aiFallbackOffline.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internet yoʻq. Qurilmada saqlangan izoh koʻrsatilmoqda.'**
+  String get aiFallbackOffline;
+
+  /// No description provided for @aiMatchingRules.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savolingizga yaqin qoidalar:'**
+  String get aiMatchingRules;
+
+  /// No description provided for @aiNotConnected.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI hozircha ulanmagan. Savolingizga mos qoidalar va tasdiqlangan izohlar koʻrsatiladi.'**
+  String get aiNotConnected;
+
+  /// No description provided for @aiQuota.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun qolgan AI savollar: {remaining}/{limit}'**
+  String aiQuota(int remaining, int limit);
+
+  /// No description provided for @aiBusy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob hali tayyor emas. Birozdan keyin qayta urinib koʻring.'**
+  String get aiBusy;
+
+  /// No description provided for @aiRetry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta urinish'**
+  String get aiRetry;
+
+  /// No description provided for @aiReport.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xato haqida xabar berish'**
+  String get aiReport;
+
+  /// No description provided for @aiReportTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu javobda nima notoʻgʻri?'**
+  String get aiReportTitle;
+
+  /// No description provided for @aiReportWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maʼlumot notoʻgʻri'**
+  String get aiReportWrong;
+
+  /// No description provided for @aiReportUnclear.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tushunarsiz yozilgan'**
+  String get aiReportUnclear;
+
+  /// No description provided for @aiReportOutdated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoida eskirgan'**
+  String get aiReportOutdated;
+
+  /// No description provided for @aiReportOther.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa sabab'**
+  String get aiReportOther;
+
+  /// No description provided for @aiReportComment.
+  ///
+  /// In uz, this message translates to:
+  /// **'Izoh (ixtiyoriy)'**
+  String get aiReportComment;
+
+  /// No description provided for @aiReportSend.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborish'**
+  String get aiReportSend;
+
+  /// No description provided for @aiReportDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rahmat! Xabaringiz tekshiruvga yuborildi.'**
+  String get aiReportDone;
+
+  /// No description provided for @aiReported.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xabar yuborildi'**
+  String get aiReported;
 }
 
 class _AppLocalizationsDelegate

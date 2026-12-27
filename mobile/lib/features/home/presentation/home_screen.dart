@@ -256,6 +256,8 @@ class _FeatureGrid extends StatelessWidget {
         color: context.pg.info,
         title: l.featureMentor,
         subtitle: l.featureMentorDesc,
+        soon: false,
+        onTap: () => context.push(Routes.aiTutor),
       ),
     ];
     return LayoutBuilder(

@@ -44,6 +44,7 @@ class AccountApi {
     Map<String, Object?>? query,
     Map<String, String>? headers,
     String? bearer,
+    Duration? receiveTimeout,
   }) async {
     try {
       return await _dio.request<Object?>(
@@ -52,6 +53,7 @@ class AccountApi {
         queryParameters: query,
         options: _options.copyWith(
           method: method,
+          receiveTimeout: receiveTimeout,
           headers: {
             ...?headers,
             if (bearer != null) 'Authorization': 'Bearer $bearer',
@@ -192,6 +194,7 @@ class AccountApi {
     Object? data,
     Map<String, Object?>? query,
     Map<String, String>? headers,
+    Duration? receiveTimeout,
   }) async {
     var session = await _store.read();
     if (session == null) throw const AuthException(AuthFailure.signedOut);
@@ -202,6 +205,7 @@ class AccountApi {
       query: query,
       headers: headers,
       bearer: session.accessToken,
+      receiveTimeout: receiveTimeout,
     );
     if (_tokenRejected(r)) {
       session = await _refresh(session);
@@ -213,6 +217,7 @@ class AccountApi {
         query: query,
         headers: headers,
         bearer: session.accessToken,
+        receiveTimeout: receiveTimeout,
       );
       if (_tokenRejected(r)) {
         await _store.clear();

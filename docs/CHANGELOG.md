@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 6 AI instructor and knowledge base (2026-12-27)
+- Backend `knowledge`: official rules import (draft → activation, source reference required, affected questions listed), versioned knowledge base with pgvector and full-text retrieval, free in-process embeddings.
+- Backend `ai_tutor`: `POST /ai/explanations`, `POST /ai/messages`, `GET /ai/quota`, `POST /ai/explanations/{id}/flags`; provider-independent gateway with a Claude adapter (disabled; no paid API activated), grounding checks, shared and private caches, daily quota, monthly spend cap, circuit breaker; review, rejection and promotion to an editorial draft in Django Admin; commands `purge_ai_data`, `pregenerate_explanations`, `run_ai_eval`. AI data is part of account export and deletion.
+- Mobile: "AI instruktor" chat (Home tile and practice feedback) with review labels, citations, quota, error reports, offline copies and a guest mode, in uz, uz-Cyrl, ru.
+- CI: the dev and prod APKs are scanned for AI provider keys and hosts.
+- Docs: new `docs/AI_INSTRUCTOR.md`.
+
+### Changed — Phase 6
+- App DB schema 5: `ai_cache` (shared explanations only).
+- Home: the "AI instruktor" tile is active; home goldens updated.
+- PostgreSQL now needs the `vector` extension (pgvector ≥ 0.5).
+- `docs/PROGRESS.md`: Phase 5 marked merged (PR #6, `bf7dd38`).
+
 ### Fixed — findings from the first phone run (2026-12-18, PO approved items 1–5)
 - Exam screen: short "Imtihon" app-bar title; bottom button labels wrap to two lines instead of being cut; the close button after the exam is labelled "Yopish" (it no longer says "finish exam").
 - Exam intro: "Imtihonni boshlash" is pinned above the navigation bar, always fully visible.

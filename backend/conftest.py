@@ -13,6 +13,7 @@ from django.core.cache import cache
 from rest_framework.test import APIClient
 
 from apps.accounts.telegram import FakeProvider, Identity
+from apps.ai_tutor.providers.fake import FakeProvider as FakeAi
 
 DEVICE = {"platform": "android", "app_version": "0.2.0"}
 
@@ -24,6 +25,7 @@ def _clean_cache_and_outboxes():
     from apps.notifications.services import MemorySender as PushMemory
 
     PushMemory.sent.clear()
+    FakeAi.reset()
     yield
     cache.clear()
 

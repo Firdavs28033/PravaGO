@@ -678,5 +678,63 @@
   "errLoginCancelled": "Kirish bekor qilindi.",
   "errTelegramUnavailable": "Telegram orqali kirish hozircha ishlamayapti.",
   "errNetwork": "Serverga ulanib boʻlmadi. Internetni tekshiring.",
-  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring."
+  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring.",
+  "aiAskButton": "AI instruktordan soʻrash",
+  "aiBadgeReviewed": "Tasdiqlangan izoh",
+  "aiBadgeUnreviewed": "AI izohi — tekshirilmagan",
+  "aiIntroTitle": "Yoʻl harakati qoidalari boʻyicha savol bering",
+  "aiIntroBody": "Javoblar faqat tasdiqlangan qoidalar matniga tayanadi. Asos topilmasa, AI buni ochiq aytadi.",
+  "aiPrivacyNote": "Xabaringizda ism, telefon raqami kabi shaxsiy maʼlumotlarni yozmang.",
+  "aiSignInBody": "AI instruktorga savol berish uchun hisobingizga kiring.",
+  "aiAboutQuestion": "Savol",
+  "aiAskWhyWrong": "Nega mening javobim notoʻgʻri?",
+  "aiAskWhyCorrect": "Nega bu javob toʻgʻri?",
+  "aiInputHint": "Savolingizni yozing…",
+  "aiSend": "Yuborish",
+  "aiThinking": "Javob tayyorlanmoqda…",
+  "aiSectionAnswer": "Javob",
+  "aiSectionExplanation": "Tushuntirish",
+  "aiSectionSummary": "Qisqasi",
+  "aiSectionOptions": "Nega boshqa javoblar notoʻgʻri",
+  "aiSectionBasis": "Asos",
+  "aiRuleRef": "{document}, {clause}-band",
+  "@aiRuleRef": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "clause": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFallbackInsufficient": "Tasdiqlangan qoidalar bazasida bu savolga ishonchli asos topilmadi, shuning uchun AI javob bermadi.",
+  "aiFallbackUnavailable": "AI hozircha javob bera olmayapti.",
+  "aiFallbackQuota": "Bugungi AI savollar limiti tugadi. Limit ertaga yangilanadi.",
+  "aiFallbackOffline": "Internet yoʻq. Qurilmada saqlangan izoh koʻrsatilmoqda.",
+  "aiMatchingRules": "Savolingizga yaqin qoidalar:",
+  "aiNotConnected": "AI hozircha ulanmagan. Savolingizga mos qoidalar va tasdiqlangan izohlar koʻrsatiladi.",
+  "aiQuota": "Bugun qolgan AI savollar: {remaining}/{limit}",
+  "@aiQuota": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "aiBusy": "Javob hali tayyor emas. Birozdan keyin qayta urinib koʻring.",
+  "aiRetry": "Qayta urinish",
+  "aiReport": "Xato haqida xabar berish",
+  "aiReportTitle": "Bu javobda nima notoʻgʻri?",
+  "aiReportWrong": "Maʼlumot notoʻgʻri",
+  "aiReportUnclear": "Tushunarsiz yozilgan",
+  "aiReportOutdated": "Qoida eskirgan",
+  "aiReportOther": "Boshqa sabab",
+  "aiReportComment": "Izoh (ixtiyoriy)",
+  "aiReportSend": "Yuborish",
+  "aiReportDone": "Rahmat! Xabaringiz tekshiruvga yuborildi.",
+  "aiReported": "Xabar yuborildi"
 }

@@ -23,6 +23,8 @@ SENSITIVE_KEYS = frozenset(
         "fcm_token",
         "authorization",
         "secret",
+        "api_key",
+        "message",
     }
 )
 # +998 numbers and bare 12-digit 998... numbers anywhere in a string;

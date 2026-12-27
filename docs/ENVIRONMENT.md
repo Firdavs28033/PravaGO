@@ -12,7 +12,7 @@ Inspected on 2026-12-11. Only what was actually checked is listed.
 | pip | ✅ | 24.0 | Backend |
 | Django / DRF | ❌ not installed (installable from PyPI: Django 6.1.4, DRF 3.18.3 available) | — | Backend (installed per-project in Phase 1 via lockfile) |
 | PostgreSQL client/server | ✅ | 16.15 | Backend |
-| pgvector extension | ❓ not checked; Docker image `pgvector/pgvector:pg16` planned | — | AI/RAG |
+| pgvector extension | ✅ in Docker/CI (`pgvector/pgvector:pg16`) and via apt in the cloud container; ❌ not on the PO's Windows test server yet | 0.6.0 | AI/RAG |
 | Redis | ✅ | 7.0.15 | Backend |
 | Docker / Compose | ✅ client 29.9.3 | — | Local stack |
 | Node.js / npm | ✅ | 22.23.5 / 10.9.9 | Tooling only |

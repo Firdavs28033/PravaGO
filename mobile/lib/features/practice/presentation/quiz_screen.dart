@@ -17,6 +17,7 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/readiness_ring.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../ai_tutor/domain/ai_models.dart';
 import '../domain/content.dart';
 import 'practice_providers.dart';
 import 'practice_session.dart';
@@ -283,6 +284,13 @@ class _QuestionView extends StatelessWidget {
                       correct: correct,
                       explanation: q.explanation,
                       whyIncorrect: correct ? '' : chosen!.whyIncorrect,
+                      onAskAi: () => context.push(
+                        Routes.aiTutor,
+                        extra: AiQuestionContext(
+                          question: q,
+                          selectedOptionId: selected,
+                        ),
+                      ),
                     ),
                   ],
                 ],
@@ -320,11 +328,13 @@ class _Feedback extends StatelessWidget {
     required this.correct,
     required this.explanation,
     required this.whyIncorrect,
+    required this.onAskAi,
   });
 
   final bool correct;
   final String explanation;
   final String whyIncorrect;
+  final VoidCallback onAskAi;
 
   @override
   Widget build(BuildContext context) {
@@ -363,6 +373,13 @@ class _Feedback extends StatelessWidget {
             Text(l.quizExplanation, style: context.text.labelLarge),
             const SizedBox(height: PgSpace.xs),
             Text(explanation, style: context.text.bodyMedium),
+            const SizedBox(height: PgSpace.xs),
+            TextButton.icon(
+              key: const ValueKey('ask-ai'),
+              onPressed: onAskAi,
+              icon: const Icon(Icons.smart_toy_rounded),
+              label: Text(l.aiAskButton),
+            ),
           ],
         ),
       ),

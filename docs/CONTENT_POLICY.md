@@ -50,6 +50,7 @@ Chosen path: **C + B**. Option A only with written permission. Quoting legislati
 ## 6. AI-generated content
 - AI explanations are stored separately from reviewed educational explanations and labelled in the UI as "AI izohi — tekshirilmagan".
 - Pre-generated AI explanations stay `unreviewed` until an editor promotes them into a new editorial revision; unreviewed text may be shown only with the AI label and after passing automated grounding checks.
+- Promotion: Django Admin turns an AI explanation into a **draft** revision; the normal two-person review then applies.
 - AI must not create new questions for production without full editorial review.
 - AI must state uncertainty instead of guessing; it must never fabricate laws, articles, fines or sign numbers.
 

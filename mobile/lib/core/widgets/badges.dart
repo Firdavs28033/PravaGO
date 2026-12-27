@@ -29,6 +29,25 @@ class SyntheticBadge extends StatelessWidget {
   );
 }
 
+/// Says who stands behind an explanation (FR-AI-7): the editorial team, or
+/// an AI whose text nobody has reviewed yet.
+class ReviewBadge extends StatelessWidget {
+  const ReviewBadge({super.key, required this.reviewed});
+
+  final bool reviewed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return _Pill(
+      label: reviewed ? l.aiBadgeReviewed : l.aiBadgeUnreviewed,
+      background: (reviewed ? context.pg.success : context.pg.accent)
+          .withValues(alpha: 0.12),
+      foreground: reviewed ? context.pg.successText : context.pg.accentText,
+    );
+  }
+}
+
 class _Pill extends StatelessWidget {
   const _Pill({
     required this.label,

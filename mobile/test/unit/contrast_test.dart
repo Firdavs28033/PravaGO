@@ -35,6 +35,15 @@ void main() {
         'error text on card': (pg.errorText, card),
         'accent text on card': (pg.accentText, card),
         'info text on card': (pg.infoText, card),
+        // Review badges (FR-AI-7): text on a 12% tint of the card.
+        'reviewed badge': (
+          pg.successText,
+          Color.alphaBlend(pg.success.withValues(alpha: 0.12), card),
+        ),
+        'unreviewed badge': (
+          pg.accentText,
+          Color.alphaBlend(pg.accent.withValues(alpha: 0.12), card),
+        ),
       };
       pairs.forEach((label, p) {
         test('$name: $label', () {

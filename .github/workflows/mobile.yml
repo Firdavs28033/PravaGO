@@ -129,6 +129,15 @@ jobs:
           if unzip -l app-prod-debug.apk | grep -q 'assets/content/'; then
             echo "::error::prod APK contains a bundled content pack"; exit 1
           fi
+      - name: No AI provider key or host in the APKs
+        run: |
+          # The scanner must catch a planted key before its "clean" counts.
+          mkdir -p /tmp/scan && echo "x sk-ant-planted-key x" > /tmp/scan/lib.bin
+          (cd /tmp/scan && zip -q planted.apk lib.bin)
+          if ./tool/scan_apk_secrets.sh /tmp/scan/planted.apk; then
+            echo "::error::the scanner missed a planted key"; exit 1
+          fi
+          ./tool/scan_apk_secrets.sh build/app/outputs/flutter-apk/app-{dev,prod}-debug.apk
       - name: Checksums
         run: |
           cd build/app/outputs/flutter-apk

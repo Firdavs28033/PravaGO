@@ -15,7 +15,7 @@ Status: **Phase 0, v0.2** (2026-12-11). No application code exists yet, so **no 
 | Security | MobSF static scan of APK, APK secret scan | Authz matrix, IDOR, rate-limit, JWT tests, Bandit, ZAP baseline | No High/Critical |
 | Accessibility | Semantics tests, contrast checks on tokens, manual TalkBack/VoiceOver pass | — | WCAG 2.2 AA |
 | Localization | Missing-key and unused-key check across ARB files; pseudo-locale long-string test | Localized error messages | 100 % keys |
-| AI quality | — | Offline eval set (≥ 100 items) scored by instructors; grounding check; regression on prompt/KB changes | See ROADMAP Phase 6 |
+| AI quality | — | Offline eval set (≥ 100 items) scored by instructors; grounding check; regression on prompt/KB changes (`run_ai_eval`, `AI_INSTRUCTOR.md`) | See ROADMAP Phase 6 |
 
 ## 2. Shared golden vectors
 The adaptive learning engine is implemented in Dart (offline) and Python (server). `content/test-vectors/learning/*.json` holds inputs and expected outputs; both test suites load the same files.
