@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added — partner question bank import (2026-12-28)
-- `convert_question_bank` turns the licensed Complexprogrammer.uz bank into an import file: Uzbek apostrophes corrected, Uzbek Cyrillic transliterated, the partner's Russian kept only where the Uzbek was not edited, images shrunk to 960 px. The bank itself is not in this repository (`docs/QUESTION_BANK_IMPORT.md`).
+- `convert_question_bank` turns the licensed Complexprogrammer.uz bank into an import file: Uzbek apostrophes corrected, Uzbek Cyrillic transliterated, the partner's Russian kept only where the Uzbek was not edited, images checked to be WebP at most 960 px wide. The bank itself is not in this repository (`docs/QUESTION_BANK_IMPORT.md`).
 - `import_content --drafts` accepts unfinished items as drafts; `rules_check` on every revision, shown and filterable in the CMS.
 - App: WebP question pictures (whole picture, decoded at display size); SVG scenes are unchanged.
 - Permission record in `docs/CONTENT_POLICY.md` §3.1.

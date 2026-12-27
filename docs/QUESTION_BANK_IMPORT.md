@@ -18,9 +18,11 @@ The original bank on the PO's computer is only read, never changed.
 ```bash
 cd backend
 python manage.py convert_question_bank <bank>/questions.json --originals <bank>/.cache \
-  --enrichment enrichment.json --profile profile.json --media-root <bank> --out-dir <private dir>
+  --enrichment enrichment.json --profile profile.json --media-root <shrunk copy> --out-dir <private dir>
 python manage.py import_content <private dir>/questions.json --drafts
 ```
+`--media-root` holds the images as WebP at most 960 px wide; the converter checks this and refuses anything else. Shrink a copy first with any image tool (the first run used quality 72); the shrunk set in `content-import/images/` can be used as it is. The converter does not decode images, so the backend needs no image library.
+
 `--originals` are the partner's own rows; they carry the Russian text. Importing twice adds a second draft revision to each question; import into an empty database, then correct items in the CMS.
 
 ## What the converter does

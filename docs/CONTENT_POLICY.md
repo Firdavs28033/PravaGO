@@ -39,11 +39,12 @@ Chosen path: **C + B**. Option A only with written permission. Quoting legislati
 | Permission | Written reply on Telegram from the account "Complexprogrammer.uz", 2026-12-28 00:14 (Tashkent), to a request that listed the texts, the images, editing and translation into Uzbek Cyrillic and Russian, and use in a paid app: "bemalol foydalanishingiz mumkin … Xalqimiz uchun pulli bo'lsa ham zo'r dastur …" |
 | Authorship | Asked at 00:16 whether they made the questions and images or took them from elsewhere; reply at 00:17: "O'zim tayyorlaganman. Bemalol foydalanishingiz mumkin." |
 | Conditions | None on payment or attribution. We offered to name the site as the source, and the app does so ("Savol manbasi"). They asked to be shown any animated versions; that is the PO's decision. |
-| Evidence | Two screenshots in the project's private files (not in this public repository) |
+| Signed confirmation | Asked at 00:37; no document was signed. Reply at 00:39: "Men sizga ruxsat berayapmanku … xohlasangiz suhbatimizni o'zizga screenshot qilib oling …" (I am giving you permission; keep a screenshot of our chat if you like). |
+| Evidence | Three screenshots in the project's private files (not in this public repository) |
 | Licence code in the CMS | `COMPLEXPROGRAMMER-2026-12-28`, commercial use and modification allowed |
 
 Known limits of this permission:
-- It is a chat message, not a signed licence. For the store release a short signed confirmation is advisable (counsel, O-06).
+- It is written consent in Telegram, repeated three times, not a signed licence. The author was asked for a signature and pointed to the chat instead; the PO keeps the chat. Whether this is enough for the store release is a question for counsel (O-06).
 - The site's own preview banner advertises its tests as "YHXBB rasmiy imtihon biletlari" (official exam tickets), while the author says they prepared them. We rely on the author's statement; we never present these questions as official (rule 2), and §8 applies if anyone else claims rights.
 - Only items whose source address is on that site are covered; the importer refuses others.
 

@@ -12,13 +12,10 @@ content and is never committed: this module holds no question text.
 """
 
 import hashlib
-import io
 import re
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
-
-from PIL import Image
 
 from . import text as T
 from .importer import FORMAT
@@ -76,20 +73,25 @@ def _russian(item: dict, original: dict | None, letters: list[str]) -> tuple[str
     return (stem or "").strip(), options, (explanation or "").strip()
 
 
-def _shrink(data: bytes) -> tuple[bytes, int, int]:
-    """WebP at most MAX_IMAGE_WIDTH wide; the original if that is not smaller."""
-    with Image.open(io.BytesIO(data)) as im:
-        width, height = im.size
-        rgb = im.convert("RGB")
-    if width > MAX_IMAGE_WIDTH:
-        rgb = rgb.resize(
-            (MAX_IMAGE_WIDTH, round(height * MAX_IMAGE_WIDTH / width)), Image.Resampling.LANCZOS
+def _webp_size(data: bytes) -> tuple[int, int] | None:
+    """Width and height from the header of a WebP file; None if it is not one."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    chunk = data[12:16]
+    if chunk == b"VP8X":  # extended: 24-bit width - 1 and height - 1
+        return (
+            int.from_bytes(data[24:27], "little") + 1,
+            int.from_bytes(data[27:30], "little") + 1,
         )
-    buf = io.BytesIO()
-    rgb.save(buf, "WEBP", quality=72, method=6)
-    if rgb.width == width and buf.tell() >= len(data):
-        return data, width, height
-    return buf.getvalue(), rgb.width, rgb.height
+    if chunk == b"VP8L" and data[20] == 0x2F:  # lossless: 14 bits each, minus 1
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+    if chunk == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":  # lossy: 14 bits each
+        return (
+            int.from_bytes(data[26:28], "little") & 0x3FFF,
+            int.from_bytes(data[28:30], "little") & 0x3FFF,
+        )
+    return None
 
 
 def _media(name: str, media_root: Path, out_root: Path, license_code: str) -> dict:
@@ -97,7 +99,13 @@ def _media(name: str, media_root: Path, out_root: Path, license_code: str) -> di
     path = (root / name).resolve()
     if not path.is_relative_to(root) or not path.is_file() or path.suffix != ".webp":
         raise BankError(f"no such .webp image under the media root: {name}")
-    data, width, height = _shrink(path.read_bytes())
+    data = path.read_bytes()
+    size = _webp_size(data)
+    if size is None:
+        raise BankError(f"not a WebP image: {name}")
+    width, height = size
+    if width > MAX_IMAGE_WIDTH:
+        raise BankError(f"{name} is {width} px wide; shrink it to {MAX_IMAGE_WIDTH} px first")
     target = out_root / name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)

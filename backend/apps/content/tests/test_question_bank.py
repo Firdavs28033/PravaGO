@@ -6,7 +6,6 @@ from datetime import date
 import pytest
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
-from PIL import Image
 
 from apps.content.models import MediaAsset, Question, QuestionRevision, Source, Ticket
 from apps.content.services import workflow
@@ -102,10 +101,23 @@ ENRICHMENT = {
 }
 
 
+def webp(width, height, kind=b"VP8L"):
+    """The header of a WebP file: all the converter reads."""
+    if kind == b"VP8X":
+        body = bytes(4) + (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    elif kind == b"VP8L":
+        body = b"\x2f" + ((height - 1) << 14 | (width - 1)).to_bytes(4, "little") + bytes(5)
+    else:
+        body = bytes(3) + b"\x9d\x01\x2a"
+        body += width.to_bytes(2, "little") + height.to_bytes(2, "little")
+    chunk = kind + len(body).to_bytes(4, "little") + body
+    return b"RIFF" + (len(chunk) + 4).to_bytes(4, "little") + b"WEBP" + chunk
+
+
 @pytest.fixture
 def src(tmp_path):
     (tmp_path / "images").mkdir()
-    Image.effect_noise((1920, 1080), 60).convert("RGB").save(tmp_path / "images/a.webp")
+    (tmp_path / "images/a.webp").write_bytes(webp(960, 540))
     return tmp_path
 
 
@@ -141,7 +153,9 @@ def test_russian_is_kept_only_where_the_uzbek_was_not_edited(src, media_root):
     assert todo["rules_conflict"] == 1
 
 
-def test_image_is_shrunk_and_ticket_order_kept(src, media_root):
+@pytest.mark.parametrize("kind", [b"VP8L", b"VP8 ", b"VP8X"])
+def test_image_size_is_read_and_ticket_order_kept(src, media_root, kind):
+    (src / "images/a.webp").write_bytes(webp(960, 540, kind))
     payload, _ = run(src, media_root)
     m = payload["media"][0]
     assert (m["width"], m["height"]) == (960, 540)
@@ -161,6 +175,16 @@ def test_image_is_shrunk_and_ticket_order_kept(src, media_root):
 def test_bad_items_are_refused(src, media_root, change, match):
     with pytest.raises(BankError, match=match):
         run(src, media_root, [bank()[0] | change])
+
+
+@pytest.mark.parametrize(
+    ("data", "match"),
+    [(webp(1920, 1080), "1920 px wide"), (b"<svg/>", "not a WebP"), (b"", "not a WebP")],
+)
+def test_oversized_and_foreign_images_are_refused(src, media_root, data, match):
+    (src / "images/a.webp").write_bytes(data)
+    with pytest.raises(BankError, match=match):
+        run(src, media_root)
 
 
 @pytest.mark.django_db
@@ -275,7 +299,7 @@ def test_commands_convert_and_import(src, tmp_path):
 
 @pytest.mark.django_db
 def test_same_text_with_another_picture_is_not_a_duplicate(src, media_root, run_import):
-    Image.new("RGB", (64, 36)).save(src / "images/b.webp")
+    (src / "images/b.webp").write_bytes(webp(64, 36))
     first = bank()[0]
     twin = first | {"id": 3, "number": 3}
     kw = {"enrichment": ENRICHMENT | {3: {"topic": "signs"}}}

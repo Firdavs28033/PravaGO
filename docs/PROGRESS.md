@@ -10,8 +10,8 @@ Last updated: 2026-12-27 (Phase 5b).
 | 3 | Examination simulator and progress analytics | ✅ Merged (PR #4, `9fcbecd`) |
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
 | 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items blocked (no VPS approved) |
-| 5b | MVP completion without AI | 🟡 **Implemented on `claude/project-thread-cij1ys` — awaiting PO review and merge approval** |
-| 5b+ | Partner question bank import | 🟡 **Implemented on `claude/project-thread-1a54vn` (on top of 5b) — awaiting PO review.** All questions are unreviewed drafts |
+| 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
+| 5b+ | Partner question bank import | 🟡 Import tooling: PR #9, merge approved by the PO 2026-12-27. The questions themselves are unreviewed drafts and are not in the repository |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
