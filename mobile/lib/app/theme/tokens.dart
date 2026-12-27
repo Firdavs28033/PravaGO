@@ -135,3 +135,46 @@ abstract final class PgArt {
   static const signRed = Color(0xFFDC2626);
   static const shadow = Color(0x330F172A);
 }
+
+/// Palette of the animated junctions (docs/QUESTION_ANIMATIONS.md). Fixed in
+/// both themes: a traffic light must look like one everywhere.
+abstract final class PgSceneArt {
+  static const road = Color(0xFF485462);
+  static const pavement = Color(0xFFF4F2E5);
+  static const kerb = Color(0xFFB9BEBA);
+  static const kerbInner = Color(0xFFDFE1DA);
+  static const lawnEdge = Color(0xFF81AB71);
+  static const lawn = Color(0xFF9AC482);
+  static const median = Color(0xFF8FBC78);
+  static const divider = Color(0xFFA2C38B);
+  static const roadLine = Color(0xFFFAF8E8);
+  static const line = Color(0xFFFFFFFF);
+  static const lineSoft = Color(0xFFEEEEEE);
+  static const zebra = Color(0xFFF4F4ED);
+  static const shadow = Color(0x80071320);
+  static const treeShadow = Color(0x55203524);
+  static const railBed = Color(0xFF89939D);
+  static const railSleeper = Color(0xFF566272);
+  static const rail = Color(0xFFD8DEE4);
+  static const railInner = Color(0xFF66737F);
+  static const trackEdge = Color(0xFF828586);
+  static const trackRail = Color(0xFFBFC2BC);
+  static const trackGap = Color(0xFF687071);
+  static const trackBed = Color(0xFF92958C);
+  static const trackSleeper = Color(0xFF6B7074);
+  static const lampCase = Color(0xFF101A24);
+  static const lampOff = Color(0xFF283746);
+  static const lampRed = Color(0xFFFF4747);
+  static const lampAmber = Color(0xFFFFCC27);
+  static const lampGreen = Color(0xFF26F295);
+  static const lampArrow = Color(0xFF2AFFB7);
+  static const tag = Color(0xFF102639);
+  static const oneway = Color(0xFF1670B7);
+  static const route = Color(0xFFFFDB67);
+  static const indicator = Color(0xFFFFCE44);
+  static const indicatorGlow = Color(0x55FFB000);
+  static const brake = Color(0xFFFF4237);
+  static const sound = Color(0xFFFFE589);
+  static const siren = Color(0xFF147AFF);
+  static const truckBox = Color(0xFFFADB27);
+}

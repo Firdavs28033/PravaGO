@@ -28,7 +28,7 @@ void main() {
     addTearDown(() => dir.deleteSync(recursive: true));
     final file = File('${dir.path}/p.sqlite')
       ..writeAsBytesSync(File('assets/content/dev/4.sqlite').readAsBytesSync());
-    final db = ContentDatabase(NativeDatabase(file));
+    final db = ContentDatabase(NativeDatabase(file), schemaVersion: 4);
     await db.customStatement(
       "UPDATE questions SET synthetic = 0, review = 'rules_text'",
     );

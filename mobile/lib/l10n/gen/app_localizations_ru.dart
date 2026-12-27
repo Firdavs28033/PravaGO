@@ -1249,4 +1249,120 @@ class AppLocalizationsRu extends AppLocalizations {
   String updateLargeBody(int megabytes) {
     return 'Размер около $megabytes МБ. Лучше загружать через Wi-Fi.';
   }
+
+  @override
+  String get animationLabel => 'Анимация порядка движения';
+
+  @override
+  String get animationPlay => 'Продолжить';
+
+  @override
+  String get animationPause => 'Пауза';
+
+  @override
+  String get animationReplay => 'Посмотреть ещё раз';
+
+  @override
+  String get animationTimeline => 'Время анимации';
+
+  @override
+  String get animationShowOriginal => 'Исходный рисунок';
+
+  @override
+  String get animationShow => 'Анимация';
+
+  @override
+  String animationStep(int step, int total, String who) {
+    return '$step / $total · $who';
+  }
+
+  @override
+  String get sceneActorSedan => 'Красный автомобиль';
+
+  @override
+  String get sceneActorBlue => 'Синий автомобиль';
+
+  @override
+  String get sceneActorWhite => 'Белый автомобиль';
+
+  @override
+  String get sceneActorBlack => 'Чёрный автомобиль';
+
+  @override
+  String get sceneActorGreen => 'Зелёный автомобиль';
+
+  @override
+  String get sceneActorYellow => 'Жёлтый автомобиль';
+
+  @override
+  String get sceneActorViolet => 'Фиолетовый автомобиль';
+
+  @override
+  String get sceneActorMoto => 'Мотоцикл';
+
+  @override
+  String get sceneActorTruck => 'Грузовик';
+
+  @override
+  String get sceneActorBus => 'Автобус';
+
+  @override
+  String get sceneActorTram => 'Трамвай';
+
+  @override
+  String get sceneActorAmbulance => 'Скорая помощь';
+
+  @override
+  String get sceneActorPerson => 'Пешеход';
+
+  @override
+  String get sceneActorCycle => 'Велосипедист';
+
+  @override
+  String get scenePhaseWhiteApproaches =>
+      'Белый автомобиль подъезжает к стоп-линии';
+
+  @override
+  String get scenePhaseWaitRedAmber => 'Красный и жёлтый · Ждём';
+
+  @override
+  String get scenePhaseWaitRed => 'Красный сигнал · Ждём';
+
+  @override
+  String get scenePhaseCheckBothSignals =>
+      'Проверьте светофоры обоих направлений';
+
+  @override
+  String get scenePhasePedestrianWaits =>
+      'Пешеход · Ждёт на разделительной линии';
+
+  @override
+  String get scenePhaseExitBlocked => 'Выезд занят · Ждём';
+
+  @override
+  String get sceneRouteStraight => 'Прямо';
+
+  @override
+  String get sceneRouteLeft => 'Налево';
+
+  @override
+  String get sceneRouteRight => 'Направо';
+
+  @override
+  String get sceneRouteUturn => 'Разворот';
+
+  @override
+  String get sceneRouteRoad1 => '1-я дорога';
+
+  @override
+  String get sceneRouteRoad2 => '2-я дорога';
+
+  @override
+  String get sceneRouteLaneRight => 'Правая полоса';
+
+  @override
+  String get sceneRouteLaneMiddle => 'Средняя полоса';
+
+  @override
+  String get sceneRouteLaneLeft => 'Левая полоса';
 }

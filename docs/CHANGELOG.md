@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — animated explanations (2026-12-28)
+- After an answer the question's picture is replaced by an animated scene that starts by itself: pause, seek, replay, direction chips, and a switch back to the original picture. In the exam it is only in the answer review. Questions without an animation, the design, scoring and saved attempts are unchanged. Works offline (`docs/QUESTION_ANIMATIONS.md`).
+- `build_content_pack --animations`: scenes are matched by permanent question code and left out when the question or its right answer has changed. Dev channel only.
+- Content pack schema 5 (`animations`, `animation_sprites`). Schema 4 packs still open; an app built before this change refuses schema 5 packs.
+
+### Fixed — dev APK over a USB cable (2026-12-28)
+- `mobile.yml`: a dev APK built for `127.0.0.1` (phone reaches the computer through `adb reverse`) no longer lists that host twice in the network security config, which Android refuses.
+
 ### Added — private preview of real questions (2026-12-28)
 - `build_content_pack --preview`: a dev-channel pack of real questions that agree with the traffic rules but have no instructor review. Staging, beta and production refuse such packs (builder, DB constraint, Python and Dart verifiers).
 - App: a note on every content screen and a "Tekshiruv" row in the question source sheet say whether an instructor checked the question; pictures without a description are announced to screen readers.

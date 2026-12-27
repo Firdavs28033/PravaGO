@@ -828,5 +828,55 @@
         "type": "int"
       }
     }
-  }
+  },
+  "animationLabel": "Harakat tartibi animatsiyasi",
+  "animationPlay": "Davom ettirish",
+  "animationPause": "Pauza",
+  "animationReplay": "Qayta koʻrish",
+  "animationTimeline": "Animatsiya vaqti",
+  "animationShowOriginal": "Asl rasm",
+  "animationShow": "Animatsiya",
+  "animationStep": "{step} / {total} · {who}",
+  "@animationStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "sceneActorSedan": "Qizil avtomobil",
+  "sceneActorBlue": "Koʻk avtomobil",
+  "sceneActorWhite": "Oq avtomobil",
+  "sceneActorBlack": "Qora avtomobil",
+  "sceneActorGreen": "Yashil avtomobil",
+  "sceneActorYellow": "Sariq avtomobil",
+  "sceneActorViolet": "Binafsha avtomobil",
+  "sceneActorMoto": "Mototsikl",
+  "sceneActorTruck": "Yuk avtomobili",
+  "sceneActorBus": "Avtobus",
+  "sceneActorTram": "Tramvay",
+  "sceneActorAmbulance": "Tez yordam",
+  "sceneActorPerson": "Piyoda",
+  "sceneActorCycle": "Velosipedchi",
+  "scenePhaseWhiteApproaches": "Oq avtomobil toʻxtash chizigʻiga yaqinlashadi",
+  "scenePhaseWaitRedAmber": "Qizil va sariq · Kutish",
+  "scenePhaseWaitRed": "Qizil chiroq · Kutish",
+  "scenePhaseCheckBothSignals": "Ikkala yoʻnalishdagi svetoforni tekshiring",
+  "scenePhasePedestrianWaits": "Piyoda · Ajratuvchi chiziqda kutish",
+  "scenePhaseExitBlocked": "Chiqish band · Kutish",
+  "sceneRouteStraight": "Toʻgʻriga",
+  "sceneRouteLeft": "Chapga",
+  "sceneRouteRight": "Oʻngga",
+  "sceneRouteUturn": "Qayrilish",
+  "sceneRouteRoad1": "1-yoʻl",
+  "sceneRouteRoad2": "2-yoʻl",
+  "sceneRouteLaneRight": "Oʻng boʻlak",
+  "sceneRouteLaneMiddle": "Oʻrta boʻlak",
+  "sceneRouteLaneLeft": "Chap boʻlak"
 }
