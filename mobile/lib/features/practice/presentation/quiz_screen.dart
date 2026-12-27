@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,6 +21,7 @@ import 'practice_providers.dart';
 import 'practice_session.dart';
 import 'widgets/content_gate.dart';
 import 'widgets/question_details.dart';
+import 'widgets/question_image.dart';
 
 PracticeMode? practiceModeFromPath(String? value) => switch (value) {
   'topic' => PracticeMode.topic,
@@ -263,17 +263,7 @@ class _QuestionView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (q.media case final media?) ...[
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(PgRadius.md),
-                            child: SizedBox(
-                              height: 160,
-                              child: SvgPicture.memory(
-                                media.bytes,
-                                fit: BoxFit.cover,
-                                semanticsLabel: media.alt,
-                              ),
-                            ),
-                          ),
+                          QuestionImage(media: media),
                           const SizedBox(height: PgSpace.md),
                         ],
                         Text(q.stem, style: context.text.titleMedium),

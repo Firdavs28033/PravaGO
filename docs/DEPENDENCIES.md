@@ -53,6 +53,7 @@ Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/a
 | asgiref, sqlparse, packaging | — | Transitive, pinned |
 | dev: pytest, pytest-django | 9.2.0, 4.14.0 | Tests |
 | dev: ruff | 0.17.7 | Lint + format |
+| dev: pillow | 13.0.0 | Shrinks partner images in `convert_question_bank` (run by an editor, not on the server) |
 | PyJWT | 2.15.1 | Access tokens (EdDSA via `cryptography`); algorithm pinned on decode (Phase 5) |
 | drf-spectacular | 0.30.0 | OpenAPI 3.1 schema, committed at `backend/openapi/schema.yaml` (Phase 5) |
 | PyYAML, jsonschema, jsonschema-specifications, referencing, rpds-py, attrs, inflection, uritemplate, typing_extensions | pinned | Transitive (drf-spectacular) |

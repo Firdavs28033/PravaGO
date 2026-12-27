@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — partner question bank import (2026-12-28)
+- `convert_question_bank` turns the licensed Complexprogrammer.uz bank into an import file: Uzbek apostrophes corrected, Uzbek Cyrillic transliterated, the partner's Russian kept only where the Uzbek was not edited, images shrunk to 960 px. The bank itself is not in this repository (`docs/QUESTION_BANK_IMPORT.md`).
+- `import_content --drafts` accepts unfinished items as drafts; `rules_check` on every revision, shown and filterable in the CMS.
+- App: WebP question pictures (whole picture, decoded at display size); SVG scenes are unchanged.
+- Permission record in `docs/CONTENT_POLICY.md` §3.1.
+
+### Changed — partner question bank import
+- Submitting a revision for review now also refuses missing alt text, text lint errors, an invalid licence and a conflict with the traffic rules.
+- Two questions with the same words but different pictures are no longer treated as duplicates.
+- Imports of real content are owned by the `content-importer` account, not `synthetic-importer`.
+
 ### Added — Phase 5b MVP completion without AI (2026-12-27)
 - Mobile: marathon (all questions once, 50 per leg, resumable), saved questions (bookmark, list, practice, sync), offline search over questions and signs in Uzbek Latin, Uzbek Cyrillic and Russian, topic tests of 10/20/all questions, explanations of the other wrong options, question source and rule sheet.
 - Content updates without an app release: `GET /content/packs/latest`, `/content/packs/revocations`, `/content/packs/{channel}/{version}/file`; the app verifies, stages and activates packs at the next start; manual check in Profil; command `register_content_pack`.

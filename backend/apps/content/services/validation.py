@@ -29,6 +29,10 @@ def _err(code, message):
     return Issue(code, message)
 
 
+def media_checksums(q: dict, media_index: dict) -> frozenset:
+    return frozenset((media_index.get(k) or {}).get("sha256") for k in q.get("media") or [])
+
+
 def validate_license(lic: License | None, *, on: dt.date, what: str) -> list[Issue]:
     if lic is None:
         return [_err("license_missing", f"{what}: licence is missing")]
@@ -89,6 +93,7 @@ def validate_question(
             for e in T.lint(txt, lang=lang, max_len=T.MAX_OPTION):
                 issues.append(_err(e, f"{code}: {lang} option {i + 1}: {e}"))
         texts = [T.normalize((o.get("text") or {}).get(lang, "")) for o in options]
+        texts = [t for t in texts if t]  # an empty text is already reported by the lint
         if len(set(texts)) != len(texts):
             issues.append(_err("duplicate_options", f"{code}: duplicate options in {lang}"))
 
@@ -138,7 +143,8 @@ def validate_question(
         dup = QuestionRevision.objects.filter(content_hash=h)
         if exclude_question_code:
             dup = dup.exclude(question__public_code=exclude_question_code)
-        if dup.exists():
+        pictures = media_checksums(q, media_index)
+        if any(frozenset(r.media.values_list("asset__sha256", flat=True)) == pictures for r in dup):
             issues.append(_err("duplicate_content", f"{code}: identical content already exists"))
         stem = (translations.get("uz_latn") or {}).get("stem", "")
         if stem:

@@ -9,7 +9,7 @@ and that still goes through the normal workflow with a separate reviewer.
 import datetime as dt
 import json
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
@@ -37,9 +37,19 @@ from ..models import (
 )
 from . import text as T
 from . import workflow
-from .validation import Issue, validate_media, validate_question
+from .validation import Issue, media_checksums, validate_media, validate_question
 
 FORMAT = "pravago-content-import/1"
+
+# Unfinished editorial work. With `drafts=True` these are reported as warnings,
+# because the item only enters the CMS as a draft; `workflow.check_publishable`
+# refuses to send it any further until each of them is fixed.
+DRAFT_ALLOWED = {
+    "translation_not_reviewed",
+    "media_alt_text_missing",
+    "text_empty",
+    "text_too_long",
+}
 
 
 class ImportFailed(Exception):
@@ -153,7 +163,11 @@ def _upsert_reference_data(data: dict, ids=_random_ids) -> Source | None:
         ids,
         name=src["name"],
         kind=src["kind"],
-        defaults={"license": License.objects.get(code=src["license"])},
+        defaults={
+            "license": License.objects.get(code=src["license"]),
+            "contact": src.get("contact", ""),
+            "agreement_ref": src.get("agreement_ref", ""),
+        },
     )
     return source
 
@@ -174,6 +188,8 @@ def _create_revision(q: dict, question: Question, revision_no: int, author, medi
         difficulty=q.get("difficulty", 3),
         effective_from=_date(q.get("effective_from")),
         change_note=q.get("change_note", "imported"),
+        rules_check=(q.get("rules_check") or {}).get("result", "not_checked"),
+        rules_check_note=(q.get("rules_check") or {}).get("note", ""),
         author=author,
     )
     for ref in q.get("rule_refs") or []:
@@ -217,6 +233,7 @@ def import_file(
     publish_synthetic: bool = False,
     reviewer=None,
     today: dt.date | None = None,
+    drafts: bool = False,
 ) -> ImportResult:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return import_data(
@@ -226,6 +243,7 @@ def import_file(
         publish_synthetic=publish_synthetic,
         reviewer=reviewer,
         today=today,
+        drafts=drafts,
     )
 
 
@@ -237,6 +255,7 @@ def import_data(
     publish_synthetic: bool = False,
     reviewer=None,
     today: dt.date | None = None,
+    drafts: bool = False,
 ) -> ImportResult:
     try:
         return _import_data(
@@ -246,6 +265,7 @@ def import_data(
             publish_synthetic=publish_synthetic,
             reviewer=reviewer,
             today=today,
+            drafts=drafts,
         )
     except (KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ImportFailed([Issue("malformed", f"Malformed import file: {exc!r}")]) from exc
@@ -260,6 +280,7 @@ def _import_data(
     publish_synthetic: bool = False,
     reviewer=None,
     today: dt.date | None = None,
+    drafts: bool = False,
 ) -> ImportResult:
     today = today or dt.date.today()
     if data.get("format") != FORMAT:
@@ -273,7 +294,7 @@ def _import_data(
     for key, m in media_index.items():
         issues += validate_media(m, media_root=media_root, on=today, what=f"media {key}")
     seen_codes = set()
-    seen_hashes: dict[str, str] = {}
+    seen_hashes: dict[tuple, str] = {}
     for q in data.get("questions", []):
         code = q.get("code")
         if code in seen_codes:
@@ -289,11 +310,16 @@ def _import_data(
             on=today,
             exclude_question_code=code,
         )
+        result_code = (q.get("rules_check") or {}).get("result", "not_checked")
+        if result_code not in QuestionRevision.RulesCheck.values:
+            issues.append(Issue("rules_check_invalid", f"{code}: rules_check {result_code!r}"))
         h = _hash(q)
-        if h is not None and h in seen_hashes:
-            issues.append(Issue("duplicate_content", f"{code}: identical to {seen_hashes[h]}"))
+        # The same words about another picture are another question.
+        key = (h, media_checksums(q, media_index))
+        if h is not None and key in seen_hashes:
+            issues.append(Issue("duplicate_content", f"{code}: identical to {seen_hashes[key]}"))
         elif h is not None:
-            seen_hashes[h] = code
+            seen_hashes[key] = code
     for sg in data.get("signs", []):
         issues += _validate_sign(sg, source=source, media_index=media_index)
     for t in data.get("tickets", []):
@@ -302,11 +328,15 @@ def _import_data(
                 issues.append(
                     Issue("ticket_question_missing", f"ticket {t.get('code')}: unknown {qcode}")
                 )
+    if drafts:
+        issues = [replace(i, severity="warning") if i.code in DRAFT_ALLOWED else i for i in issues]
     errors = [i for i in issues if i.severity == "error"]
     if errors:
         transaction.set_rollback(True)
         raise ImportFailed(errors)
 
+    if publish_synthetic and drafts:
+        raise ImportFailed([Issue("publish_not_allowed", "Unfinished drafts cannot be published")])
     if publish_synthetic and (source is None or source.kind != Source.Kind.SYNTHETIC):
         transaction.set_rollback(True)
         raise ImportFailed(
@@ -419,3 +449,8 @@ def system_users():
     author, _ = User.objects.get_or_create(username="synthetic-importer")
     reviewer, _ = User.objects.get_or_create(username="synthetic-reviewer")
     return author, reviewer
+
+
+def draft_author():
+    """Account that owns imported real drafts, so a person can review them."""
+    return get_user_model().objects.get_or_create(username="content-importer")[0]
