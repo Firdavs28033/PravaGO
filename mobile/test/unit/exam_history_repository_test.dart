@@ -61,10 +61,16 @@ void main() {
       addTearDown(() => dir.deleteSync(recursive: true));
       final file = File('${dir.path}/app.sqlite');
 
-      // Build a genuine v2 database: current schema minus exam_sessions.
+      // Build a genuine v2 database: current schema minus exam_sessions
+      // and minus the schema-4 outbox additions.
       final fresh = AppDatabase(NativeDatabase(file));
       await fresh.writeValue('settings.language', 'ru');
       await fresh.customStatement('DROP TABLE exam_sessions');
+      await fresh.customStatement('DROP TABLE pending_settings');
+      await fresh.customStatement('DROP INDEX idx_attempts_sync');
+      await fresh.customStatement(
+        'ALTER TABLE attempts DROP COLUMN sync_state',
+      );
       await fresh.customStatement('PRAGMA user_version = 2');
       await fresh.close();
 
@@ -75,7 +81,7 @@ void main() {
       await repo.save(_r('a', 5));
       expect((await repo.list()).single.id, 'a');
       final v = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(v.read<int>('user_version'), 3);
+      expect(v.read<int>('user_version'), 4);
     },
   );
 }

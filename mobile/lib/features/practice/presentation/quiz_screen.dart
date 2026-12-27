@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -100,6 +102,38 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     }
   }
 
+  /// Whether leaving now would abandon answers mid-run (they stay saved,
+  /// but the run never reaches its result), so the learner is asked first.
+  bool get _leaveNeedsConfirm {
+    final s = _session;
+    return s != null && !s.finished && s.answeredCount > 0;
+  }
+
+  Future<void> _askClose() async {
+    if (!_leaveNeedsConfirm) return _close();
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.quizLeaveTitle),
+        content: Text(l.quizLeaveBody),
+        actions: [
+          TextButton(
+            key: const Key('quiz-leave-cancel'),
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.cancelAction),
+          ),
+          FilledButton(
+            key: const Key('quiz-leave-confirm'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.quizLeaveConfirm),
+          ),
+        ],
+      ),
+    );
+    if ((ok ?? false) && mounted) _close();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -107,59 +141,69 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     final session = questions.hasValue && questions.value!.isNotEmpty
         ? _sessionFor(questions.value!)
         : null;
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.close_rounded),
-          tooltip: l.quizClose,
-          onPressed: _close,
-        ),
-        title: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          if (session != null && !session.finished)
-            Padding(
-              // Clear of the dev-build corner banner.
-              padding: const EdgeInsets.only(right: PgSpace.huge),
-              child: Center(
-                child: Semantics(
-                  label: l.quizProgressSemantics(
-                    session.index + 1,
-                    session.total,
-                  ),
-                  excludeSemantics: true,
-                  child: Text(
-                    l.quizProgress(session.index + 1, session.total),
-                    style: context.text.labelLarge,
+    return PopScope(
+      canPop: !_leaveNeedsConfirm,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_askClose());
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.close_rounded),
+            tooltip: l.quizClose,
+            onPressed: _askClose,
+          ),
+          title: Text(
+            widget.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          actions: [
+            if (session != null && !session.finished)
+              Padding(
+                // Clear of the dev-build corner banner.
+                padding: const EdgeInsets.only(right: PgSpace.huge),
+                child: Center(
+                  child: Semantics(
+                    label: l.quizProgressSemantics(
+                      session.index + 1,
+                      session.total,
+                    ),
+                    excludeSemantics: true,
+                    child: Text(
+                      l.quizProgress(session.index + 1, session.total),
+                      style: context.text.labelLarge,
+                    ),
                   ),
                 ),
               ),
+          ],
+        ),
+        body: ContentGate(
+          child: switch (questions) {
+            AsyncData(:final value) when value.isEmpty => EmptyState(
+              icon: Icons.inbox_rounded,
+              title: widget.title,
+              body: l.quizEmpty,
             ),
-        ],
-      ),
-      body: ContentGate(
-        child: switch (questions) {
-          AsyncData(:final value) when value.isEmpty => EmptyState(
-            icon: Icons.inbox_rounded,
-            title: widget.title,
-            body: l.quizEmpty,
-          ),
-          AsyncData() when session!.finished => _ResultView(
-            key: ValueKey('result-$_run'),
-            session: session,
-            onRetry: _restart,
-            onDone: _close,
-          ),
-          AsyncData() => _QuestionView(
-            key: ValueKey('q-$_run'),
-            session: session!,
-          ),
-          AsyncError(:final error) => EmptyState(
-            icon: Icons.error_outline_rounded,
-            title: widget.title,
-            body: '$error',
-          ),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
+            AsyncData() when session!.finished => _ResultView(
+              key: ValueKey('result-$_run'),
+              session: session,
+              onRetry: _restart,
+              onDone: _close,
+            ),
+            AsyncData() => _QuestionView(
+              key: ValueKey('q-$_run'),
+              session: session!,
+            ),
+            AsyncError(:final error) => EmptyState(
+              icon: Icons.error_outline_rounded,
+              title: widget.title,
+              body: '$error',
+            ),
+            _ => const Center(child: CircularProgressIndicator()),
+          },
+        ),
       ),
     );
   }

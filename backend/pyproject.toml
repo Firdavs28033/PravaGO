@@ -15,9 +15,11 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "RUF012"]
+"conftest.py" = ["S101"]
 # Django Meta options are class-level lists by convention.
 "**/models.py" = ["RUF012", "DJ012", "DJ008"]
 "**/admin.py" = ["RUF012"]
+"**/serializers.py" = ["RUF012"]
 "**/migrations/*.py" = ["RUF012"]
 
 [tool.pytest.ini_options]

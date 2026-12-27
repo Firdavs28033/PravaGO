@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../account/data/sync_store.dart';
 import '../../settings/domain/app_settings.dart';
 
 /// The learner's study-plan choices for one licence category. The plan's
@@ -57,10 +59,14 @@ abstract interface class PlanRepository {
   Future<void> clear(LicenceCategory category);
 }
 
+/// Plan settings sync across the learner's devices (last writer wins), so
+/// every change is also recorded in the sync outbox.
 class DriftPlanRepository implements PlanRepository {
-  DriftPlanRepository(this._db);
+  DriftPlanRepository(this._db, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
 
   final AppDatabase _db;
+  final DateTime Function() _clock;
 
   static String _key(LicenceCategory c) => 'learning.plan.${c.code}';
 
@@ -70,11 +76,29 @@ class DriftPlanRepository implements PlanRepository {
 
   @override
   Future<void> save(LicenceCategory category, PlanSettings settings) =>
-      _db.writeValue(_key(category), jsonEncode(settings.toJson()));
+      _db.transaction(() async {
+        final value = jsonEncode(settings.toJson());
+        await _db.writeValue(_key(category), value);
+        await _outbox(category, value, deleted: false);
+      });
 
   @override
-  Future<void> clear(LicenceCategory category) =>
-      _db.deleteValue(_key(category));
+  Future<void> clear(LicenceCategory category) => _db.transaction(() async {
+    await _db.deleteValue(_key(category));
+    await _outbox(category, '', deleted: true);
+  });
+
+  Future<void> _outbox(
+    LicenceCategory category,
+    String value, {
+    required bool deleted,
+  }) => SyncStore(_db).recordSettingChange(
+    key: _key(category),
+    value: value,
+    deleted: deleted,
+    at: _clock(),
+    clientEventId: const Uuid().v7(),
+  );
 }
 
 /// In-memory implementation for widget tests and previews.

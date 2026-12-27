@@ -32,6 +32,16 @@ Branch protection: `main` requires PR, green CI, PO approval; force-push disable
 ## 5. Configuration and secrets
 Twelve-factor env vars; `.env.example` documents keys without values. Secrets from GitHub Environments / cloud secret manager. See `SECURITY.md §7`.
 
+### 5.1 Phase 5 backend settings (staging/production)
+Required (start-up fails without them): `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `JWT_KEY_ID`, `JWT_PRIVATE_KEY_B64` (Ed25519, from `python manage.py jwt_keygen`, straight into the secret manager), `PII_HASH_KEY` (≥ 32 random characters). Telegram login (`docs/TELEGRAM_LOGIN.md`): `TELEGRAM_LOGIN_PROVIDER=telegram` with `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET` (secret manager only) and `TELEGRAM_REDIRECT_URI` (e.g. `uz.pravago.app://telegram-login`); without them leave `TELEGRAM_LOGIN_PROVIDER=disabled` (logins answer `503 telegram_unavailable`). The `fake` provider is refused at start-up. The server needs outbound HTTPS to `oauth.telegram.org`. Optional: `JWT_PREVIOUS_PUBLIC_KEYS` (JSON `{kid: base64 PEM}` during key rotation), `NUM_PROXIES` (1 behind nginx), `EXPOSE_API_SCHEMA` (true on staging only), `RATE_*` overrides. `PUSH_PROVIDER` must stay `disabled` until a provider is approved (dev/test providers are refused at start-up).
+
+Scheduled jobs (cron or systemd timers on the VPS; Celery arrives in Phase 6): `python manage.py purge_deleted_accounts` daily; `python manage.py send_study_reminders` hourly (no-op while push is disabled).
+
+Database role: the application role should have only INSERT/SELECT on `audit_event` (the table also has an UPDATE/DELETE-blocking trigger).
+
+### 5.2 Staging (blocked)
+Staging needs the VPS and domain (`BUDGET.md` B2/B3), which are not approved yet. Once approved: Docker Compose (api, PostgreSQL, Redis, nginx with TLS), the settings above, the synthetic content import, then `infra/load/k6_sync.js` at 200 RPS and an OWASP ZAP baseline scan against it (ROADMAP Phase 5 criteria).
+
 ## 6. Observability
 Sentry (mobile + backend) with release tracking and PII scrubbing; JSON logs shipped to central logging; Prometheus metrics + alerting on error rate, latency, queue depth, AI spend, SMS spend; uptime monitor on `/health/ready`.
 

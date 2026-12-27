@@ -8,6 +8,9 @@ abstract final class Routes {
   static const stats = '/stats';
   static const profile = '/profile';
 
+  /// Full-screen phone + SMS code sign-in.
+  static const signIn = '/sign-in';
+
   // Learn hub sub-pages (inside the tab shell).
   static const topics = '/learn/topics';
   static const tickets = '/learn/tickets';

@@ -26,7 +26,8 @@ Status: **Phase 0, v0.2** (2026-12-11). Method: STRIDE per data-flow element, sc
 
 | ID | STRIDE | Threat | L | I | Mitigations | Phase |
 |---|---|---|---|---|---|---|
-| T1 | S | OTP brute force / SIM-swap style account takeover | 2 | 3 | 5 attempts/challenge, per-phone/IP limits, short TTL, device binding, notify on new device login | 5 |
+| T1 | S | Account takeover through the login flow (forged ID token, replayed or intercepted authorization code, CSRF on the redirect) | 2 | 3 | Telegram OIDC with server-side PKCE and client secret; ID token signature (RS256/ES256 only, JWKS), `iss`/`aud`/`exp`/nonce checks; single-use 10-min `state`; app binding verifier so an app that catches the custom-scheme redirect cannot finish the login; per-IP limits | 5 |
+| T1a | S | Takeover of the user's Telegram account itself | 1 | 3 | Out of our control (Telegram 2FA is the user's); deletion needs a fresh Telegram re-authentication; new-device notification planned | 5 |
 | T2 | S | Stolen refresh token reused | 2 | 3 | Rotation + reuse detection revokes family; Keystore/Keychain storage | 5 |
 | T3 | T | Modified content pack (wrong answers, malicious media) | 1 | 3 | Root-certified Ed25519 signing keys, signature over manifest, SHA-256 of file, HTTPS | 2/5 |
 | T3a | T | **Rollback/replay**: serving an older valid pack or an old revocation list (e.g., before a rule change or a fix) | 2 | 3 | Monotonic `pack_version` and `list_version` stored in secure storage; device rejects lower versions; fixes are published as higher versions | 2/5 |
@@ -40,12 +41,12 @@ Status: **Phase 0, v0.2** (2026-12-11). Method: STRIDE per data-flow element, sc
 | T7b | I | One user's AI chat leaking to another via shared cache | 1 | 2 | Separate user-scoped cache key including `user_id`; only option/universal explanations (no user data) are shared | 6 |
 | T8 | I | PII leaks in logs, Sentry, analytics | 2 | 2 | Redaction processors, Sentry `send_default_pii=False`, allow-listed analytics props | 1+ |
 | T9 | I | Scraping of licensed question bank via API or APK | 3 | 2 | Content delivered as signed pack (cannot fully prevent offline extraction — accepted residual risk); per-user rate limits; watermarking pack per channel; licence terms with partner must acknowledge offline distribution | 2/5 |
-| T10 | D | OTP SMS pumping (toll fraud) | 3 | 2 | Phone prefix allow-list (+998 at launch), per-IP/day caps, spend alerts, CAPTCHA fallback | 5 |
+| T10 | D | Login endpoint flooding (stored login requests) | 2 | 1 | Per-IP limits, 10-min TTL, daily purge; no SMS, so no toll-fraud cost (SMS removed by PO decision 2026-12-17) | 5 |
 | T11 | D | AI cost exhaustion | 3 | 2 | Quotas, caching, pre-generated reviewed explanations, global budget kill-switch, per-minute limits | 6 |
 | T12 | E | Prompt injection makes AI produce fake rules or harmful content | 2 | 2 | Grounding check (citations ⊆ retrieved), schema validation, no tools/actions for the model, low-confidence fallback, user flagging | 6 |
 | T13 | E | Staff account compromise → mass content tampering | 1 | 3 | 2FA, least privilege, four-eyes publish, audit alerts, IP allow-list for admin (optional) | 2/10 |
 | T14 | E | Vulnerable dependency / CI supply chain | 2 | 3 | Lockfiles with hashes, scanners, SHA-pinned actions, minimal token permissions | 1 |
-| T18 | S | Forged Telegram Mini App `initData` to impersonate a user | 2 | 3 | HMAC validation with bot token server-side, `auth_date` freshness, explicit account linking via OTP | P2 |
+| T18 | S | Forged Telegram Mini App `initData` to impersonate a user | 2 | 3 | HMAC validation with bot token server-side, `auth_date` freshness, explicit account linking via a Telegram login | P2 |
 | T19 | T | Arena cheating (bots, answer sharing, modified client) | 3 | 2 | Server-chosen questions, server scoring, response-time floors, integrity attestation, rate limits, report button | 7 |
 | T20 | T | Referral fraud (fake accounts/devices) | 3 | 1 | Reward after real activity, device + phone uniqueness, caps, audit | 8 |
 | T21 | R/legal | Misleading marketing (guarantees, fake discounts) creating consumer-protection exposure | 1 | 2 | MONETIZATION §7 checklist in release review | 8 |

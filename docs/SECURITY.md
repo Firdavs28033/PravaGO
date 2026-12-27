@@ -10,11 +10,12 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 5. Collect the minimum personal data; delete it when no longer needed.
 
 ## 2. Authentication and session management
-- Phone + OTP (6 digits, 5 min TTL, max 5 attempts, hashed with HMAC-SHA256 + server pepper). Uniform responses to avoid phone enumeration.
+- **Log In With Telegram** (PO decision 2026-12-17; no SMS): Telegram's OpenID Connect authorization code flow with PKCE (S256). The client secret and the PKCE verifier stay on the server; the ID token (RS256/ES256 only) is verified against Telegram's JWKS with issuer, audience (= bot client id), expiry and nonce checks. Each login `state` is single use and lives 10 minutes. The app binds the login to itself with a random `binding_verifier` whose SHA-256 is sent at start, so an app that intercepts the custom-scheme redirect cannot finish the login. Accounts are keyed by Telegram's `sub`; the phone number is taken only when Telegram marks it verified. Details: `docs/TELEGRAM_LOGIN.md`.
+- Account deletion requires a fresh (≤ 10 min) Telegram re-authentication of the same Telegram account.
 - **JWT access token**: 15 min, asymmetric signing (EdDSA/ES256), `aud`, `iss`, `jti`, `sub`, `device_id`. Key rotation via `kid` with JWKS-style key set.
 - **Refresh token**: opaque random 256-bit, stored hashed, 30-day sliding expiry, **rotated on every use**, reuse detection revokes the whole token family.
 - Tokens stored in Android Keystore / iOS Keychain via `flutter_secure_storage`; cleared on logout.
-- Guest identities are device-bound and cannot access other users' data; guest → account merge requires OTP.
+- Guest identities are device-bound and cannot access other users' data; guest → account merge requires a completed Telegram login.
 - Admin/web: Django sessions, `Secure`, `HttpOnly`, `SameSite=Lax`, CSRF protection, mandatory TOTP 2FA for staff roles, session timeout 30 min idle.
 
 ## 3. Authorization (RBAC + object-level)
@@ -32,7 +33,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 
 ## 5. Rate limiting and abuse prevention
 - Redis-backed limits per IP, user, device and phone (see API_SPECIFICATION §3).
-- OTP abuse: per-phone and per-IP limits, SMS spend cap per day, optional CAPTCHA fallback.
+- Login abuse: per-IP limits on starting and completing Telegram logins; single-use, short-lived states. No SMS, so no SMS pumping cost.
 - App integrity: Google Play Integrity API and Apple App Attest for guest creation, AI and leaderboard submissions (Phase 10).
 - Leaderboards accept only server-computed XP; client-submitted scores are never trusted.
 
@@ -89,11 +90,11 @@ Minimum security and privacy controls are **moved before any external release**,
 ### Gate G1 — before the closed beta (any build given to people outside the team)
 - [ ] No secrets in repo/history (gitleaks clean); secrets in a secret manager; release keystore outside Git.
 - [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
-- [ ] Auth: OTP limits, JWT expiry, refresh rotation + reuse detection tested.
-- [ ] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass.
-- [ ] Rate limits on OTP, AI and sync endpoints active; SMS and AI spend caps configured.
+- [x] Auth: Telegram login (state single use, binding, ID token checks), JWT expiry, refresh rotation + reuse detection tested (Phase 5).
+- [x] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass (Phase 5; cross-user sync/export tests).
+- [ ] Rate limits on login, AI and sync endpoints active; AI spend caps configured. (Login and sync limits: done in Phase 5.)
 - [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs.
-- [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed.
+- [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed. (Logs: done in Phase 5, `test_redaction.py`; Sentry/analytics not added yet.)
 - [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end.
 - [ ] Personal data hosted per D-06 (or legal sign-off for the beta hosting arrangement).
 - [ ] Dependency and container scans: no unresolved High/Critical.

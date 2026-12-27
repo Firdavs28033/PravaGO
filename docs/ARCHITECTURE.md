@@ -25,7 +25,7 @@ flowchart LR
   W --> R
   W --> LLM[LLM provider(s)]
   API --> FCM[Firebase Cloud Messaging]
-  API --> SMS[SMS/OTP provider]
+  API --> TG[Telegram login (OIDC)]
   API --> STORES[Google Play / App Store<br/>purchase verification]
   L --> CDN[CDN: content packs + media]
   CDN --> OBJ
@@ -141,7 +141,7 @@ Python 3.12+, Django 5.2 LTS (or the then-current LTS), Django REST Framework, *
 
 | App | Responsibility |
 |---|---|
-| `accounts` | Users, guest→account merge, OTP, JWT, devices, roles, account deletion |
+| `accounts` | Users, guest→account merge, Telegram login (OIDC + PKCE), JWT, devices, roles, account deletion |
 | `content` | Categories, topics, questions, translations, options, assets, rule references, revisions, workflow, import/validation, content-pack builder |
 | `knowledge` | Traffic-rule documents (versioned), chunks, embeddings, retrieval |
 | `learning` | Attempts, sessions, exam configs, SRS state, mastery, plans, readiness |

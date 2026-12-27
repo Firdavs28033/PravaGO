@@ -5,6 +5,7 @@
   "continueAction": "Davom etish",
   "nextAction": "Keyingi",
   "backAction": "Orqaga",
+  "closeAction": "Yopish",
   "skipAction": "Oʻtkazib yuborish",
   "startAction": "Boshlash",
   "soonBadge": "Tez kunda",
@@ -107,7 +108,8 @@
   "daySun": "Ya",
   "profileTitle": "Profil",
   "profileGuest": "Mehmon",
-  "profileGuestHint": "Hisob yaratish keyingi bosqichda qoʻshiladi. Hozir maʼlumotlar faqat shu qurilmada saqlanadi.",
+  "profileTelegramAccount": "Telegram hisobi",
+  "profileGuestHint": "Natijalaringiz hozircha faqat shu qurilmada. Hisobga kirsangiz, ular boshqa qurilmalarda ham saqlanadi.",
   "settingsSection": "Sozlamalar",
   "settingsLanguage": "Til",
   "settingsTheme": "Koʻrinish",
@@ -238,6 +240,9 @@
   "quizNext": "Keyingi savol",
   "quizFinish": "Natijani koʻrish",
   "quizClose": "Testni yopish",
+  "quizLeaveTitle": "Testdan chiqasizmi?",
+  "quizLeaveBody": "Bergan javoblaringiz saqlanadi, lekin bu test oxiriga yetmaydi.",
+  "quizLeaveConfirm": "Chiqish",
   "quizEmpty": "Bu toʻplamda hozircha savollar yoʻq.",
   "resultTitle": "Natija",
   "resultScore": "{correct} / {total}",
@@ -275,6 +280,7 @@
   "contentExpiredBanner": "Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.",
   "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas",
   "examIntroTitle": "Imtihon simulyatori",
+  "examScreenTitle": "Imtihon",
   "examRuleQuestions": "{count} ta savol",
   "@examRuleQuestions": {
     "placeholders": {
@@ -630,5 +636,47 @@
     }
   },
   "profilePlanEntry": "Oʻquv rejasi",
-  "learningSection": "Mavzular va materiallar"
+  "learningSection": "Mavzular va materiallar",
+  "accountSection": "Hisob",
+  "accountSignIn": "Kirish",
+  "syncNow": "Sinxronlash",
+  "syncNever": "Hali sinxronlanmagan",
+  "syncLastAt": "Oxirgi sinxronlash: {time}",
+  "@syncLastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRunning": "Sinxronlanmoqda…",
+  "syncFailed": "Sinxronlab boʻlmadi. Internetni tekshiring.",
+  "signOut": "Hisobdan chiqish",
+  "signOutConfirmTitle": "Hisobdan chiqasizmi?",
+  "signOutConfirmBody": "Shu qurilmadagi natijalar oʻchirilmaydi. Qayta kirganingizda sinxronlash davom etadi.",
+  "cancelAction": "Bekor qilish",
+  "deleteAccount": "Hisobni oʻchirish",
+  "deleteAccountTitle": "Hisob oʻchirilsinmi?",
+  "deleteAccountBody": "Hisobingiz va serverdagi barcha natijalaringiz 7 kundan keyin butunlay oʻchiriladi. Shu muddat ichida qayta kirib, oʻchirishni bekor qilishingiz mumkin. Tasdiqlash uchun Telegram ochiladi.",
+  "deleteAccountConfirmTelegram": "Telegram orqali tasdiqlash",
+  "deleteAccountConfirm": "Oʻchirish",
+  "deleteAccountDone": "Hisob {date} kuni oʻchiriladi.",
+  "@deleteAccountDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signInTitle": "Hisobga kirish",
+  "signInSubtitle": "Telegram orqali bir bosishda kiring. Natijalaringiz barcha qurilmalaringizda saqlanadi.",
+  "signInWithTelegram": "Telegram orqali kirish",
+  "signInTelegramNote": "Telegram sizni tasdiqlaydi va raqamingizni ulashishni soʻraydi. SMS kod kerak emas.",
+  "signedInMessage": "Hisobga kirdingiz",
+  "errRateLimited": "Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.",
+  "errLoginFailed": "Telegram orqali kirish tasdiqlanmadi. Qayta urinib koʻring.",
+  "errLoginCancelled": "Kirish bekor qilindi.",
+  "errTelegramUnavailable": "Telegram orqali kirish hozircha ishlamayapti.",
+  "errNetwork": "Serverga ulanib boʻlmadi. Internetni tekshiring.",
+  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring."
 }

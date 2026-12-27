@@ -22,11 +22,17 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "django.contrib.postgres",
     "apps.core",
+    "apps.accounts",
+    "apps.audit",
     "apps.content",
     "apps.learning",
+    "apps.notifications",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "apps.core.middleware.RequestIdMiddleware",
@@ -98,13 +104,64 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # API: deny by default; endpoints opt in to anonymous access explicitly.
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.JWTAuthentication"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
-    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": env("THROTTLE_ANON", default="60/min")},
+    "DEFAULT_THROTTLE_CLASSES": ["apps.core.throttling.UserScopedThrottle"],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.core.exceptions.problem_exception_handler",
     "UNAUTHENTICATED_USER": None,
 }
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "PravaGO API",
+    "VERSION": "1.0.0",
+    "DESCRIPTION": "PravaGO REST API v1 (docs/API_SPECIFICATION.md).",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SCHEMA_PATH_PREFIX": r"/api/v1",
+    "OAS_VERSION": "3.1.0",
+    "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {"LangEnum": "apps.accounts.models.Lang"},
+}
+# The schema endpoint is served outside production only (API_SPECIFICATION §2.9).
+EXPOSE_API_SCHEMA = env.bool("EXPOSE_API_SCHEMA", default=False)
+
+# Rate limits (docs/API_SPECIFICATION.md §3). Counters live in Redis.
+RATE_LIMITS = {
+    "user": env("RATE_USER", default="300/min"),
+    "anon": env("RATE_ANON", default="60/min"),
+    "guest_create": env("RATE_GUEST_CREATE", default="10/hour"),
+    "telegram_start": env("RATE_TELEGRAM_START_IP", default="30/hour"),
+    "telegram_complete": env("RATE_TELEGRAM_COMPLETE_IP", default="30/hour"),
+    "refresh": env("RATE_REFRESH", default="60/hour"),
+    "sync": env("RATE_SYNC", default="60/min"),
+    "deletion_reauth": "5/hour",
+    "export": "10/hour",
+}
+# Number of trusted reverse proxies in front of the app (X-Forwarded-For).
+NUM_PROXIES = env.int("NUM_PROXIES", default=0)
+
+# Authentication (docs/SECURITY.md §2). Keys come from the secret manager;
+# dev and test generate throw-away keys per process.
+JWT_ISSUER = env("JWT_ISSUER", default="pravago")
+JWT_AUDIENCE = env("JWT_AUDIENCE", default="pravago-app")
+JWT_ACCESS_TTL = 15 * 60
+JWT_REFRESH_TTL = 30 * 24 * 3600
+JWT_KEY_ID = env("JWT_KEY_ID", default="")
+JWT_PRIVATE_KEY_B64 = env("JWT_PRIVATE_KEY_B64", default="")
+JWT_PREVIOUS_PUBLIC_KEYS = env("JWT_PREVIOUS_PUBLIC_KEYS", default="{}")
+PII_HASH_KEY = env("PII_HASH_KEY", default="")
+ACCOUNT_DELETION_GRACE_DAYS = 7
+# Learners sign in with Telegram (free OIDC login; no SMS provider, PO decision
+# 2026-12-17). The client secret comes from the secret manager.
+TELEGRAM_LOGIN_PROVIDER = env("TELEGRAM_LOGIN_PROVIDER", default="disabled")
+TELEGRAM_CLIENT_ID = env("TELEGRAM_CLIENT_ID", default="")
+TELEGRAM_CLIENT_SECRET = env("TELEGRAM_CLIENT_SECRET", default="")
+TELEGRAM_REDIRECT_URI = env("TELEGRAM_REDIRECT_URI", default="")
+TELEGRAM_FAKE_DEV_SUB = ""
+TELEGRAM_FAKE_DEV_PHONE = ""
+# No paid push provider is approved yet (docs/BUDGET.md).
+PUSH_PROVIDER = env("PUSH_PROVIDER", default="disabled")
 
 # Security headers that apply everywhere (HTTPS-specific ones: production.py).
 SECURE_CONTENT_TYPE_NOSNIFF = True

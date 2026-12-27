@@ -98,7 +98,7 @@ Model B is **below AvtoPilot's regular and promo prices** for every duration (14
 | Driver | Cost type | Control |
 |---|---|---|
 | LLM calls | per token | Reviewed offline explanations, shared caches, quotas, monthly budget cap |
-| SMS OTP | per message | Guest mode first, rate limits, +998 allow-list |
+| ~~SMS OTP~~ | — | Dropped 2026-12-17: sign-in uses the free Telegram login |
 | Hosting in Uzbekistan | monthly | Modular monolith, right-sized VMs |
 | Store fees | % of revenue (store-defined) | — |
 | Content (authors, instructors, illustrators) | people cost | Largest real cost; plan with O-05 |

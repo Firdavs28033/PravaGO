@@ -13,6 +13,9 @@ import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/domain/auth_models.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/account_section.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 
@@ -25,6 +28,7 @@ class ProfileScreen extends ConsumerWidget {
     final s = ref.watch(settingsControllerProvider);
     final c = ref.read(settingsControllerProvider.notifier);
     final config = ref.watch(appConfigProvider);
+    final session = ref.watch(authControllerProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.profileTitle)),
       body: MaxWidth(
@@ -50,14 +54,32 @@ class ProfileScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l.profileGuest, style: context.text.titleLarge),
+                        Text(
+                          session == null
+                              ? l.profileGuest
+                              : session.phone == null
+                              ? l.profileTelegramAccount
+                              : formatUzPhone(session.phone!),
+                          key: const ValueKey('profile-identity'),
+                          style: context.text.titleLarge,
+                        ),
                         const SizedBox(height: PgSpace.xs),
                         Text(
-                          l.profileGuestHint,
+                          session == null
+                              ? l.profileGuestHint
+                              : l.accountSection,
                           style: context.text.bodySmall?.copyWith(
                             color: context.pg.mutedText,
                           ),
                         ),
+                        if (session == null) ...[
+                          const SizedBox(height: PgSpace.sm),
+                          FilledButton.tonal(
+                            key: const ValueKey('profile-sign-in'),
+                            onPressed: () => context.go(Routes.signIn),
+                            child: Text(l.accountSignIn),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -117,6 +139,7 @@ class ProfileScreen extends ConsumerWidget {
                 onTap: () => context.go(Routes.plan),
               ),
             ),
+            const AccountSection(),
             SectionHeader(l.settingsSection),
             PgCard(
               padding: const EdgeInsets.symmetric(vertical: PgSpace.xs),

@@ -55,6 +55,16 @@ class AppConfig {
   /// The developer component gallery is reachable only in dev.
   bool get showsDevGallery => flavor == Flavor.dev;
 
+  /// URL scheme of Telegram's login redirect back to the app: the Android
+  /// application ID of this flavour (AndroidManifest.xml registers it).
+  /// The matching redirect URI `<scheme>://telegram-login` is registered for
+  /// the bot in @BotFather and set as the backend's TELEGRAM_REDIRECT_URI.
+  String get telegramCallbackScheme => switch (flavor) {
+    Flavor.dev => 'uz.pravago.app.dev',
+    Flavor.staging => 'uz.pravago.app.staging',
+    Flavor.prod => 'uz.pravago.app',
+  };
+
   /// Content-pack channel this build accepts (manifest `channel`).
   String get contentChannel => switch (flavor) {
     Flavor.dev => 'dev',
