@@ -42,4 +42,15 @@ python manage.py import_content <private dir>/questions.json --drafts
 | Texts longer than the 300-character option limit | 5 |
 | Images without alt text | 864 |
 
+### Comparison with the Traffic Rules text
+Every question (key, explanation, clause; pictures looked at) was compared once with the text of resolution 172 in its 30 October 2026 version and appendices 1–3. This is a desk check done with AI help. **It is not an instructor's check.**
+
+| Result | Questions | Meaning |
+|---|---|---|
+| `confirmed` | 1,205 | The key follows from the cited clause |
+| `conflict` | 54 | 27: the key, picture or question does not fit the current text; 27: the key is right, the explanation is wrong |
+| `unconfirmed` | 126 | 100 are outside the Rules (first aid, driving technique, vehicle dynamics, one sum); 26 cannot be settled from the text |
+
+The 180 items are listed for the PO in the project's private files. First-aid items also need a medical professional. Open legal point: clause 132 and the later clauses 115¹–115² differ on when other vehicles may enter a public-transport lane.
+
 No content pack was built from the bank: nothing is published until it passes the review workflow.
