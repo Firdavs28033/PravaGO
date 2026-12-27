@@ -9,6 +9,7 @@ import 'package:pravago/features/account/data/sync_store.dart';
 import 'package:pravago/features/account/data/token_store.dart';
 import 'package:pravago/features/account/domain/auth_models.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/domain/exam_session.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
 import 'package:pravago/features/practice/domain/content.dart';
@@ -199,7 +200,7 @@ void main() {
         incorrect: 1,
         unanswered: 0,
         passed: true,
-        timedOut: false,
+        endReason: ExamEndReason.submitted,
         elapsed: const Duration(minutes: 12),
         startedAt: t0,
         finishedAt: t0.add(const Duration(minutes: 12)),

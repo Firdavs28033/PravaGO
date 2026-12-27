@@ -3,7 +3,14 @@ import 'package:flutter/foundation.dart';
 import '../../practice/domain/content.dart';
 import 'exam_config.dart';
 
-enum ExamEndReason { submitted, timeUp }
+/// The names are stored on the device and synced (`end_reason`): do not rename.
+enum ExamEndReason {
+  submitted,
+  timeUp,
+
+  /// More wrong answers than the config allows: a pass is no longer possible.
+  mistakeLimit,
+}
 
 /// Final, immutable outcome of a simulation.
 @immutable
@@ -56,7 +63,8 @@ class QuestionOutcome {
 ///
 /// Rules (ExamConfig, Annex 21): fixed question count; free navigation when
 /// `freeAnswerOrder`; an answer is final once given (or once confirmed when
-/// [confirmAnswers] is on); the exam ends on submit or when time is up;
+/// [confirmAnswers] is on); the exam ends on submit, when time is up, or at
+/// the first wrong answer beyond `maxIncorrect` (3rd in B, 5th in A1);
 /// unanswered questions count as not correct; pass iff correct ≥ minCorrect.
 class ExamSession extends ChangeNotifier {
   ExamSession({
@@ -87,6 +95,7 @@ class ExamSession extends ChangeNotifier {
   final Map<int, DateTime> _answeredAt = {};
   final Map<int, Duration> _spent = {};
   String? _pending;
+  int _mistakes = 0;
   int _index = 0;
   late DateTime _viewStartedAt;
   ExamResult? _result;
@@ -140,19 +149,27 @@ class ExamSession extends ChangeNotifier {
     if (!current.choices.any((c) => c.id == optionId)) return;
     if (confirmAnswers) {
       _pending = optionId;
+      notifyListeners();
     } else {
-      _final[_index] = optionId;
-      _answeredAt[_index] = _clock();
+      _answer(optionId);
     }
-    notifyListeners();
   }
 
   void confirm() {
     if (!_guard() || _pending == null || isAnswered(_index)) return;
-    _final[_index] = _pending!;
+    _answer(_pending!);
+  }
+
+  void _answer(String optionId) {
+    _final[_index] = optionId;
     _answeredAt[_index] = _clock();
     _pending = null;
-    notifyListeners();
+    if (optionId != current.correct.id) _mistakes++;
+    if (_mistakes > config.maxIncorrect) {
+      _finish(ExamEndReason.mistakeLimit);
+    } else {
+      notifyListeners();
+    }
   }
 
   void goTo(int i) {

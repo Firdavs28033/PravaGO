@@ -36,6 +36,14 @@ String formatDuration(Duration d) {
   return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
 }
 
+/// Why the exam ended before the learner submitted it, or null.
+String? examEndNote(AppLocalizations l, ExamEndReason reason, int incorrect) =>
+    switch (reason) {
+      ExamEndReason.submitted => null,
+      ExamEndReason.timeUp => l.examTimeUp,
+      ExamEndReason.mistakeLimit => l.examStoppedByMistakes(incorrect),
+    };
+
 /// Full-screen exam simulation driven by the category's ExamConfig.
 class ExamScreen extends ConsumerStatefulWidget {
   const ExamScreen({super.key, required this.confirmAnswers});
@@ -145,7 +153,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen>
             incorrect: r.incorrect,
             unanswered: r.unanswered,
             passed: r.passed,
-            timedOut: r.reason == ExamEndReason.timeUp,
+            endReason: r.reason,
             elapsed: r.elapsed,
             startedAt: s.startedAt.toUtc(),
             finishedAt: s.startedAt.add(r.elapsed).toUtc(),
@@ -552,10 +560,11 @@ class _ExamResultView extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (r.reason == ExamEndReason.timeUp) ...[
+                if (examEndNote(l, r.reason, r.incorrect) case final note?) ...[
                   const SizedBox(height: PgSpace.xs),
                   Text(
-                    l.examTimeUp,
+                    note,
+                    textAlign: TextAlign.center,
                     style: context.text.bodyMedium?.copyWith(
                       color: PgColors.surface,
                     ),

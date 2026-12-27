@@ -582,6 +582,11 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String examRuleMistakeLimit(int count) {
+    return '$count ta xatodan keyin imtihon avtomatik tugaydi';
+  }
+
+  @override
   String get examRuleFreeOrder =>
       'Savollarga istalgan tartibda javob berish mumkin';
 
@@ -667,6 +672,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get examTimeUp => 'Vaqt tugadi';
+
+  @override
+  String examStoppedByMistakes(int count) {
+    return '$count ta xato: imtihon toʻxtatildi';
+  }
 
   @override
   String get examUnanswered => 'Javobsiz';
@@ -1821,6 +1831,11 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   }
 
   @override
+  String examRuleMistakeLimit(int count) {
+    return '$count та хатодан кейин имтиҳон автоматик тугайди';
+  }
+
+  @override
   String get examRuleFreeOrder =>
       'Саволларга исталган тартибда жавоб бериш мумкин';
 
@@ -1905,6 +1920,11 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get examTimeUp => 'Вақт тугади';
+
+  @override
+  String examStoppedByMistakes(int count) {
+    return '$count та хато: имтиҳон тўхтатилди';
+  }
 
   @override
   String get examUnanswered => 'Жавобсиз';

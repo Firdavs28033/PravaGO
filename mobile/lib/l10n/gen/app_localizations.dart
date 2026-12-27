@@ -1134,6 +1134,12 @@ abstract class AppLocalizations {
   /// **'Oʻtish uchun kamida {min} ta toʻgʻri javob'**
   String examRulePass(int min);
 
+  /// No description provided for @examRuleMistakeLimit.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta xatodan keyin imtihon avtomatik tugaydi'**
+  String examRuleMistakeLimit(int count);
+
   /// No description provided for @examRuleFreeOrder.
   ///
   /// In uz, this message translates to:
@@ -1271,6 +1277,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Vaqt tugadi'**
   String get examTimeUp;
+
+  /// No description provided for @examStoppedByMistakes.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta xato: imtihon toʻxtatildi'**
+  String examStoppedByMistakes(int count);
 
   /// No description provided for @examUnanswered.
   ///
