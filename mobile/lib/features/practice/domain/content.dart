@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'scene.dart';
+
 /// Read-only learning content, resolved to one display language.
 ///
 /// Ids are the server's immutable revision/option ids, so attempts always
@@ -101,6 +103,7 @@ class PracticeQuestion {
     this.source,
     this.review = QuestionReview.none,
     this.ruleRefs = const [],
+    this.animation,
   });
 
   final String revisionId;
@@ -120,6 +123,9 @@ class PracticeQuestion {
 
   /// Traffic-rule clauses the explanation is based on (FR-Q-3).
   final List<RuleRef> ruleRefs;
+
+  /// Shown after answering, in place of [media]; most questions have none.
+  final QuestionAnimation? animation;
 
   AnswerChoice get correct => choices.firstWhere((c) => c.isCorrect);
 }

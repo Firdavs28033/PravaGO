@@ -2249,6 +2249,228 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Hajmi taxminan {megabytes} MB. Wi-Fi orqali yuklab olish tavsiya etiladi.'**
   String updateLargeBody(int megabytes);
+
+  /// No description provided for @animationLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Harakat tartibi animatsiyasi'**
+  String get animationLabel;
+
+  /// No description provided for @animationPlay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom ettirish'**
+  String get animationPlay;
+
+  /// No description provided for @animationPause.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pauza'**
+  String get animationPause;
+
+  /// No description provided for @animationReplay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta koʻrish'**
+  String get animationReplay;
+
+  /// No description provided for @animationTimeline.
+  ///
+  /// In uz, this message translates to:
+  /// **'Animatsiya vaqti'**
+  String get animationTimeline;
+
+  /// No description provided for @animationShowOriginal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Asl rasm'**
+  String get animationShowOriginal;
+
+  /// No description provided for @animationShow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Animatsiya'**
+  String get animationShow;
+
+  /// No description provided for @animationStep.
+  ///
+  /// In uz, this message translates to:
+  /// **'{step} / {total} · {who}'**
+  String animationStep(int step, int total, String who);
+
+  /// No description provided for @sceneActorSedan.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qizil avtomobil'**
+  String get sceneActorSedan;
+
+  /// No description provided for @sceneActorBlue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Koʻk avtomobil'**
+  String get sceneActorBlue;
+
+  /// No description provided for @sceneActorWhite.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oq avtomobil'**
+  String get sceneActorWhite;
+
+  /// No description provided for @sceneActorBlack.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qora avtomobil'**
+  String get sceneActorBlack;
+
+  /// No description provided for @sceneActorGreen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yashil avtomobil'**
+  String get sceneActorGreen;
+
+  /// No description provided for @sceneActorYellow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sariq avtomobil'**
+  String get sceneActorYellow;
+
+  /// No description provided for @sceneActorViolet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Binafsha avtomobil'**
+  String get sceneActorViolet;
+
+  /// No description provided for @sceneActorMoto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mototsikl'**
+  String get sceneActorMoto;
+
+  /// No description provided for @sceneActorTruck.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuk avtomobili'**
+  String get sceneActorTruck;
+
+  /// No description provided for @sceneActorBus.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avtobus'**
+  String get sceneActorBus;
+
+  /// No description provided for @sceneActorTram.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tramvay'**
+  String get sceneActorTram;
+
+  /// No description provided for @sceneActorAmbulance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tez yordam'**
+  String get sceneActorAmbulance;
+
+  /// No description provided for @sceneActorPerson.
+  ///
+  /// In uz, this message translates to:
+  /// **'Piyoda'**
+  String get sceneActorPerson;
+
+  /// No description provided for @sceneActorCycle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Velosipedchi'**
+  String get sceneActorCycle;
+
+  /// No description provided for @scenePhaseWhiteApproaches.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oq avtomobil toʻxtash chizigʻiga yaqinlashadi'**
+  String get scenePhaseWhiteApproaches;
+
+  /// No description provided for @scenePhaseWaitRedAmber.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qizil va sariq · Kutish'**
+  String get scenePhaseWaitRedAmber;
+
+  /// No description provided for @scenePhaseWaitRed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qizil chiroq · Kutish'**
+  String get scenePhaseWaitRed;
+
+  /// No description provided for @scenePhaseCheckBothSignals.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikkala yoʻnalishdagi svetoforni tekshiring'**
+  String get scenePhaseCheckBothSignals;
+
+  /// No description provided for @scenePhasePedestrianWaits.
+  ///
+  /// In uz, this message translates to:
+  /// **'Piyoda · Ajratuvchi chiziqda kutish'**
+  String get scenePhasePedestrianWaits;
+
+  /// No description provided for @scenePhaseExitBlocked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqish band · Kutish'**
+  String get scenePhaseExitBlocked;
+
+  /// No description provided for @sceneRouteStraight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻriga'**
+  String get sceneRouteStraight;
+
+  /// No description provided for @sceneRouteLeft.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chapga'**
+  String get sceneRouteLeft;
+
+  /// No description provided for @sceneRouteRight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻngga'**
+  String get sceneRouteRight;
+
+  /// No description provided for @sceneRouteUturn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayrilish'**
+  String get sceneRouteUturn;
+
+  /// No description provided for @sceneRouteRoad1.
+  ///
+  /// In uz, this message translates to:
+  /// **'1-yoʻl'**
+  String get sceneRouteRoad1;
+
+  /// No description provided for @sceneRouteRoad2.
+  ///
+  /// In uz, this message translates to:
+  /// **'2-yoʻl'**
+  String get sceneRouteRoad2;
+
+  /// No description provided for @sceneRouteLaneRight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻng boʻlak'**
+  String get sceneRouteLaneRight;
+
+  /// No description provided for @sceneRouteLaneMiddle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻrta boʻlak'**
+  String get sceneRouteLaneMiddle;
+
+  /// No description provided for @sceneRouteLaneLeft.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chap boʻlak'**
+  String get sceneRouteLaneLeft;
 }
 
 class _AppLocalizationsDelegate

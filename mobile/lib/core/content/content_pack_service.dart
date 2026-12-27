@@ -320,6 +320,7 @@ class ContentPackService {
     }
     final db = ContentDatabase(
       NativeDatabase(File('${dir.path}/$_sqliteName')),
+      schemaVersion: manifest.schemaVersion,
     );
     return ContentState.ready(
       database: db,

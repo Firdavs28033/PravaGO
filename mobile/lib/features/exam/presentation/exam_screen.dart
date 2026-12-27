@@ -21,6 +21,7 @@ import '../../practice/domain/content.dart';
 import '../../practice/presentation/practice_providers.dart';
 import '../../practice/presentation/widgets/content_gate.dart';
 import '../../practice/presentation/widgets/question_image.dart';
+import '../../practice/presentation/widgets/question_visual.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/exam_history_repository.dart';
@@ -772,6 +773,9 @@ class _ReviewSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Nothing is animated during the exam itself, only in this review.
+            if (q.animation != null)
+              QuestionVisual(question: q, answered: true),
             Text(q.stem, style: context.text.titleMedium),
             const SizedBox(height: PgSpace.md),
             for (final c in q.choices)

@@ -8,6 +8,7 @@ import '../../../core/content/content_database.dart';
 import '../../exam/domain/exam_config.dart';
 import '../../settings/domain/app_settings.dart';
 import '../domain/content.dart';
+import '../domain/scene.dart';
 import '../domain/search.dart';
 
 /// Pack column suffix for a display language.
@@ -231,6 +232,44 @@ class ContentRepository {
     ]);
   }
 
+  /// Encoded pictures of the given animation sprites, by name.
+  Future<Map<String, Uint8List>> animationSprites(
+    Iterable<String> names,
+  ) async {
+    final wanted = names.toList();
+    final rows = await _db.rows(
+      'SELECT name, data FROM animation_sprites '
+      'WHERE name IN (${_marks(wanted.length)})',
+      wanted,
+    );
+    return {
+      for (final r in rows) r.read<String>('name'): r.read<Uint8List>('data'),
+    };
+  }
+
+  Future<Map<String, QuestionAnimation>> _animations(
+    List<String> revisionIds,
+  ) async {
+    if (!_db.hasAnimations) return const {};
+    final rows = await _db.rows(
+      'SELECT revision_id, scene, note_$_l AS note FROM animations '
+      'WHERE revision_id IN (${_marks(revisionIds.length)})',
+      revisionIds,
+    );
+    final out = <String, QuestionAnimation>{};
+    for (final r in rows) {
+      try {
+        out[r.read<String>('revision_id')] = QuestionAnimation(
+          scene: Scene.parse(r.read<String>('scene')),
+          note: r.read<String>('note'),
+        );
+      } on FormatException {
+        // Made for a newer app: the question keeps its picture.
+      }
+    }
+    return out;
+  }
+
   Future<int> questionCount() async =>
       (await _db.rows('SELECT count(*) AS n FROM questions')).first
           .read<int>('n');
@@ -401,6 +440,7 @@ class ContentRepository {
           alt: r.read<String>('alt'),
         ),
     };
+    final animations = await _animations(revisionIds);
     final byId = {
       for (final r in qRows)
         r.read<String>('revision_id'): PracticeQuestion(
@@ -423,6 +463,7 @@ class ContentRepository {
           ruleRefs: List.unmodifiable(
             refs[r.read<String>('revision_id')] ?? const [],
           ),
+          animation: animations[r.read<String>('revision_id')],
         ),
     };
     // Keep the caller's order; drop anything malformed.

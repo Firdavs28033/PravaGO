@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 
 from . import signing
 
-SUPPORTED_SCHEMA_VERSIONS = {4}
+SUPPORTED_SCHEMA_VERSIONS = {4, 5}
 
 
 class Rejection:

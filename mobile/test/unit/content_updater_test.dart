@@ -82,7 +82,7 @@ void main() {
     expect((await restart()).manifest!.packVersion, 4);
     expect(server.query, {
       'channel': 'dev',
-      'schema_version': '4',
+      'schema_version': '5',
       'app_version': '0.1.0',
     });
     expect(await service.lastUpdateCheck(), testNow);
