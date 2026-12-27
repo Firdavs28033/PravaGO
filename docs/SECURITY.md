@@ -88,14 +88,15 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 Minimum security and privacy controls are **moved before any external release**, not left to Phase 10.
 
 ### Gate G1 — before the closed beta (any build given to people outside the team)
+The AI items apply when AI is switched on; the MVP ships without AI (PO decision 2026-12-27).
 - [ ] No secrets in repo/history (gitleaks clean); secrets in a secret manager; release keystore outside Git.
 - [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
 - [x] Auth: Telegram login (state single use, binding, ID token checks), JWT expiry, refresh rotation + reuse detection tested (Phase 5).
 - [x] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass (Phase 5; cross-user sync/export tests).
 - [ ] Rate limits on login, AI and sync endpoints active; AI spend caps configured. (Login and sync limits: done in Phase 5.)
-- [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs.
+- [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs. (Tests: done, including downloaded packs in Phase 5b. Open: the offline root-key ceremony.)
 - [ ] PII redaction in logs/Sentry verified by tests; analytics props allow-listed. (Logs: done in Phase 5, `test_redaction.py`; Sentry/analytics not added yet.)
-- [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end.
+- [ ] Privacy policy + beta terms published (uz/ru); in-app account and data deletion works end-to-end. (Drafts for legal review: `legal/`; deletion: done in Phase 5.)
 - [ ] Personal data hosted per D-06 (or legal sign-off for the beta hosting arrangement).
 - [ ] Dependency and container scans: no unresolved High/Critical.
 - [ ] Encrypted backups configured and one restore test performed.
@@ -104,6 +105,14 @@ Minimum security and privacy controls are **moved before any external release**,
 
 ### Gate G2 — before the commercial release
 Everything in G1, plus: external penetration test with all High/Critical fixed; Play Integrity / App Attest enforced on sensitive endpoints; server-side purchase verification and webhook tests; WCAG 2.2 AA audit; incident-response and key-compromise runbooks rehearsed; data-processing agreements with SMS, AI, Sentry and FCM providers; quarterly restore drill on schedule.
+
+### Phase 5b review: content updates and search
+- Pack endpoints are public and read-only: signed files and public metadata only, per-IP limits (`content`, `content_download`), channel allow-list; the file path is built from database rows, never from the request.
+- The app does not trust the server or the network: 64 MB cap and the size in the signed manifest apply during the download; the full signature chain is checked before a pack is kept and again before it is opened; version floors for packs and revocation lists stop rollback.
+- A pack is swapped only at app start. An interrupted write fails verification and the previous or bundled copy is used.
+- Search text goes to SQLite as a bound parameter built from letters and digits only, so FTS5 syntax cannot be injected. Search words are not stored or sent.
+- `saved.<uuid>` is validated on the server (canonical UUID, existing question); it is personal data and is covered by export and deletion.
+- Residual risk: a server that hides new packs or revocations cannot be detected offline; pack expiry (banner) limits it.
 
 ## 16. Local development HTTP exceptions (correction 8)
 - Allowed only in the `dev` flavour / `settings/dev.py`, only to `localhost`, `127.0.0.1`, `10.0.2.2` (Android emulator) and the iOS simulator's local network.

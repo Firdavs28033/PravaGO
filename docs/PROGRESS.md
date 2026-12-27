@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-18 (Phase 5).
+Last updated: 2026-12-27 (Phase 5b).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -9,8 +9,9 @@ Last updated: 2026-12-18 (Phase 5).
 | 2 | Question database and offline test engine | ✅ Merged (PR #3, `0ce4e3b`) |
 | 3 | Examination simulator and progress analytics | ✅ Merged (PR #4, `9fcbecd`) |
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
-| 5 | Backend, authentication and synchronization | 🟡 **Implemented on `claude/project-thread-j2zzfq` — awaiting PO review and merge approval; staging items blocked (no VPS approved)** |
-| 6 | AI instructor and verified knowledge base | ⏸ Not started |
+| 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items blocked (no VPS approved) |
+| 5b | MVP completion without AI | 🟡 **Implemented on `claude/project-thread-cij1ys` — awaiting PO review and merge approval** |
+| 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
 | 9 | Driving school administration | ⏸ Deferred (D-10) |
@@ -128,3 +129,29 @@ Known limitations: real-device Telegram login and sync not exercised yet (the PO
 - Legal (O-06a), store payouts (O-06b), beta infrastructure and vendors (O-06c, O-01), Play account (O-13) — see `PRD.md §8.1`.
 - Phase 5 staging items (VPS + domain, Firebase project) need PO decisions (`BUDGET.md`); the Telegram bot needs the PO's one-time @BotFather setup (`TELEGRAM_LOGIN.md` §3).
 - Android SDK cannot be installed in the cloud container (`dl.google.com` blocked); APKs are built in GitHub Actions.
+
+## Phase 5b detail (2026-12-27)
+
+**PO decision (2026-12-27):** the AI instructor is added in a later phase; finish the MVP first. A check of the code against the P0 list showed that several Phase 2 features marked P0 had never been built. This phase builds them.
+
+| Acceptance criterion (ROADMAP) | Status | Evidence |
+|---|---|---|
+| Marathon: every question once, resumable, restartable | ✅ | `mobile/test/unit/practice_modes_test.dart`, `test/widget/practice_modes_flow_test.dart` |
+| Saved questions offline and synced, removals included | ✅ | Same files (two devices); server: `apps/learning/tests/test_sync.py` |
+| Search gives the same questions in 3 scripts, offline | ✅ | `test/unit/search_test.dart`; shared vectors `search_vectors.json` (Python and Dart); `apps/content/tests/test_search.py` |
+| Content updates: only genuine newer packs are used | ✅ | `test/unit/content_updater_test.dart` (tampered, foreign key, changed on disk, longer than announced, over the limits, offline, revoked, replayed revocation list); `apps/content/tests/test_pack_api.py`. Also run once by hand: the app code downloaded and opened dev pack v3 from a local Django server |
+| Topic test of 10 / 20 / all; every wrong option explained; source sheet | ✅ | `practice_modes_flow_test.dart`, `practice_flow_test.dart` |
+| Privacy policy and beta terms published | 🟡 Drafts only | `docs/legal/` (uz, ru): placeholders and legal review open |
+| Gate G1 | ⛔ Blocked | Needs real content, a server and domain, legal review, backups + restore test, ZAP, the root-key ceremony |
+
+Test results (local, 2026-12-27): backend 282 passed, ruff clean, no missing migrations, OpenAPI valid; Flutter analyze 0 issues, 553 tests passed (498 unit and widget + 55 goldens). gitleaks: 1 finding in the branch commits, the public key certificate of the dev pack, reviewed and added to `.gitleaksignore`.
+
+Goldens: 6 new; learn and quiz changed (search icon, bookmark, new links under the explanation); exam and statistics changed only because the synthetic questions got stable ids, so other questions are drawn.
+
+Known limitations:
+- Nothing in this phase was run on a phone yet; search speed on a low-end device is not measured. The Telegram login and sync phone test is still open from Phase 5.
+- Content is still synthetic. Staging and production embed no root key, so those builds show "no content".
+- Reading the rules text inside the app (P0) is not built: it needs the text and permission to republish it (O-06a). The monthly rule-update check is a manual editorial task.
+- Search matches word beginnings; it does not correct typing errors.
+- Push reminders wait for the Firebase project; product analytics and crash reports are not built.
+- The app DB of learners is unchanged (schema 4). Dev installs that synced answers for pack v2 keep them locally, but a server re-imported with the new stable ids does not know those old revisions.

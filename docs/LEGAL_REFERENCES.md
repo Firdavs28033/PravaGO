@@ -57,4 +57,7 @@ Facts taken from the text (Annex 21):
 | — | re-examination (31¹) | 50 | 2700 | 46 | 4 | L2 item 31¹ | Not in MVP |
 
 ## Personal data (to verify with counsel)
-- Law of the Republic of Uzbekistan "On Personal Data" (No. ZRU-547 of 02.07.2019) and its localization requirement — **not yet read for this document**; legal verification is pending (D-06).
+- Law of the Republic of Uzbekistan "On Personal Data" (No. ZRU-547 of 02.07.2019) and its localization requirement — legal verification is pending (D-06).
+- **Changed in March 2026** (Law ZRU-1125 of 26.03.2026, as reported by [beone-uz.com](https://beone-uz.com/new-requirements-for-localization-and-transfer-of-personal-data-in-uzbekistan); unofficial English text at [lex.uz](https://lex.uz/en/docs/4831939), read by machine summary on 2026-12-27): only biometric data, genetic data and data of telecom operators' users must be stored in Uzbekistan. Other personal data may be stored abroad if the country is on the Cabinet of Ministers' list, or under approved standard clauses, or under approved international standards. The list has 49 countries and territories according to [gazeta.uz](https://www.gazeta.uz/ru/2026/08/04/personal-data/) (4 Aug 2026), Germany, Finland and the Netherlands among them.
+- **Effect on D-06:** hosting outside Uzbekistan may be allowed for PravaGO's data. Counsel must confirm before a server is bought; further transfer rules were reported as being drafted in [November 2026](https://www.spot.uz/ru/2026/11/25/personal-data) (not read).
+- Minors: consent is given in writing (electronic form included) by a parent or guardian (Art. 21, same source). Database registration (Art. 20) has exemptions; counsel to confirm for PravaGO.

@@ -49,12 +49,12 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 |---|---|---|---|---|---|---|---|
 | Reviewed explanation of every option (offline) | P0 | 2 | M | 0 | Editorial team | U | L ("every answer") |
 | Verified rule citations | P0 | 2/6 | M | 0 | Knowledge base (VM 172/2022) | U | U |
-| AI text explanations (grounded, cached, quota) | P0 | 6 | L | $$ | LLM provider, RAG | L (weak points) | U |
-| Follow-up questions (text chat) | P0 | 6 | M | $$ | Same | U | U |
+| AI text explanations (grounded, cached, quota) | P1 (moved from P0 on 2026-12-27) | 6 | L | $$ | LLM provider, RAG | L (weak points) | U |
+| Follow-up questions (text chat) | P1 (moved from P0 on 2026-12-27) | 6 | M | $$ | Same | U | U |
 | Personalized explanations (uses user's mistake history) | P1 | 6 | M | $$ | Learning engine | U | U |
 | Similar practice questions (**retrieved from reviewed bank**, not generated) | P1 | 6 | S | $ | Embeddings over questions | U | U |
 | Voice interaction (STT/TTS) uz/ru | P2 | post | L | $$ | Uzbek STT/TTS quality evaluation | U | U |
-| AI budget controls + caching | P0 | 6 | M | 0 | — | U | U |
+| AI budget controls + caching | P1 (moved from P0 on 2026-12-27) | 6 | M | 0 | — | U | U |
 
 ## 4. Journey (road-style learning map)
 
@@ -137,7 +137,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 
 | Priority | Count (approx.) | Release |
 |---|---|---|
-| P0 | ~30 items | Closed beta (Phases 1–6) |
+| P0 | ~30 items | Closed beta (Phases 1–5 + 5b) |
 | P1 | ~30 items | Commercial launch (Phases 7, 8, 10 plus P1 items in 3–6) |
 | P2 | ~12 items | After commercial launch |
 
