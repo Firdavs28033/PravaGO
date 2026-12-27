@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 
 from . import signing
 
-SUPPORTED_SCHEMA_VERSIONS = {3}
+SUPPORTED_SCHEMA_VERSIONS = {4}
 
 
 class Rejection:
@@ -22,6 +22,7 @@ class Rejection:
     HASH_MISMATCH = "hash_mismatch"
     WRONG_CHANNEL = "wrong_channel"
     SYNTHETIC_NOT_ALLOWED = "synthetic_not_allowed"
+    UNREVIEWED_NOT_ALLOWED = "unreviewed_not_allowed"
     UNSUPPORTED_SCHEMA = "unsupported_schema"
     APP_TOO_OLD = "app_too_old"
     ROLLBACK = "rollback"
@@ -92,6 +93,7 @@ def _verify_pack(
     root_public_keys: dict[str, str],
     channel: str,
     allow_synthetic: bool,
+    allow_unreviewed: bool = False,
     app_version: str,
     highest_accepted_version: int,
     revocations: RevocationList | None = None,
@@ -124,6 +126,8 @@ def _verify_pack(
         return Verdict(False, Rejection.SYNTHETIC_NOT_ALLOWED, manifest=m)
     if m["schema_version"] not in SUPPORTED_SCHEMA_VERSIONS:
         return Verdict(False, Rejection.UNSUPPORTED_SCHEMA, manifest=m)
+    if m["contains_unreviewed"] is not False and not allow_unreviewed:
+        return Verdict(False, Rejection.UNREVIEWED_NOT_ALLOWED, manifest=m)
     if parse_app_version(app_version) < parse_app_version(m["minimum_app_version"]):
         return Verdict(False, Rejection.APP_TOO_OLD, manifest=m)
     if m["pack_version"] in revocations.revoked_pack_versions:

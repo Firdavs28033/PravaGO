@@ -45,7 +45,7 @@ class FakeSettingsRepository implements SettingsRepository {
 /// Reads the signed dev starter pack straight from `assets/` (flavour
 /// assets are not bundled under `flutter test`).
 class FilePackSource implements BundledPackSource {
-  FilePackSource([this.basePath = 'assets/content/dev/3']);
+  FilePackSource([this.basePath = 'assets/content/dev/4']);
 
   final String basePath;
 
@@ -75,6 +75,7 @@ ContentPackService testPackService(
     verifier: PackVerifier(rootPublicKeys: config.contentRootKeys),
     channel: config.contentChannel,
     allowSynthetic: config.allowsSyntheticContent,
+    allowUnreviewed: config.allowsUnreviewedContent,
     appVersion: kAppVersion,
     floorStore: floor ?? MemoryPackFloorStore(),
     directory: () async => target,

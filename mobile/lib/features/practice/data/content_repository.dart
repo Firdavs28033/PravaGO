@@ -338,7 +338,7 @@ class ContentRepository {
     final qRows = await _db.rows(
       '''
       SELECT q.revision_id, q.question_id, q.public_code, q.topic_id,
-             q.synthetic, t.stem, t.explanation,
+             q.synthetic, q.review, t.stem, t.explanation,
              s.kind AS source_kind, s.name AS source_name
       FROM questions q
       JOIN sources s ON s.id = q.source_id
@@ -419,6 +419,7 @@ class ContentRepository {
             kind: r.read<String>('source_kind'),
             name: r.read<String>('source_name'),
           ),
+          review: QuestionReview.parse(r.read<String>('review')),
           ruleRefs: List.unmodifiable(
             refs[r.read<String>('revision_id')] ?? const [],
           ),

@@ -72,6 +72,12 @@ String _sourceKind(AppLocalizations l, String kind) => switch (kind) {
   _ => l.sourceKindSynthetic,
 };
 
+String _review(AppLocalizations l, QuestionReview review) => switch (review) {
+  QuestionReview.instructor => l.questionReviewInstructor,
+  QuestionReview.rulesText => l.questionReviewRulesText,
+  QuestionReview.none => l.questionReviewNone,
+};
+
 /// Where the question comes from and which rules it is based on
 /// (FR-Q-3, FR-Q-4).
 Future<void> showQuestionSource(BuildContext context, PracticeQuestion q) {
@@ -136,6 +142,8 @@ Future<void> showQuestionSource(BuildContext context, PracticeQuestion q) {
                     l.questionSourceRule(r.document, r.version, r.clause),
                 ].join('\n'),
               ),
+            if (!q.synthetic)
+              row(sheet, l.questionReviewTitle, _review(l, q.review)),
             row(sheet, l.questionSourceCode, q.publicCode),
           ],
         ),

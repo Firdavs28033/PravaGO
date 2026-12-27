@@ -22,6 +22,7 @@ final contentPackServiceProvider = Provider<ContentPackService>((ref) {
     verifier: PackVerifier(rootPublicKeys: config.contentRootKeys),
     channel: config.contentChannel,
     allowSynthetic: config.allowsSyntheticContent,
+    allowUnreviewed: config.allowsUnreviewedContent,
     appVersion: kAppVersion,
     floorStore: SecurePackFloorStore(ref.watch(secureStoreProvider)),
     directory: () async =>

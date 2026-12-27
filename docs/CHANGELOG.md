@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — private preview of real questions (2026-12-28)
+- `build_content_pack --preview`: a dev-channel pack of real questions that agree with the traffic rules but have no instructor review. Staging, beta and production refuse such packs (builder, DB constraint, Python and Dart verifiers).
+- App: a note on every content screen and a "Tekshiruv" row in the question source sheet say whether an instructor checked the question; pictures without a description are announced to screen readers.
+- Content pack schema 4 (`questions.review`, manifest `contains_unreviewed`); dev pack v4 (`root-dev-3`, `cpk-dev-4`). An app build made before this change cannot open the new packs, and the other way round.
+
 ### Docs — partner question bank compared with the Traffic Rules (2026-12-28)
 - Result of the desk check recorded: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. Not an instructor's check; the items stay unreviewed drafts.
 - `docs/PROGRESS.md`: PR #9 marked as merged (`69f9cbe`).

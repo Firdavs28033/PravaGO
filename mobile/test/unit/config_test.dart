@@ -10,6 +10,7 @@ void main() {
       expect(c.flavor, Flavor.dev);
       expect(c.apiBaseUrl, startsWith('http://'));
       expect(c.allowsSyntheticContent, isTrue);
+      expect(c.allowsUnreviewedContent, isTrue);
       expect(c.showsDevGallery, isTrue);
     });
 
@@ -17,6 +18,7 @@ void main() {
       for (final c in [AppConfig.staging(), AppConfig.prod()]) {
         expect(Uri.parse(c.apiBaseUrl).scheme, 'https');
         expect(c.allowsSyntheticContent, isFalse);
+        expect(c.allowsUnreviewedContent, isFalse);
         expect(c.showsDevGallery, isFalse);
       }
     });

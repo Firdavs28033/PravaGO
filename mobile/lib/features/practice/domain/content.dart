@@ -46,6 +46,23 @@ class MediaItem {
   final String alt;
 }
 
+/// Who checked a question (pack column `questions.review`).
+enum QuestionReview {
+  /// A qualified instructor approved it.
+  instructor,
+
+  /// Compared with the text of the traffic rules, not by an instructor.
+  rulesText,
+
+  none;
+
+  static QuestionReview parse(String value) => switch (value) {
+    'instructor' => instructor,
+    'rules_text' => rulesText,
+    _ => none,
+  };
+}
+
 /// Origin of a question. [kind] is the backend's `Source.Kind` value:
 /// `official`, `partner`, `in_house` or `synthetic`.
 @immutable
@@ -82,6 +99,7 @@ class PracticeQuestion {
     required this.synthetic,
     this.media,
     this.source,
+    this.review = QuestionReview.none,
     this.ruleRefs = const [],
   });
 
@@ -97,6 +115,8 @@ class PracticeQuestion {
 
   /// Where the question comes from (FR-Q-4).
   final ContentSource? source;
+
+  final QuestionReview review;
 
   /// Traffic-rule clauses the explanation is based on (FR-Q-3).
   final List<RuleRef> ruleRefs;

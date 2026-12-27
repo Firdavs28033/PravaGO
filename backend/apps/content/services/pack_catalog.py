@@ -86,6 +86,7 @@ def register_pack(
         root_public_keys=root_public_keys,
         channel=channel,
         allow_synthetic=channel in ("dev", "staging"),
+        allow_unreviewed=channel == "dev",
         app_version=m.get("minimum_app_version", ""),
         highest_accepted_version=0,
         now=now,
@@ -125,6 +126,7 @@ def register_pack(
         expires_at=datetime.fromisoformat(m["expires_at"]),
         storage_key=f"packs/{channel}/{m['pack_version']}.sqlite",
         contains_synthetic=m["contains_synthetic"],
+        contains_unreviewed=m["contains_unreviewed"],
         status=ContentPack.Status.PUBLISHED,
     )
     pack.revisions.set(_known_revisions(source))

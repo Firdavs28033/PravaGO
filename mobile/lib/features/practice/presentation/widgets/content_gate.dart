@@ -9,7 +9,7 @@ import 'content_update.dart';
 
 /// Shows [child] only when a verified content pack is loaded; otherwise a
 /// loading or "no content yet" state. Adds the expiry banner and, for
-/// synthetic development packs, a visible "test content" note.
+/// synthetic or unreviewed development packs, a visible note.
 class ContentGate extends ConsumerWidget {
   const ContentGate({super.key, required this.child});
 
@@ -33,6 +33,12 @@ class ContentGate extends ConsumerWidget {
               icon: Icons.science_rounded,
               color: context.pg.infoText,
               text: l.syntheticContentNote,
+            ),
+          if (value.manifest!.containsUnreviewed)
+            ContentNotice(
+              icon: Icons.fact_check_outlined,
+              color: context.pg.infoText,
+              text: l.unreviewedContentNote,
             ),
           Expanded(child: child),
         ],

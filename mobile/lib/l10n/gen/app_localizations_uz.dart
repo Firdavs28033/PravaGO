@@ -557,6 +557,10 @@ class AppLocalizationsUz extends AppLocalizations {
       'Sinov kontenti: bu haqiqiy imtihon savollari emas';
 
   @override
+  String get unreviewedContentNote =>
+      'Savollar yoʻl harakati qoidalari matni bilan solishtirilgan. Instruktor hali tekshirmagan';
+
+  @override
   String get examIntroTitle => 'Imtihon simulyatori';
 
   @override
@@ -1173,6 +1177,22 @@ class AppLocalizationsUz extends AppLocalizations {
   String get questionSourceCode => 'Savol kodi';
 
   @override
+  String get questionReviewTitle => 'Tekshiruv';
+
+  @override
+  String get questionReviewInstructor => 'Malakali instruktor tekshirgan';
+
+  @override
+  String get questionReviewRulesText =>
+      'Yoʻl harakati qoidalari matni bilan solishtirilgan. Instruktor tekshirmagan';
+
+  @override
+  String get questionReviewNone => 'Hali tekshirilmagan';
+
+  @override
+  String get questionImageUndescribed => 'Savol rasmi, tavsifi hali yoʻq';
+
+  @override
   String get sourceKindOfficial => 'Rasmiy manba';
 
   @override
@@ -1774,6 +1794,10 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get syntheticContentNote =>
       'Синов контенти: бу ҳақиқий имтиҳон саволлари эмас';
+
+  @override
+  String get unreviewedContentNote =>
+      'Саволлар йўл ҳаракати қоидалари матни билан солиштирилган. Инструктор ҳали текширмаган';
 
   @override
   String get examIntroTitle => 'Имтиҳон симулятори';
@@ -2388,6 +2412,22 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get questionSourceCode => 'Савол коди';
+
+  @override
+  String get questionReviewTitle => 'Текширув';
+
+  @override
+  String get questionReviewInstructor => 'Малакали инструктор текширган';
+
+  @override
+  String get questionReviewRulesText =>
+      'Йўл ҳаракати қоидалари матни билан солиштирилган. Инструктор текширмаган';
+
+  @override
+  String get questionReviewNone => 'Ҳали текширилмаган';
+
+  @override
+  String get questionImageUndescribed => 'Савол расми, тавсифи ҳали йўқ';
 
   @override
   String get sourceKindOfficial => 'Расмий манба';

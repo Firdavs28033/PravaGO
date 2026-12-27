@@ -33,7 +33,7 @@ abstract interface class BundledPackSource {
 class AssetPackSource implements BundledPackSource {
   const AssetPackSource(this.basePath);
 
-  /// e.g. `assets/content/dev/3`
+  /// e.g. `assets/content/dev/4`
   final String basePath;
 
   @override
@@ -128,6 +128,7 @@ class ContentPackService {
     required this.verifier,
     required this.channel,
     required this.allowSynthetic,
+    required this.allowUnreviewed,
     required this.appVersion,
     required this.floorStore,
     required this.directory,
@@ -139,6 +140,7 @@ class ContentPackService {
   final PackVerifier verifier;
   final String channel;
   final bool allowSynthetic;
+  final bool allowUnreviewed;
   final String appVersion;
   final PackFloorStore floorStore;
   final Future<Directory> Function() directory;
@@ -257,6 +259,7 @@ class ContentPackService {
         packBytes: p.sqlite,
         channel: channel,
         allowSynthetic: allowSynthetic,
+        allowUnreviewed: allowUnreviewed,
         appVersion: appVersion,
         highestAcceptedVersion: floor,
         revocations: revoked,

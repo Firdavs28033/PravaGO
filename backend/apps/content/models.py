@@ -449,6 +449,8 @@ class ContentPack(UUIDModel):
     expires_at = models.DateTimeField()
     storage_key = models.CharField(max_length=300)
     contains_synthetic = models.BooleanField()
+    # Real questions that no qualified reviewer has approved (dev previews).
+    contains_unreviewed = models.BooleanField(default=False)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.BUILDING)
     revisions = models.ManyToManyField(QuestionRevision, related_name="packs")
 
@@ -458,6 +460,10 @@ class ContentPack(UUIDModel):
             models.CheckConstraint(
                 condition=~Q(channel__in=["beta", "production"]) | Q(contains_synthetic=False),
                 name="no_synthetic_in_beta_production",
+            ),
+            models.CheckConstraint(
+                condition=Q(channel="dev") | Q(contains_unreviewed=False),
+                name="unreviewed_only_in_dev",
             ),
         ]
 

@@ -26,6 +26,7 @@ void main() {
         'wrong_channel',
         'revoked_pack',
         'synthetic_not_allowed',
+        'unreviewed_not_allowed',
       ]),
     );
   });
@@ -49,6 +50,7 @@ void main() {
         packBytes: base64.decode(c['pack_b64']! as String),
         channel: c['channel']! as String,
         allowSynthetic: c['allow_synthetic']! as bool,
+        allowUnreviewed: c['allow_unreviewed']! as bool,
         appVersion: c['app_version']! as String,
         highestAcceptedVersion: c['highest_accepted_version']! as int,
         revocations: revocations,
@@ -69,6 +71,7 @@ void main() {
       packBytes: base64.decode(valid['pack_b64']! as String),
       channel: 'dev',
       allowSynthetic: true,
+      allowUnreviewed: true,
       appVersion: '0.1.0',
       highestAcceptedVersion: 0,
       now: DateTime.utc(2026, 12, 2),

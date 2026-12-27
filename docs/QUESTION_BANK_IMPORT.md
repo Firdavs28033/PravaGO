@@ -53,4 +53,17 @@ Every question (key, explanation, clause; pictures looked at) was compared once 
 
 The 180 items are listed for the PO in the project's private files. First-aid items also need a medical professional. Open legal point: clause 132 and the later clauses 115¹–115² differ on when other vehicles may enter a public-transport lane.
 
-No content pack was built from the bank: nothing is published until it passes the review workflow.
+Nothing is published until it passes the review workflow.
+
+## Beta set (2026-12-28)
+The PO decided to start the beta with the 1,205 `confirmed` questions; the other 180 wait for corrections. A private preview pack was built from them (`CONTENT_PACKS.md`, "Private preview"). It is not in this repository.
+
+| | |
+|---|---|
+| Questions / pictures | 1,205 / 801; pack 41 MB |
+| Tickets | 120 of 10 questions, regrouped in the source order (98 of the 139 source tickets had lost a question or were short); 5 questions are in no ticket |
+| Topics | 12 of 14 have questions; first aid and driving technique are empty because their questions are among the 180. Weights are the topic's share of the set, not an official distribution |
+| Licence category | B only. No category A1 tickets |
+| Russian | the 230 missing texts were filled with machine drafts |
+
+Before testers outside the team may use it (`CONTENT_POLICY.md` §4): a person reviews the texts in all three languages, a qualified instructor approves each question, 801 pictures get alt text in three languages, 2 questions with too long options are shortened, the beta signing keys are created offline.
