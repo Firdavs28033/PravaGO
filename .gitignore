@@ -70,3 +70,5 @@ node_modules/
 
 # Local Redis snapshot (redis-server started from backend/)
 *.rdb
+# Published content packs served by a local backend (CONTENT_PACK_ROOT)
+backend/packs/

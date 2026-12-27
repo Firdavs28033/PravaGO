@@ -43,6 +43,10 @@ MATRIX: dict[tuple[str, str], dict[str, bool]] = {
     ("health/live", "GET"): PUBLIC,
     ("health/ready", "GET"): PUBLIC,
     ("schema", "GET"): PUBLIC,  # mounted outside production only
+    # Signed packs without personal data: offline guests have no token.
+    ("content/packs/latest", "GET"): PUBLIC,
+    ("content/packs/revocations", "GET"): PUBLIC,
+    ("content/packs/<str:channel>/<int:pack_version>/file", "GET"): PUBLIC,
     ("auth/guest", "POST"): PUBLIC,
     ("auth/telegram/start", "POST"): PUBLIC,
     ("auth/telegram/complete", "POST"): PUBLIC,
@@ -144,7 +148,8 @@ def test_authz_matrix(clients, role):
             kwargs["data"] = BODIES.get(path, {})
         if path == "sync/events":
             kwargs["HTTP_IDEMPOTENCY_KEY"] = uuid.uuid4().hex
-        resp = getattr(client, method.lower())(f"/api/v1/{path}", **kwargs)
+        url = path.replace("<str:channel>", "dev").replace("<int:pack_version>", "1")
+        resp = getattr(client, method.lower())(f"/api/v1/{url}", **kwargs)
         denied = resp.status_code in (401, 403)
         if allowed and denied:
             failures.append(f"{method} {path}: {role} wrongly denied ({resp.status_code})")

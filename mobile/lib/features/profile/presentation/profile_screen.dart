@@ -16,6 +16,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../account/domain/auth_models.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/account_section.dart';
+import '../../practice/presentation/widgets/content_update.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 
@@ -218,6 +219,7 @@ class ProfileScreen extends ConsumerWidget {
                     title: Text(l.versionLabel(kAppVersion)),
                     subtitle: Text(l.environmentLabel(config.flavor.name)),
                   ),
+                  const ContentUpdateTile(),
                   if (config.showsDevGallery)
                     ListTile(
                       key: const ValueKey('open-dev-gallery'),

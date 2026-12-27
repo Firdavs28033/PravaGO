@@ -69,6 +69,8 @@ void main() {
     await open(tester, Routes.topics, theme: t);
     await tester.tap(find.text('Chorrahalar'));
     await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('topic-length-0')));
+    await settle(tester);
     // Questions 3, 6, 9... carry a scene image; answer the first two.
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.byType(AnswerOption).first);
@@ -141,6 +143,8 @@ void main() {
   testWidgets('quiz question ru', (tester) async {
     await open(tester, Routes.topics, language: AppLanguage.russian);
     await tester.tap(find.text('Перекрёстки'));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('topic-length-0')));
     await settle(tester);
     await snap(tester, 'quiz_question_ru');
   });
@@ -247,6 +251,69 @@ void main() {
       await snap(tester, 'plan_today_${theme.name}');
     });
   }
+
+  // MVP completion: test length, saved questions, marathon, search.
+  testWidgets('topic length light', (tester) async {
+    await open(tester, Routes.topics);
+    await tester.tap(find.text('Chorrahalar'));
+    await settle(tester);
+    await snap(tester, 'topic_length_light');
+  });
+
+  testWidgets('saved light', (tester) async {
+    await openQuizWithImage(tester, ThemeModeSetting.light);
+    await tester.tap(find.byKey(const ValueKey('save-question')));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Testni yopish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quiz-leave-confirm')));
+    await settle(tester);
+    containerOf(tester).read(routerProvider).go(Routes.saved);
+    await settle(tester);
+    await snap(tester, 'saved_light');
+  });
+
+  testWidgets('marathon light', (tester) async {
+    await open(tester, Routes.marathon);
+    await tester.tap(find.byKey(const ValueKey('marathon-start')));
+    await settle(tester);
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(find.byType(AnswerOption).at(i % 2));
+      await tester.pump();
+      await tester.runAsync(() async {});
+      await tester.tap(find.text('Keyingi savol'));
+      await settle(tester);
+    }
+    await tester.tap(find.byTooltip('Testni yopish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quiz-leave-confirm')));
+    await settle(tester);
+    await snap(tester, 'marathon_light');
+  });
+
+  for (final theme in [ThemeModeSetting.light, ThemeModeSetting.dark]) {
+    testWidgets('search ${theme.name}', (tester) async {
+      await open(tester, Routes.search, theme: theme);
+      await tester.enterText(
+        find.byKey(const ValueKey('search-field')),
+        'йўл белги',
+      );
+      await settle(tester);
+      await snap(tester, 'search_${theme.name}');
+    });
+  }
+
+  testWidgets('question source light', (tester) async {
+    await openQuizWithImage(tester, ThemeModeSetting.light);
+    await tester.tap(find.byType(AnswerOption).at(1));
+    await settle(tester);
+    final source = find.byKey(const ValueKey('question-source'));
+    await tester.ensureVisible(source);
+    await tester.pumpAndSettle();
+    await tester.tap(source);
+    await settle(tester);
+    await snap(tester, 'question_source_light');
+  });
 
   testWidgets('placement intro light', (tester) async {
     await open(tester, Routes.placement);

@@ -11,8 +11,11 @@ import '../../features/learning/presentation/plan_screen.dart';
 import '../../features/onboarding/presentation/category_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/practice/presentation/marathon_screen.dart';
 import '../../features/practice/presentation/mistakes_screen.dart';
 import '../../features/practice/presentation/quiz_screen.dart';
+import '../../features/practice/presentation/saved_screen.dart';
+import '../../features/practice/presentation/search_screen.dart';
 import '../../features/practice/presentation/tickets_screen.dart';
 import '../../features/practice/presentation/topics_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -57,6 +60,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           mode: practiceModeFromPath(state.pathParameters['mode'])!,
           sourceId: state.pathParameters['id']!,
           title: state.uri.queryParameters['title'] ?? '',
+          limit: int.tryParse(state.uri.queryParameters['n'] ?? ''),
         ),
       ),
       GoRoute(
@@ -109,6 +113,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'mistakes',
                     builder: (context, state) => const MistakesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'marathon',
+                    builder: (context, state) => const MarathonScreen(),
+                  ),
+                  GoRoute(
+                    path: 'saved',
+                    builder: (context, state) => const SavedScreen(),
+                  ),
+                  GoRoute(
+                    path: 'search',
+                    builder: (context, state) => const SearchScreen(),
                   ),
                   GoRoute(
                     path: 'signs',

@@ -24,8 +24,19 @@ re-verified on every launch. Both verifiers must agree on
 `mobile/test/fixtures/pack_vectors.json` (regenerate with
 `python manage.py make_pack_vectors --out ../mobile/test/fixtures/pack_vectors.json`).
 
+## Contents (schema 3)
+Schema 3 adds `sources` (shown in the app as "Savol manbasi"), the rule document title in `rule_refs`, and the FTS5 table `search`. Titles and bodies are indexed as one Latin key made by `search_key()` from all three scripts; Dart `searchKey()` must give the same key (`python manage.py make_search_vectors` writes `mobile/test/fixtures/search_vectors.json`).
+
+## Publishing an update without an app release
+1. Build and sign the pack on the signing machine (below).
+2. Copy the three files to the server under `CONTENT_PACK_ROOT/<channel>/`.
+3. On a server that did not build it: `python manage.py register_content_pack <manifest.json> --root-key ID=PUBLIC_KEY`. It runs the full verification first.
+4. The app asks at most once a day (start, resume) or from Profil. Packs up to 8 MB are downloaded silently, larger ones after a question, more than 64 MB never. A verified pack waits in `content/staged/` and is used from the next app start; if the app had no content it is used at once.
+
+Staging and production still embed no root key, so they accept no pack until the key ceremony.
+
 ## Rebuilding the dev pack
-Pack versions must keep increasing (devices refuse rollbacks). Current dev pack: version 2, key `cpk-dev-2`.
+Pack versions must keep increasing (devices refuse rollbacks). Current dev pack: version 3 (schema 3), root `root-dev-2`, key `cpk-dev-3`.
 Dev keys are throw-away and live in the git-ignored `.keys/dev/`. If they are
 lost, create new ones and update the dev root key in `app_config.dart`.
 
@@ -35,8 +46,8 @@ python ../content/fixtures/synthetic/generate.py           # deterministic fixtu
 createdb pravago_pack                                       # scratch DB
 export DATABASE_URL=postgres://…/pravago_pack DJANGO_SETTINGS_MODULE=config.settings.dev
 python manage.py migrate
-python manage.py content_keys --out ../.keys/dev --root-key-id root-dev-1 --key-id cpk-dev-N --valid-days 730 \
-  --root-key-file ../.keys/dev/root-dev-1.key   # omit to create a new root
+python manage.py content_keys --out ../.keys/dev --root-key-id root-dev-2 --key-id cpk-dev-N --valid-days 730 \
+  --root-key-file ../.keys/dev/root-dev-2.key   # omit to create a new root
 python manage.py import_content ../content/fixtures/synthetic/questions.json --publish-synthetic
 python manage.py build_content_pack --channel dev --pack-version <next> --key-id cpk-dev-N \
   --key-file ../.keys/dev/cpk-dev-N.key --out /tmp/packs \

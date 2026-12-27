@@ -90,6 +90,33 @@ def uz_latn_to_cyrl(text: str) -> str:
     return "".join(out)
 
 
+_SEARCH_MAP = {
+    **dict(zip("абвгдезийклмнопрстуфхыэ", "abvgdeziyklmnoprstufxie", strict=True)),
+    "ё": "yo", "ж": "j", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sh", "ю": "yu", "я": "ya",
+    "ў": "o", "қ": "q", "ғ": "g", "ҳ": "h", "ъ": "", "ь": "",
+    **dict.fromkeys("ʻʼ'`‘’´", ""),
+}  # fmt: skip
+
+
+def search_key(text: str) -> str:
+    """Script-independent search form: lower-case Latin letters and digits.
+
+    Uzbek Latin, Uzbek Cyrillic and Russian all map to one alphabet, so a
+    query typed in any script finds the same question. The app applies the
+    same function to the query (mobile/lib/features/search/domain/
+    search_key.dart); both are tested against search_vectors.json.
+    """
+    out = []
+    for ch in unicodedata.normalize("NFC", text).replace(SYNTHETIC_MARKER, " ").lower():
+        if ch in _SEARCH_MAP:
+            out.append(_SEARCH_MAP[ch])
+        elif ch.isascii() and ch.isalnum():
+            out.append(ch)
+        else:
+            out.append(" ")
+    return " ".join("".join(out).split())
+
+
 def lint(text: str, *, lang: str, max_len: int) -> list[str]:
     """Return lint error codes for a single text field."""
     errors = []

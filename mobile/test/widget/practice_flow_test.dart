@@ -72,6 +72,10 @@ void main() {
 
     await tester.tap(find.text('Yoʻl belgilari').first);
     await settle(tester);
+    // 20 questions in the topic: 10 or all of them (FR-T-1).
+    expect(find.byKey(const ValueKey('topic-length-20')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('topic-length-0')));
+    await settle(tester);
     expect(find.text('1 / 20'), findsOneWidget);
 
     await answerAll(tester, pick: (i) => i);

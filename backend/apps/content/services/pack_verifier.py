@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 
 from . import signing
 
-SUPPORTED_SCHEMA_VERSIONS = {2}
+SUPPORTED_SCHEMA_VERSIONS = {3}
 
 
 class Rejection:
@@ -68,7 +68,7 @@ def parse_revocation_list(
     )
 
 
-def _semver(v: str) -> tuple:
+def parse_app_version(v: str) -> tuple:
     return tuple(int(p) for p in v.split("+")[0].split("-")[0].split("."))
 
 
@@ -124,7 +124,7 @@ def _verify_pack(
         return Verdict(False, Rejection.SYNTHETIC_NOT_ALLOWED, manifest=m)
     if m["schema_version"] not in SUPPORTED_SCHEMA_VERSIONS:
         return Verdict(False, Rejection.UNSUPPORTED_SCHEMA, manifest=m)
-    if _semver(app_version) < _semver(m["minimum_app_version"]):
+    if parse_app_version(app_version) < parse_app_version(m["minimum_app_version"]):
         return Verdict(False, Rejection.APP_TOO_OLD, manifest=m)
     if m["pack_version"] in revocations.revoked_pack_versions:
         return Verdict(False, Rejection.PACK_REVOKED, manifest=m)

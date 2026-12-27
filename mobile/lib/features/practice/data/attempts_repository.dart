@@ -58,6 +58,12 @@ abstract interface class AttemptsRepository {
   /// Best number of correct answers per ticket id.
   Future<Map<String, int>> bestTicketScores();
 
+  /// Latest answer per question: whether it was correct, and when.
+  Future<Map<String, LatestAnswer>> latestAnswers();
+
+  /// Latest correctness per question within one [mode] run ([sourceId]).
+  Future<Map<String, bool>> runResults(PracticeMode mode, String sourceId);
+
   /// Every attempt, oldest first (statistics are computed in Dart).
   Future<List<AttemptRecord>> all();
 }
@@ -137,6 +143,41 @@ class DriftAttemptsRepository implements AttemptsRepository {
   }
 
   @override
+  Future<Map<String, LatestAnswer>> latestAnswers() async {
+    final rows = await _db
+        .customSelect(
+          'SELECT question_id, is_correct, answered_at FROM ($_latest)',
+          readsFrom: {_db.attempts},
+        )
+        .get();
+    return {
+      for (final r in rows)
+        r.read<String>('question_id'): (
+          correct: r.read<bool>('is_correct'),
+          at: r.read<DateTime>('answered_at'),
+        ),
+    };
+  }
+
+  @override
+  Future<Map<String, bool>> runResults(
+    PracticeMode mode,
+    String sourceId,
+  ) async {
+    final rows =
+        await (_db.select(_db.attempts)
+              ..where(
+                (t) => t.mode.equals(mode.name) & t.sourceId.equals(sourceId),
+              )
+              ..orderBy([
+                (t) => OrderingTerm.asc(t.answeredAt),
+                (t) => OrderingTerm.asc(t.clientEventId),
+              ]))
+            .get();
+    return {for (final r in rows) r.questionId: r.isCorrect};
+  }
+
+  @override
   Future<Map<String, TopicProgress>> topicProgress() async {
     final rows = await _db
         .customSelect(
@@ -202,6 +243,21 @@ class MemoryAttemptsRepository implements AttemptsRepository {
       ..sort((a, b) => b.answeredAt.compareTo(a.answeredAt));
     return [for (final a in wrong) a.questionId];
   }
+
+  @override
+  Future<Map<String, LatestAnswer>> latestAnswers() async => {
+    for (final a in _latest().values)
+      a.questionId: (correct: a.isCorrect, at: a.answeredAt),
+  };
+
+  @override
+  Future<Map<String, bool>> runResults(
+    PracticeMode mode,
+    String sourceId,
+  ) async => {
+    for (final a in await all())
+      if (a.mode == mode && a.sourceId == sourceId) a.questionId: a.isCorrect,
+  };
 
   @override
   Future<Map<String, TopicProgress>> topicProgress() async {

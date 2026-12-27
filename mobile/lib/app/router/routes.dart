@@ -18,6 +18,9 @@ abstract final class Routes {
   static const signs = '/learn/signs';
   static const exam = '/learn/exam';
   static const plan = '/learn/plan';
+  static const marathon = '/learn/marathon';
+  static const saved = '/learn/saved';
+  static const search = '/learn/search';
 
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';
@@ -29,13 +32,18 @@ abstract final class Routes {
   static String sign(String code) =>
       '/learn/signs/${Uri.encodeComponent(code)}';
 
-  /// Full-screen practice run: `/practice/<topic|ticket|mistakes>/<id>`.
+  /// Full-screen practice run: `/practice/<mode>/<id>`; `n` shortens a
+  /// topic test.
   static const practicePattern = '/practice/:mode/:id';
-  static String practice(String mode, String id, {required String title}) =>
-      Uri(
-        path: '/practice/$mode/${Uri.encodeComponent(id)}',
-        queryParameters: {'title': title},
-      ).toString();
+  static String practice(
+    String mode,
+    String id, {
+    required String title,
+    int? limit,
+  }) => Uri(
+    path: '/practice/$mode/${Uri.encodeComponent(id)}',
+    queryParameters: {'title': title, if (limit != null) 'n': '$limit'},
+  ).toString();
 
   /// Dev flavour only (see lib/main_dev.dart).
   static const devGallery = '/dev/gallery';

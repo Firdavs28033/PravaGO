@@ -14,6 +14,10 @@ const _screens = [
   Routes.stats,
   Routes.profile,
   Routes.devGallery,
+  Routes.topics,
+  Routes.marathon,
+  Routes.saved,
+  Routes.search,
 ];
 
 void main() {
@@ -46,6 +50,9 @@ void main() {
     Routes.profile,
     Routes.language,
     Routes.category,
+    Routes.marathon,
+    Routes.saved,
+    Routes.search,
   ]) {
     testWidgets('a11y guidelines: $route', (tester) async {
       setScreen(tester);

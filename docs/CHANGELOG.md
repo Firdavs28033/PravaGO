@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — Phase 5b MVP completion without AI (2026-12-27)
+- Mobile: marathon (all questions once, 50 per leg, resumable), saved questions (bookmark, list, practice, sync), offline search over questions and signs in Uzbek Latin, Uzbek Cyrillic and Russian, topic tests of 10/20/all questions, explanations of the other wrong options, question source and rule sheet.
+- Content updates without an app release: `GET /content/packs/latest`, `/content/packs/revocations`, `/content/packs/{channel}/{version}/file`; the app verifies, stages and activates packs at the next start; manual check in Profil; command `register_content_pack`.
+- Content pack schema 3 (`sources`, rule document titles, FTS5 `search`); dev pack v3 (`root-dev-2`, `cpk-dev-3`).
+- Drafts of the privacy policy and closed-beta terms in uz and ru (`docs/legal/`), not reviewed by a lawyer.
+
+### Changed — Phase 5b
+- PO decision: the AI instructor moves out of the MVP (ROADMAP, PRD, FEATURE_MATRIX, SECURITY §15).
+- Synthetic fixtures have stable ids, so a fresh dev server knows the bundled pack's questions.
+- LEGAL_REFERENCES: the personal-data law changed in March 2026; hosting abroad may be possible (to be confirmed by counsel).
+
 ### Fixed — findings from the first phone run (2026-12-18, PO approved items 1–5)
 - Exam screen: short "Imtihon" app-bar title; bottom button labels wrap to two lines instead of being cut; the close button after the exam is labelled "Yopish" (it no longer says "finish exam").
 - Exam intro: "Imtihonni boshlash" is pinned above the navigation bar, always fully visible.

@@ -33,7 +33,7 @@ abstract interface class BundledPackSource {
 class AssetPackSource implements BundledPackSource {
   const AssetPackSource(this.basePath);
 
-  /// e.g. `assets/content/dev/2`
+  /// e.g. `assets/content/dev/3`
   final String basePath;
 
   @override
@@ -54,6 +54,7 @@ class AssetPackSource implements BundledPackSource {
 }
 
 /// Highest pack version ever accepted, per channel (rollback protection).
+/// Also keeps the highest revocation-list version (under its own name).
 /// Kept in platform secure storage so clearing it needs device access.
 abstract interface class PackFloorStore {
   Future<int> read(String channel);
@@ -142,6 +143,8 @@ class ContentPackService {
   final PackFloorStore floorStore;
   final Future<Directory> Function() directory;
   final BundledPackSource? bundled;
+
+  /// Built-in list; a newer stored one (from the server) replaces it.
   final RevocationList revocations;
   final DateTime Function() _clock;
 
@@ -149,7 +152,15 @@ class ContentPackService {
   static const _manifestName = 'pack.manifest.json';
   static const _sigName = 'pack.sig';
 
-  Future<RawPack?> _installed(Directory dir) async {
+  /// A downloaded pack waits here until the next app start, so the open
+  /// database file is never replaced under a running session.
+  static const _stagedDir = 'staged';
+  static const _revocationsName = 'revocations.txt';
+  static const _lastCheckName = 'last_update_check';
+
+  String get _revocationFloorKey => '$channel.revocations';
+
+  Future<RawPack?> _readPack(Directory dir) async {
     final sqlite = File('${dir.path}/$_sqliteName');
     final manifest = File('${dir.path}/$_manifestName');
     final sig = File('${dir.path}/$_sigName');
@@ -165,29 +176,105 @@ class ContentPackService {
     );
   }
 
-  Future<PackVerdict> _verify(RawPack p, int floor) => verifier.verify(
-    manifestBytes: p.manifest,
-    signature: p.signature,
-    packBytes: p.sqlite,
-    channel: channel,
-    allowSynthetic: allowSynthetic,
-    appVersion: appVersion,
-    highestAcceptedVersion: floor,
-    revocations: revocations,
-    now: _clock(),
-  );
+  Future<RevocationList> _revocations(Directory dir) async {
+    final file = File('${dir.path}/$_revocationsName');
+    if (!await file.exists()) return revocations;
+    final stored = await verifier.parseRevocationList(
+      await file.readAsString(),
+      channel: channel,
+      minListVersion: await floorStore.read(_revocationFloorKey),
+    );
+    return stored != null && stored.listVersion >= revocations.listVersion
+        ? stored
+        : revocations;
+  }
+
+  /// Stores a revocation list from the server if it is genuine and not older
+  /// than the one already accepted. It applies from the next [load].
+  Future<bool> storeRevocations(String encoded) async {
+    final list = await verifier.parseRevocationList(
+      encoded,
+      channel: channel,
+      minListVersion: await floorStore.read(_revocationFloorKey),
+    );
+    if (list == null) return false;
+    final dir = await directory();
+    await dir.create(recursive: true);
+    await _put(dir, _revocationsName, utf8.encode(encoded));
+    await floorStore.write(_revocationFloorKey, list.listVersion);
+    return true;
+  }
+
+  /// Verifies a downloaded pack exactly like an installed one and keeps it
+  /// for the next [load]. Returns the refusal reason, or null when staged.
+  Future<PackRejection?> stage(RawPack pack) async {
+    final dir = await directory();
+    final verdict = await _verify(
+      pack,
+      await floorStore.read(channel),
+      await _revocations(dir),
+    );
+    if (!verdict.accepted) return verdict.reason;
+    final staged = Directory('${dir.path}/$_stagedDir');
+    await staged.create(recursive: true);
+    await _install(staged, pack);
+    return null;
+  }
+
+  /// Version of the pack waiting for the next start, or null.
+  Future<int?> stagedVersion() async {
+    final dir = await directory();
+    final f = File('${dir.path}/$_stagedDir/$_manifestName');
+    if (!await f.exists()) return null;
+    try {
+      return PackManifest(
+        jsonDecode(await f.readAsString()) as Map<String, Object?>,
+      ).packVersion;
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<DateTime?> lastUpdateCheck() async {
+    final f = File('${(await directory()).path}/$_lastCheckName');
+    return await f.exists() ? DateTime.tryParse(await f.readAsString()) : null;
+  }
+
+  Future<void> markUpdateChecked() async {
+    final dir = await directory();
+    await dir.create(recursive: true);
+    await _put(
+      dir,
+      _lastCheckName,
+      utf8.encode(_clock().toUtc().toIso8601String()),
+    );
+  }
+
+  Future<PackVerdict> _verify(RawPack p, int floor, RevocationList revoked) =>
+      verifier.verify(
+        manifestBytes: p.manifest,
+        signature: p.signature,
+        packBytes: p.sqlite,
+        channel: channel,
+        allowSynthetic: allowSynthetic,
+        appVersion: appVersion,
+        highestAcceptedVersion: floor,
+        revocations: revoked,
+        now: _clock(),
+      );
+
+  static Future<void> _put(Directory dir, String name, List<int> bytes) async {
+    final tmp = File('${dir.path}/$name.tmp');
+    await tmp.writeAsBytes(bytes, flush: true);
+    await tmp.rename('${dir.path}/$name');
+  }
 
   Future<void> _install(Directory dir, RawPack p) async {
-    // Write to temp names, then rename, so a crash never leaves a mix.
-    Future<void> put(String name, List<int> bytes) async {
-      final tmp = File('${dir.path}/$name.tmp');
-      await tmp.writeAsBytes(bytes, flush: true);
-      await tmp.rename('${dir.path}/$name');
-    }
-
-    await put(_sqliteName, p.sqlite);
-    await put(_manifestName, p.manifest);
-    await put(_sigName, utf8.encode(p.signature));
+    // Temp name + rename per file. A crash in between leaves a mix that
+    // fails verification; the staged or bundled copy is then used again.
+    await _put(dir, _sqliteName, p.sqlite);
+    await _put(dir, _manifestName, p.manifest);
+    await _put(dir, _sigName, utf8.encode(p.signature));
   }
 
   Future<ContentState> load() async {
@@ -195,33 +282,34 @@ class ContentPackService {
     await dir.create(recursive: true);
     final floor = await floorStore.read(channel);
 
-    PackVerdict? installedVerdict;
-    final installed = await _installed(dir);
-    if (installed != null) installedVerdict = await _verify(installed, floor);
+    final revoked = await _revocations(dir);
+    final staged = Directory('${dir.path}/$_stagedDir');
 
-    PackVerdict? bundledVerdict;
-    final fromBundle = await bundled?.load();
-    if (fromBundle != null) bundledVerdict = await _verify(fromBundle, floor);
-
-    final useBundled =
-        bundledVerdict != null &&
-        bundledVerdict.accepted &&
-        (installedVerdict == null ||
-            !installedVerdict.accepted ||
-            bundledVerdict.manifest!.packVersion >
-                installedVerdict.manifest!.packVersion);
-
-    final PackVerdict verdict;
-    if (useBundled) {
-      await _install(dir, fromBundle!);
-      verdict = bundledVerdict;
-    } else if (installedVerdict != null && installedVerdict.accepted) {
-      verdict = installedVerdict;
-    } else {
-      return ContentState.unavailable(
-        installedVerdict?.reason ?? bundledVerdict?.reason,
-      );
+    // The newest acceptable pack wins; on a tie the installed one stays.
+    PackVerdict? best;
+    RawPack? toInstall; // null while the installed pack is the best
+    PackRejection? rejection;
+    Future<void> consider(RawPack? pack, {required bool installed}) async {
+      if (pack == null) return;
+      final verdict = await _verify(pack, floor, revoked);
+      if (!verdict.accepted) {
+        rejection ??= verdict.reason;
+      } else if (best == null ||
+          verdict.manifest!.packVersion > best!.manifest!.packVersion) {
+        best = verdict;
+        toInstall = installed ? null : pack;
+      }
     }
+
+    await consider(await _readPack(dir), installed: true);
+    await consider(await _readPack(staged), installed: false);
+    await consider(await bundled?.load(), installed: false);
+
+    final verdict = best;
+    if (verdict == null) return ContentState.unavailable(rejection);
+    if (toInstall case final pack?) await _install(dir, pack);
+    // Installed now, or refused: either way it is not needed any more.
+    if (await staged.exists()) await staged.delete(recursive: true);
 
     final manifest = verdict.manifest!;
     if (manifest.packVersion > floor) {

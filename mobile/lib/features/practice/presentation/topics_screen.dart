@@ -11,8 +11,68 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../data/attempts_repository.dart';
+import '../domain/content.dart';
 import 'practice_providers.dart';
 import 'widgets/content_gate.dart';
+
+const _lengths = [10, 20];
+
+/// Asks how long the test should be (FR-T-1), unless the topic is so small
+/// that there is nothing to choose.
+Future<void> _start(BuildContext context, TopicInfo topic) async {
+  final options = [
+    for (final n in _lengths)
+      if (n < topic.questionCount) n,
+  ];
+  int? limit;
+  if (options.isNotEmpty) {
+    final l = AppLocalizations.of(context);
+    // 0 = every question; null = dismissed.
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: PgSpace.screen),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l.topicLengthTitle,
+                  textAlign: TextAlign.center,
+                  style: sheet.text.titleMedium,
+                ),
+              ),
+            ),
+            const SizedBox(height: PgSpace.sm),
+            for (final n in [...options, 0])
+              ListTile(
+                key: ValueKey('topic-length-$n'),
+                leading: Icon(
+                  n == 0 ? Icons.all_inclusive_rounded : Icons.bolt_rounded,
+                  color: sheet.colors.primary,
+                ),
+                title: Text(
+                  n == 0
+                      ? l.topicLengthAll(topic.questionCount)
+                      : l.topicLengthCount(n),
+                ),
+                onTap: () => Navigator.of(sheet).pop(n),
+              ),
+            const SizedBox(height: PgSpace.sm),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !context.mounted) return;
+    limit = picked == 0 ? null : picked;
+  }
+  await context.push(
+    Routes.practice('topic', topic.id, title: topic.name, limit: limit),
+  );
+}
 
 /// Topic tests: one card per topic with the learner's progress.
 class TopicsScreen extends ConsumerWidget {
@@ -38,8 +98,7 @@ class TopicsScreen extends ConsumerWidget {
                   ? 0.0
                   : p.correct / t.questionCount;
               return PgCard(
-                onTap: () =>
-                    context.push(Routes.practice('topic', t.id, title: t.name)),
+                onTap: () => _start(context, t),
                 child: Row(
                   children: [
                     IconChip(

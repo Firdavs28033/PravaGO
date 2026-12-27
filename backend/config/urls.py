@@ -6,6 +6,7 @@ from drf_spectacular.views import SpectacularAPIView
 urlpatterns = [
     path("api/v1/", include("apps.core.urls")),
     path("api/v1/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.content.urls")),
     path("api/v1/", include("apps.learning.urls")),
 ]
 

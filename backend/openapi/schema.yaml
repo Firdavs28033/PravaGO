@@ -110,6 +110,93 @@ paths:
           description: ''
         '401':
           description: RFC 9457 problem details
+  /api/v1/content/packs/{channel}/{pack_version}/file:
+    get:
+      operationId: content_packs_file_retrieve
+      description: The pack's SQLite file; its SHA-256 is in the signed manifest.
+      parameters:
+      - in: path
+        name: channel
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: pack_version
+        schema:
+          type: integer
+        required: true
+      tags:
+      - content
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '404':
+          description: RFC 9457 problem details
+  /api/v1/content/packs/latest:
+    get:
+      operationId: content_packs_latest_retrieve
+      description: Newest published, not revoked pack that this app version can open.
+      parameters:
+      - in: query
+        name: app_version
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: channel
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: schema_version
+        schema:
+          type: integer
+        required: true
+      tags:
+      - content
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PackOffer'
+          description: ''
+        '400':
+          description: RFC 9457 problem details
+        '404':
+          description: RFC 9457 problem details
+  /api/v1/content/packs/revocations:
+    get:
+      operationId: content_packs_revocations_retrieve
+      description: Latest root-signed revocation list; 404 when none was published.
+      parameters:
+      - in: query
+        name: channel
+        schema:
+          type: string
+        required: true
+      tags:
+      - content
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revocations'
+          description: ''
+        '404':
+          description: RFC 9457 problem details
   /api/v1/health/live:
     get:
       operationId: health_live_retrieve
@@ -447,6 +534,24 @@ components:
         * `locked` - Locked
         * `pending_deletion` - Pending deletion
         * `deleted` - Deleted
+    PackOffer:
+      type: object
+      properties:
+        manifest:
+          type: string
+          description: Canonical JSON; verify these exact bytes.
+        signature:
+          type: string
+          description: Base64 Ed25519 signature of `manifest`.
+        pack_version:
+          type: integer
+        size_bytes:
+          type: integer
+      required:
+      - manifest
+      - pack_version
+      - signature
+      - size_bytes
     PatchedMeUpdateRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -482,6 +587,14 @@ components:
           maxLength: 200
       required:
       - refresh_token
+    Revocations:
+      type: object
+      properties:
+        revocation_list:
+          type: string
+          description: Root-signed document (base64).
+      required:
+      - revocation_list
     SignIn:
       type: object
       properties:

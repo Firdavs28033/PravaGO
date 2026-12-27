@@ -276,7 +276,7 @@
   "resultDone": "Tugatish",
   "contentLoading": "Oʻquv materiallari yuklanmoqda…",
   "contentUnavailableTitle": "Oʻquv materiallari hali yoʻq",
-  "contentUnavailableBody": "Tasdiqlangan kontent paketi topilmadi. U ilovaning keyingi yangilanishida qoʻshiladi.",
+  "contentUnavailableBody": "Tasdiqlangan kontent paketi topilmadi. Internetga ulanib, yuklab oling.",
   "contentExpiredBanner": "Oʻquv materiallari eskirgan boʻlishi mumkin. Internetga ulanganingizda yangilanadi.",
   "syntheticContentNote": "Sinov kontenti: bu haqiqiy imtihon savollari emas",
   "examIntroTitle": "Imtihon simulyatori",
@@ -678,5 +678,133 @@
   "errLoginCancelled": "Kirish bekor qilindi.",
   "errTelegramUnavailable": "Telegram orqali kirish hozircha ishlamayapti.",
   "errNetwork": "Serverga ulanib boʻlmadi. Internetni tekshiring.",
-  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring."
+  "errServer": "Xatolik yuz berdi. Keyinroq urinib koʻring.",
+  "learnMarathon": "Marafon",
+  "learnMarathonDesc": "Barcha savollar ketma-ket",
+  "learnSaved": "Saqlangan savollar",
+  "learnSavedDesc": "Oʻzingiz belgilagan savollar",
+  "topicLengthTitle": "Nechta savol yechasiz?",
+  "topicLengthCount": "{count} ta savol",
+  "@topicLengthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topicLengthAll": "Hammasi ({count} ta)",
+  "@topicLengthAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedTitle": "Saqlangan savollar",
+  "savedEmptyTitle": "Saqlangan savol yoʻq",
+  "savedEmptyBody": "Test paytida belgi tugmasini bossangiz, savol shu yerda saqlanadi.",
+  "savedStart": "Mashqni boshlash ({count})",
+  "@savedStart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedAdd": "Savolni saqlash",
+  "savedRemove": "Saqlanganlardan olib tashlash",
+  "marathonTitle": "Marafon",
+  "marathonProgress": "{done} / {total} savol yechildi",
+  "@marathonProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "marathonScore": "Toʻgʻri javoblar: {correct} / {answered}",
+  "@marathonScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "answered": {
+        "type": "int"
+      }
+    }
+  },
+  "marathonHint": "Barcha savollar bir martadan beriladi, har bosqichda {count} tagacha savol. Istagan payt toʻxtab, keyin davom ettirishingiz mumkin.",
+  "@marathonHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marathonStart": "Marafonni boshlash",
+  "marathonContinue": "Davom ettirish",
+  "marathonFinished": "Marafon yakunlandi!",
+  "marathonRestart": "Boshidan boshlash",
+  "marathonRestartTitle": "Marafon boshidan boshlansinmi?",
+  "marathonRestartBody": "Marafon hisobi noldan boshlanadi. Javoblaringiz statistikada saqlanib qoladi.",
+  "searchTitle": "Qidiruv",
+  "searchHint": "Savol yoki belgi…",
+  "searchClear": "Tozalash",
+  "searchIntro": "Lotin, kirill yoki rus tilida yozing. Qidiruv internetsiz ishlaydi.",
+  "searchNothingTitle": "Hech narsa topilmadi",
+  "searchNothingBody": "Boshqa soʻz bilan yoki qisqaroq yozib koʻring.",
+  "searchQuestions": "Savollar",
+  "quizOtherOptions": "Boshqa variantlar nega notoʻgʻri",
+  "questionSourceAction": "Manba va qoida",
+  "questionSourceTitle": "Savol manbasi",
+  "questionSourceOrigin": "Kelib chiqishi",
+  "questionSourceRules": "Asos boʻlgan qoida",
+  "questionSourceRule": "{document} ({version}), {clause}-band",
+  "@questionSourceRule": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "clause": {
+        "type": "String"
+      }
+    }
+  },
+  "questionSourceCode": "Savol kodi",
+  "sourceKindOfficial": "Rasmiy manba",
+  "sourceKindPartner": "Hamkor litsenziyasi asosida",
+  "sourceKindInHouse": "PravaGO mualliflari tuzgan",
+  "sourceKindSynthetic": "Faqat sinov uchun",
+  "updateVersion": "Savollar bazasi: {version}-versiya",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "updateNoContent": "Savollar bazasi yuklanmagan",
+  "updateCheck": "Yangilanishni tekshirish",
+  "updateChecking": "Tekshirilmoqda…",
+  "updateDownload": "Yuklab olish",
+  "updateUpToDate": "Sizda eng yangi savollar bazasi bor.",
+  "updateNothingYet": "Hozircha yuklab olinadigan material yoʻq.",
+  "updateReady": "Yangi savollar yuklandi. Ilovani qayta ochganingizda ishlaydi.",
+  "updateInstalled": "Savollar bazasi yuklandi.",
+  "updateFailed": "Yangilab boʻlmadi. Keyinroq urinib koʻring.",
+  "updateLargeTitle": "Katta hajmli yangilanish",
+  "updateLargeBody": "Hajmi taxminan {megabytes} MB. Wi-Fi orqali yuklab olish tavsiya etiladi.",
+  "@updateLargeBody": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  }
 }

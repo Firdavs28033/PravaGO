@@ -135,6 +135,9 @@ RATE_LIMITS = {
     "telegram_complete": env("RATE_TELEGRAM_COMPLETE_IP", default="30/hour"),
     "refresh": env("RATE_REFRESH", default="60/hour"),
     "sync": env("RATE_SYNC", default="60/min"),
+    # Per IP: mobile operators put many learners behind one address.
+    "content": env("RATE_CONTENT_IP", default="300/min"),
+    "content_download": env("RATE_CONTENT_DOWNLOAD_IP", default="600/hour"),
     "deletion_reauth": "5/hour",
     "export": "10/hour",
 }
@@ -162,6 +165,11 @@ TELEGRAM_FAKE_DEV_SUB = ""
 TELEGRAM_FAKE_DEV_PHONE = ""
 # No paid push provider is approved yet (docs/BUDGET.md).
 PUSH_PROVIDER = env("PUSH_PROVIDER", default="disabled")
+
+# Signed content packs (docs/CONTENT_PACKS.md): files as written by the pack
+# builder, and the channels this server hands out.
+CONTENT_PACK_ROOT = env("CONTENT_PACK_ROOT", default=str(BASE_DIR / "packs"))
+CONTENT_CHANNELS = env.list("CONTENT_CHANNELS", default=["production"])
 
 # Security headers that apply everywhere (HTTPS-specific ones: production.py).
 SECURE_CONTENT_TYPE_NOSNIFF = True

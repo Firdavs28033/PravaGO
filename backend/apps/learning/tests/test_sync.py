@@ -4,6 +4,7 @@ import uuid
 
 import pytest
 
+from apps.content.models import QuestionRevision
 from apps.learning.models import Attempt, ExamSessionRecord, SyncEvent, UserSetting
 from apps.learning.services.canonical import payload_sha256
 from conftest import attempt_event, post_sync
@@ -331,3 +332,52 @@ def test_batch_of_500_uses_a_bounded_number_of_queries(
     with django_assert_max_num_queries(25):
         r = post_sync(client, events)
     assert r.json()["accepted"] == 500
+
+
+# --- Saved questions and the MVP practice modes ----------------------------------------
+
+
+def test_saved_questions_sync_as_settings(learner, content):
+    client, _ = learner
+    key = f"saved.{QuestionRevision.objects.first().question_id}"
+    assert post_sync(client, [_setting("1", "2026-12-15T12:00:00Z", key=key)]).json()["accepted"]
+    assert not UserSetting.objects.get(key=key).deleted
+    post_sync(client, [_setting("", "2026-12-15T13:00:00Z", key=key, deleted=True)])
+    assert UserSetting.objects.get(key=key).deleted
+    events, _ = _pull_all(client)
+    assert [e["payload"]["key"] for e in events] == [key, key]
+
+
+@pytest.mark.parametrize(
+    ("key", "code"),
+    [
+        (f"saved.{uuid.uuid4()}", "unknown_question"),
+        ("saved.not-a-uuid", "invalid_payload"),
+        ("saved.", "invalid_payload"),
+    ],
+)
+def test_saved_key_must_name_a_known_question(learner, content, key, code):
+    client, _ = learner
+    r = post_sync(client, [_setting("1", "2026-12-15T12:00:00Z", key=key)])
+    assert r.json()["results"][0]["code"] == code
+    assert not UserSetting.objects.exists()
+
+
+def test_saved_key_must_be_canonical(learner, content):
+    """One question = one key: upper-case or dash-less ids are refused."""
+    client, _ = learner
+    qid = QuestionRevision.objects.first().question_id
+    for raw in (str(qid).upper(), qid.hex):
+        if raw == str(qid):
+            continue
+        r = post_sync(client, [_setting("1", "2026-12-15T12:00:00Z", key=f"saved.{raw}")])
+        assert r.json()["results"][0]["code"] == "invalid_payload"
+
+
+@pytest.mark.parametrize("mode", ["marathon", "saved", "search"])
+def test_mvp_practice_modes_are_accepted(learner, content, mode):
+    client, _ = learner
+    event = attempt_event(content[0])
+    event["payload"]["mode"] = mode
+    event["payload_sha256"] = payload_sha256(event["payload"])
+    assert post_sync(client, [event]).json()["accepted"] == 1

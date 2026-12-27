@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../practice/data/saved_questions_repository.dart';
 import '../../practice/domain/content.dart';
 
 /// Outbox states stored in `attempts.sync_state` / `exam_sessions.sync_state`.
@@ -23,7 +24,9 @@ class SyncStore {
   static const _updatedPrefix = 'sync.updated.';
 
   /// Settings that sync across devices (allow-listed on the server too).
-  static bool isSyncedSetting(String key) => key.startsWith('learning.plan.');
+  static bool isSyncedSetting(String key) =>
+      key.startsWith('learning.plan.') ||
+      key.startsWith(DriftSavedQuestionsRepository.keyPrefix);
 
   Future<int> cursor() async =>
       int.tryParse(await _db.readValue(cursorKey) ?? '') ?? 0;

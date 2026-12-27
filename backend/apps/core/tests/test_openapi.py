@@ -28,6 +28,9 @@ def test_schema_endpoint_serves_openapi_31(client):
 def test_every_learner_endpoint_declares_bearer_auth():
     doc = yaml.safe_load(SCHEMA.read_text())
     public = {
+        "/api/v1/content/packs/latest",
+        "/api/v1/content/packs/revocations",
+        "/api/v1/content/packs/{channel}/{pack_version}/file",
         "/api/v1/health/live",
         "/api/v1/health/ready",
         "/api/v1/auth/guest",

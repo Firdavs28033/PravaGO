@@ -9,7 +9,7 @@ Every phase delivers: working source code, tests, documentation, security review
 | Stage | Phases required | Gate | Monetization |
 |---|---|---|---|
 | **M1 Internal alpha** | 1–4 | — | none |
-| **M2 Closed beta = MVP** | 1–6 | **G1** (minimum security & privacy, `SECURITY.md §15`) | free, no ads |
+| **M2 Closed beta = MVP** | 1–5 + 5b (AI moved out, PO decision 2026-12-27) | **G1** (minimum security & privacy, `SECURITY.md §15`) | free, no ads |
 | **M3 Commercial release** | 1–8 + 10 | **G2** | Free + Premium, no ads |
 | M4 B2B (deferred, D-10) | 9 | G2 + B2B review | school plans |
 
@@ -22,7 +22,8 @@ Phase 9 is deferred by D-10 and is **not** required for the commercial release; 
 | 3 | Basic stats free, readiness estimate | Exam replay |
 | 4 | SRS + daily queue, mastery, adaptive, repeated mistakes, 14-day plan, 5-minute practice | Journey map (no locks), 30-day plan, difficulty progression, mistake classification, similar-question contrast, trap detector, flashcards, readiness breakdown |
 | 5 | Accounts, sync | Knowledge Center extras (markings, gestures text, speeds, distances, cheat sheets), difficult questions (global) |
-| 6 | AI Mentor (cited, every option, follow-ups) | Personalised explanations, similar practice questions, automated rule-update monitoring |
+| 5b | Closes the P0 gaps found in phases 2–5: marathon, saved, search, short topic tests, every wrong option explained, content updates | — |
+| 6 (after the MVP) | AI Mentor (cited, every option, follow-ups) | Personalised explanations, similar practice questions, automated rule-update monitoring |
 | 7 | — | Traffic Lab incl. controller-gesture drills; XP, achievements, leaderboards; async Arena; daily challenges |
 | 8 | — | Premium non-renewing passes (Model B, O-09), referral |
 | between beta and 10 | — | Telegram Mini App **P1-lite** (O-10) — only if it does not delay the Android MVP |
@@ -36,7 +37,7 @@ Phase 9 is deferred by D-10 and is **not** required for the commercial release; 
 - **No server until Phase 5:** Phases 1–4 deliver a fully offline Android app with a bundled starter pack; the backend exists only locally/CI.
 - **Free tooling:** Flutter, Django, PostgreSQL, Redis, Docker Compose, GitHub Actions (within free/available minutes; Linux runners only — no macOS runners until iOS work starts), open-source scanners (gitleaks, osv-scanner, pip-audit, Trivy).
 - **One small VPS** (Docker Compose) from Phase 5; no Kubernetes, no microservices, no paid SaaS before it is needed.
-- **AI:** reviewed explanations bundled offline first; live LLM calls only in Phase 6 with a hard monthly cap approved by the PO.
+- **AI:** not in the MVP (PO decision 2026-12-27); reviewed explanations are bundled offline. Live LLM calls only in Phase 6 with a hard monthly cap approved by the PO.
 - **Art:** original AI-assisted illustrations only where the tool's terms grant commercial usage rights; record the tool and terms in the asset licence record.
 - **Every expense** is proposed in `BUDGET.md` and approved by the PO before it is incurred.
 
@@ -101,7 +102,18 @@ Acceptance criteria:
 - [ ] P95 ≤ 300 ms at 200 RPS on staging for sync/read endpoints (k6 report) — blocked on staging; local indicative run in `docs/reports/PHASE5_LOAD_TEST.md`.
 - [ ] OWASP ZAP baseline: no High findings — blocked on staging.
 
-## Phase 6 — AI instructor and verified knowledge base (est. 3 weeks)
+## Phase 5b — MVP completion without AI (PO decision 2026-12-27)
+Scope: the P0 features still missing after Phase 5: marathon, saved questions with sync, offline search in three scripts, topic tests of 10/20/all questions, explanation of every wrong option and a source sheet, signed content updates from the server, drafts of the privacy policy and beta terms.
+Acceptance criteria:
+- [x] Marathon gives every question of the category exactly once, survives leaving the test and can be restarted (tests).
+- [x] Saved questions work offline and converge between two devices, removals included (tests).
+- [x] The same words in Uzbek Latin, Uzbek Cyrillic and Russian find the same questions offline (tests).
+- [x] A newer signed pack replaces the old one at the next start; tampered, foreign, revoked, older, oversized and interrupted downloads change nothing (tests).
+- [ ] Privacy policy and beta terms reviewed by a lawyer and published (drafts in `legal/`).
+- [ ] **Gate G1 passed → closed beta (free) may start** (needs real content, staging server and the items above).
+
+## Phase 6 — AI instructor and verified knowledge base (est. 3 weeks) — deferred until after the MVP
+**Deferred by the PO on 2026-12-27.** The implementation is kept in the unmerged PR #7. It is no longer required for the closed beta.
 Scope: knowledge ingestion of the official rules text (once supplied), chunking + embeddings (pgvector), LLM gateway (provider-agnostic), structured explanations, caching, quotas, flagging, review queue, AI chat UI.
 Acceptance criteria:
 - [ ] Evaluation set of ≥ 100 question/answer pairs reviewed by an instructor: ≥ 95 % judged correct and correctly cited; 0 fabricated rule references.
@@ -109,7 +121,7 @@ Acceptance criteria:
 - [ ] Cache hit rate ≥ 80 % on replayed beta traffic; per-user quota enforced server-side.
 - [ ] No provider key in the app binary (automated APK string scan).
 - [ ] Unreviewed AI output is stored separately and labelled; cache keys follow ARCHITECTURE §7.
-- [ ] **Gate G1 passed → closed beta (free) may start.**
+- [ ] The AI items of Gate G1 (`SECURITY.md §15`) are met before AI is switched on for testers.
 
 ## Phase 7 — Interactive traffic scenarios and gamification (est. 3 weeks)
 Scope: Traffic Lab (`INTERACTIVE_SIMULATOR.md`) incl. controller-gesture drills; XP ledger, levels, achievements, daily challenges, regional leaderboards, async Arena challenges (all server-validated).

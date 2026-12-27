@@ -39,6 +39,9 @@ Flutter, Dart, Django, DRF, PostgreSQL, Redis, Celery, Docker/Compose, GitHub re
 
 Not in the $200 target (decide later): Apple Developer Program ($99/year public list price; only when iOS work starts), legal counsel, content authors/instructors, commissioned illustrations, low-end test device (PO-owned device preferred), external penetration test (before commercial launch), Sentry paid tier (free tier first).
 
+### Phase 5b (2026-12-27)
+$0 spent; no new paid service. B4 (LLM) is not needed for the MVP: AI was moved after it.
+
 ### Waiting for a PO decision (Phase 5)
 - **B2 + B3 (VPS + domain)** are needed for the staging deployment, the k6 run on staging and the OWASP ZAP baseline (ROADMAP Phase 5). Not purchased.
 - **Telegram login (replaces B5, free)**: the PO creates the bot in @BotFather and registers the redirect URIs (steps in `docs/TELEGRAM_LOGIN.md`). Until then staging/production answer `503 telegram_unavailable`.

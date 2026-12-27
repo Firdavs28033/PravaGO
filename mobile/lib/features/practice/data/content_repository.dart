@@ -8,6 +8,7 @@ import '../../../core/content/content_database.dart';
 import '../../exam/domain/exam_config.dart';
 import '../../settings/domain/app_settings.dart';
 import '../domain/content.dart';
+import '../domain/search.dart';
 
 /// Pack column suffix for a display language.
 String contentLang(AppLanguage language) => switch (language) {
@@ -127,6 +128,77 @@ class ContentRepository {
       [topicId],
     );
     return _questions([for (final r in ids) r.read<String>('revision_id')]);
+  }
+
+  /// Stable question ids of a topic, in the editors' order.
+  Future<List<String>> topicQuestionIds(String topicId) async => [
+    for (final r in await _db.rows(
+      'SELECT question_id FROM questions WHERE topic_id = ? '
+      'ORDER BY public_code',
+      [topicId],
+    ))
+      r.read<String>('question_id'),
+  ];
+
+  /// Stable ids of every question the category studies (scope of [topics]).
+  Future<List<String>> categoryQuestionIds(LicenceCategory category) async => [
+    for (final r in await _db.rows(
+      '''
+      SELECT q.question_id FROM questions q
+      JOIN topics t ON t.id = q.topic_id
+      JOIN categories c ON c.id = t.category_id
+      WHERE c.slug = ? OR c.slug = 'b' ORDER BY q.question_id
+      ''',
+      [categorySlug(category)],
+    ))
+      r.read<String>('question_id'),
+  ];
+
+  /// Offline full-text search over questions and signs. The query may be in
+  /// Uzbek Latin, Uzbek Cyrillic or Russian whatever the display language;
+  /// every word must match the start of a word. Best matches first.
+  Future<SearchResults> search(
+    String query,
+    LicenceCategory category, {
+    int limit = 50,
+  }) async {
+    final match = ftsMatch(query);
+    if (match == null) return SearchResults.empty;
+    // Titles (question text, sign name) weigh more than answers and
+    // explanations.
+    const rank = 'ORDER BY bm25(search, 0, 0, 5.0, 1.0), ref LIMIT ?';
+    final questions = await _db.rows(
+      '''
+      SELECT q.question_id, x.stem, t.name_$_l AS topic
+      FROM search
+      JOIN questions q ON q.revision_id = search.ref
+      JOIN question_texts x ON x.revision_id = q.revision_id AND x.lang = ?
+      JOIN topics t ON t.id = q.topic_id
+      JOIN categories c ON c.id = t.category_id
+      WHERE search MATCH ? AND search.kind = 'question'
+        AND (c.slug = ? OR c.slug = 'b')
+      $rank
+      ''',
+      [_l, match, categorySlug(category), limit],
+    );
+    final signs = await _db.rows(
+      '''
+      SELECT ref FROM search
+      WHERE search MATCH ? AND kind = 'sign' $rank
+      ''',
+      [match, limit],
+    );
+    return SearchResults(
+      questions: [
+        for (final r in questions)
+          QuestionHit(
+            questionId: r.read<String>('question_id'),
+            stem: r.read<String>('stem'),
+            topic: r.read<String>('topic'),
+          ),
+      ],
+      signCodes: [for (final r in signs) r.read<String>('ref')],
+    );
   }
 
   Future<List<PracticeQuestion>> ticketQuestions(String ticketId) async {
@@ -266,8 +338,10 @@ class ContentRepository {
     final qRows = await _db.rows(
       '''
       SELECT q.revision_id, q.question_id, q.public_code, q.topic_id,
-             q.synthetic, t.stem, t.explanation
+             q.synthetic, t.stem, t.explanation,
+             s.kind AS source_kind, s.name AS source_name
       FROM questions q
+      JOIN sources s ON s.id = q.source_id
       JOIN question_texts t ON t.revision_id = q.revision_id AND t.lang = ?
       WHERE q.revision_id IN ($marks)
       ''',
@@ -288,6 +362,24 @@ class ContentRepository {
       FROM question_media qm JOIN media m ON m.id = qm.media_id
       WHERE qm.revision_id IN ($marks) AND qm.role = 'stem'
       ''', revisionIds);
+    // The rules text is stored per language; one reference is enough.
+    final rRows = await _db.rows('''
+      SELECT DISTINCT revision_id, document_title, version_label, clause_ref
+      FROM rule_refs WHERE revision_id IN ($marks)
+      ORDER BY document_title, clause_ref
+      ''', revisionIds);
+    final refs = <String, List<RuleRef>>{};
+    for (final r in rRows) {
+      refs
+          .putIfAbsent(r.read<String>('revision_id'), () => [])
+          .add(
+            RuleRef(
+              document: r.read<String>('document_title'),
+              version: r.read<String>('version_label'),
+              clause: r.read<String>('clause_ref'),
+            ),
+          );
+    }
     final choices = <String, List<AnswerChoice>>{};
     for (final r in oRows) {
       choices
@@ -323,6 +415,13 @@ class ContentRepository {
             choices[r.read<String>('revision_id')] ?? const [],
           ),
           media: media[r.read<String>('revision_id')],
+          source: ContentSource(
+            kind: r.read<String>('source_kind'),
+            name: r.read<String>('source_name'),
+          ),
+          ruleRefs: List.unmodifiable(
+            refs[r.read<String>('revision_id')] ?? const [],
+          ),
         ),
     };
     // Keep the caller's order; drop anything malformed.

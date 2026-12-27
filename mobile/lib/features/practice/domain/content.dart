@@ -46,6 +46,29 @@ class MediaItem {
   final String alt;
 }
 
+/// Origin of a question. [kind] is the backend's `Source.Kind` value:
+/// `official`, `partner`, `in_house` or `synthetic`.
+@immutable
+class ContentSource {
+  const ContentSource({required this.kind, required this.name});
+
+  final String kind;
+  final String name;
+}
+
+@immutable
+class RuleRef {
+  const RuleRef({
+    required this.document,
+    required this.version,
+    required this.clause,
+  });
+
+  final String document;
+  final String version;
+  final String clause;
+}
+
 @immutable
 class PracticeQuestion {
   const PracticeQuestion({
@@ -58,6 +81,8 @@ class PracticeQuestion {
     required this.choices,
     required this.synthetic,
     this.media,
+    this.source,
+    this.ruleRefs = const [],
   });
 
   final String revisionId;
@@ -69,6 +94,12 @@ class PracticeQuestion {
   final List<AnswerChoice> choices;
   final bool synthetic;
   final MediaItem? media;
+
+  /// Where the question comes from (FR-Q-4).
+  final ContentSource? source;
+
+  /// Traffic-rule clauses the explanation is based on (FR-Q-3).
+  final List<RuleRef> ruleRefs;
 
   AnswerChoice get correct => choices.firstWhere((c) => c.isCorrect);
 }
@@ -140,11 +171,15 @@ class LearningContent {
   final List<LearningQuestion> questions;
 }
 
-/// Where a practice session's questions come from. The last five are chosen
-/// by the learning engine (Phase 4): `review` = daily review queue,
+/// Outcome and time of a question's most recent answer.
+typedef LatestAnswer = ({bool correct, DateTime at});
+
+/// Where a practice session's questions come from. Five are chosen by the learning engine (Phase 4): `review` = daily review queue,
 /// `smart` = adaptive selection (all topics or one topic), `quick` =
 /// 5-minute practice, `repeated` = confusing questions, `placement` =
-/// starting test. Values are stored by name, so only append.
+/// starting test. `marathon` = every question of the category in legs,
+/// `saved` = bookmarked questions, `search` = one question opened from
+/// search. Values are stored by name, so only append.
 enum PracticeMode {
   topic,
   ticket,
@@ -155,4 +190,7 @@ enum PracticeMode {
   quick,
   repeated,
   placement,
+  marathon,
+  saved,
+  search,
 }

@@ -46,15 +46,16 @@ Legend — Auth: `public`, `guest` (anonymous device token), `user`, `role:<name
 - Refresh tokens are opaque (`<id>.<secret>`), single use, 30-day sliding expiry; reusing a rotated token revokes the whole family (`401`).
 - Roles: `anonymous`, `guest` (device identity), `user` (Telegram account), staff (Django Admin session; no API privileges). Matrix test: `backend/apps/core/tests/test_authz_matrix.py`.
 
-### 2.2 Content (`content`) — Phase 2/5
+### 2.2 Content (`content`) — Phase 5b
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/content/packs/latest?channel=production&schema_version=…&app_version=…` | guest | Signed manifest (`ARCHITECTURE.md §4.3.1`): `{manifest, signature}` — pack_version, schema_version, sha256, signing_key_id, key_certificate, minimum_app_version, issued_at, expires_at. |
-| GET | `/content/packs/revocations` | guest | Root-signed revocation list `{list_version, issued_at, revoked_pack_versions[], revoked_key_ids[], signature}`. |
-| GET | `/content/revisions?ids=…` | user | Old question revisions referenced by the user's history but no longer in the current pack. |
-| GET | `/content/packs/{version}/delta?from=…` | guest | Delta manifest (Phase 5+). |
-| GET | `/content/exam-configs?category=B` | guest | Active, versioned exam config per licence category (also bundled in the pack). 404 for a category without an approved config. |
-| GET | `/content/signs` | guest | (Online fallback) sign list. |
+| GET | `/content/packs/latest?channel=&schema_version=&app_version=` | public | Newest pack this app can open: `{manifest, signature, pack_version, size_bytes}`. `manifest` is the exact signed text (`ARCHITECTURE.md §4.3.1`). 404 when there is none. |
+| GET | `/content/packs/revocations?channel=` | public | `{revocation_list}`: the root-signed list, base64. 404 when none was published. |
+| GET | `/content/packs/{channel}/{version}/file` | public | The SQLite file (`application/octet-stream`). |
+
+Only channels in `CONTENT_CHANNELS` are served. The app verifies everything itself; see `CONTENT_PACKS.md`.
+
+Planned, not implemented: `/content/revisions` (old revisions from the user's history), delta packs, `/content/exam-configs`, `/content/signs` (all three are in the pack).
 
 ### 2.3 Learning sync (`learning`) — Phase 5
 | Method | Path | Auth | Description |
@@ -66,7 +67,7 @@ Legend — Auth: `public`, `guest` (anonymous device token), `user`, `role:<name
 Event types (Phase 5). Payloads are strict (unknown or missing fields → `rejected/invalid_payload`) and hashed as canonical JSON (`mobile/test/fixtures/sync_vectors.json`):
 - `attempt`: `session_id, mode, source_id, question_id, revision_id, topic_id, selected_option_id ("" = unanswered), pack_version, response_ms, answered_at`. Rejected with `unknown_revision`, `revision_mismatch` or `option_mismatch` when they do not match the server's content. Client timestamps are clamped to the server receive time.
 - `exam_session`: `id, config_code, config_version, license_category, pack_version, question_count, min_correct, correct, incorrect, unanswered, end_reason, elapsed_sec, started_at, finished_at`; must match an approved server `ExamConfig` (`exam_config_mismatch` otherwise); `passed` is recomputed on the server.
-- `setting`: `key` (allow-list `learning.plan.<category>`), `value`, `deleted`, `updated_at`; last writer wins by `updated_at`.
+- `setting`: `key` (allow-list `learning.plan.<category>` and `saved.<question uuid>` whose value is the time it was saved; an unknown question is rejected with `unknown_question`), `value`, `deleted`, `updated_at`; last writer wins by `updated_at`.
 
 ### 2.4 AI tutor (`ai_tutor`) — Phase 6
 | Method | Path | Auth | Description |
@@ -116,4 +117,6 @@ Response shape (`200`):
 | `/me/deletion/telegram` | 5/hour per user |
 | `/ai/explanations` | plan quota per day + 10/min per user |
 | `/sync/events` | 60/min per user |
+| `/content/packs/latest`, `/content/packs/revocations` | 300/min per IP |
+| `/content/packs/…/file` | 600/hour per IP |
 | default authenticated | 300/min per user |

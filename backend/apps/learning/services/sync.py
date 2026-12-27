@@ -25,16 +25,32 @@ from django.db.models import Count, F, Q
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
-from apps.content.models import AnswerOption, ExamConfig, QuestionRevision
+from apps.content.models import AnswerOption, ExamConfig, Question, QuestionRevision
 
 from ..models import Attempt, EventType, ExamSessionRecord, SyncCursor, SyncEvent, UserSetting
 from .canonical import payload_sha256
 
 MAX_BATCH = 500
 ATTEMPT_MODES = frozenset(
-    {"topic", "ticket", "mistakes", "exam", "review", "smart", "quick", "repeated", "placement"}
+    {
+        "topic",
+        "ticket",
+        "mistakes",
+        "exam",
+        "review",
+        "smart",
+        "quick",
+        "repeated",
+        "placement",
+        "marathon",
+        "saved",
+        "search",
+    }
 )
-SETTING_KEY = re.compile(r"^learning\.plan\.[A-Za-z0-9]{1,8}$")
+PLAN_KEY = re.compile(r"^learning\.plan\.[A-Za-z0-9]{1,8}$")
+# One setting per saved (bookmarked) question. The question must exist, so
+# the number of keys per learner is bounded by the question bank.
+SAVED_PREFIX = "saved."
 EARLIEST = datetime(2024, 1, 1, tzinfo=UTC)
 MAX_RESPONSE_MS = 3_600_000
 
@@ -111,6 +127,7 @@ class _Context:
     options: dict[uuid.UUID, AnswerOption]
     configs: dict[tuple[str, int], ExamConfig]
     session_ids: set[uuid.UUID]
+    question_ids: set[uuid.UUID]
 
 
 def _maybe_uuid(v) -> uuid.UUID | None:
@@ -120,13 +137,24 @@ def _maybe_uuid(v) -> uuid.UUID | None:
         return None
 
 
+def _saved_question_id(key) -> uuid.UUID | None:
+    """The question id of a canonical ``saved.<uuid>`` key, else None."""
+    if not isinstance(key, str) or not key.startswith(SAVED_PREFIX):
+        return None
+    raw = key.removeprefix(SAVED_PREFIX)
+    qid = _maybe_uuid(raw)
+    return qid if qid is not None and str(qid) == raw else None
+
+
 def _context(items: list[tuple]) -> _Context:
-    rev_ids, session_ids = set(), set()
+    rev_ids, session_ids, saved_ids = set(), set(), set()
     for _i, _cid, etype, p, _d in items:
         if etype == EventType.ATTEMPT and (r := _maybe_uuid(p.get("revision_id"))):
             rev_ids.add(r)
         elif etype == EventType.EXAM_SESSION and (sid := _maybe_uuid(p.get("id"))):
             session_ids.add(sid)
+        elif etype == EventType.SETTING and (qid := _saved_question_id(p.get("key"))):
+            saved_ids.add(qid)
     revisions = {
         r.id: r
         for r in QuestionRevision.objects.select_related("question")
@@ -139,7 +167,12 @@ def _context(items: list[tuple]) -> _Context:
         for c in ExamConfig.objects.filter(status__in=["approved", "active", "retired"])
     }
     taken = set(ExamSessionRecord.objects.filter(id__in=session_ids).values_list("id", flat=True))
-    return _Context(revisions, options, configs, taken)
+    questions = (
+        set(Question.objects.filter(id__in=saved_ids).values_list("id", flat=True))
+        if saved_ids
+        else set()
+    )
+    return _Context(revisions, options, configs, taken, questions)
 
 
 def _build_attempt(p: dict, now: datetime, ctx: _Context) -> Attempt:
@@ -245,17 +278,23 @@ def _build_exam_session(p: dict, now: datetime, ctx: _Context) -> ExamSessionRec
     )
 
 
-def _validate_setting(p: dict, now: datetime) -> tuple[str, str, bool, datetime]:
+def _validate_setting(p: dict, now: datetime, ctx: _Context) -> tuple[str, str, bool, datetime]:
     _fields(p, {"key", "value", "deleted", "updated_at"})
     key = _str(p["key"], 64)
-    if not SETTING_KEY.match(key) or not isinstance(p["deleted"], bool):
+    if not isinstance(p["deleted"], bool):
         raise Rejected("invalid_payload")
+    if not PLAN_KEY.match(key):
+        qid = _saved_question_id(key)
+        if qid is None:
+            raise Rejected("invalid_payload")
+        if qid not in ctx.question_ids:
+            raise Rejected("unknown_question")
     return key, _str(p["value"], 4096), p["deleted"], _time(p["updated_at"], now)
 
 
-def apply_setting(user, event: SyncEvent, p: dict, now: datetime) -> None:
+def apply_setting(user, event: SyncEvent, p: dict, now: datetime, ctx: _Context) -> None:
     """Last-writer-wins by client ``updated_at``; ties broken by event id."""
-    key, value, deleted, updated = _validate_setting(p, now)
+    key, value, deleted, updated = _validate_setting(p, now, ctx)
     current = (
         UserSetting.objects.select_for_update()
         .select_related("event")
@@ -283,7 +322,7 @@ def _build(etype: str, p: dict, now: datetime, ctx: _Context):
         return _build_attempt(p, now, ctx)
     if etype == EventType.EXAM_SESSION:
         return _build_exam_session(p, now, ctx)
-    _validate_setting(p, now)
+    _validate_setting(p, now, ctx)
     return None
 
 
@@ -379,7 +418,7 @@ def ingest_batch(user, device, events: list) -> list[EventResult]:
                 attempts, exams = [], []
                 for _i, ev, child in new:
                     if child is None:
-                        apply_setting(user, ev, ev.payload, now)
+                        apply_setting(user, ev, ev.payload, now, ctx)
                         continue
                     child.event, child.user = ev, user
                     (attempts if isinstance(child, Attempt) else exams).append(child)
@@ -422,7 +461,7 @@ def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventRe
                 user_seq=cursor.last_seq + 1,
             )
             if child is None:
-                apply_setting(user, event, payload, now)
+                apply_setting(user, event, payload, now, ctx)
             else:
                 child.event, child.user = event, user
                 child.save(force_insert=True)

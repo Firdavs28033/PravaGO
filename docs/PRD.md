@@ -45,11 +45,13 @@ PO decision D-07 (2026-12-11): **free closed beta first, Premium before the comm
 | Stage | Audience | Requires phases | Price | Release gate |
 |---|---|---|---|---|
 | **Internal alpha** | Team only | 1–4 | — | none (synthetic content allowed, dev/staging flavours only) |
-| **Closed beta (= MVP)** | Invited testers, free | 1–6 | Free, no ads | **Gate G1** (`SECURITY.md §15`) — minimum security & privacy, licensed/original content only |
+| **Closed beta (= MVP)** | Invited testers, free | 1–5 + 5b | Free, no ads | **Gate G1** (`SECURITY.md §15`) — minimum security & privacy, licensed/original content only |
 | **Commercial release** | Public on Google Play / App Store | 1–8 and 10 | Free + Premium; no ads (not planned, D-M3) | **Gate G2** (`SECURITY.md §15`) |
 | Post-launch | Driving schools | 9 (deferred, D-10) | B2B | G2 + B2B-specific review |
 
-### 4.1 MVP = closed beta (Phases 1–6)
+### 4.1 MVP = closed beta (Phases 1–5 + 5b)
+
+**2026-12-27 PO decision:** the AI instructor (item 11, FR-AI-*) is added in a later phase and is not part of the MVP. The MVP explains answers with editorially reviewed offline text.
 
 | # | Feature | Phase | Notes |
 |---|---|---|---|
@@ -63,7 +65,7 @@ PO decision D-07 (2026-12-11): **free closed beta first, Premium before the comm
 | 8 | Personalized learning roadmap (14-day plan) | 4 | Explainable rules engine. |
 | 9 | Spaced repetition | 4 | SM-2-style scheduler (see ARCHITECTURE §6). |
 | 10 | Adaptive question selection | 4 | |
-| 11 | AI question explanations | 6 | RAG over verified knowledge base, cached, quota-limited. |
+| 11 | ~~AI question explanations~~ — after the MVP | 6 | RAG over verified knowledge base, cached, quota-limited. |
 | 12 | Traffic signs encyclopedia | 2 | Original vector artwork only. |
 | 14 | Progress analytics (basic) | 3 | |
 | 15 | Exam-readiness **learning estimate** | 3/4 | Never worded as a guarantee (D-DS-3). |
@@ -95,7 +97,7 @@ Full classification with complexity, ops cost and dependencies: `FEATURE_MATRIX.
 
 | Module | P0 (closed beta) | P1 (commercial launch) | P2 (post-launch) |
 |---|---|---|---|
-| 1. AI Mentor | Option-by-option cited explanations, follow-ups, reviewed offline explanations, budgets/caching | Personalised explanations, similar practice questions from the reviewed bank | Voice (STT/TTS) |
+| 1. AI Mentor | Reviewed offline explanations of every option (AI itself moved after the MVP, 2026-12-27) | Cited AI explanations, follow-ups, budgets/caching, personalised explanations, similar practice questions from the reviewed bank | Voice (STT/TTS) |
 | 2. Smart Learning Engine (`SMART_LEARNING_ENGINE.md`) | SRS + daily review queue, mastery, adaptive selection, repeated mistakes, explainable recommendations, 14-day plan, readiness estimate | Forgetting-curve calibration, difficulty progression, mistake classification, 30-day plan | — |
 | 3. Journey | Daily objectives (inside plan) | Original road-style map, routes, checkpoints, final mock exam — **no locks** | — |
 | 4. Traffic Lab (`INTERACTIVE_SIMULATOR.md`) | — | Intersections, lights, signs, controller gestures, driving order, replay; instructor-reviewed | — |
@@ -155,7 +157,7 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 - **FR-AL-2** The daily plan lists concrete tasks (e.g., "Review 12 cards", "Topic test: Intersections, 10 questions") with a reason shown to the user ("because you made 4 mistakes here this week").
 - **FR-AL-3** Readiness estimate 0–100 with the label "Learning estimate — not a guarantee of exam success" in all languages.
 
-### 5.5 AI instructor
+### 5.5 AI instructor (after the MVP, PO decision 2026-12-27)
 - **FR-AI-1** "Explain this" on any question returns: why the correct answer is correct, why each other option is wrong, the rule reference(s), and a simple-language summary.
 - **FR-AI-2** Answers are grounded only in the approved knowledge base; if retrieval confidence is low, the AI states it cannot answer reliably and shows the verified static explanation instead.
 - **FR-AI-3** Responses are cached by (question, language, knowledge-base version, prompt version).
@@ -205,7 +207,7 @@ Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-
 | D-03 | ✅ Verified official exam parameters: B 20/1500 s/≥18; A1 20/1500 s/≥16 — configurable and versioned (`LEGAL_REFERENCES.md`). |
 | D-04 | ✅ Preserve the approved design reference. |
 | D-05 | ✅ Offline guest access first; SMS OTP in the authentication phase (Phase 5). |
-| D-06 | ✅ Plan production personal-data hosting in Uzbekistan, subject to legal verification. |
+| D-06 | ✅ Plan production personal-data hosting in Uzbekistan, subject to legal verification. The law was amended in March 2026 (`LEGAL_REFERENCES.md`): this data may be allowed on servers abroad; counsel to confirm. |
 | D-07 | ✅ Free closed beta; Premium before the commercial release. |
 | D-08 | ✅ Provider-independent AI gateway; one provider initially, configurable quotas and budget limits. |
 | D-09 | ✅ Android 8.1 (API 27) and iOS 15, subject to dependency compatibility. |

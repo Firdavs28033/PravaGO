@@ -544,7 +544,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get contentUnavailableBody =>
-      'Проверенный пакет материалов не найден. Он появится в одном из следующих обновлений.';
+      'Проверенный пакет материалов не найден. Подключитесь к интернету и загрузите его.';
 
   @override
   String get contentExpiredBanner =>
@@ -1036,4 +1036,186 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errServer => 'Произошла ошибка. Попробуйте позже.';
+
+  @override
+  String get learnMarathon => 'Марафон';
+
+  @override
+  String get learnMarathonDesc => 'Все вопросы подряд';
+
+  @override
+  String get learnSaved => 'Сохранённые вопросы';
+
+  @override
+  String get learnSavedDesc => 'Вопросы, которые вы отметили';
+
+  @override
+  String get topicLengthTitle => 'Сколько вопросов решать?';
+
+  @override
+  String topicLengthCount(int count) {
+    return 'Вопросов: $count';
+  }
+
+  @override
+  String topicLengthAll(int count) {
+    return 'Все ($count)';
+  }
+
+  @override
+  String get savedTitle => 'Сохранённые вопросы';
+
+  @override
+  String get savedEmptyTitle => 'Нет сохранённых вопросов';
+
+  @override
+  String get savedEmptyBody =>
+      'Нажмите значок закладки во время теста, и вопрос появится здесь.';
+
+  @override
+  String savedStart(int count) {
+    return 'Начать тренировку ($count)';
+  }
+
+  @override
+  String get savedAdd => 'Сохранить вопрос';
+
+  @override
+  String get savedRemove => 'Убрать из сохранённых';
+
+  @override
+  String get marathonTitle => 'Марафон';
+
+  @override
+  String marathonProgress(int done, int total) {
+    return 'Решено $done из $total';
+  }
+
+  @override
+  String marathonScore(int correct, int answered) {
+    return 'Верных ответов: $correct из $answered';
+  }
+
+  @override
+  String marathonHint(int count) {
+    return 'Каждый вопрос встретится один раз, до $count вопросов за этап. Можно остановиться в любой момент и продолжить позже.';
+  }
+
+  @override
+  String get marathonStart => 'Начать марафон';
+
+  @override
+  String get marathonContinue => 'Продолжить';
+
+  @override
+  String get marathonFinished => 'Марафон завершён!';
+
+  @override
+  String get marathonRestart => 'Начать заново';
+
+  @override
+  String get marathonRestartTitle => 'Начать марафон заново?';
+
+  @override
+  String get marathonRestartBody =>
+      'Счёт марафона начнётся с нуля. Ваши ответы останутся в статистике.';
+
+  @override
+  String get searchTitle => 'Поиск';
+
+  @override
+  String get searchHint => 'Вопрос или знак…';
+
+  @override
+  String get searchClear => 'Очистить';
+
+  @override
+  String get searchIntro =>
+      'Пишите на узбекском (латиница или кириллица) или русском. Поиск работает без интернета.';
+
+  @override
+  String get searchNothingTitle => 'Ничего не найдено';
+
+  @override
+  String get searchNothingBody =>
+      'Попробуйте другое слово или запрос покороче.';
+
+  @override
+  String get searchQuestions => 'Вопросы';
+
+  @override
+  String get quizOtherOptions => 'Почему другие варианты неверны';
+
+  @override
+  String get questionSourceAction => 'Источник и правило';
+
+  @override
+  String get questionSourceTitle => 'Источник вопроса';
+
+  @override
+  String get questionSourceOrigin => 'Происхождение';
+
+  @override
+  String get questionSourceRules => 'Правило';
+
+  @override
+  String questionSourceRule(String document, String version, String clause) {
+    return '$document ($version), п. $clause';
+  }
+
+  @override
+  String get questionSourceCode => 'Код вопроса';
+
+  @override
+  String get sourceKindOfficial => 'Официальный источник';
+
+  @override
+  String get sourceKindPartner => 'По лицензии партнёра';
+
+  @override
+  String get sourceKindInHouse => 'Составлено авторами PravaGO';
+
+  @override
+  String get sourceKindSynthetic => 'Только для тестирования';
+
+  @override
+  String updateVersion(int version) {
+    return 'База вопросов: версия $version';
+  }
+
+  @override
+  String get updateNoContent => 'База вопросов не загружена';
+
+  @override
+  String get updateCheck => 'Проверить обновления';
+
+  @override
+  String get updateChecking => 'Проверяем…';
+
+  @override
+  String get updateDownload => 'Загрузить';
+
+  @override
+  String get updateUpToDate => 'У вас последняя версия базы вопросов.';
+
+  @override
+  String get updateNothingYet => 'Пока нет материалов для загрузки.';
+
+  @override
+  String get updateReady =>
+      'Новые вопросы загружены и появятся после перезапуска приложения.';
+
+  @override
+  String get updateInstalled => 'База вопросов загружена.';
+
+  @override
+  String get updateFailed => 'Не удалось обновить. Попробуйте позже.';
+
+  @override
+  String get updateLargeTitle => 'Большое обновление';
+
+  @override
+  String updateLargeBody(int megabytes) {
+    return 'Размер около $megabytes МБ. Лучше загружать через Wi-Fi.';
+  }
 }

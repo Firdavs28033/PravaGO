@@ -91,7 +91,7 @@ def test_pack_sqlite_contents(built):
         assert con.execute("SELECT count(*) FROM signs").fetchone() == (1,)
         assert con.execute("SELECT count(*) FROM ticket_items").fetchone() == (3,)
         assert con.execute("SELECT count(*) FROM rule_refs").fetchone() == (3,)
-        assert con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() == ("2",)
+        assert con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() == ("3",)
     finally:
         con.close()
 
@@ -300,7 +300,7 @@ def test_certificate_must_cover_issue_time(content, keys, media_root, tmp_path):
 
 
 def test_schema_version_constant():
-    assert pack_builder.SCHEMA_VERSION == 2
+    assert pack_builder.SCHEMA_VERSION == 3
 
 
 def test_pack_ships_only_active_exam_configs(built):
