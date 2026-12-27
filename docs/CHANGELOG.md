@@ -17,6 +17,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - App: a note on every content screen and a "Tekshiruv" row in the question source sheet say whether an instructor checked the question; pictures without a description are announced to screen readers.
 - Content pack schema 4 (`questions.review`, manifest `contains_unreviewed`); dev pack v4 (`root-dev-3`, `cpk-dev-4`). An app build made before this change cannot open the new packs, and the other way round.
 
+### Changed — the exam ends at the mistake limit (2026-12-28)
+- The exam simulator stops with a fail at the first mistake that makes a pass impossible: the 3rd in category B, the 5th in A1 (`max_incorrect + 1` of the category's `ExamConfig`). Both confirm modes; skipped questions are not mistakes while the exam runs. The rule is shown before the start, the reason on the result screen and in the history.
+- New `end_reason` value `mistakeLimit` in stored and synced exam sessions. **Update the server before the app:** an older server rejects these sessions.
+- Readiness formula input: a stopped exam counts with its accuracy so far projected to a full exam, not with its raw number of correct answers (`docs/STATISTICS.md`). The engine and its vectors are unchanged.
+
 ### Docs — partner question bank compared with the Traffic Rules (2026-12-28)
 - Result of the desk check recorded: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. Not an instructor's check; the items stay unreviewed drafts.
 - `docs/PROGRESS.md`: PR #9 marked as merged (`69f9cbe`).

@@ -141,6 +141,7 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
   - **B:** 20 questions, 1500 s, pass ≥ 18 correct, max 2 incorrect.
   - **A1:** 20 questions, 1500 s, pass ≥ 16 correct, max 4 incorrect.
   - Unanswered questions at time-out count as not correct. Free answer order (item 28) and optional answer confirmation (item 29) are supported.
+  - The exam ends automatically as failed at mistake number `max_incorrect + 1` (B: 3rd, A1: 5th; PO request 2026-12-27).
   - A category without its own approved config cannot start a simulation; parameters are never copied from another category.
 - **FR-T-3a** Each simulator session records the `ExamConfig` code + version it used, so history stays interpretable after the rules change.
 - **FR-T-4** Wrong answers go to a "Mistakes" collection and into the spaced-repetition queue.

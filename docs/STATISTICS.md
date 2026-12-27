@@ -23,8 +23,9 @@ Since Phase 4 readiness comes from the learning engine (`SMART_LEARNING_ENGINE.m
 
 - Not shown (ring "—", "Hali baholanmagan") until at least **100 answers** in the category and **1 simulation**; the card says which of the two is missing.
 - `readiness = clamp(weighted mean topic mastery × sim_factor × coverage_factor)` with a confidence range shown as "Ishonch oraligʻi: a–b %".
+- An exam stopped at the mistake limit enters `sim_factor` as `floor(correct × question_count / (correct + incorrect))`, which is always below the pass mark. Its raw count would show how early it stopped, not what the learner knows.
 - The Phase 3 placeholder formula (20 distinct questions, practice/simulation blend) was removed.
 
 ## Exam result
 
-Defined by the category's approved, versioned `ExamConfig` from the signed content pack (`LEGAL_REFERENCES.md`): pass iff `correct ≥ min_correct`; unanswered questions count as not correct; the timer is wall-clock based (`deadline = start + time_limit`), so backgrounding the app cannot pause it, and a time-out ends the exam at exactly the deadline. A category without an approved config cannot start a simulation.
+Defined by the category's approved, versioned `ExamConfig` from the signed content pack (`LEGAL_REFERENCES.md`): pass iff `correct ≥ min_correct`; unanswered questions count as not correct; the timer is wall-clock based (`deadline = start + time_limit`), so backgrounding the app cannot pause it, and a time-out ends the exam at exactly the deadline. The exam also ends, as a fail, at wrong answer number `max_incorrect + 1` (B: 3rd, A1: 5th); questions not answered by then are shown as unanswered. A category without an approved config cannot start a simulation.

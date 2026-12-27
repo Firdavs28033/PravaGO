@@ -218,12 +218,22 @@ def test_exam_session_pass_is_recomputed_from_server_config(learner):
     assert sorted(ExamSessionRecord.objects.values_list("passed", flat=True)) == [False, True]
 
 
+def test_exam_stopped_at_the_mistake_limit_is_a_fail(learner):
+    client, _ = learner
+    stopped = _exam(correct=4, incorrect=3, unanswered=13, end_reason="mistakeLimit")
+    assert post_sync(client, [stopped]).json()["accepted"] == 1
+    record = ExamSessionRecord.objects.get()
+    assert (record.end_reason, record.passed) == ("mistakeLimit", False)
+
+
 @pytest.mark.parametrize(
     ("over", "code"),
     [
         ({"min_correct": 10}, "exam_config_mismatch"),  # client tries an easier pass mark
         ({"license_category": "A1"}, "exam_config_mismatch"),  # B config for A1
         ({"correct": 20}, "exam_config_mismatch"),  # counts do not add up
+        ({"end_reason": "mistakeLimit"}, "exam_config_mismatch"),  # only 1 mistake
+        ({"end_reason": "other"}, "exam_config_mismatch"),
         ({"config_code": "theory_c"}, "unknown_exam_config"),
         ({"finished_at": "2026-12-15T09:00:00Z"}, "invalid_payload"),
     ],

@@ -57,7 +57,7 @@ class ExamSessions extends Table {
   IntColumn get unanswered => integer()();
   BoolColumn get passed => boolean()();
 
-  /// `submitted` or `timeUp`.
+  /// `submitted`, `timeUp` or `mistakeLimit`.
   TextColumn get endReason => text()();
   IntColumn get elapsedSec => integer()();
   DateTimeColumn get startedAt => dateTime()();

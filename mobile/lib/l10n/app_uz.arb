@@ -306,6 +306,14 @@
       }
     }
   },
+  "examRuleMistakeLimit": "{count} ta xatodan keyin imtihon avtomatik tugaydi",
+  "@examRuleMistakeLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "examRuleFreeOrder": "Savollarga istalgan tartibda javob berish mumkin",
   "examRuleNoFeedback": "Toʻgʻri javoblar imtihon tugagach koʻrsatiladi",
   "examRuleUnanswered": "Javob berilmagan savollar notoʻgʻri hisoblanadi",
@@ -380,6 +388,14 @@
     }
   },
   "examTimeUp": "Vaqt tugadi",
+  "examStoppedByMistakes": "{count} ta xato: imtihon toʻxtatildi",
+  "@examStoppedByMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "examUnanswered": "Javobsiz",
   "examTimeUsed": "Sarflangan vaqt: {time}",
   "@examTimeUsed": {

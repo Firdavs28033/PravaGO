@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
+import 'package:pravago/features/exam/domain/exam_session.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/learning/domain/learning_engine.dart';
 import 'package:pravago/features/learning/domain/learning_snapshot.dart';
@@ -65,7 +66,7 @@ ExamRecord _exam(DateTime at, int correct) => ExamRecord(
   incorrect: 20 - correct,
   unanswered: 0,
   passed: correct >= 18,
-  timedOut: false,
+  endReason: ExamEndReason.submitted,
   elapsed: const Duration(minutes: 20),
   startedAt: at.subtract(const Duration(minutes: 20)),
   finishedAt: at,
@@ -233,5 +234,35 @@ void main() {
     );
     expect(PlanSettings.fromJson('not json'), isNull);
     expect(PlanSettings.fromJson(null), isNull);
+  });
+
+  test('an exam stopped by mistakes is scaled for readiness', () {
+    final attempts = [
+      for (var i = 0; i < 100; i++) _a('ta-q0', true, yesterday),
+    ];
+    ExamRecord stopped(int correct) => ExamRecord(
+      id: 'stopped',
+      configCode: 'theory_b',
+      configVersion: 1,
+      licenseCategory: 'B',
+      packVersion: 2,
+      questionCount: 20,
+      minCorrect: 18,
+      correct: correct,
+      incorrect: 3,
+      unanswered: 17 - correct,
+      passed: false,
+      endReason: ExamEndReason.mistakeLimit,
+      elapsed: const Duration(minutes: 5),
+      startedAt: yesterday,
+      finishedAt: yesterday,
+    );
+    double? sim(ExamRecord e) =>
+        _build(attempts, exams: [e]).readiness.simFactor;
+
+    // 9 of 12 answered so far = 15 of 20, not 9 of 20.
+    expect(sim(stopped(9)), sim(_exam(yesterday, 15)));
+    expect(sim(stopped(17)), sim(_exam(yesterday, 17)));
+    expect(sim(stopped(9)), closeTo(0.85, 1e-9));
   });
 }

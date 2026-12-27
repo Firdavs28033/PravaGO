@@ -150,21 +150,23 @@ void main() {
   });
 
   /// Opens the B exam intro, starts the simulation and answers [answer]
-  /// questions (option alternating), moving on to the next unanswered one.
+  /// questions, moving on to the next unanswered one. Answers [wrongAt] are
+  /// wrong; the third mistake would end the exam.
   Future<void> startExam(
     WidgetTester tester, {
     ThemeModeSetting theme = ThemeModeSetting.light,
     int answer = 0,
+    Set<int> wrongAt = const {4, 11},
   }) async {
     await open(tester, Routes.exam, theme: theme);
     final start = find.text('Imtihonni boshlash');
     await tester.ensureVisible(start);
     await tester.tap(start);
     await settle(tester);
+    final correctIds = await correctOptionIds(tester);
     for (var i = 0; i < answer; i++) {
-      await tester.tap(find.byType(AnswerOption).at(i % 2));
-      await tester.pump();
-      if (i < 19) {
+      await tapAnswer(tester, correctIds, correct: !wrongAt.contains(i));
+      if (i < answer - 1 || answer < 4) {
         await tester.tap(find.text('Keyingi javobsiz savol'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -200,6 +202,11 @@ void main() {
     await startExam(tester, answer: 20);
     await finishExam(tester);
     await snap(tester, 'exam_result_light');
+  });
+
+  testWidgets('exam stopped by mistakes light', (tester) async {
+    await startExam(tester, answer: 8, wrongAt: {2, 5, 7});
+    await snap(tester, 'exam_result_mistakes_light');
   });
 
   for (final (i, name) in [(0, 'overview'), (1, 'topics'), (2, 'trend')]) {

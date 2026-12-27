@@ -86,9 +86,77 @@ void main() {
         expect(r.incorrect, 20 - correct);
         expect(r.unanswered, 0);
         expect(r.passed, passed);
-        expect(r.reason, ExamEndReason.submitted);
+        expect(
+          r.reason,
+          passed ? ExamEndReason.submitted : ExamEndReason.mistakeLimit,
+        );
       });
     }
+  });
+
+  group('the first mistake beyond maxIncorrect ends the exam', () {
+    for (final (config, limit) in [(configB, 3), (configA1, 5)]) {
+      for (final confirm in [false, true]) {
+        test('${config.licenseCategory}: mistake $limit'
+            '${confirm ? ' (confirm mode)' : ''}', () {
+          final e = _exam(config, confirm: confirm);
+          void answer(int i, String option) {
+            e.session
+              ..goTo(i)
+              ..select('q$i-$option');
+            if (confirm) e.session.confirm();
+          }
+
+          answer(0, 'a');
+          for (var i = 1; i < limit; i++) {
+            answer(i, 'b');
+          }
+          expect(e.session.finished, isFalse);
+          e.advance(const Duration(seconds: 90));
+          e.session.goTo(limit);
+          e.session.select('q$limit-b');
+          if (confirm) {
+            // Only a confirmed answer can be a mistake.
+            expect(e.session.finished, isFalse);
+            e.session.confirm();
+          }
+          final r = e.session.result!;
+          expect(r.reason, ExamEndReason.mistakeLimit);
+          expect(r.passed, isFalse);
+          expect((r.correct, r.incorrect), (1, limit));
+          expect(r.unanswered, 20 - limit - 1);
+          expect(r.elapsed, const Duration(seconds: 90));
+
+          // Nothing can be answered afterwards.
+          answer(limit + 1, 'a');
+          expect(e.session.answerAt(limit + 1), isNull);
+          expect(e.session.result, same(r));
+        });
+      }
+    }
+
+    test('skipped questions are not mistakes while the exam runs', () {
+      final e = _exam(configB);
+      e.session
+        ..goTo(5)
+        ..select('q5-b')
+        ..goTo(19)
+        ..select('q19-b');
+      expect(e.session.finished, isFalse);
+    });
+
+    test('an answer after the deadline is a time-out, not a mistake', () {
+      final e = _exam(configB);
+      e.session
+        ..select('q0-b')
+        ..goTo(1)
+        ..select('q1-b')
+        ..goTo(2);
+      e.advance(const Duration(seconds: 1500));
+      e.session.select('q2-b');
+      expect(e.session.result!.reason, ExamEndReason.timeUp);
+      expect(e.session.result!.incorrect, 2);
+    });
   });
 
   test('time-out at exactly 1500 s; unanswered count as not correct', () {
