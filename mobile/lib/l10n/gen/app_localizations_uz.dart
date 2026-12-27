@@ -1042,6 +1042,132 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get errServer => 'Xatolik yuz berdi. Keyinroq urinib koʻring.';
+
+  @override
+  String get aiAskButton => 'AI instruktordan soʻrash';
+
+  @override
+  String get aiBadgeReviewed => 'Tasdiqlangan izoh';
+
+  @override
+  String get aiBadgeUnreviewed => 'AI izohi — tekshirilmagan';
+
+  @override
+  String get aiIntroTitle => 'Yoʻl harakati qoidalari boʻyicha savol bering';
+
+  @override
+  String get aiIntroBody =>
+      'Javoblar faqat tasdiqlangan qoidalar matniga tayanadi. Asos topilmasa, AI buni ochiq aytadi.';
+
+  @override
+  String get aiPrivacyNote =>
+      'Xabaringizda ism, telefon raqami kabi shaxsiy maʼlumotlarni yozmang.';
+
+  @override
+  String get aiSignInBody =>
+      'AI instruktorga savol berish uchun hisobingizga kiring.';
+
+  @override
+  String get aiAboutQuestion => 'Savol';
+
+  @override
+  String get aiAskWhyWrong => 'Nega mening javobim notoʻgʻri?';
+
+  @override
+  String get aiAskWhyCorrect => 'Nega bu javob toʻgʻri?';
+
+  @override
+  String get aiInputHint => 'Savolingizni yozing…';
+
+  @override
+  String get aiSend => 'Yuborish';
+
+  @override
+  String get aiThinking => 'Javob tayyorlanmoqda…';
+
+  @override
+  String get aiSectionAnswer => 'Javob';
+
+  @override
+  String get aiSectionExplanation => 'Tushuntirish';
+
+  @override
+  String get aiSectionSummary => 'Qisqasi';
+
+  @override
+  String get aiSectionOptions => 'Nega boshqa javoblar notoʻgʻri';
+
+  @override
+  String get aiSectionBasis => 'Asos';
+
+  @override
+  String aiRuleRef(String document, String clause) {
+    return '$document, $clause-band';
+  }
+
+  @override
+  String get aiFallbackInsufficient =>
+      'Tasdiqlangan qoidalar bazasida bu savolga ishonchli asos topilmadi, shuning uchun AI javob bermadi.';
+
+  @override
+  String get aiFallbackUnavailable => 'AI hozircha javob bera olmayapti.';
+
+  @override
+  String get aiFallbackQuota =>
+      'Bugungi AI savollar limiti tugadi. Limit ertaga yangilanadi.';
+
+  @override
+  String get aiFallbackOffline =>
+      'Internet yoʻq. Qurilmada saqlangan izoh koʻrsatilmoqda.';
+
+  @override
+  String get aiMatchingRules => 'Savolingizga yaqin qoidalar:';
+
+  @override
+  String get aiNotConnected =>
+      'AI hozircha ulanmagan. Savolingizga mos qoidalar va tasdiqlangan izohlar koʻrsatiladi.';
+
+  @override
+  String aiQuota(int remaining, int limit) {
+    return 'Bugun qolgan AI savollar: $remaining/$limit';
+  }
+
+  @override
+  String get aiBusy =>
+      'Javob hali tayyor emas. Birozdan keyin qayta urinib koʻring.';
+
+  @override
+  String get aiRetry => 'Qayta urinish';
+
+  @override
+  String get aiReport => 'Xato haqida xabar berish';
+
+  @override
+  String get aiReportTitle => 'Bu javobda nima notoʻgʻri?';
+
+  @override
+  String get aiReportWrong => 'Maʼlumot notoʻgʻri';
+
+  @override
+  String get aiReportUnclear => 'Tushunarsiz yozilgan';
+
+  @override
+  String get aiReportOutdated => 'Qoida eskirgan';
+
+  @override
+  String get aiReportOther => 'Boshqa sabab';
+
+  @override
+  String get aiReportComment => 'Izoh (ixtiyoriy)';
+
+  @override
+  String get aiReportSend => 'Yuborish';
+
+  @override
+  String get aiReportDone => 'Rahmat! Xabaringiz tekshiruvga yuborildi.';
+
+  @override
+  String get aiReported => 'Xabar yuborildi';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2078,4 +2204,130 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get errServer => 'Хатолик юз берди. Кейинроқ уриниб кўринг.';
+
+  @override
+  String get aiAskButton => 'AI инструктордан сўраш';
+
+  @override
+  String get aiBadgeReviewed => 'Тасдиқланган изоҳ';
+
+  @override
+  String get aiBadgeUnreviewed => 'AI изоҳи — текширилмаган';
+
+  @override
+  String get aiIntroTitle => 'Йўл ҳаракати қоидалари бўйича савол беринг';
+
+  @override
+  String get aiIntroBody =>
+      'Жавоблар фақат тасдиқланган қоидалар матнига таянади. Асос топилмаса, AI буни очиқ айтади.';
+
+  @override
+  String get aiPrivacyNote =>
+      'Хабарингизда исм, телефон рақами каби шахсий маълумотларни ёзманг.';
+
+  @override
+  String get aiSignInBody =>
+      'AI инструкторга савол бериш учун ҳисобингизга киринг.';
+
+  @override
+  String get aiAboutQuestion => 'Савол';
+
+  @override
+  String get aiAskWhyWrong => 'Нега менинг жавобим нотўғри?';
+
+  @override
+  String get aiAskWhyCorrect => 'Нега бу жавоб тўғри?';
+
+  @override
+  String get aiInputHint => 'Саволингизни ёзинг…';
+
+  @override
+  String get aiSend => 'Юбориш';
+
+  @override
+  String get aiThinking => 'Жавоб тайёрланмоқда…';
+
+  @override
+  String get aiSectionAnswer => 'Жавоб';
+
+  @override
+  String get aiSectionExplanation => 'Тушунтириш';
+
+  @override
+  String get aiSectionSummary => 'Қисқаси';
+
+  @override
+  String get aiSectionOptions => 'Нега бошқа жавоблар нотўғри';
+
+  @override
+  String get aiSectionBasis => 'Асос';
+
+  @override
+  String aiRuleRef(String document, String clause) {
+    return '$document, $clause-банд';
+  }
+
+  @override
+  String get aiFallbackInsufficient =>
+      'Тасдиқланган қоидалар базасида бу саволга ишончли асос топилмади, шунинг учун AI жавоб бермади.';
+
+  @override
+  String get aiFallbackUnavailable => 'AI ҳозирча жавоб бера олмаяпти.';
+
+  @override
+  String get aiFallbackQuota =>
+      'Бугунги AI саволлар лимити тугади. Лимит эртага янгиланади.';
+
+  @override
+  String get aiFallbackOffline =>
+      'Интернет йўқ. Қурилмада сақланган изоҳ кўрсатилмоқда.';
+
+  @override
+  String get aiMatchingRules => 'Саволингизга яқин қоидалар:';
+
+  @override
+  String get aiNotConnected =>
+      'AI ҳозирча уланмаган. Саволингизга мос қоидалар ва тасдиқланган изоҳлар кўрсатилади.';
+
+  @override
+  String aiQuota(int remaining, int limit) {
+    return 'Бугун қолган AI саволлар: $remaining/$limit';
+  }
+
+  @override
+  String get aiBusy =>
+      'Жавоб ҳали тайёр эмас. Бироздан кейин қайта уриниб кўринг.';
+
+  @override
+  String get aiRetry => 'Қайта уриниш';
+
+  @override
+  String get aiReport => 'Хато ҳақида хабар бериш';
+
+  @override
+  String get aiReportTitle => 'Бу жавобда нима нотўғри?';
+
+  @override
+  String get aiReportWrong => 'Маълумот нотўғри';
+
+  @override
+  String get aiReportUnclear => 'Тушунарсиз ёзилган';
+
+  @override
+  String get aiReportOutdated => 'Қоида эскирган';
+
+  @override
+  String get aiReportOther => 'Бошқа сабаб';
+
+  @override
+  String get aiReportComment => 'Изоҳ (ихтиёрий)';
+
+  @override
+  String get aiReportSend => 'Юбориш';
+
+  @override
+  String get aiReportDone => 'Раҳмат! Хабарингиз текширувга юборилди.';
+
+  @override
+  String get aiReported => 'Хабар юборилди';
 }

@@ -34,6 +34,22 @@ class FakeApi {
   bool offline = false;
   bool telegramUnavailable = false;
 
+  // AI tutor: what the server would answer next.
+  bool aiAvailable = true;
+  int aiLimit = 3;
+  int aiUsed = 0;
+
+  /// Answer 503 `ai_busy` this many times first.
+  int aiBusyTimes = 0;
+
+  /// When set, `POST ai/explanations` / `ai/messages` return it as is.
+  (int, Object?)? aiExplanation;
+  (int, Object?)? aiMessage;
+
+  /// Bodies and idempotency keys of the AI requests, in order.
+  final List<Map<String, Object?>> aiBodies = [];
+  final List<String?> aiKeys = [];
+
   /// Revisions the server knows; events for other revisions are rejected.
   Set<String>? knownRevisions;
 
@@ -132,9 +148,37 @@ class FakeApi {
             'has_more': mine.length > limit,
           },
         );
+      case 'GET ai/quota':
+        if (phone == null) return (401, problem('not_authenticated'));
+        return (200, {..._aiQuota, 'ai_available': aiAvailable});
+      case 'POST ai/explanations' || 'POST ai/messages':
+        if (phone == null) return (401, problem('not_authenticated'));
+        aiBodies.add(body!);
+        aiKeys.add(headers['idempotency-key']);
+        if (aiBusyTimes > 0) {
+          aiBusyTimes--;
+          return (503, problem('ai_busy'));
+        }
+        final reply = path == 'ai/messages' ? aiMessage : aiExplanation;
+        if (reply == null) return (404, problem('not_found'));
+        final (status, json) = reply;
+        if (status != 200) return reply;
+        aiUsed++;
+        return (200, {...json! as Map<String, Object?>, 'quota': _aiQuota});
+    }
+    if (method == 'POST' && path.startsWith('ai/explanations/')) {
+      if (phone == null) return (401, problem('not_authenticated'));
+      aiBodies.add(body!);
+      return (204, null);
     }
     return (404, problem('not_found'));
   }
+
+  Map<String, Object?> get _aiQuota => {
+    'limit': aiLimit,
+    'remaining': aiLimit - aiUsed,
+    'resets_at': '2026-12-21T00:00:00+05:00',
+  };
 
   static String _s256(String v) => base64Url
       .encode(sha256.convert(utf8.encode(v)).bytes)

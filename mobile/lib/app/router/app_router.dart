@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/account/presentation/sign_in_screen.dart';
+import '../../features/ai_tutor/domain/ai_models.dart';
+import '../../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -66,6 +68,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.placement,
         builder: (context, state) => const PlacementIntroScreen(),
+      ),
+      GoRoute(
+        path: Routes.aiTutor,
+        builder: (context, state) => AiTutorScreen(
+          about: switch (state.extra) {
+            final AiQuestionContext c => c,
+            _ => null,
+          },
+        ),
       ),
       GoRoute(
         path: Routes.examRunPath,

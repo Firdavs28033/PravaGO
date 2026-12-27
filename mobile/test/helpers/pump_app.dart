@@ -16,6 +16,8 @@ import 'package:pravago/core/content/pack_verifier.dart';
 import 'package:pravago/core/network/api_client.dart';
 import 'package:pravago/features/account/data/token_store.dart';
 import 'package:pravago/features/account/presentation/account_providers.dart';
+import 'package:pravago/features/ai_tutor/data/ai_cache.dart';
+import 'package:pravago/features/ai_tutor/presentation/ai_providers.dart';
 import 'package:pravago/features/dev_gallery/dev_routes.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
 import 'package:pravago/features/exam/presentation/exam_providers.dart';
@@ -157,6 +159,7 @@ Future<FakeSettingsRepository> pumpApp(
         examHistoryRepositoryProvider.overrideWithValue(
           exams ?? MemoryExamHistoryRepository(),
         ),
+        aiCacheProvider.overrideWithValue(MemoryAiCache()),
         planRepositoryProvider.overrideWithValue(
           plans ?? MemoryPlanRepository(),
         ),

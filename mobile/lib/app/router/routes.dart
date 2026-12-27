@@ -22,6 +22,10 @@ abstract final class Routes {
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';
 
+  /// Full-screen AI instructor chat. Pass an `AiQuestionContext` as `extra`
+  /// to open it about one question.
+  static const aiTutor = '/ai';
+
   /// Full-screen exam run; `confirm=1` turns on answer confirmation.
   static const examRunPath = '/exam';
   static String examRun({required bool confirm}) =>
