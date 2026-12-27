@@ -6,6 +6,7 @@
 4a6f8d1725478971b1ec3fc0853263ac3890b2cc:mobile/assets/content/dev/1.manifest.json:generic-api-key:1
 3b165eaebf142dff0e2037adffe3757789f9e598:mobile/assets/content/dev/2.manifest.json:generic-api-key:1
 df4784f56ffe406041f02a14ba9f520ebebd249f:mobile/assets/content/dev/3.manifest.json:generic-api-key:1
+d03bc9fbc7b084827a9a28ed7637466d3a9a6591:mobile/assets/content/dev/4.manifest.json:generic-api-key:1
 
 # signing.py line 51 is a Python type annotation of a parameter, not a value.
 0eb1953a5d757620f9c3ee817582e1dd9287d59d:backend/apps/content/services/signing.py:generic-api-key:51
