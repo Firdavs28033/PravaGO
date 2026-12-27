@@ -30,6 +30,8 @@ INSTALLED_APPS = [
     "apps.content",
     "apps.learning",
     "apps.notifications",
+    "apps.knowledge",
+    "apps.ai_tutor",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -135,6 +137,7 @@ RATE_LIMITS = {
     "telegram_complete": env("RATE_TELEGRAM_COMPLETE_IP", default="30/hour"),
     "refresh": env("RATE_REFRESH", default="60/hour"),
     "sync": env("RATE_SYNC", default="60/min"),
+    "ai": env("RATE_AI", default="10/min"),
     "deletion_reauth": "5/hour",
     "export": "10/hour",
 }
@@ -162,6 +165,28 @@ TELEGRAM_FAKE_DEV_SUB = ""
 TELEGRAM_FAKE_DEV_PHONE = ""
 # No paid push provider is approved yet (docs/BUDGET.md).
 PUSH_PROVIDER = env("PUSH_PROVIDER", default="disabled")
+
+# Synthetic rules and questions are for development and tests only.
+ALLOW_SYNTHETIC_CONTENT = False
+
+# AI tutor (docs/ARCHITECTURE.md §7). "disabled" until the PO approves a paid
+# provider (docs/BUDGET.md): learners then get reviewed text and rule clauses.
+AI_PROVIDER = env("AI_PROVIDER", default="disabled")
+AI_MODEL = env("AI_MODEL", default="")
+AI_EFFORT = env("AI_EFFORT", default="low")
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+AI_TIMEOUT_S = env.float("AI_TIMEOUT_S", default=20.0)
+# Includes the model's thinking.
+AI_MAX_OUTPUT_TOKENS = env.int("AI_MAX_OUTPUT_TOKENS", default=6000)
+# Hard cap for all provider calls in a calendar month; 0 refuses paid calls.
+AI_MONTHLY_BUDGET_USD = env.float("AI_MONTHLY_BUDGET_USD", default=0.0)
+# AI answers per learner per day (docs/MONETIZATION.md §1, proposal).
+AI_DAILY_QUOTA = {
+    "guest": env.int("AI_DAILY_QUOTA_GUEST", default=0),
+    "free": env.int("AI_DAILY_QUOTA_FREE", default=3),
+}
+# Smallest share of a question's words that must occur in a rule clause.
+AI_MIN_CONFIDENCE = env.float("AI_MIN_CONFIDENCE", default=0.5)
 
 # Security headers that apply everywhere (HTTPS-specific ones: production.py).
 SECURE_CONTENT_TYPE_NOSNIFF = True

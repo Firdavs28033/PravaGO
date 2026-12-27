@@ -4,6 +4,120 @@ info:
   version: 1.0.0
   description: PravaGO REST API v1 (docs/API_SPECIFICATION.md).
 paths:
+  /api/v1/ai/explanations:
+    post:
+      operationId: ai_explanations_create
+      description: 'Reviewed explanation if it covers the request; otherwise a grounded
+        AI explanation labelled `ai_unreviewed`, or `static_fallback` with a `fallback_reason`.
+        503 `ai_busy`: another request is generating the same explanation, retry shortly.'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplanationRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Explanation'
+          description: ''
+        '400':
+          description: RFC 9457 problem details
+        '404':
+          description: RFC 9457 problem details
+        '429':
+          description: RFC 9457 problem details
+        '503':
+          description: RFC 9457 problem details
+  /api/v1/ai/explanations/{explanation_id}/flags:
+    post:
+      operationId: ai_explanations_flags_create
+      parameters:
+      - in: path
+        name: explanation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FlagRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: RFC 9457 problem details
+        '404':
+          description: RFC 9457 problem details
+  /api/v1/ai/messages:
+    post:
+      operationId: ai_messages_create
+      description: Free-text question about the rules. Answers are private to the
+        learner.
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageAnswer'
+          description: ''
+        '400':
+          description: RFC 9457 problem details
+        '404':
+          description: RFC 9457 problem details
+        '429':
+          description: RFC 9457 problem details
+        '503':
+          description: RFC 9457 problem details
+  /api/v1/ai/quota:
+    get:
+      operationId: ai_quota_retrieve
+      tags:
+      - ai
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuotaStatus'
+          description: ''
   /api/v1/auth/guest:
     post:
       operationId: auth_guest_create
@@ -376,6 +490,94 @@ components:
       - device_id
       - reminder_hour
       - reminders_enabled
+    Explanation:
+      type: object
+      properties:
+        fallback_reason:
+          oneOf:
+          - $ref: '#/components/schemas/FallbackReasonEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        explanation_id:
+          type: string
+          format: uuid
+        target_type:
+          type: string
+        source:
+          type: string
+          description: reviewed | ai_unreviewed | static_fallback
+        cache:
+          type: string
+          description: hit | miss
+        insufficient_evidence:
+          type: boolean
+        correct_reasoning:
+          type: string
+        per_option:
+          type: array
+          items:
+            $ref: '#/components/schemas/_OptionReason'
+        simple_summary:
+          type: string
+        rule_refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleRef'
+        quota:
+          $ref: '#/components/schemas/Quota'
+      required:
+      - cache
+      - correct_reasoning
+      - explanation_id
+      - fallback_reason
+      - insufficient_evidence
+      - per_option
+      - quota
+      - rule_refs
+      - simple_summary
+      - source
+      - target_type
+    ExplanationRequestRequest:
+      type: object
+      description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
+      properties:
+        question_revision_id:
+          type: string
+          format: uuid
+        lang:
+          $ref: '#/components/schemas/LangEnum'
+        selected_option_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+      required:
+      - lang
+      - question_revision_id
+    FallbackReasonEnum:
+      enum:
+      - insufficient_evidence
+      - ai_unavailable
+      - quota_exceeded
+      type: string
+      description: |-
+        * `insufficient_evidence` - insufficient_evidence
+        * `ai_unavailable` - ai_unavailable
+        * `quota_exceeded` - quota_exceeded
+    FlagRequestRequest:
+      type: object
+      description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
+      properties:
+        target_type:
+          $ref: '#/components/schemas/TargetTypeEnum'
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        comment:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - reason
+      - target_type
     GuestRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -447,6 +649,74 @@ components:
         * `locked` - Locked
         * `pending_deletion` - Pending deletion
         * `deleted` - Deleted
+    MessageAnswer:
+      type: object
+      properties:
+        fallback_reason:
+          oneOf:
+          - $ref: '#/components/schemas/FallbackReasonEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        message_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        target_type:
+          type: string
+        source:
+          type: string
+          description: ai_unreviewed | static_fallback
+        cache:
+          type: string
+          description: hit | miss
+        insufficient_evidence:
+          type: boolean
+        answer:
+          type: string
+        explanation:
+          type: string
+        rule_refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleRef'
+        quota:
+          $ref: '#/components/schemas/Quota'
+      required:
+      - answer
+      - cache
+      - explanation
+      - fallback_reason
+      - insufficient_evidence
+      - message_id
+      - quota
+      - rule_refs
+      - source
+      - target_type
+    MessageRequestRequest:
+      type: object
+      description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
+        lang:
+          $ref: '#/components/schemas/LangEnum'
+        question_revision_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        selected_option_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+      required:
+      - lang
+      - message
+    NullEnum:
+      type: 'null'
     PatchedMeUpdateRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -472,6 +742,49 @@ components:
         * `android` - Android
         * `ios` - iOS
         * `web` - Web
+    Quota:
+      type: object
+      properties:
+        limit:
+          type: integer
+        remaining:
+          type: integer
+        resets_at:
+          type: string
+          format: date-time
+      required:
+      - limit
+      - remaining
+      - resets_at
+    QuotaStatus:
+      type: object
+      properties:
+        limit:
+          type: integer
+        remaining:
+          type: integer
+        resets_at:
+          type: string
+          format: date-time
+        ai_available:
+          type: boolean
+      required:
+      - ai_available
+      - limit
+      - remaining
+      - resets_at
+    ReasonEnum:
+      enum:
+      - wrong
+      - unclear
+      - outdated
+      - other
+      type: string
+      description: |-
+        * `wrong` - Wrong
+        * `unclear` - Unclear
+        * `outdated` - Outdated
+        * `other` - Other
     RefreshRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -482,6 +795,22 @@ components:
           maxLength: 200
       required:
       - refresh_token
+    RuleRef:
+      type: object
+      properties:
+        document:
+          type: string
+        clause:
+          type: string
+        version_label:
+          type: string
+        excerpt:
+          type: string
+      required:
+      - clause
+      - document
+      - excerpt
+      - version_label
     SignIn:
       type: object
       properties:
@@ -541,6 +870,18 @@ components:
       - duplicates
       - rejected
       - results
+    TargetTypeEnum:
+      enum:
+      - educational
+      - ai_universal
+      - ai_option
+      - ai_user
+      type: string
+      description: |-
+        * `educational` - Educational
+        * `ai_universal` - Ai Universal
+        * `ai_option` - Ai Option
+        * `ai_user` - Ai User
     TelegramCompleteRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -635,6 +976,20 @@ components:
       - refresh_expires_at
       - refresh_token
       - token_type
+    _OptionReason:
+      type: object
+      properties:
+        option_id:
+          type: string
+          format: uuid
+        is_correct:
+          type: boolean
+        reason:
+          type: string
+      required:
+      - is_correct
+      - option_id
+      - reason
     _Result:
       type: object
       properties:

@@ -26,6 +26,9 @@ TELEGRAM_LOGIN_PROVIDER = env("TELEGRAM_LOGIN_PROVIDER", default="fake")
 TELEGRAM_REDIRECT_URI = env("TELEGRAM_REDIRECT_URI", default="uz.pravago.app.dev://telegram-login")
 TELEGRAM_FAKE_DEV_SUB = "dev-learner-1"
 TELEGRAM_FAKE_DEV_PHONE = "998900000001"
+ALLOW_SYNTHETIC_CONTENT = True
+# Placeholder AI answers at no cost; production refuses this provider.
+AI_PROVIDER = env("AI_PROVIDER", default="fake")
 EXPOSE_API_SCHEMA = True
 
 LOGGING = build_logging(level=LOG_LEVEL, json=env.bool("LOG_JSON", default=False))

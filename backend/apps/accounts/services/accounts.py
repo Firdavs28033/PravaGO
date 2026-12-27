@@ -145,10 +145,12 @@ def purge_due_accounts(now=None) -> int:
     count = 0
     for user in due:
         with transaction.atomic():
+            from apps.ai_tutor.services import review as ai_review
             from apps.learning.models import SyncCursor, SyncEvent
 
             SyncEvent.objects.filter(user=user).delete()  # cascades attempts, sessions, settings
             SyncCursor.objects.filter(user=user).delete()
+            ai_review.delete_user_data(user)
             user.devices.all().delete()  # cascades refresh tokens
             user.phone_e164 = None
             user.telegram_sub = None
@@ -165,6 +167,7 @@ def purge_due_accounts(now=None) -> int:
 
 
 def export_data(user: User) -> dict:
+    from apps.ai_tutor.services import review as ai_review
     from apps.learning.models import Attempt, ExamSessionRecord, UserSetting
 
     def iso(dt):
@@ -227,4 +230,5 @@ def export_data(user: User) -> dict:
             {"key": s.key, "value": s.value, "deleted": s.deleted, "updated_at": iso(s.updated_at)}
             for s in UserSetting.objects.filter(user=user).order_by("key")
         ],
+        **ai_review.export_user_data(user),
     }

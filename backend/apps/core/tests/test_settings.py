@@ -35,6 +35,11 @@ _ENV_KEYS = [
     "TELEGRAM_CLIENT_ID",
     "TELEGRAM_CLIENT_SECRET",
     "TELEGRAM_REDIRECT_URI",
+    "AI_PROVIDER",
+    "AI_MODEL",
+    "AI_EFFORT",
+    "ANTHROPIC_API_KEY",
+    "AI_MONTHLY_BUDGET_USD",
 ]
 
 
@@ -91,6 +96,35 @@ def test_production_accepts_configured_telegram_login(monkeypatch):
         ),
     )
     assert prod.TELEGRAM_LOGIN_PROVIDER == "telegram"
+
+
+_AI = {
+    "AI_PROVIDER": "anthropic",
+    "AI_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_API_KEY": "test-only",
+    "AI_MONTHLY_BUDGET_USD": "10",
+}
+
+
+@pytest.mark.parametrize(
+    "over",
+    [
+        {"AI_PROVIDER": "fake"},
+        {**_AI, "ANTHROPIC_API_KEY": ""},
+        {**_AI, "AI_MONTHLY_BUDGET_USD": "0"},
+        {**_AI, "AI_MODEL": "unknown-model"},
+        {**_AI, "AI_EFFORT": "max"},
+    ],
+)
+def test_production_refuses_unsafe_ai_configuration(monkeypatch, over):
+    with pytest.raises(ImproperlyConfigured):
+        _load_production(monkeypatch, **_prod_env(**over))
+
+
+def test_ai_is_off_in_production_unless_configured(monkeypatch):
+    s = _load_production(monkeypatch, **_prod_env())
+    assert s.AI_PROVIDER == "disabled" and s.ALLOW_SYNTHETIC_CONTENT is False
+    assert _load_production(monkeypatch, **_prod_env(**_AI)).AI_PROVIDER == "anthropic"
 
 
 def test_production_hides_api_schema_by_default(monkeypatch):
