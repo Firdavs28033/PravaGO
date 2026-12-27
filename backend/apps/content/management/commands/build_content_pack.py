@@ -3,6 +3,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 
 from apps.content.services import signing
+from apps.content.services.animations import AnimationsError
 from apps.content.services.pack_builder import PackBuildRefused, build_pack
 
 
@@ -25,6 +26,11 @@ class Command(BaseCommand):
             "instructor review yet. Dev channel only; keep the files private.",
         )
 
+        parser.add_argument(
+            "--animations",
+            help="File of animations (docs/QUESTION_ANIMATIONS.md). Dev channel only.",
+        )
+
     def handle(self, *args, **o):
         from datetime import timedelta
 
@@ -39,8 +45,9 @@ class Command(BaseCommand):
                 minimum_app_version=o["min_app_version"],
                 expires_in=timedelta(days=o["expires_days"]),
                 preview=o["preview"],
+                animations_file=Path(o["animations"]) if o["animations"] else None,
             )
-        except PackBuildRefused as e:
+        except (PackBuildRefused, AnimationsError) as e:
             raise CommandError(f"Pack build refused: {e}") from e
         p = built.pack
         self.stdout.write(
@@ -49,3 +56,10 @@ class Command(BaseCommand):
             f"unreviewed={p.contains_unreviewed}, "
             f"sha256={p.sha256}"
         )
+        if o["animations"]:
+            self.stdout.write(f"{len(built.animated)} questions animated")
+            if built.animations_outdated:
+                self.stdout.write(
+                    "Left out, the question or its answer has changed: "
+                    + ", ".join(built.animations_outdated)
+                )

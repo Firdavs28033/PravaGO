@@ -10,7 +10,7 @@ import hashlib
 import json
 import sqlite3
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -33,12 +33,13 @@ from ..models import (
     Topic,
 )
 from . import signing
+from .animations import Animations, load_animations
 from .text import search_key
 
 PACK_FORMAT = "pravago-content-pack/1"
 # 2: exam_configs table. 3: sources, rule document titles, search index.
-# 4: questions.review.
-SCHEMA_VERSION = 4
+# 4: questions.review. 5: animations.
+SCHEMA_VERSION = 5
 NON_SYNTHETIC_CHANNELS = {Channel.BETA, Channel.PRODUCTION}
 
 SCHEMA = """
@@ -82,6 +83,9 @@ CREATE TABLE exam_configs (code TEXT NOT NULL, version INTEGER NOT NULL,
   unanswered_counts_as_incorrect INTEGER NOT NULL, free_answer_order INTEGER NOT NULL,
   confirm_answer INTEGER NOT NULL, blueprint TEXT, legal_reference TEXT NOT NULL,
   PRIMARY KEY (code, version));
+CREATE TABLE animations (revision_id TEXT PRIMARY KEY, scene TEXT NOT NULL,
+  note_uz_latn TEXT NOT NULL, note_uz_cyrl TEXT NOT NULL, note_ru TEXT NOT NULL);
+CREATE TABLE animation_sprites (name TEXT PRIMARY KEY, data BLOB NOT NULL);
 CREATE INDEX idx_questions_topic ON questions(topic_id);
 CREATE INDEX idx_options_revision ON options(revision_id);
 """
@@ -97,6 +101,22 @@ class BuiltPack:
     sqlite_path: Path
     manifest_path: Path
     signature_path: Path
+    animated: list[str] = field(default_factory=list)
+    # Animations left out because the question or its answer is no longer the same.
+    animations_outdated: list[str] = field(default_factory=list)
+
+
+def answer_key(rev: QuestionRevision) -> str:
+    """Identifies what an animation explains: the question text and its right answer."""
+    stem = next(t.stem for t in rev.translations.all() if t.lang == "uz_latn")
+    right = next(
+        ot.text
+        for o in rev.options.all()
+        if o.is_correct
+        for ot in o.translations.all()
+        if ot.lang == "uz_latn"
+    )
+    return hashlib.sha256(f"{stem}\n{right}".encode()).hexdigest()
 
 
 def review_level(question: Question, rev: QuestionRevision) -> str:
@@ -166,6 +186,33 @@ def _preview_items(on: date) -> list[tuple[Question, QuestionRevision]]:
             f"{len(problems)} questions cannot be previewed: " + ", ".join(problems[:20])
         )
     return items
+
+
+def _write_animations(path: Path, animations: Animations, items) -> tuple[list[str], list[str]]:
+    """Add the animations of the packed questions; return (added, outdated) codes."""
+    added, outdated = [], []
+    con = sqlite3.connect(path)
+    try:
+        for q, rev in items:
+            a = animations.by_code.get(q.public_code)
+            if a is None:
+                continue
+            if a.answer_key != answer_key(rev):
+                outdated.append(q.public_code)
+                continue
+            con.execute(
+                "INSERT INTO animations VALUES (?,?,?,?,?)",
+                (str(rev.id), a.scene, *(a.note[lang] for lang in LANGS)),
+            )
+            added.append(q.public_code)
+        if added:
+            con.executemany(
+                "INSERT INTO animation_sprites VALUES (?,?)", sorted(animations.sprites.items())
+            )
+        con.commit()
+    finally:
+        con.close()
+    return sorted(added), sorted(outdated)
 
 
 def _index(con, kind: str, ref, titles: list[str], bodies: list[str]) -> None:
@@ -330,12 +377,17 @@ def build_pack(
     now: datetime | None = None,
     base_url: str = "",
     preview: bool = False,
+    animations_file: Path | None = None,
 ) -> BuiltPack:
     """Build and sign a pack of the published questions.
 
     With `preview`, build one of real questions that nobody qualified has
     reviewed yet, so the PO can look at them in the dev app. Only the dev
     channel may carry it, and the manifest says `contains_unreviewed`.
+
+    `animations_file` adds animated explanations (docs/QUESTION_ANIMATIONS.md).
+    They have no review workflow yet, so a pack with animations counts as
+    unreviewed too, whatever its questions are.
     """
     now = now or datetime.now(UTC)
     if preview and channel != Channel.DEV:
@@ -375,6 +427,11 @@ def build_pack(
     contains_unreviewed = any(
         not q.is_synthetic and review_level(q, rev) != "instructor" for q, rev in items
     )
+    animations = None if animations_file is None else load_animations(animations_file)
+    if animations is not None:
+        if channel != Channel.DEV:
+            raise PackBuildRefused("Unreviewed animations can only be packed for the dev channel")
+        contains_unreviewed = True
     if contains_synthetic and channel in NON_SYNTHETIC_CHANNELS:
         raise PackBuildRefused(f"Synthetic content cannot be packed for the {channel} channel")
 
@@ -386,6 +443,9 @@ def build_pack(
     try:
         tmp_path.unlink()
         _write_sqlite(tmp_path, items, signs, media_root=media_root, tickets=tickets)
+        animated, outdated = (
+            ([], []) if animations is None else _write_animations(tmp_path, animations, items)
+        )
         data = tmp_path.read_bytes()
         tmp_path.replace(final)
     finally:
@@ -435,4 +495,4 @@ def build_pack(
         status=ContentPack.Status.PUBLISHED,
     )
     pack.revisions.set([rev for _, rev in items])
-    return BuiltPack(pack, final, manifest_path, signature_path)
+    return BuiltPack(pack, final, manifest_path, signature_path, animated, outdated)

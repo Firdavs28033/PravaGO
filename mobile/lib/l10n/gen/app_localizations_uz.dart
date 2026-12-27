@@ -1244,6 +1244,121 @@ class AppLocalizationsUz extends AppLocalizations {
   String updateLargeBody(int megabytes) {
     return 'Hajmi taxminan $megabytes MB. Wi-Fi orqali yuklab olish tavsiya etiladi.';
   }
+
+  @override
+  String get animationLabel => 'Harakat tartibi animatsiyasi';
+
+  @override
+  String get animationPlay => 'Davom ettirish';
+
+  @override
+  String get animationPause => 'Pauza';
+
+  @override
+  String get animationReplay => 'Qayta koʻrish';
+
+  @override
+  String get animationTimeline => 'Animatsiya vaqti';
+
+  @override
+  String get animationShowOriginal => 'Asl rasm';
+
+  @override
+  String get animationShow => 'Animatsiya';
+
+  @override
+  String animationStep(int step, int total, String who) {
+    return '$step / $total · $who';
+  }
+
+  @override
+  String get sceneActorSedan => 'Qizil avtomobil';
+
+  @override
+  String get sceneActorBlue => 'Koʻk avtomobil';
+
+  @override
+  String get sceneActorWhite => 'Oq avtomobil';
+
+  @override
+  String get sceneActorBlack => 'Qora avtomobil';
+
+  @override
+  String get sceneActorGreen => 'Yashil avtomobil';
+
+  @override
+  String get sceneActorYellow => 'Sariq avtomobil';
+
+  @override
+  String get sceneActorViolet => 'Binafsha avtomobil';
+
+  @override
+  String get sceneActorMoto => 'Mototsikl';
+
+  @override
+  String get sceneActorTruck => 'Yuk avtomobili';
+
+  @override
+  String get sceneActorBus => 'Avtobus';
+
+  @override
+  String get sceneActorTram => 'Tramvay';
+
+  @override
+  String get sceneActorAmbulance => 'Tez yordam';
+
+  @override
+  String get sceneActorPerson => 'Piyoda';
+
+  @override
+  String get sceneActorCycle => 'Velosipedchi';
+
+  @override
+  String get scenePhaseWhiteApproaches =>
+      'Oq avtomobil toʻxtash chizigʻiga yaqinlashadi';
+
+  @override
+  String get scenePhaseWaitRedAmber => 'Qizil va sariq · Kutish';
+
+  @override
+  String get scenePhaseWaitRed => 'Qizil chiroq · Kutish';
+
+  @override
+  String get scenePhaseCheckBothSignals =>
+      'Ikkala yoʻnalishdagi svetoforni tekshiring';
+
+  @override
+  String get scenePhasePedestrianWaits => 'Piyoda · Ajratuvchi chiziqda kutish';
+
+  @override
+  String get scenePhaseExitBlocked => 'Chiqish band · Kutish';
+
+  @override
+  String get sceneRouteStraight => 'Toʻgʻriga';
+
+  @override
+  String get sceneRouteLeft => 'Chapga';
+
+  @override
+  String get sceneRouteRight => 'Oʻngga';
+
+  @override
+  String get sceneRouteUturn => 'Qayrilish';
+
+  @override
+  String get sceneRouteRoad1 => '1-yoʻl';
+
+  @override
+  String get sceneRouteRoad2 => '2-yoʻl';
+
+  @override
+  String get sceneRouteLaneRight => 'Oʻng boʻlak';
+
+  @override
+  String get sceneRouteLaneMiddle => 'Oʻrta boʻlak';
+
+  @override
+  String get sceneRouteLaneLeft => 'Chap boʻlak';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2481,4 +2596,119 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String updateLargeBody(int megabytes) {
     return 'Ҳажми тахминан $megabytes МБ. Wi-Fi орқали юклаб олиш тавсия этилади.';
   }
+
+  @override
+  String get animationLabel => 'Ҳаракат тартиби анимацияси';
+
+  @override
+  String get animationPlay => 'Давом эттириш';
+
+  @override
+  String get animationPause => 'Пауза';
+
+  @override
+  String get animationReplay => 'Қайта кўриш';
+
+  @override
+  String get animationTimeline => 'Анимация вақти';
+
+  @override
+  String get animationShowOriginal => 'Асл расм';
+
+  @override
+  String get animationShow => 'Анимация';
+
+  @override
+  String animationStep(int step, int total, String who) {
+    return '$step / $total · $who';
+  }
+
+  @override
+  String get sceneActorSedan => 'Қизил автомобиль';
+
+  @override
+  String get sceneActorBlue => 'Кўк автомобиль';
+
+  @override
+  String get sceneActorWhite => 'Оқ автомобиль';
+
+  @override
+  String get sceneActorBlack => 'Қора автомобиль';
+
+  @override
+  String get sceneActorGreen => 'Яшил автомобиль';
+
+  @override
+  String get sceneActorYellow => 'Сариқ автомобиль';
+
+  @override
+  String get sceneActorViolet => 'Бинафша автомобиль';
+
+  @override
+  String get sceneActorMoto => 'Мотоцикл';
+
+  @override
+  String get sceneActorTruck => 'Юк автомобили';
+
+  @override
+  String get sceneActorBus => 'Автобус';
+
+  @override
+  String get sceneActorTram => 'Трамвай';
+
+  @override
+  String get sceneActorAmbulance => 'Тез ёрдам';
+
+  @override
+  String get sceneActorPerson => 'Пиёда';
+
+  @override
+  String get sceneActorCycle => 'Велосипедчи';
+
+  @override
+  String get scenePhaseWhiteApproaches =>
+      'Оқ автомобиль тўхташ чизиғига яқинлашади';
+
+  @override
+  String get scenePhaseWaitRedAmber => 'Қизил ва сариқ · Кутиш';
+
+  @override
+  String get scenePhaseWaitRed => 'Қизил чироқ · Кутиш';
+
+  @override
+  String get scenePhaseCheckBothSignals =>
+      'Иккала йўналишдаги светофорни текширинг';
+
+  @override
+  String get scenePhasePedestrianWaits => 'Пиёда · Ажратувчи чизиқда кутиш';
+
+  @override
+  String get scenePhaseExitBlocked => 'Чиқиш банд · Кутиш';
+
+  @override
+  String get sceneRouteStraight => 'Тўғрига';
+
+  @override
+  String get sceneRouteLeft => 'Чапга';
+
+  @override
+  String get sceneRouteRight => 'Ўнгга';
+
+  @override
+  String get sceneRouteUturn => 'Қайрилиш';
+
+  @override
+  String get sceneRouteRoad1 => '1-йўл';
+
+  @override
+  String get sceneRouteRoad2 => '2-йўл';
+
+  @override
+  String get sceneRouteLaneRight => 'Ўнг бўлак';
+
+  @override
+  String get sceneRouteLaneMiddle => 'Ўрта бўлак';
+
+  @override
+  String get sceneRouteLaneLeft => 'Чап бўлак';
 }

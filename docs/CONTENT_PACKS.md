@@ -24,7 +24,9 @@ re-verified on every launch. Both verifiers must agree on
 `mobile/test/fixtures/pack_vectors.json` (regenerate with
 `python manage.py make_pack_vectors --out ../mobile/test/fixtures/pack_vectors.json`).
 
-## Contents (schema 4)
+## Contents (schema 5)
+Schema 5 adds `animations` (scene and note in three languages, per question revision) and `animation_sprites` (their PNG pictures); see `docs/QUESTION_ANIMATIONS.md`. Both tables may be empty. The app and both verifiers accept schema 4 and 5, so the bundled dev pack 4 stays valid. **An app built before schema 5 refuses a schema 5 pack: update the app first.**
+
 Schema 4 adds `questions.review`: `instructor` (approved by a reviewer in the CMS), `rules_text` (only compared with the text of the traffic rules) or `none`. The app shows it in the "Savol manbasi" sheet. The manifest gains `contains_unreviewed`.
 
 Schema 3 adds `sources` (shown in the app as "Savol manbasi"), the rule document title in `rule_refs`, and the FTS5 table `search`. Titles and bodies are indexed as one Latin key made by `search_key()` from all three scripts; Dart `searchKey()` must give the same key (`python manage.py make_search_vectors` writes `mobile/test/fixtures/search_vectors.json`).
@@ -69,6 +71,9 @@ The dev pack is bundled only in the dev flavour (`flavors: [dev]` in
 - The app shows a permanent note: compared with the traffic rules, not checked by an instructor.
 - **The repository and its CI artifacts are public. Never commit a preview pack, bundle it in an APK built by CI, or attach it to a PR.** Deliver it through a private server: `register_content_pack` on the PO's test server, then Profil → "Yangilanishni tekshirish" in the dev app.
 - Importing the drafts again into an empty database gives the questions new ids, so progress made with an earlier preview is not carried over.
+
+- `--animations <animations.json>` adds the animated explanations. Dev channel only; the pack is then marked `contains_unreviewed`. The command prints how many questions are animated and which animations were left out because the question changed.
+- To keep the question ids (and the learner's progress), restore the database of the previous preview instead of importing again.
 
 ## Rules
 - Production/beta builds refuse synthetic content (builder, DB constraint, verifier).

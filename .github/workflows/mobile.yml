@@ -116,7 +116,10 @@ jobs:
             # Dev flavour only: allow plain HTTP to that one LAN host too.
             host="$(echo "$API_BASE_URL" | sed -E 's#^https?://([^:/]+).*#\1#')"
             cfg=android/app/src/dev/res/xml/network_security_config.xml
-            sed -i "s#</domain-config>#    <domain includeSubdomains=\"false\">$host</domain>\n    </domain-config>#" "$cfg"
+            # Android refuses a config that lists the same domain twice (127.0.0.1 is already there).
+            if ! grep -qF ">$host</domain>" "$cfg"; then
+              sed -i "s#</domain-config>#    <domain includeSubdomains=\"false\">$host</domain>\n    </domain-config>#" "$cfg"
+            fi
             cat "$cfg"
           fi
           flutter build apk --debug --flavor dev -t lib/main_dev.dart "${args[@]}"

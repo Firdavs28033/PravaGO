@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (private preview of the partner questions).
+Last updated: 2026-12-28 (animated explanations).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -11,7 +11,8 @@ Last updated: 2026-12-28 (private preview of the partner questions).
 | 4 | Adaptive learning and personalized study plans | ✅ Merged (PR #5, `adb61e8`) |
 | 5 | Backend, authentication and synchronization | ✅ Merged (PR #6, `bf7dd38`); staging items blocked (no VPS approved) |
 | 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
-| 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is in review |
+| 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
+| 5b++ | Animated explanations for 103 questions | 🔎 In review. Code complete; the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
