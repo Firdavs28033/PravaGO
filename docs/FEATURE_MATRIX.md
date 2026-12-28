@@ -89,7 +89,9 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 | XP, levels, achievements | P1 | 7 | M | 0 | Server-side XP ledger | U | U |
 | Regional leaderboards (opt-in region) | P1 | 7 | M | $ | Anti-cheat | U | U |
 | Asynchronous friend challenge (same 10 questions, compare scores) | P1 | 7 | M | $ | Invite links | U | U |
-| **Real-time** 1v1 battles, private rooms | P2 | post | L | $$ (WebSocket infra) | Django Channels + Redis | S (Battle, 5 players) | S (Duel; invite privacy setting) |
+| Rated 1v1 duels, live or within 48 h (built, `DUELS.md`) | P1 | early | L | $ | Account, server | S | S |
+| Duels against a labelled bot, unrated (built, `DUELS.md` §2.1) | P1 | early | S | 0 | Content pack | U | U |
+| Private rooms | P2 | post | M | $ | Duels | S (Battle, 5 players) | S (Duel; invite privacy setting) |
 | Weekly tournaments | P2 | post | M | $ | Anti-cheat, moderation | U | U |
 | Server-side score validation + anti-cheat | P1 (with XP) | 7 | M | 0 | — | U | U |
 

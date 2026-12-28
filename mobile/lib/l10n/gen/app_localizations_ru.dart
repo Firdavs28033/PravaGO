@@ -1471,4 +1471,218 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sceneRouteLaneLeft => 'Левая полоса';
+
+  @override
+  String get duelTitle => 'Дуэль';
+
+  @override
+  String get duelEntryDesc => 'Сразитесь с другим учеником и поднимите рейтинг';
+
+  @override
+  String get duelSignInTitle => 'Для рейтинговой дуэли нужен аккаунт';
+
+  @override
+  String get duelSignInBody =>
+      'Рейтинг привязан к аккаунту. Другие игроки не видят ни имени, ни номера, только псевдоним.';
+
+  @override
+  String get duelRating => 'Рейтинг';
+
+  @override
+  String get duelProvisional =>
+      'Предварительный рейтинг: первые 10 дуэлей меняется быстрее';
+
+  @override
+  String duelRank(int rank) {
+    return '$rank-е место';
+  }
+
+  @override
+  String get duelWins => 'Победы';
+
+  @override
+  String get duelDraws => 'Ничьи';
+
+  @override
+  String get duelLosses => 'Поражения';
+
+  @override
+  String get duelChangeNickname => 'Выбрать другой псевдоним';
+
+  @override
+  String get duelStart => 'Найти соперника';
+
+  @override
+  String get duelContinue => 'Продолжить дуэль';
+
+  @override
+  String get duelRules =>
+      'Вам обоим даются одинаковые 10 вопросов и 5 минут. Побеждает тот, у кого больше верных ответов, при равенстве тот, кто быстрее.';
+
+  @override
+  String get duelHistory => 'Последние дуэли';
+
+  @override
+  String get duelHistoryEmpty => 'Вы ещё не играли.';
+
+  @override
+  String get duelLeaderboard => 'Таблица рейтинга';
+
+  @override
+  String duelLeaderboardEmpty(int count) {
+    return 'Чтобы попасть в таблицу, нужно сыграть не менее $count рейтинговых дуэлей. Пока здесь никого нет.';
+  }
+
+  @override
+  String duelLeaderboardNotYet(int count) {
+    return 'Осталось сыграть рейтинговых дуэлей, чтобы попасть в таблицу: $count.';
+  }
+
+  @override
+  String duelGames(int count) {
+    return 'Дуэлей: $count';
+  }
+
+  @override
+  String get duelSearching => 'Ищем соперника';
+
+  @override
+  String get duelSearchingBody => 'Подбираем игрока с близким рейтингом.';
+
+  @override
+  String get duelNobody =>
+      'Сейчас соперника нет. Ответьте на вопросы сразу: в течение 48 часов соперник получит те же вопросы, и тогда появится результат.';
+
+  @override
+  String get duelPlayNow => 'Играть сейчас';
+
+  @override
+  String get duelYou => 'Вы';
+
+  @override
+  String get duelOpponent => 'Соперник';
+
+  @override
+  String get duelOpponentUnknown => 'Ждём соперника';
+
+  @override
+  String get duelOpponentDeleted => 'Удалённый аккаунт';
+
+  @override
+  String duelStartsIn(int seconds) {
+    return 'Начало через $seconds с';
+  }
+
+  @override
+  String duelTimeLeft(String time) {
+    return 'Осталось времени: $time';
+  }
+
+  @override
+  String duelScoreSemantics(String name, int answered, int correct) {
+    return '$name: ответов $answered, верных $correct';
+  }
+
+  @override
+  String get duelReconnecting =>
+      'Связь прервалась, подключаемся снова. Время идёт.';
+
+  @override
+  String get duelWaitLive => 'Соперник ещё отвечает';
+
+  @override
+  String get duelWaitOpen => 'Ваши ответы сохранены';
+
+  @override
+  String get duelWaitOpenBody =>
+      'Если соперник найдётся в течение 48 часов, результат появится в списке дуэлей. Если нет, рейтинг не изменится.';
+
+  @override
+  String get duelWin => 'Победа!';
+
+  @override
+  String get duelDraw => 'Ничья';
+
+  @override
+  String get duelLoss => 'На этот раз победил соперник';
+
+  @override
+  String get duelExpired => 'Соперник не нашёлся, рейтинг не изменился';
+
+  @override
+  String get duelNotRatedFast =>
+      'Ответы были слишком быстрыми, поэтому дуэль не учтена в рейтинге.';
+
+  @override
+  String get duelNotRated => 'Эта дуэль не учтена в рейтинге.';
+
+  @override
+  String get duelOpponentResigned => 'Соперник сдался';
+
+  @override
+  String duelRatingChange(int before, int after) {
+    return 'Рейтинг: $before → $after';
+  }
+
+  @override
+  String get duelReview => 'Вопросы';
+
+  @override
+  String get duelAgain => 'Ещё дуэль';
+
+  @override
+  String get duelLeaveTitle => 'Сдаться?';
+
+  @override
+  String get duelLeaveBody =>
+      'Если выйти сейчас, дуэль будет проиграна и рейтинг снизится.';
+
+  @override
+  String get duelLeaveAloneBody =>
+      'Если выйти сейчас, уже данные ответы станут окончательным результатом.';
+
+  @override
+  String get duelLeaveConfirm => 'Выйти';
+
+  @override
+  String get duelErrTooMany =>
+      '5 ваших дуэлей уже ждут соперника. Сначала должна завершиться одна из них.';
+
+  @override
+  String get duelErrContent =>
+      'Ваш набор вопросов не подходит серверу. Проверьте обновление в разделе «Профиль».';
+
+  @override
+  String get duelRetry => 'Повторить';
+
+  @override
+  String get duelBotPlay => 'Играть с ботом';
+
+  @override
+  String get duelBotPick => 'Выберите уровень бота';
+
+  @override
+  String get duelBotNote =>
+      'Бот — компьютерный соперник. Аккаунт и интернет не нужны, рейтинг не меняется.';
+
+  @override
+  String get duelBotEasy => 'Лёгкий';
+
+  @override
+  String get duelBotMedium => 'Средний';
+
+  @override
+  String get duelBotHard => 'Сложный';
+
+  @override
+  String duelBotName(String level) {
+    return 'Бот · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Если выйти сейчас, победа достанется боту. Рейтинг не изменится.';
+
+  @override
+  String get duelNotRatedBot => 'Дуэль с ботом не меняет рейтинг.';
 }

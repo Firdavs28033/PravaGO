@@ -232,6 +232,12 @@ class ContentRepository {
     ]);
   }
 
+  /// Exactly the given revisions (a duel's questions), in that order.
+  /// Revisions this pack does not have are skipped.
+  Future<List<PracticeQuestion>> questionsByRevisionId(
+    List<String> revisionIds,
+  ) => _questions(revisionIds);
+
   /// Encoded pictures of the given animation sprites, by name.
   Future<Map<String, Uint8List>> animationSprites(
     Iterable<String> names,

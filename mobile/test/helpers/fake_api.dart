@@ -31,6 +31,9 @@ class FakeApi {
   /// Paths requested, in order.
   final List<String> calls = [];
 
+  /// Answers `/arena/*` for a signed-in learner (see fake_arena.dart).
+  (int, Object?) Function(String call, Map<String, Object?>? body)? arena;
+
   bool offline = false;
   bool telegramUnavailable = false;
 
@@ -62,6 +65,10 @@ class FakeApi {
         ? null
         : _access[auth.replaceFirst('Bearer ', '')];
     Object? problem(String code) => {'code': code};
+    if (arena != null && path.startsWith('arena/')) {
+      if (phone == null) return (401, problem('not_authenticated'));
+      return arena!('$method ${path.substring(6)}', body);
+    }
     switch ('$method $path') {
       case 'POST auth/telegram/start':
         if (telegramUnavailable) return (503, problem('telegram_unavailable'));

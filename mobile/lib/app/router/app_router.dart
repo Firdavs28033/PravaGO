@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/account/presentation/sign_in_screen.dart';
+import '../../features/arena/domain/bot_duel.dart';
+import '../../features/arena/presentation/duel_lobby_screen.dart';
+import '../../features/arena/presentation/duel_screen.dart';
+import '../../features/arena/presentation/leaderboard_screen.dart';
 import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -82,6 +86,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.examRunPath,
         builder: (context, state) => ExamScreen(
           confirmAnswers: state.uri.queryParameters['confirm'] == '1',
+        ),
+      ),
+      GoRoute(
+        path: Routes.duelPath,
+        builder: (context, state) => DuelScreen(
+          duelId: state.uri.queryParameters['id'],
+          bot: DuelBotLevel.parse(state.uri.queryParameters['bot']),
         ),
       ),
       StatefulShellRoute.indexedStack(
@@ -166,6 +177,18 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'duels',
+                    builder: (context, state) => const DuelLobbyScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'leaderboard',
+                        builder: (context, state) => const LeaderboardScreen(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
