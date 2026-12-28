@@ -1076,4 +1076,4 @@ packages:
     version: "2.2.4"
 sdks:
   dart: ">=3.14.3 <4.0.0"
-  flutter: "3.50.3"
+  flutter: "3.50.4"

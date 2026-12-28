@@ -267,8 +267,8 @@ class TicketAdmin(admin.ModelAdmin):
 
 @admin.register(Sign)
 class SignAdmin(admin.ModelAdmin):
-    list_display = ("code", "group", "name_uz_latn", "source")
-    list_filter = ("group", "source__kind")
+    list_display = ("code", "group", "name_uz_latn", "source", "reviewed")
+    list_filter = ("reviewed", "group", "source__kind")
     search_fields = ("code", "name_uz_latn", "name_ru")
 
 

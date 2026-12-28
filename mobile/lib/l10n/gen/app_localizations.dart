@@ -402,17 +402,11 @@ abstract class AppLocalizations {
   /// **'Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.'**
   String get dailyTaskEmpty;
 
-  /// No description provided for @foundationNoticeTitle.
+  /// No description provided for @homeOverallProgress.
   ///
   /// In uz, this message translates to:
-  /// **'Ilova ishlab chiqilmoqda'**
-  String get foundationNoticeTitle;
-
-  /// No description provided for @foundationNoticeBody.
-  ///
-  /// In uz, this message translates to:
-  /// **'Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.'**
-  String get foundationNoticeBody;
+  /// **'Umumiy progress'**
+  String get homeOverallProgress;
 
   /// No description provided for @learnTitle.
   ///
@@ -984,6 +978,30 @@ abstract class AppLocalizations {
   /// **'Boshqa belgilar'**
   String get signGroupOther;
 
+  /// No description provided for @signGroupAdditional.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoʻshimcha axborot belgilari'**
+  String get signGroupAdditional;
+
+  /// No description provided for @signsSearchHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgi nomi yoki raqami'**
+  String get signsSearchHint;
+
+  /// No description provided for @signsEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilar hali yoʻq'**
+  String get signsEmptyTitle;
+
+  /// No description provided for @signsEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.'**
+  String get signsEmptyBody;
+
   /// No description provided for @quizProgress.
   ///
   /// In uz, this message translates to:
@@ -1355,6 +1373,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Savollar boʻyicha natija'**
   String get examPerQuestion;
+
+  /// No description provided for @examWrongTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xato savollar'**
+  String get examWrongTitle;
 
   /// No description provided for @examSimulationNote.
   ///

@@ -8,6 +8,27 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Oʻqish → Kalit soʻzlar: 53 memory cards with a short key, meaning, memory hook and rule clause, filtered by 7 topics, in three languages, offline; a memorising mode where forgotten cards come back (`docs/KEYWORDS.md`).
 - The cards are compared with the rules text but not checked by an instructor, so staging and production hide the section.
 
+### Added — road signs with search (2026-12-28)
+- Yoʻl belgilari: search by name or number, the number on every tile and on the sign's page, a heading for additional plates, and a page that explains why there are no signs yet.
+- 254 of the 297 signs of YHQ Annex 1 as our own drawings with texts in three languages, ready to import. 43 are left out because their official picture is not confirmed. **None is checked by an instructor yet**, so they go into dev packs only (`docs/ROAD_SIGNS.md`).
+- Server: `Sign.reviewed` (migration `content.0008`). Packs for staging, beta and production take reviewed signs only; a changed sign must be reviewed again.
+
+### Added — numbers on the statistics charts (2026-12-28)
+- Statistika → Dinamika: every bar shows its value (answers per day, accuracy in %). A day without answers stays empty.
+
+### Fixed — large system text on small phones (2026-12-28)
+- No cut or overflowing content at 320 × 568 dp with 200 % text: splash, tickets, statistics tabs and ring, study plan, placement test, empty states, exam buttons and result. Tested in three languages (`test/widget/large_text_test.dart`). The normal text size looks as before.
+
+### Changed
+- Flutter 3.50.3 → 3.50.4 (Dart 3.14.4).
+
+### Added — topic progress on Home and wrong questions in the exam result (2026-12-28)
+- Home: a "Mavzular" card under "Bugungi vazifa" with an overall progress ring and the percentage of every topic; tapping a topic starts its test. The readiness card is unchanged (`docs/STATISTICS.md`).
+- Exam result: a "Xato savollar" list; each entry opens the answer review.
+
+### Removed
+- Home: the outdated "Ilova ishlab chiqilmoqda" notice.
+
 ### Added — practice effects and clear progress (2026-12-28)
 - Practice: a light vibration after a correct answer (Profil → Sozlamalar → "Tebranish", on by default) and a short sideways shake of the chosen option after a wrong one. No shake with reduced motion; neither happens in the exam, so it reveals nothing.
 - Profil → "Progressni tozalash": after a confirmation erases answers, exam results, study plans and the marathon run. Saved questions and settings stay. Signed in, the account and the other devices are cleared through sync; a guest's reset stays on the device and never touches an account.

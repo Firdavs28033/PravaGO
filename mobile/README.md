@@ -1,6 +1,6 @@
 # PravaGO mobile (Flutter)
 
-Flutter 3.50.3 (stable) / Dart 3.14.3. Android first; iOS later.
+Flutter 3.50.4 (stable) / Dart 3.14.4. Android first; iOS later.
 
 ## Flavours
 

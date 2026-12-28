@@ -178,11 +178,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ежедневные задания появятся здесь, когда будет составлен ваш учебный план.';
 
   @override
-  String get foundationNoticeTitle => 'Приложение в разработке';
-
-  @override
-  String get foundationNoticeBody =>
-      'Тесты, билеты и симулятор экзамена откроются после подключения проверенного контента.';
+  String get homeOverallProgress => 'Общий прогресс';
 
   @override
   String get learnTitle => 'Учёба';
@@ -489,6 +485,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signGroupOther => 'Другие знаки';
 
   @override
+  String get signGroupAdditional => 'Знаки дополнительной информации';
+
+  @override
+  String get signsSearchHint => 'Название или номер знака';
+
+  @override
+  String get signsEmptyTitle => 'Знаков пока нет';
+
+  @override
+  String get signsEmptyBody =>
+      'Они загрузятся с новым набором вопросов: Профиль → Проверить обновления.';
+
+  @override
   String quizProgress(int current, int total) {
     return '$current / $total';
   }
@@ -714,6 +723,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get examPerQuestion => 'Результат по вопросам';
+
+  @override
+  String get examWrongTitle => 'Вопросы с ошибками';
 
   @override
   String get examSimulationNote =>

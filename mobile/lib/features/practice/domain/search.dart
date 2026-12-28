@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'content.dart';
+
 const _map = {
   'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'з': 'z', //
   'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o',
@@ -41,6 +43,27 @@ String? ftsMatch(String query) {
   if (key.length < 2) return null;
   return key.split(' ').take(8).map((w) => '"$w"*').join(' ');
 }
+
+/// Signs whose number starts with the query ("3.2" finds 3.2 and 3.20), or
+/// whose name has a word starting with every word of it. An empty query
+/// keeps all signs.
+List<SignEntry> filterSigns(List<SignEntry> signs, String query) {
+  final number = query.trim().replaceAll(',', '.');
+  if (RegExp(r'^\d[\d.]*$').hasMatch(number)) {
+    return [
+      for (final s in signs)
+        if (s.code.startsWith(number)) s,
+    ];
+  }
+  final wanted = searchKey(query).split(' ');
+  return [
+    for (final s in signs)
+      if (_hasWords(' ${searchKey(s.name)}', wanted)) s,
+  ];
+}
+
+bool _hasWords(String name, List<String> wanted) =>
+    wanted.every((w) => name.contains(' $w'));
 
 @immutable
 class QuestionHit {

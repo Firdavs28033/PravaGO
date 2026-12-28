@@ -494,6 +494,11 @@ class Sign(UUIDModel):
     media = models.ForeignKey(MediaAsset, on_delete=models.PROTECT)
     source = models.ForeignKey(Source, on_delete=models.PROTECT)
     sort_order = models.IntegerField(default=0)
+    reviewed = models.BooleanField(
+        default=False,
+        help_text="An instructor compared the picture and the texts with the official annex. "
+        "Without it the sign is packed for the dev channel only.",
+    )
 
     class Meta:
         ordering = ["sort_order", "code"]
