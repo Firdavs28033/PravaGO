@@ -337,8 +337,14 @@ id, target_type CHECK in (`educational`,`ai_universal`,`ai_option`,`ai_user`), t
 - `billing_plan` (code, period, price_uzs, features jsonb), `billing_entitlement` (user_id or organization_id, plan_id, source CHECK in (`google_play`,`app_store`,`b2b_invoice`,`promo`), valid_from, valid_until, status), `billing_store_transaction` (store, original_transaction_id UNIQUE, purchase_token_hash, raw_payload_encrypted, verified_at), `billing_webhook_event` (idempotent by provider event id), `billing_promo_code`, `billing_referral`.
 - `org_organization` (name, inn/tax id, status), `org_membership` (user_id, organization_id, role), `org_student_group`, `org_group_member`, `org_seat_allocation`, `org_report_export`.
 
-### Arena (P1 async, P2 real-time)
-`arena_challenge` (id, creator_id, question_revision_ids uuid[], exam_like bool, expires_at, visibility), `arena_participant` (challenge_id, user_id, server_score, started_at, finished_at, flags), `arena_privacy` (user_id, who_can_challenge CHECK in (`everyone`,`friends`,`nobody`)). Scores are computed from `learning_attempt` rows tagged with the challenge; client scores are never stored.
+### Arena: rated duels (implemented, `apps/arena`, `DUELS.md`)
+- `arena_player` (user_id PK, nickname UNIQUE, rating, peak_rating, games, wins, draws, losses; CHECK games = wins + draws + losses).
+- `arena_duel` (id, status CHECK in (`waiting`,`open`,`active`,`finished`,`expired`), live, created_at, seen_at, expires_at, finished_at, rated, unrated_reason).
+- `arena_duel_question` (duel_id, position, revision_id; both UNIQUE per duel).
+- `arena_duel_participant` (duel_id, seat 1/2, user_id NULL after erasure, pack_id, starts_at, deadline_at, finished_at, answered, correct, time_ms, resigned, suspicious, result, rating_before, rating_after; at most one unfinished row per user).
+- `arena_duel_answer` (participant_id, position, option_id, is_correct, elapsed_ms, answered_at; UNIQUE per position).
+
+Scores are computed from `arena_duel_answer`; client scores are never accepted. Friend challenges are not built yet.
 
 ### `learning_user_calibration` (P1)
 user_id PK, forgetting_multiplier, fitted_on_reviews, fitted_at, config_version.

@@ -117,6 +117,10 @@ void main() {
       Routes.search,
       Routes.signs,
       Routes.keywords,
+      Routes.duels,
+      Routes.duelLeaderboard,
+      Routes.duel(),
+      Routes.botDuel('easy'),
       Routes.keywordDrill(null),
     ]) {
       await go(tester, location);

@@ -1499,6 +1499,222 @@ class AppLocalizationsUz extends AppLocalizations {
   String profileGuestLimitedHint(int topics, int tickets) {
     return 'Hozir $topics ta mavzu va $tickets ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.';
   }
+
+  @override
+  String get duelTitle => 'Duel';
+
+  @override
+  String get duelEntryDesc =>
+      'Boshqa oʻquvchi bilan bellashing, reytingingizni oshiring';
+
+  @override
+  String get duelSignInTitle => 'Reytingli duel uchun hisob kerak';
+
+  @override
+  String get duelSignInBody =>
+      'Reyting hisobingizga bogʻlanadi. Boshqa oʻyinchilar ismingizni ham, raqamingizni ham koʻrmaydi, faqat taxallusingizni koʻradi.';
+
+  @override
+  String get duelRating => 'Reyting';
+
+  @override
+  String get duelProvisional =>
+      'Dastlabki reyting: birinchi 10 ta duelda tezroq oʻzgaradi';
+
+  @override
+  String duelRank(int rank) {
+    return '$rank-oʻrin';
+  }
+
+  @override
+  String get duelWins => 'Gʻalaba';
+
+  @override
+  String get duelDraws => 'Durang';
+
+  @override
+  String get duelLosses => 'Magʻlubiyat';
+
+  @override
+  String get duelChangeNickname => 'Boshqa taxallus tanlash';
+
+  @override
+  String get duelStart => 'Raqib topish';
+
+  @override
+  String get duelContinue => 'Duelni davom ettirish';
+
+  @override
+  String get duelRules =>
+      'Ikkalangizga bir xil 10 ta savol va 5 daqiqa beriladi. Koʻproq toʻgʻri javob bergan yutadi, teng boʻlsa tezroq tugatgan.';
+
+  @override
+  String get duelHistory => 'Oxirgi duellar';
+
+  @override
+  String get duelHistoryEmpty => 'Hali duel oʻynamagansiz.';
+
+  @override
+  String get duelLeaderboard => 'Reyting jadvali';
+
+  @override
+  String duelLeaderboardEmpty(int count) {
+    return 'Jadvalga kirish uchun kamida $count ta reytingli duel oʻynash kerak. Hozircha hech kim yoʻq.';
+  }
+
+  @override
+  String duelLeaderboardNotYet(int count) {
+    return 'Jadvalga kirish uchun yana $count ta reytingli duel oʻynang.';
+  }
+
+  @override
+  String duelGames(int count) {
+    return '$count ta duel';
+  }
+
+  @override
+  String get duelSearching => 'Raqib qidirilmoqda';
+
+  @override
+  String get duelSearchingBody =>
+      'Reytingi sizga yaqin oʻyinchini qidiryapmiz.';
+
+  @override
+  String get duelNobody =>
+      'Hozir bu yerda raqib yoʻq. Savollarga hoziroq javob bersangiz, 48 soat ichida raqib xuddi shu savollarni ishlaydi va natija oʻshanda chiqadi.';
+
+  @override
+  String get duelPlayNow => 'Hozir oʻynash';
+
+  @override
+  String get duelYou => 'Siz';
+
+  @override
+  String get duelOpponent => 'Raqib';
+
+  @override
+  String get duelOpponentUnknown => 'Raqib kutilmoqda';
+
+  @override
+  String get duelOpponentDeleted => 'Oʻchirilgan hisob';
+
+  @override
+  String duelStartsIn(int seconds) {
+    return 'Boshlanishiga $seconds soniya';
+  }
+
+  @override
+  String duelTimeLeft(String time) {
+    return 'Qolgan vaqt: $time';
+  }
+
+  @override
+  String duelScoreSemantics(String name, int answered, int correct) {
+    return '$name: $answered ta javob, $correct tasi toʻgʻri';
+  }
+
+  @override
+  String get duelReconnecting =>
+      'Aloqa uzildi, qayta ulanmoqda. Vaqt ketmoqda.';
+
+  @override
+  String get duelWaitLive => 'Raqib hali oʻynayapti';
+
+  @override
+  String get duelWaitOpen => 'Javoblaringiz saqlandi';
+
+  @override
+  String get duelWaitOpenBody =>
+      '48 soat ichida raqib topilsa, natija va reyting duellar roʻyxatida chiqadi. Topilmasa, reytingingiz oʻzgarmaydi.';
+
+  @override
+  String get duelWin => 'Gʻalaba!';
+
+  @override
+  String get duelDraw => 'Durang';
+
+  @override
+  String get duelLoss => 'Bu safar raqib yutdi';
+
+  @override
+  String get duelExpired => 'Raqib topilmadi, reyting oʻzgarmadi';
+
+  @override
+  String get duelNotRatedFast =>
+      'Javoblar juda tez berilgani uchun bu duel reytingga hisoblanmadi.';
+
+  @override
+  String get duelNotRated => 'Bu duel reytingga hisoblanmadi.';
+
+  @override
+  String get duelOpponentResigned => 'Raqib taslim boʻldi';
+
+  @override
+  String duelRatingChange(int before, int after) {
+    return 'Reyting: $before → $after';
+  }
+
+  @override
+  String get duelReview => 'Savollar';
+
+  @override
+  String get duelAgain => 'Yana duel';
+
+  @override
+  String get duelLeaveTitle => 'Taslim boʻlasizmi?';
+
+  @override
+  String get duelLeaveBody =>
+      'Hozir chiqsangiz, duelda yutqazgan boʻlasiz va reytingingiz kamayadi.';
+
+  @override
+  String get duelLeaveAloneBody =>
+      'Hozir chiqsangiz, shu paytgacha bergan javoblaringiz yakuniy natija boʻlib qoladi.';
+
+  @override
+  String get duelLeaveConfirm => 'Chiqish';
+
+  @override
+  String get duelErrTooMany =>
+      '5 ta duelingiz raqib kutmoqda. Avval ulardan biri tugashi kerak.';
+
+  @override
+  String get duelErrContent =>
+      'Savollar toʻplamingiz server bilan mos emas. Profil boʻlimida yangilanishni tekshiring.';
+
+  @override
+  String get duelRetry => 'Qayta urinish';
+
+  @override
+  String get duelBotPlay => 'Bot bilan oʻynash';
+
+  @override
+  String get duelBotPick => 'Bot darajasini tanlang';
+
+  @override
+  String get duelBotNote =>
+      'Bot — kompyuter raqib. Internet kerak emas, reyting oʻzgarmaydi.';
+
+  @override
+  String get duelBotEasy => 'Oson';
+
+  @override
+  String get duelBotMedium => 'Oʻrta';
+
+  @override
+  String get duelBotHard => 'Qiyin';
+
+  @override
+  String duelBotName(String level) {
+    return 'Bot · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Hozir chiqsangiz, bot yutgan hisoblanadi. Reytingingiz oʻzgarmaydi.';
+
+  @override
+  String get duelNotRatedBot => 'Bot bilan duel reytingni oʻzgartirmaydi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2991,4 +3207,219 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String profileGuestLimitedHint(int topics, int tickets) {
     return 'Ҳозир $topics та мавзу ва $tickets та билет очиқ. Ҳисобга кирсангиз, барча бўлимлар очилади ва натижаларингиз бошқа қурилмаларда ҳам сақланади.';
   }
+
+  @override
+  String get duelTitle => 'Дуэл';
+
+  @override
+  String get duelEntryDesc =>
+      'Бошқа ўқувчи билан беллашинг, рейтингингизни оширинг';
+
+  @override
+  String get duelSignInTitle => 'Рейтингли дуэл учун ҳисоб керак';
+
+  @override
+  String get duelSignInBody =>
+      'Рейтинг ҳисобингизга боғланади. Бошқа ўйинчилар исмингизни ҳам, рақамингизни ҳам кўрмайди, фақат тахаллусингизни кўради.';
+
+  @override
+  String get duelRating => 'Рейтинг';
+
+  @override
+  String get duelProvisional =>
+      'Дастлабки рейтинг: биринчи 10 та дуэлда тезроқ ўзгаради';
+
+  @override
+  String duelRank(int rank) {
+    return '$rank-ўрин';
+  }
+
+  @override
+  String get duelWins => 'Ғалаба';
+
+  @override
+  String get duelDraws => 'Дуранг';
+
+  @override
+  String get duelLosses => 'Мағлубият';
+
+  @override
+  String get duelChangeNickname => 'Бошқа тахаллус танлаш';
+
+  @override
+  String get duelStart => 'Рақиб топиш';
+
+  @override
+  String get duelContinue => 'Дуэлни давом эттириш';
+
+  @override
+  String get duelRules =>
+      'Иккалангизга бир хил 10 та савол ва 5 дақиқа берилади. Кўпроқ тўғри жавоб берган ютади, тенг бўлса тезроқ тугатган.';
+
+  @override
+  String get duelHistory => 'Охирги дуэллар';
+
+  @override
+  String get duelHistoryEmpty => 'Ҳали дуэл ўйнамагансиз.';
+
+  @override
+  String get duelLeaderboard => 'Рейтинг жадвали';
+
+  @override
+  String duelLeaderboardEmpty(int count) {
+    return 'Жадвалга кириш учун камида $count та рейтингли дуэл ўйнаш керак. Ҳозирча ҳеч ким йўқ.';
+  }
+
+  @override
+  String duelLeaderboardNotYet(int count) {
+    return 'Жадвалга кириш учун яна $count та рейтингли дуэл ўйнанг.';
+  }
+
+  @override
+  String duelGames(int count) {
+    return '$count та дуэл';
+  }
+
+  @override
+  String get duelSearching => 'Рақиб қидирилмоқда';
+
+  @override
+  String get duelSearchingBody => 'Рейтинги сизга яқин ўйинчини қидиряпмиз.';
+
+  @override
+  String get duelNobody =>
+      'Ҳозир бу ерда рақиб йўқ. Саволларга ҳозироқ жавоб берсангиз, 48 соат ичида рақиб худди шу саволларни ишлайди ва натижа ўшанда чиқади.';
+
+  @override
+  String get duelPlayNow => 'Ҳозир ўйнаш';
+
+  @override
+  String get duelYou => 'Сиз';
+
+  @override
+  String get duelOpponent => 'Рақиб';
+
+  @override
+  String get duelOpponentUnknown => 'Рақиб кутилмоқда';
+
+  @override
+  String get duelOpponentDeleted => 'Ўчирилган ҳисоб';
+
+  @override
+  String duelStartsIn(int seconds) {
+    return 'Бошланишига $seconds сония';
+  }
+
+  @override
+  String duelTimeLeft(String time) {
+    return 'Қолган вақт: $time';
+  }
+
+  @override
+  String duelScoreSemantics(String name, int answered, int correct) {
+    return '$name: $answered та жавоб, $correct таси тўғри';
+  }
+
+  @override
+  String get duelReconnecting =>
+      'Алоқа узилди, қайта уланмоқда. Вақт кетмоқда.';
+
+  @override
+  String get duelWaitLive => 'Рақиб ҳали ўйнаяпти';
+
+  @override
+  String get duelWaitOpen => 'Жавобларингиз сақланди';
+
+  @override
+  String get duelWaitOpenBody =>
+      '48 соат ичида рақиб топилса, натижа ва рейтинг дуэллар рўйхатида чиқади. Топилмаса, рейтингингиз ўзгармайди.';
+
+  @override
+  String get duelWin => 'Ғалаба!';
+
+  @override
+  String get duelDraw => 'Дуранг';
+
+  @override
+  String get duelLoss => 'Бу сафар рақиб ютди';
+
+  @override
+  String get duelExpired => 'Рақиб топилмади, рейтинг ўзгармади';
+
+  @override
+  String get duelNotRatedFast =>
+      'Жавоблар жуда тез берилгани учун бу дуэл рейтингга ҳисобланмади.';
+
+  @override
+  String get duelNotRated => 'Бу дуэл рейтингга ҳисобланмади.';
+
+  @override
+  String get duelOpponentResigned => 'Рақиб таслим бўлди';
+
+  @override
+  String duelRatingChange(int before, int after) {
+    return 'Рейтинг: $before → $after';
+  }
+
+  @override
+  String get duelReview => 'Саволлар';
+
+  @override
+  String get duelAgain => 'Яна дуэл';
+
+  @override
+  String get duelLeaveTitle => 'Таслим бўласизми?';
+
+  @override
+  String get duelLeaveBody =>
+      'Ҳозир чиқсангиз, дуэлда ютқазган бўласиз ва рейтингингиз камаяди.';
+
+  @override
+  String get duelLeaveAloneBody =>
+      'Ҳозир чиқсангиз, шу пайтгача берган жавобларингиз якуний натижа бўлиб қолади.';
+
+  @override
+  String get duelLeaveConfirm => 'Чиқиш';
+
+  @override
+  String get duelErrTooMany =>
+      '5 та дуэлингиз рақиб кутмоқда. Аввал улардан бири тугаши керак.';
+
+  @override
+  String get duelErrContent =>
+      'Саволлар тўпламингиз сервер билан мос эмас. Профил бўлимида янгиланишни текширинг.';
+
+  @override
+  String get duelRetry => 'Қайта уриниш';
+
+  @override
+  String get duelBotPlay => 'Бот билан ўйнаш';
+
+  @override
+  String get duelBotPick => 'Бот даражасини танланг';
+
+  @override
+  String get duelBotNote =>
+      'Бот — компьютер рақиб. Интернет керак эмас, рейтинг ўзгармайди.';
+
+  @override
+  String get duelBotEasy => 'Осон';
+
+  @override
+  String get duelBotMedium => 'Ўрта';
+
+  @override
+  String get duelBotHard => 'Қийин';
+
+  @override
+  String duelBotName(String level) {
+    return 'Бот · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Ҳозир чиқсангиз, бот ютган ҳисобланади. Рейтингингиз ўзгармайди.';
+
+  @override
+  String get duelNotRatedBot => 'Бот билан дуэл рейтингни ўзгартирмайди.';
 }

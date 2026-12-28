@@ -28,7 +28,7 @@ Phase 9 is deferred by D-10 and is **not** required for the commercial release; 
 | 8 | — | Premium non-renewing passes (Model B, O-09), referral |
 | between beta and 10 | — | Telegram Mini App **P1-lite** (O-10) — only if it does not delay the Android MVP |
 | 10 | — | Gate G2 |
-| Post-launch (P2) | — | Real-time Arena, tournaments, Telegram full sync, voice, video lessons, fines, first aid, Drive 2.5D (Flame) then 3D (O-11), B2B (Phase 9) |
+| Post-launch (P2) | — | Arena rooms and tournaments, Telegram full sync, voice, video lessons, fines, first aid, Drive 2.5D (Flame) then 3D (O-11), B2B (Phase 9) |
 
 **Scope guard:** if a phase overruns, its P1 items move to a "P1 hardening" slot before Phase 10; the closed beta is never delayed by P1/P2 work.
 
@@ -124,7 +124,7 @@ Acceptance criteria:
 - [ ] The AI items of Gate G1 (`SECURITY.md §15`) are met before AI is switched on for testers.
 
 ## Phase 7 — Interactive traffic scenarios and gamification (est. 3 weeks)
-Scope: Traffic Lab (`INTERACTIVE_SIMULATOR.md`) incl. controller-gesture drills; XP ledger, levels, achievements, daily challenges, regional leaderboards, async Arena challenges (all server-validated).
+Scope: Traffic Lab (`INTERACTIVE_SIMULATOR.md`) incl. controller-gesture drills; XP ledger, levels, achievements, daily challenges, regional leaderboards, async Arena challenges (all server-validated). Rated duels were built ahead of this phase at the PO's request (2026-12-28, `DUELS.md`).
 Acceptance criteria: scenarios run ≥ 55 fps on reference device; XP cannot be granted from client-only input (security test); leaderboard correct on fixtures.
 
 ## Phase 8 — Premium billing and monetization (est. 2–3 weeks)

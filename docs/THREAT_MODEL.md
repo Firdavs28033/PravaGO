@@ -47,7 +47,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Method: STRIDE per data-flow element, sc
 | T13 | E | Staff account compromise → mass content tampering | 1 | 3 | 2FA, least privilege, four-eyes publish, audit alerts, IP allow-list for admin (optional) | 2/10 |
 | T14 | E | Vulnerable dependency / CI supply chain | 2 | 3 | Lockfiles with hashes, scanners, SHA-pinned actions, minimal token permissions | 1 |
 | T18 | S | Forged Telegram Mini App `initData` to impersonate a user | 2 | 3 | HMAC validation with bot token server-side, `auth_date` freshness, explicit account linking via a Telegram login | P2 |
-| T19 | T | Arena cheating (bots, answer sharing, modified client) | 3 | 2 | Server-chosen questions, server scoring, response-time floors, integrity attestation, rate limits, report button | 7 |
+| T19 | T | Arena cheating (bots, answer sharing, modified client) | 3 | 2 | Server-chosen questions, server scoring, response-time floors, integrity attestation, rate limits, report button . Duels (`DUELS.md` §6): the offline pack holds the right answers, so a modified app can still look them up until attestation arrives | Duels / 10 |
 | T20 | T | Referral fraud (fake accounts/devices) | 3 | 1 | Reward after real activity, device + phone uniqueness, caps, audit | 8 |
 | T21 | R/legal | Misleading marketing (guarantees, fake discounts) creating consumer-protection exposure | 1 | 2 | MONETIZATION §7 checklist in release review | 8 |
 | T22 | I | Scenario/video piracy | 2 | 1 | Accepted residual risk (like R1); licence watermarking | 7 |

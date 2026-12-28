@@ -32,6 +32,20 @@ abstract final class Routes {
   /// Shown to a guest instead of a section that needs an account.
   static const locked = '/learn/locked';
 
+  /// Duel lobby and rating table (inside the Profil tab).
+  static const duels = '/profile/duels';
+  static const duelLeaderboard = '/profile/duels/leaderboard';
+
+  /// Full-screen duel: a new one, or `/duel?id=…` to continue or look at one.
+  static const duelPath = '/duel';
+  static String duel([String? id]) => id == null
+      ? duelPath
+      : Uri(path: duelPath, queryParameters: {'id': id}).toString();
+
+  /// A duel against a computer opponent of the given level.
+  static String botDuel(String level) =>
+      Uri(path: duelPath, queryParameters: {'bot': level}).toString();
+
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';
 

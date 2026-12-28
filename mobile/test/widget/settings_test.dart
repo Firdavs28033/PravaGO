@@ -74,6 +74,8 @@ void main() {
     final repo = await pumpApp(tester, location: Routes.profile);
     final toggle = find.byKey(const ValueKey('settings-haptics'));
     await tester.scrollUntilVisible(toggle, 200);
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
     await tester.tap(toggle);
     await tester.pumpAndSettle();

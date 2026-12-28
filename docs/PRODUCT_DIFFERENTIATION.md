@@ -32,7 +32,7 @@ These are **hypotheses**; no superiority claim is made until beta measurements c
 | **Bosh sahifa** | Greeting + streak, readiness estimate card, **today's plan / "Bugungi vazifa"**, 4 tiles exactly as in the reference (Testlar · Biletlar · Imtihon · AI instruktor), one contextual card (e.g. "Yangi: Traffic Lab"). Nothing else. |
 | **Oʻqish** | Journey map (entry), practice modes (topic tests, marathon, mistakes, saved, difficult, confusing, flashcards, 5-minute), Traffic Lab, Knowledge Center (signs, markings, gestures, cheat sheets, legislation) |
 | **Statistika** | Intelligence: Umumiy / Mavzular / Dinamika tabs (as in reference), exam history and replay, weak topics |
-| **Profil** | Account, Premium, XP/achievements, Arena entry (P1 async challenges), settings, language, referral, help |
+| **Profil** | Account, Premium, XP/achievements, Duel entry, settings, language, referral, help |
 
 Unimplemented features are hidden or shown disabled with "Tez kunda" (D-DS-6). This IA is a layout of existing approved screens, not a design-concept change; any new screen follows `DESIGN_SYSTEM.md`.
 
@@ -42,7 +42,7 @@ Unimplemented features are hidden or shown disabled with "Tez kunda" (D-DS-6). T
 - Lock topics behind a map progression.
 - Generate new exam questions with AI for production without editorial review.
 - Ship ads in the MVP.
-- Build microservices; everything stays in the modular monolith (Arena real-time uses Django Channels inside it, P2).
+- Build microservices; everything stays in the modular monolith (rated duels run inside it, `DUELS.md`).
 
 ## 5. Key risks and trade-offs
 

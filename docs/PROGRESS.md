@@ -14,9 +14,10 @@ Last updated: 2026-12-28 (signing in opens the full app).
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
+| 7 (part) | Rated duels, requested early by the PO | ✅ Merged (PR #17), with bot opponents. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
 | 5b++ | Keywords section ("Kalit soʻzlar") | ✅ Merged (PR #14, `f7295dd`). No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
 | 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | ✅ All four stages merged (PR #15 `3ca16e4`, PR #16 `45e5042`, PR #18 `489aa4e`, PR #19 `2ebee9e`); not checked on a real phone yet |
-| 5d | Signing in opens the full app; limited guest access | 🔎 In review |
+| 5d | Signing in opens the full app; limited guest access | ✅ Merged (PR #20); off in dev builds, not tried on a phone |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -27,7 +28,7 @@ Last updated: 2026-12-28 (signing in opens the full app).
 
 A guest keeps the first 3 topics and first 3 tickets, own statistics and settings; the rest opens after signing in from Profil (`PRD.md` D-13, FR-OFF-2). On in staging and production builds, off in dev builds until a public server exists.
 
-Test results (local, 2026-12-28): Flutter analyze 0 issues. First full run (golden, unit and widget tests): 5 failures, all expected from the new rule: 4 Profil goldens with the guest text, and a test that opened a now locked screen in a production build. The goldens were regenerated (Home, Oʻqish and Profil show locks), the test now uses an open screen, 7 guest goldens and 3 large-text tests were added, and every golden test and both changed widget files passed when re-run. No backend change.
+Test results (local, 2026-12-28): Flutter analyze 0 issues. First full run (golden, unit and widget tests): 5 failures, all expected from the new rule: 4 Profil goldens with the guest text, and a test that opened a now locked screen in a production build. The goldens were regenerated (Home, Oʻqish and Profil show locks), the test now uses an open screen, 7 guest goldens and 3 large-text tests were added, and every golden test and both changed widget files passed when re-run. No backend change. After merging main (keywords, duels; both locked for guests, bot duels included): 680 unit and widget tests passed; 77 of 82 goldens passed and the other 5 (4 Profil goldens with the locked duel tile, the bot level sheet with its shorter text) were regenerated and passed.
 
 Known limitations: not tried on a phone; a real Telegram login on a phone has never been run, and it needs the public server. Until both work, a staging or production build locks almost everything. The rule is enforced in the app only (`SECURITY.md` §8). The App Store and Google Play rules on mandatory sign-in must be checked before submission.
 
@@ -205,6 +206,24 @@ Known limitations:
 | Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
+
+## Rated duels (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Matchmaking by rating; no shared seat under simultaneous searches | ✅ | `backend/apps/arena/tests/test_duels.py` (real PostgreSQL, 6 threads) |
+| Server decides questions, clock, score and rating | ✅ | same file: wrong position, changed answer, foreign option, client score, late answer, strangers |
+| Elo rating, preliminary phase, floor | ✅ | `test_rating.py` |
+| Play without a live opponent (48 h), expiry, no discarding of bad runs | ✅ | `test_duels.py` |
+| Account erasure and export include duels | ✅ | `test_duels.py` |
+| App: search, countdown, play, reconnect, resign, result, review, table; 200 % text in 3 languages | ✅ | `mobile/test/widget/duel_flow_test.dart`, 7 new goldens |
+| Bot opponents, offline and unrated (PO request) | ✅ | `mobile/test/unit/bot_duel_test.dart`, `duel_flow_test.dart`, 3 new goldens |
+| App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
+| On a phone; two phones at once; load test of polling | ⏳ Not done | |
+
+Test results (local, 2026-12-28, after merging `main` with PRs #15, #16, #18 and #19): backend 388 passed, ruff clean, no missing migrations, OpenAPI current; Flutter 3.50.4 analyze 0 issues, 700 tests passed. With the bot opponents (app only, backend unchanged): analyze 0 issues, 716 passed (645 unit and widget, 71 golden). After merging `main` with PR #14: analyze 0 issues, 741 passed.
+
+Known limitations: needs a public server, Telegram sign-in and other learners before rated duels are useful outside testing; bot duels work without them. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.
 
 ## Keywords section (2026-12-28)
 

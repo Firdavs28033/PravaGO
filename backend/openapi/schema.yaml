@@ -4,6 +4,163 @@ info:
   version: 1.0.0
   description: PravaGO REST API v1 (docs/API_SPECIFICATION.md).
 paths:
+  /api/v1/arena/duels:
+    get:
+      operationId: arena_duels_list
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The last 20 duels
+    post:
+      operationId: arena_duels_create
+      description: Look for an opponent of a similar rating. Returns the duel already
+        in progress if there is one. Poll the duel while it is `waiting`.
+      tags:
+      - arena
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Duel state for this player (docs/DUELS.md §5)
+        '400':
+          description: RFC 9457 problem details
+        '409':
+          description: RFC 9457 problem details
+  /api/v1/arena/duels/{duel_id}:
+    get:
+      operationId: arena_duels_retrieve
+      description: 'Poll. While searching, the answer may carry another duel''s id:
+        follow it.'
+      parameters:
+      - in: path
+        name: duel_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Duel state for this player (docs/DUELS.md §5)
+        '404':
+          description: RFC 9457 problem details
+  /api/v1/arena/duels/{duel_id}/answers:
+    post:
+      operationId: arena_duels_answers_create
+      description: Answer the current question. Safe to repeat with the same option.
+      parameters:
+      - in: path
+        name: duel_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - arena
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Duel state for this player (docs/DUELS.md §5)
+        '400':
+          description: RFC 9457 problem details
+        '404':
+          description: RFC 9457 problem details
+        '409':
+          description: RFC 9457 problem details
+  /api/v1/arena/duels/{duel_id}/resign:
+    post:
+      operationId: arena_duels_resign_create
+      description: Resign, or cancel a search (204).
+      parameters:
+      - in: path
+        name: duel_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Duel state for this player (docs/DUELS.md §5)
+        '204':
+          description: No response body
+        '404':
+          description: RFC 9457 problem details
+  /api/v1/arena/duels/{duel_id}/start:
+    post:
+      operationId: arena_duels_start_create
+      description: Stop waiting and play now; an opponent can join within 48 hours.
+      parameters:
+      - in: path
+        name: duel_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Duel state for this player (docs/DUELS.md §5)
+        '404':
+          description: RFC 9457 problem details
+        '409':
+          description: RFC 9457 problem details
+  /api/v1/arena/leaderboard:
+    get:
+      operationId: arena_leaderboard_retrieve
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Top players and own rank
+  /api/v1/arena/me:
+    get:
+      operationId: arena_me_retrieve
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Nickname, rating, record, rank and the duel in progress
+  /api/v1/arena/me/nickname:
+    post:
+      operationId: arena_me_nickname_create
+      description: Draw another generated nickname. Free text is not accepted.
+      tags:
+      - arena
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Nickname, rating, record, rank and the duel in progress
   /api/v1/auth/guest:
     post:
       operationId: auth_guest_create
@@ -418,6 +575,20 @@ paths:
           description: Events after `since`, oldest first
 components:
   schemas:
+    AnswerRequest:
+      type: object
+      description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
+      properties:
+        position:
+          type: integer
+          maximum: 9
+          minimum: 0
+        option_id:
+          type: string
+          format: uuid
+      required:
+      - option_id
+      - position
     DeviceInfoRequest:
       type: object
       description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
@@ -595,6 +766,22 @@ components:
           description: Root-signed document (base64).
       required:
       - revocation_list
+    SearchRequest:
+      type: object
+      description: Rejects unknown fields on write endpoints (docs/SECURITY.md §4).
+      properties:
+        channel:
+          type: string
+          minLength: 1
+          maxLength: 16
+        pack_version:
+          type: integer
+          maximum: 9007199254740992
+          minimum: 1
+          format: int64
+      required:
+      - channel
+      - pack_version
     SignIn:
       type: object
       properties:

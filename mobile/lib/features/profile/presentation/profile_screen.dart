@@ -8,6 +8,7 @@ import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/widgets/badges.dart';
+import '../../../core/widgets/feature_tile.dart';
 import '../../../core/widgets/icon_chip.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
@@ -133,6 +134,18 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+            ),
+            const SizedBox(height: PgSpace.md),
+            FeatureTile(
+              key: const ValueKey('profile-duels'),
+              icon: Icons.sports_kabaddi_rounded,
+              color: context.pg.accent,
+              title: l.duelTitle,
+              subtitle: l.duelEntryDesc,
+              layout: Axis.horizontal,
+              soon: false,
+              locked: access.isLocked(Routes.duels),
+              onTap: () => context.go(Routes.duels),
             ),
             SectionHeader(l.learnTitle),
             PgCard(
