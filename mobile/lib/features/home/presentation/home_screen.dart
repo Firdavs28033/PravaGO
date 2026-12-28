@@ -52,10 +52,13 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Semantics(
                               header: true,
-                              child: Text(
-                                l.homeGreeting,
-                                style: context.text.headlineMedium?.copyWith(
-                                  color: PgArt.marking,
+                              child: MediaQuery.withClampedTextScaling(
+                                maxScaleFactor: PgTextScale.title,
+                                child: Text(
+                                  l.homeGreeting,
+                                  style: context.text.headlineMedium?.copyWith(
+                                    color: PgArt.marking,
+                                  ),
                                 ),
                               ),
                             ),

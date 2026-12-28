@@ -77,7 +77,7 @@ From the reference: **Inter** (fallback Roboto). Inter supports Latin and Cyrill
 | `label` | 12 / 16 | Medium 500 | labelSmall (bottom nav, chips) |
 | `display` (numbers, e.g. "72%") | 32–40 / 1.1 | Bold 700 | displaySmall, tabular figures |
 
-All text scales with the system font size up to 200 %; layouts must not clip at 130 % (CI golden tests at 1.0 / 1.3 / 2.0).
+All text scales with the system font size up to 200 %; layouts must not clip at 130 % (CI golden tests at 1.0 / 1.3 / 2.0). Exceptions (`PgTextScale`): the bottom bar, the text inside the readiness ring, the exam timer, counters and bottom buttons, and two large titles stop growing earlier, because full size does not fit 320 dp.
 
 Uzbek Latin apostrophes: use `ʻ` (U+02BB) for oʻ/gʻ and `ʼ` (U+02BC) for the tutuq belgisi in content; UI strings follow the same rule (checked in i18n lint).
 

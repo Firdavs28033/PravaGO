@@ -42,7 +42,7 @@ PravaGO (working name): AI-powered driving theory education platform for Uzbekis
 - `infra/`: Docker Compose, Dockerfiles. CI in `.github/workflows/`.
 
 ## Commands
-Mobile (`mobile/`, Flutter 3.50.3):
+Mobile (`mobile/`, Flutter 3.50.4):
 ```bash
 flutter pub get && flutter analyze && flutter test
 flutter test --update-goldens --tags golden     # only after an approved visual change

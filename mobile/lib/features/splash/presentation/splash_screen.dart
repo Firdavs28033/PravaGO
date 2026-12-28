@@ -54,7 +54,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         decoration: const BoxDecoration(gradient: PgGradients.hero),
         child: SafeArea(
           child: Center(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(PgSpace.xxl),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

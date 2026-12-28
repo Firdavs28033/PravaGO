@@ -6,7 +6,7 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 
 | Tool | Version | Where pinned |
 |---|---|---|
-| Flutter / Dart | 3.50.3 / 3.14.3 (stable) | `mobile/pubspec.yaml` (`environment`), CI `FLUTTER_VERSION` |
+| Flutter / Dart | 3.50.4 / 3.14.4 (stable) | `mobile/pubspec.yaml` (`environment`), CI `FLUTTER_VERSION` |
 | Java (Android build) | Temurin 17 | `.github/workflows/mobile.yml` |
 | Android Gradle Plugin / Kotlin | 9.3.1 / 2.4.20 | `mobile/android/settings.gradle.kts` (Flutter template defaults) |
 | Python | 3.13 | `backend/Dockerfile`, CI |

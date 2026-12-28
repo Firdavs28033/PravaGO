@@ -7,7 +7,7 @@ version: 0.1.0+1
 
 environment:
   sdk: ^3.14.3
-  flutter: 3.50.3
+  flutter: 3.50.4
 
 # Direct dependencies are pinned to exact versions (see docs/DEPENDENCIES.md).
 # Transitive versions are locked in pubspec.lock, which is committed.

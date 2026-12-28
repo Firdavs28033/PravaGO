@@ -309,19 +309,22 @@ class _TimerChip extends StatelessWidget {
           color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(PgRadius.full),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.timer_outlined, size: 18, color: color),
-            const SizedBox(width: PgSpace.xs),
-            Text(
-              formatDuration(remaining),
-              style: context.text.labelLarge?.copyWith(
-                color: color,
-                fontFeatures: const [FontFeature.tabularFigures()],
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: PgTextScale.control,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.timer_outlined, size: 18, color: color),
+              const SizedBox(width: PgSpace.xs),
+              Text(
+                formatDuration(remaining),
+                style: context.text.labelLarge?.copyWith(
+                  color: color,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -340,6 +343,8 @@ class _ExamQuestionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Leaves room for whole words in the bottom buttons on 320 dp phones.
+    const tight = EdgeInsets.symmetric(horizontal: PgSpace.sm);
     final l = AppLocalizations.of(context);
     final s = session;
     final q = s.current;
@@ -414,47 +419,53 @@ class _ExamQuestionView extends StatelessWidget {
                 PgSpace.screen,
                 PgSpace.md,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: OutlinedButton(
-                      onPressed: onFinish,
-                      child: Text(
-                        l.examFinishConfirm,
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: PgTextScale.compact,
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(padding: tight),
+                        onPressed: onFinish,
+                        child: Text(
+                          l.examFinishConfirm,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: PgSpace.sm),
-                  Expanded(
-                    flex: 3,
-                    child: s.confirmAnswers && !answered
-                        ? FilledButton(
-                            onPressed: s.pendingId == null ? null : s.confirm,
-                            child: Text(
-                              l.examConfirm,
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
+                    const SizedBox(width: PgSpace.sm),
+                    Expanded(
+                      flex: 3,
+                      child: s.confirmAnswers && !answered
+                          ? FilledButton(
+                              style: FilledButton.styleFrom(padding: tight),
+                              onPressed: s.pendingId == null ? null : s.confirm,
+                              child: Text(
+                                l.examConfirm,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                              ),
+                            )
+                          : FilledButton(
+                              style: FilledButton.styleFrom(padding: tight),
+                              onPressed: next == null
+                                  ? onFinish
+                                  : () => s.goTo(next),
+                              // Two lines rather than a cut label on large
+                              // font sizes.
+                              child: Text(
+                                next == null
+                                    ? l.examFinish
+                                    : l.examNextUnanswered,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
-                          )
-                        : FilledButton(
-                            onPressed: next == null
-                                ? onFinish
-                                : () => s.goTo(next),
-                            // Two lines rather than a cut label on large
-                            // font sizes.
-                            child: Text(
-                              next == null
-                                  ? l.examFinish
-                                  : l.examNextUnanswered,
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -776,7 +787,7 @@ class _OutcomeChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(PgRadius.md),
         child: Container(
-          width: 56,
+          constraints: const BoxConstraints(minWidth: 56),
           padding: const EdgeInsets.symmetric(vertical: PgSpace.xs),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.12),
@@ -786,6 +797,7 @@ class _OutcomeChip extends StatelessWidget {
           child: Column(
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(icon, size: 14, color: color),
