@@ -1,9 +1,12 @@
 @Tags(['golden'])
 library;
 
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pravago/app/router/routes.dart';
+import 'package:pravago/features/arena/presentation/arena_providers.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 
 import '../helpers/duel_app.dart';
@@ -145,5 +148,56 @@ void main() {
         ];
       },
     );
+  });
+
+  /// A guest against a bot: the level sheet, or the duel after [answers].
+  Future<void> bot(
+    WidgetTester tester,
+    String name, {
+    required int answers,
+    bool sheet = false,
+  }) async {
+    setScreen(tester);
+    var now = testNow;
+    await pumpApp(
+      tester,
+      location: Routes.duels,
+      now: () => now,
+      extraOverrides: [botRandomProvider.overrideWithValue(() => Random(3))],
+    );
+    final right = await correctOptionIds(tester);
+    await tester.tap(find.byKey(const ValueKey('duel-bot')));
+    await settleDuel(tester);
+    if (!sheet) {
+      await tester.tap(find.byKey(const ValueKey('duel-bot-medium')));
+      await settleDuel(tester);
+      now = now.add(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 1500));
+      await settleDuel(tester);
+      for (var i = 0; i < answers; i++) {
+        now = now.add(const Duration(seconds: 11));
+        await tapAnswer(tester, right, correct: i != 2);
+        await settleDuel(tester, const Duration(milliseconds: 150));
+      }
+    }
+    await precacheImages(tester);
+    await expectLater(
+      find.byType(PravaGoAppFinder.type),
+      matchesGoldenFile('goldens/${name}_light.png'),
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }
+
+  testWidgets('duel bot levels light', (tester) async {
+    await bot(tester, 'duel_bot_levels', answers: 0, sheet: true);
+  });
+
+  testWidgets('duel bot question light', (tester) async {
+    await bot(tester, 'duel_bot_question', answers: 4);
+  });
+
+  testWidgets('duel bot result light', (tester) async {
+    await bot(tester, 'duel_bot_result', answers: 10);
   });
 }

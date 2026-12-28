@@ -34,7 +34,7 @@ void main() {
   testWidgets('guest is asked to sign in', (tester) async {
     setScreen(tester);
     await pumpApp(tester, location: Routes.duels);
-    expect(find.text('Duel uchun hisob kerak'), findsOneWidget);
+    expect(find.text('Reytingli duel uchun hisob kerak'), findsOneWidget);
     await tester.tap(key('duel-sign-in'));
     await tester.pumpAndSettle();
     expect(find.text('Hisobga kirish'), findsWidgets);
@@ -230,6 +230,118 @@ void main() {
     expect(find.text('Raqib qidirilmoqda'), findsOneWidget);
     await close(tester);
   });
+
+  testWidgets('a guest plays a bot offline, and it says it is a bot', (
+    tester,
+  ) async {
+    setScreen(tester);
+    var now = testNow;
+    await pumpApp(tester, location: Routes.duels, now: () => now);
+    final right = await correctOptionIds(tester);
+    await tap(tester, key('duel-bot'));
+    expect(find.textContaining('kompyuter raqib'), findsOneWidget);
+    await tap(tester, key('duel-bot-easy'));
+    expect(find.text('Bot · Oson'), findsOneWidget);
+    expect(find.byType(AnswerOption), findsNothing); // countdown
+    now = now.add(const Duration(seconds: 4));
+    await poll(tester);
+    for (var i = 0; i < 10; i++) {
+      now = now.add(const Duration(seconds: 2));
+      await tapAnswer(tester, right, correct: true);
+      await settleDuel(tester, const Duration(milliseconds: 150));
+    }
+    expect(textOf(tester, 'duel-outcome'), 'Gʻalaba!');
+    expect(textOf(tester, 'duel-score'), startsWith('10 : '));
+    expect(key('duel-rating-change'), findsNothing);
+    expect(
+      find.text('Bot bilan duel reytingni oʻzgartirmaydi.'),
+      findsOneWidget,
+    );
+    await tap(tester, key('duel-again'));
+    expect(find.text('Bot · Oson'), findsOneWidget);
+    await tap(tester, key('duel-close'));
+    expect(find.textContaining('bot yutgan hisoblanadi'), findsOneWidget);
+    await tap(tester, key('duel-leave-confirm'));
+    expect(textOf(tester, 'duel-outcome'), 'Bu safar raqib yutdi');
+    await close(tester);
+  });
+
+  testWidgets('a search without result can go on against a bot', (
+    tester,
+  ) async {
+    setScreen(tester);
+    final (_, arena) = await pumpDuelApp(
+      tester,
+      location: Routes.duel(),
+      prepare: (a) => a.waitedMs = 13000,
+    );
+    await tap(tester, key('duel-search-bot'));
+    await tap(tester, key('duel-bot-hard'));
+    expect(arena.calls, contains('POST duels/duel-1/resign'));
+    expect(find.text('Bot · Qiyin'), findsOneWidget);
+    final calls = arena.calls.length;
+    await poll(tester);
+    expect(arena.calls.length, calls, reason: 'the server is not involved');
+    await close(tester);
+  });
+
+  testWidgets('a real opponent found while choosing a bot comes first', (
+    tester,
+  ) async {
+    setScreen(tester);
+    final (_, arena) = await pumpDuelApp(
+      tester,
+      location: Routes.duel(),
+      prepare: (a) => a.waitedMs = 13000,
+    );
+    await tap(tester, key('duel-search-bot'));
+    arena.opponentJoins();
+    await poll(tester);
+    await poll(tester);
+    expect(key('duel-bot-hard'), findsNothing);
+    expect(find.text('Ziyrak Burgut 1377'), findsOneWidget);
+    expect(arena.resigned, isFalse);
+    await close(tester);
+  });
+
+  testWidgets('without a connection the lobby still offers a bot', (
+    tester,
+  ) async {
+    setScreen(tester);
+    final (server, _) = await pumpDuelApp(tester, location: Routes.profile);
+    server.offline = true;
+    await tap(tester, key('profile-duels'));
+    expect(key('duel-retry'), findsOneWidget);
+    await tap(tester, key('duel-bot'));
+    await tap(tester, key('duel-bot-medium'));
+    expect(find.text('Bot · Oʻrta'), findsOneWidget);
+    await close(tester);
+  });
+
+  for (final lang in AppLanguage.values) {
+    testWidgets(
+      'bot screens fit at 200% text on a small phone (${lang.name})',
+      (tester) async {
+        setScreen(tester, size: const Size(320, 568), textScale: 2);
+        await pumpApp(
+          tester,
+          settings: AppSettings(
+            onboardingDone: true,
+            category: LicenceCategory.b,
+            language: lang,
+          ),
+          location: Routes.duels,
+        );
+        await tap(tester, key('duel-bot'));
+        await tap(tester, key('duel-bot-medium'));
+        await tap(tester, key('duel-close'));
+        await tap(tester, key('duel-leave-confirm'));
+        expect(key('duel-outcome'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await close(tester);
+      },
+    );
+  }
 
   for (final lang in AppLanguage.values) {
     testWidgets('screens fit at 200% text on a small phone (${lang.name})', (

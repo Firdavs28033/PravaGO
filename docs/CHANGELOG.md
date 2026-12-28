@@ -9,6 +9,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Backend app `arena`, `/api/v1/arena/*`, commands `settle_duels` (cron) and `duel_dev_opponent` (development only). Duels are part of the personal-data export and of account erasure.
 - App: "Duel" in Profil. Answers vibrate and shake as in practice. Needs a Telegram account and a connection; everything else stays offline.
 - Other players see a generated nickname, never the Telegram name or number.
+- Bot opponents in three levels, always labelled as bots: played on the phone without an account or connection, never rated (`docs/DUELS.md` §2.1).
 
 ### Added — road signs with search (2026-12-28)
 - Yoʻl belgilari: search by name or number, the number on every tile and on the sign's page, a heading for additional plates, and a page that explains why there are no signs yet.

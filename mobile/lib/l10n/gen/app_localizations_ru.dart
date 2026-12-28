@@ -1415,7 +1415,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get duelEntryDesc => 'Сразитесь с другим учеником и поднимите рейтинг';
 
   @override
-  String get duelSignInTitle => 'Для дуэли нужен аккаунт';
+  String get duelSignInTitle => 'Для рейтинговой дуэли нужен аккаунт';
 
   @override
   String get duelSignInBody =>
@@ -1590,4 +1590,35 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get duelRetry => 'Повторить';
+
+  @override
+  String get duelBotPlay => 'Играть с ботом';
+
+  @override
+  String get duelBotPick => 'Выберите уровень бота';
+
+  @override
+  String get duelBotNote =>
+      'Бот — компьютерный соперник. Аккаунт и интернет не нужны, рейтинг не меняется.';
+
+  @override
+  String get duelBotEasy => 'Лёгкий';
+
+  @override
+  String get duelBotMedium => 'Средний';
+
+  @override
+  String get duelBotHard => 'Сложный';
+
+  @override
+  String duelBotName(String level) {
+    return 'Бот · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Если выйти сейчас, победа достанется боту. Рейтинг не изменится.';
+
+  @override
+  String get duelNotRatedBot => 'Дуэль с ботом не меняет рейтинг.';
 }

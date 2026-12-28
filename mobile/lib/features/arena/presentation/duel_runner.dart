@@ -3,11 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../practice/domain/content.dart';
-import '../data/arena_api.dart';
 import '../domain/duel.dart';
 
 /// Drives one duel screen: search, polling, answers and reconnecting. The
-/// server owns the duel; this only follows its state.
+/// backend (the server, or a bot duel) owns the duel; this only follows it.
 class DuelRunner extends ChangeNotifier {
   DuelRunner({
     required this._api,
@@ -17,7 +16,7 @@ class DuelRunner extends ChangeNotifier {
     required this._clock,
   });
 
-  final ArenaApi _api;
+  final DuelBackend _api;
   final String channel;
   final int packVersion;
   final Future<List<PracticeQuestion>> Function(List<String>) _loadQuestions;

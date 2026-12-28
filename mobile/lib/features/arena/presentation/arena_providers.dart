@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/gen/app_localizations.dart';
@@ -8,6 +10,9 @@ import '../domain/duel.dart';
 final arenaApiProvider = Provider<ArenaApi>(
   (ref) => ArenaApi(ref.watch(accountApiProvider)),
 );
+
+/// Overridden in tests to make a bot duel reproducible.
+final botRandomProvider = Provider<Random Function()>((ref) => Random.new);
 
 /// The server's data is shown as it is now: nothing here is kept offline, and
 /// a failed call is retried by the learner, not in the background.

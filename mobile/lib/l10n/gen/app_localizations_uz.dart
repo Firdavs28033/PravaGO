@@ -1420,7 +1420,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Boshqa oʻquvchi bilan bellashing, reytingingizni oshiring';
 
   @override
-  String get duelSignInTitle => 'Duel uchun hisob kerak';
+  String get duelSignInTitle => 'Reytingli duel uchun hisob kerak';
 
   @override
   String get duelSignInBody =>
@@ -1596,6 +1596,37 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get duelRetry => 'Qayta urinish';
+
+  @override
+  String get duelBotPlay => 'Bot bilan oʻynash';
+
+  @override
+  String get duelBotPick => 'Bot darajasini tanlang';
+
+  @override
+  String get duelBotNote =>
+      'Bot — kompyuter raqib. Hisob ham, internet ham kerak emas, reyting oʻzgarmaydi.';
+
+  @override
+  String get duelBotEasy => 'Oson';
+
+  @override
+  String get duelBotMedium => 'Oʻrta';
+
+  @override
+  String get duelBotHard => 'Qiyin';
+
+  @override
+  String duelBotName(String level) {
+    return 'Bot · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Hozir chiqsangiz, bot yutgan hisoblanadi. Reytingingiz oʻzgarmaydi.';
+
+  @override
+  String get duelNotRatedBot => 'Bot bilan duel reytingni oʻzgartirmaydi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -3009,7 +3040,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
       'Бошқа ўқувчи билан беллашинг, рейтингингизни оширинг';
 
   @override
-  String get duelSignInTitle => 'Дуэл учун ҳисоб керак';
+  String get duelSignInTitle => 'Рейтингли дуэл учун ҳисоб керак';
 
   @override
   String get duelSignInBody =>
@@ -3184,4 +3215,35 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get duelRetry => 'Қайта уриниш';
+
+  @override
+  String get duelBotPlay => 'Бот билан ўйнаш';
+
+  @override
+  String get duelBotPick => 'Бот даражасини танланг';
+
+  @override
+  String get duelBotNote =>
+      'Бот — компьютер рақиб. Ҳисоб ҳам, интернет ҳам керак эмас, рейтинг ўзгармайди.';
+
+  @override
+  String get duelBotEasy => 'Осон';
+
+  @override
+  String get duelBotMedium => 'Ўрта';
+
+  @override
+  String get duelBotHard => 'Қийин';
+
+  @override
+  String duelBotName(String level) {
+    return 'Бот · $level';
+  }
+
+  @override
+  String get duelLeaveBotBody =>
+      'Ҳозир чиқсангиз, бот ютган ҳисобланади. Рейтингингиз ўзгармайди.';
+
+  @override
+  String get duelNotRatedBot => 'Бот билан дуэл рейтингни ўзгартирмайди.';
 }

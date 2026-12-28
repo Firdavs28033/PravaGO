@@ -2577,7 +2577,7 @@ abstract class AppLocalizations {
   /// No description provided for @duelSignInTitle.
   ///
   /// In uz, this message translates to:
-  /// **'Duel uchun hisob kerak'**
+  /// **'Reytingli duel uchun hisob kerak'**
   String get duelSignInTitle;
 
   /// No description provided for @duelSignInBody.
@@ -2873,6 +2873,60 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qayta urinish'**
   String get duelRetry;
+
+  /// No description provided for @duelBotPlay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bot bilan oʻynash'**
+  String get duelBotPlay;
+
+  /// No description provided for @duelBotPick.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bot darajasini tanlang'**
+  String get duelBotPick;
+
+  /// No description provided for @duelBotNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bot — kompyuter raqib. Hisob ham, internet ham kerak emas, reyting oʻzgarmaydi.'**
+  String get duelBotNote;
+
+  /// No description provided for @duelBotEasy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oson'**
+  String get duelBotEasy;
+
+  /// No description provided for @duelBotMedium.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻrta'**
+  String get duelBotMedium;
+
+  /// No description provided for @duelBotHard.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qiyin'**
+  String get duelBotHard;
+
+  /// No description provided for @duelBotName.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bot · {level}'**
+  String duelBotName(String level);
+
+  /// No description provided for @duelLeaveBotBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir chiqsangiz, bot yutgan hisoblanadi. Reytingingiz oʻzgarmaydi.'**
+  String get duelLeaveBotBody;
+
+  /// No description provided for @duelNotRatedBot.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bot bilan duel reytingni oʻzgartirmaydi.'**
+  String get duelNotRatedBot;
 }
 
 class _AppLocalizationsDelegate

@@ -18,22 +18,29 @@ import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../exam/presentation/exam_screen.dart' show formatDuration;
+import '../../practice/data/content_repository.dart';
 import '../../practice/domain/content.dart';
 import '../../practice/presentation/widgets/content_gate.dart';
 import '../../practice/presentation/widgets/question_review_sheet.dart';
 import '../../practice/presentation/widgets/question_visual.dart';
+import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../domain/bot_duel.dart';
 import '../domain/duel.dart';
 import 'arena_providers.dart';
+import 'bot_level_sheet.dart';
 import 'duel_lobby_screen.dart';
 import 'duel_runner.dart';
 
 /// One duel from the search to the result.
 class DuelScreen extends ConsumerStatefulWidget {
-  const DuelScreen({super.key, this.duelId});
+  const DuelScreen({super.key, this.duelId, this.bot});
 
   /// Null = look for a new opponent.
   final String? duelId;
+
+  /// Play against this computer opponent instead.
+  final DuelBotLevel? bot;
 
   @override
   ConsumerState<DuelScreen> createState() => _DuelScreenState();
@@ -43,6 +50,8 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
     with WidgetsBindingObserver {
   DuelRunner? _runner;
   Timer? _second;
+  late DuelBotLevel? _bot = widget.bot;
+  bool _picking = false;
 
   @override
   void initState() {
@@ -58,13 +67,20 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
   Future<void> _open(String? id) async {
     final content = await ref.read(contentStateProvider.future);
     final repo = await ref.read(contentRepositoryProvider.future);
-    final session = await ref.read(authControllerProvider.future);
+    final bot = _bot;
+    final session = bot != null
+        ? null
+        : await ref.read(authControllerProvider.future);
     if (!mounted) return;
     final manifest = content.manifest;
-    if (session == null) return context.go(Routes.duels);
+    if (bot == null && session == null) return context.go(Routes.duels);
     if (repo == null || manifest == null) return; // ContentGate explains
+    final backend = bot == null
+        ? ref.read(arenaApiProvider)
+        : await _botDuel(bot, repo);
+    if (!mounted) return;
     final runner = DuelRunner(
-      api: ref.read(arenaApiProvider),
+      api: backend,
       channel: manifest.channel,
       packVersion: manifest.packVersion,
       loadQuestions: repo.questionsByRevisionId,
@@ -75,8 +91,44 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
     await runner.open(id);
   }
 
+  Future<BotDuel> _botDuel(DuelBotLevel level, ContentRepository repo) async {
+    final random = ref.read(botRandomProvider)();
+    final clock = ref.read(nowProvider);
+    final ids = await repo.categoryQuestionIds(
+      ref.read(settingsControllerProvider).category ?? LicenceCategory.b,
+    );
+    final questions = await repo.questionsByQuestionId(
+      (ids..shuffle(random)).take(BotDuel.questionCount).toList(),
+    );
+    return BotDuel(
+      level: level,
+      questions: questions,
+      clock: clock,
+      random: random,
+    );
+  }
+
+  /// From an unsuccessful search to a computer opponent.
+  Future<void> _switchToBot() async {
+    final runner = _runner!;
+    _picking = true;
+    final level = await pickBotLevel(context);
+    _picking = false;
+    if (level == null || !mounted) return;
+    // A real opponent turned up while the learner was choosing.
+    if (runner.state?.status != DuelStatus.waiting) return;
+    final matched = await runner.resign();
+    if (matched || !mounted) return;
+    _bot = level;
+    await _open(null);
+  }
+
   void _onChange() {
     if (!mounted) return;
+    if (_picking && _runner?.state?.status != DuelStatus.waiting) {
+      _picking = false;
+      Navigator.of(context).pop();
+    }
     if (_runner?.error == DuelFailure.signedOut) {
       unawaited(ref.read(authControllerProvider.notifier).markSignedOut());
       context.go(Routes.duels);
@@ -118,7 +170,11 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
       builder: (context) => AlertDialog(
         title: Text(l.duelLeaveTitle),
         content: Text(
-          s.opponent == null ? l.duelLeaveAloneBody : l.duelLeaveBody,
+          s.bot != null
+              ? l.duelLeaveBotBody
+              : s.opponent == null
+              ? l.duelLeaveAloneBody
+              : l.duelLeaveBody,
         ),
         actions: [
           TextButton(
@@ -186,7 +242,9 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
     if (runner == null || s == null) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (s.status == DuelStatus.waiting) return _Searching(runner: runner);
+    if (s.status == DuelStatus.waiting) {
+      return _Searching(runner: runner, onBot: _switchToBot);
+    }
     if (s.playing && runner.question != null) {
       return runner.startsIn > Duration.zero
           ? _Countdown(runner: runner)
@@ -201,12 +259,13 @@ class _DuelScreenState extends ConsumerState<DuelScreen>
 }
 
 class _Searching extends StatelessWidget {
-  const _Searching({required this.runner});
+  const _Searching({required this.runner, required this.onBot});
 
   /// By then a waiting opponent would normally have been found.
   static const _offerAfter = Duration(seconds: 12);
 
   final DuelRunner runner;
+  final VoidCallback onBot;
 
   @override
   Widget build(BuildContext context) {
@@ -239,19 +298,33 @@ class _Searching extends StatelessWidget {
               ),
             ),
             const SizedBox(height: PgSpace.xl),
-            if (offer)
+            if (offer) ...[
               FilledButton(
                 key: const ValueKey('duel-play-now'),
                 onPressed: runner.startAlone,
                 child: Text(l.duelPlayNow),
-              )
-            else if (!still)
+              ),
+              const SizedBox(height: PgSpace.sm),
+              OutlinedButton.icon(
+                key: const ValueKey('duel-search-bot'),
+                onPressed: onBot,
+                icon: const Icon(botIcon),
+                label: Text(l.duelBotPlay),
+              ),
+            ] else if (!still)
               const Center(child: CircularProgressIndicator()),
           ],
         ),
       ),
     );
   }
+}
+
+String opponentName(AppLocalizations l, DuelState s) {
+  if (s.bot case final bot?) return botName(l, bot);
+  final o = s.opponent;
+  if (o == null) return l.duelOpponentUnknown;
+  return o.nickname ?? l.duelOpponentDeleted;
 }
 
 /// The two players side by side.
@@ -314,9 +387,9 @@ class _Versus extends StatelessWidget {
           )
         else
           side(
-            o.nickname ?? l.duelOpponentDeleted,
+            opponentName(l, state),
             o.rating,
-            Icons.person_rounded,
+            state.bot == null ? Icons.person_rounded : botIcon,
           ),
       ],
     );
@@ -512,9 +585,7 @@ class _ScoreBar extends StatelessWidget {
               ),
             ),
             side(
-              name: o == null
-                  ? l.duelOpponentUnknown
-                  : o.nickname ?? l.duelOpponentDeleted,
+              name: opponentName(l, s),
               answered: o?.answered,
               correct: o?.correct,
               align: CrossAxisAlignment.end,
@@ -555,6 +626,7 @@ class _Outcome extends StatelessWidget {
           _ when o?.resigned ?? false => l.duelOpponentResigned,
           DuelResult(rated: false, unratedReason: 'suspicious') =>
             l.duelNotRatedFast,
+          DuelResult(rated: false) when s.bot != null => l.duelNotRatedBot,
           DuelResult(rated: false) => l.duelNotRated,
           _ => null,
         },

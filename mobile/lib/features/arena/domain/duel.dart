@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-/// Rated duels as the server reports them (docs/DUELS.md §5). Scores, clocks
-/// and ratings are always the server's; the app never computes them.
+import 'bot_duel.dart';
+
+/// Duels as the server reports them (docs/DUELS.md §5). In a duel between
+/// learners, scores, clocks and ratings are always the server's; only a duel
+/// against a bot ([BotDuel]) is run by the app.
 
 typedef Json = Map<String, Object?>;
 
@@ -126,6 +129,7 @@ class DuelState {
     required this.revisionId,
     required this.result,
     required this.review,
+    this.bot,
   });
 
   factory DuelState.fromJson(Json j) {
@@ -170,6 +174,9 @@ class DuelState {
   final String? revisionId;
   final DuelResult? result;
   final List<ReviewItem> review;
+
+  /// Set when the opponent is a computer, null for a real player.
+  final DuelBotLevel? bot;
 
   bool get playing => revisionId != null;
 }
@@ -299,6 +306,22 @@ class Leaderboard {
   final int myRating;
   final int myGames;
   final int minGames;
+}
+
+/// Where a duel is played: the server, or the phone against a bot.
+abstract interface class DuelBackend {
+  /// Starts a search, or returns the duel already in progress.
+  Future<DuelState> search({required String channel, required int packVersion});
+
+  Future<DuelState> poll(String id);
+
+  Future<DuelState> startAlone(String id);
+
+  /// Safe to repeat: a second copy of the same answer is ignored.
+  Future<DuelState> answer(String id, int position, String optionId);
+
+  /// Null when it was only a search and is now cancelled.
+  Future<DuelState?> resign(String id);
 }
 
 enum DuelFailure {

@@ -32,6 +32,10 @@ abstract final class Routes {
       ? duelPath
       : Uri(path: duelPath, queryParameters: {'id': id}).toString();
 
+  /// A duel against a computer opponent of the given level.
+  static String botDuel(String level) =>
+      Uri(path: duelPath, queryParameters: {'bot': level}).toString();
+
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';
 

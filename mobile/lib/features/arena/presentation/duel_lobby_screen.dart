@@ -14,6 +14,7 @@ import '../../account/presentation/account_providers.dart';
 import '../../practice/presentation/widgets/content_gate.dart';
 import '../domain/duel.dart';
 import 'arena_providers.dart';
+import 'bot_level_sheet.dart';
 
 /// Rating, record and recent duels; the way into a new duel.
 class DuelLobbyScreen extends ConsumerWidget {
@@ -31,10 +32,16 @@ class DuelLobbyScreen extends ConsumerWidget {
             icon: Icons.sports_kabaddi_rounded,
             title: l.duelSignInTitle,
             body: l.duelSignInBody,
-            action: FilledButton(
-              key: const ValueKey('duel-sign-in'),
-              onPressed: () => context.go(Routes.signIn),
-              child: Text(l.accountSignIn),
+            action: Column(
+              children: [
+                FilledButton(
+                  key: const ValueKey('duel-sign-in'),
+                  onPressed: () => context.go(Routes.signIn),
+                  child: Text(l.accountSignIn),
+                ),
+                const SizedBox(height: PgSpace.sm),
+                const PlayBotButton(),
+              ],
             ),
           ),
           AsyncData() => const _Lobby(),
@@ -45,11 +52,36 @@ class DuelLobbyScreen extends ConsumerWidget {
   }
 }
 
+/// Offers a computer opponent; needs neither an account nor a connection.
+class PlayBotButton extends StatelessWidget {
+  const PlayBotButton({super.key});
+
+  Future<void> _play(BuildContext context) async {
+    final level = await pickBotLevel(context);
+    if (level == null || !context.mounted) return;
+    await context.push(Routes.botDuel(level.name));
+  }
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    key: const ValueKey('duel-bot'),
+    onPressed: () => _play(context),
+    icon: const Icon(botIcon),
+    label: Text(AppLocalizations.of(context).duelBotPlay),
+  );
+}
+
 class DuelErrorView extends StatelessWidget {
-  const DuelErrorView({super.key, required this.error, required this.onRetry});
+  const DuelErrorView({
+    super.key,
+    required this.error,
+    required this.onRetry,
+    this.offerBot = false,
+  });
 
   final Object error;
   final VoidCallback onRetry;
+  final bool offerBot;
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +90,18 @@ class DuelErrorView extends StatelessWidget {
       icon: Icons.cloud_off_rounded,
       title: l.duelTitle,
       body: duelFailureText(l, error),
-      action: FilledButton.tonal(
-        key: const ValueKey('duel-retry'),
-        onPressed: onRetry,
-        child: Text(l.duelRetry),
+      action: Column(
+        children: [
+          FilledButton.tonal(
+            key: const ValueKey('duel-retry'),
+            onPressed: onRetry,
+            child: Text(l.duelRetry),
+          ),
+          if (offerBot) ...[
+            const SizedBox(height: PgSpace.sm),
+            const PlayBotButton(),
+          ],
+        ],
       ),
     );
   }
@@ -96,6 +136,8 @@ class _Lobby extends ConsumerWidget {
                 value.currentDuel == null ? l.duelStart : l.duelContinue,
               ),
             ),
+            const SizedBox(height: PgSpace.sm),
+            const PlayBotButton(),
             const SizedBox(height: PgSpace.sm),
             OutlinedButton.icon(
               key: const ValueKey('duel-leaderboard'),
@@ -133,7 +175,11 @@ class _Lobby extends ConsumerWidget {
           ],
         ),
       ),
-      AsyncError(:final error) => DuelErrorView(error: error, onRetry: reload),
+      AsyncError(:final error) => DuelErrorView(
+        error: error,
+        onRetry: reload,
+        offerBot: true,
+      ),
       _ => const Center(child: CircularProgressIndicator()),
     };
   }

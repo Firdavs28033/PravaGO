@@ -6,7 +6,7 @@ PO request 2026-12-28: a competitive, rated duel mode that works like online che
 - Two learners get the same 10 questions in the same order and 5 minutes each. Each goes at their own pace.
 - More correct answers win. With equal scores the faster player wins; less than 2 seconds apart, or both without a correct answer, is a draw.
 - Unanswered questions count as not correct. Resigning against an opponent loses at once.
-- Needs a Telegram account and a connection. Guests see why and can sign in.
+- Needs a Telegram account and a connection. Guests see why and can sign in, or play a bot (§2.1).
 - Duel answers do not enter practice statistics, mistakes or the readiness estimate: answers given against the clock would distort them. After the duel every question can be reviewed with its explanation.
 
 ## 2. Finding an opponent
@@ -14,7 +14,23 @@ PO request 2026-12-28: a competitive, rated duel mode that works like online che
 2. **Someone else's open duel** (after 8 seconds of searching): another learner already played these questions alone. Their score stays hidden until the second player has finished. Window ±400, also growing.
 3. **Play now** (offered after 12 seconds): the learner plays alone, and the seat stays free for 48 hours. If nobody takes it, the rating does not change. At most 5 such duels wait at a time.
 
-This keeps the mode usable with few learners, and every opponent is a real person: there are no hidden computer players.
+This keeps the mode usable with few learners. Every opponent found by the search is a real person: there are no hidden computer players.
+
+### 2.1 Bots
+PO request 2026-12-28: a learner without an opponent can play a bot. "Bot bilan oʻynash" is in the lobby, on the sign-in and no-connection pages, and on the search screen next to "play now". A real opponent who turns up while the bot's level is being chosen comes first.
+
+- The opponent is always shown as "Bot" with its level and a robot icon.
+- Played entirely on the phone (`mobile/lib/features/arena/domain/bot_duel.dart`): no account, server or connection. Same rules and clock as §1, with questions of the learner's category from the installed pack.
+- **Never rated** and not kept in the history: the phone runs the duel, so its result cannot be trusted for a rating, and an easy bot would let anyone collect points.
+- The bot's answers and times are drawn before the start, so the learner's play does not influence them. When the learner finishes first, the result comes at once.
+
+| Level | Right answers | Time per question |
+|---|---|---|
+| Oson | 55 % | 14–26 s |
+| Oʻrta | 75 % | 9–18 s |
+| Qiyin | 92 % | 5–11 s |
+
+The levels are our estimates, not measured from learners; they are the constants of `DuelBotLevel`.
 
 A search counts as alive for 8 seconds after the last poll, so a closed app is never matched. The same two players can meet at most 5 times in 24 hours.
 

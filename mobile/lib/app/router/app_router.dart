@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/account/presentation/sign_in_screen.dart';
+import '../../features/arena/domain/bot_duel.dart';
 import '../../features/arena/presentation/duel_lobby_screen.dart';
 import '../../features/arena/presentation/duel_screen.dart';
 import '../../features/arena/presentation/leaderboard_screen.dart';
@@ -82,8 +83,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.duelPath,
-        builder: (context, state) =>
-            DuelScreen(duelId: state.uri.queryParameters['id']),
+        builder: (context, state) => DuelScreen(
+          duelId: state.uri.queryParameters['id'],
+          bot: DuelBotLevel.parse(state.uri.queryParameters['bot']),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),

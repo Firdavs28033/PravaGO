@@ -894,7 +894,7 @@
   "sceneRouteLaneLeft": "Chap boʻlak",
   "duelTitle": "Duel",
   "duelEntryDesc": "Boshqa oʻquvchi bilan bellashing, reytingingizni oshiring",
-  "duelSignInTitle": "Duel uchun hisob kerak",
+  "duelSignInTitle": "Reytingli duel uchun hisob kerak",
   "duelSignInBody": "Reyting hisobingizga bogʻlanadi. Boshqa oʻyinchilar ismingizni ham, raqamingizni ham koʻrmaydi, faqat taxallusingizni koʻradi.",
   "duelRating": "Reyting",
   "duelProvisional": "Dastlabki reyting: birinchi 10 ta duelda tezroq oʻzgaradi",
@@ -951,5 +951,15 @@
   "duelLeaveConfirm": "Chiqish",
   "duelErrTooMany": "5 ta duelingiz raqib kutmoqda. Avval ulardan biri tugashi kerak.",
   "duelErrContent": "Savollar toʻplamingiz server bilan mos emas. Profil boʻlimida yangilanishni tekshiring.",
-  "duelRetry": "Qayta urinish"
+  "duelRetry": "Qayta urinish",
+  "duelBotPlay": "Bot bilan oʻynash",
+  "duelBotPick": "Bot darajasini tanlang",
+  "duelBotNote": "Bot — kompyuter raqib. Hisob ham, internet ham kerak emas, reyting oʻzgarmaydi.",
+  "duelBotEasy": "Oson",
+  "duelBotMedium": "Oʻrta",
+  "duelBotHard": "Qiyin",
+  "duelBotName": "Bot · {level}",
+  "@duelBotName": {"placeholders": {"level": {"type": "String"}}},
+  "duelLeaveBotBody": "Hozir chiqsangiz, bot yutgan hisoblanadi. Reytingingiz oʻzgarmaydi.",
+  "duelNotRatedBot": "Bot bilan duel reytingni oʻzgartirmaydi."
 }

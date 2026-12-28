@@ -3,7 +3,7 @@ import '../../account/domain/auth_models.dart';
 import '../domain/duel.dart';
 
 /// REST client for `/arena/*`.
-class ArenaApi {
+class ArenaApi implements DuelBackend {
   ArenaApi(this._api);
 
   final AccountApi _api;
@@ -57,7 +57,7 @@ class ArenaApi {
       DuelSummary.fromJson(d as Json),
   ];
 
-  /// Starts a search, or returns the duel already in progress.
+  @override
   Future<DuelState> search({
     required String channel,
     required int packVersion,
@@ -68,13 +68,15 @@ class ArenaApi {
     }),
   );
 
+  @override
   Future<DuelState> poll(String id) async =>
       DuelState.fromJson(await _call('GET', 'duels/$id'));
 
+  @override
   Future<DuelState> startAlone(String id) async =>
       DuelState.fromJson(await _call('POST', 'duels/$id/start'));
 
-  /// Safe to repeat: the server ignores a second copy of the same answer.
+  @override
   Future<DuelState> answer(String id, int position, String optionId) async =>
       DuelState.fromJson(
         await _call('POST', 'duels/$id/answers', {
@@ -83,7 +85,7 @@ class ArenaApi {
         }),
       );
 
-  /// Null when it was only a search and is now cancelled.
+  @override
   Future<DuelState?> resign(String id) async {
     final body = await _callOrEmpty('POST', 'duels/$id/resign');
     return body == null ? null : DuelState.fromJson(body);

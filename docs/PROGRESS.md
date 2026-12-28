@@ -207,9 +207,10 @@ Known limitations:
 | Play without a live opponent (48 h), expiry, no discarding of bad runs | ✅ | `test_duels.py` |
 | Account erasure and export include duels | ✅ | `test_duels.py` |
 | App: search, countdown, play, reconnect, resign, result, review, table; 200 % text in 3 languages | ✅ | `mobile/test/widget/duel_flow_test.dart`, 7 new goldens |
+| Bot opponents, offline and unrated (PO request) | ✅ | `mobile/test/unit/bot_duel_test.dart`, `duel_flow_test.dart`, 3 new goldens |
 | App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
 | On a phone; two phones at once; load test of polling | ⏳ Not done | |
 
-Test results (local, 2026-12-28, after merging `main` with PRs #15, #16, #18 and #19): backend 388 passed, ruff clean, no missing migrations, OpenAPI current; Flutter 3.50.4 analyze 0 issues, 700 tests passed (632 unit and widget, 68 golden).
+Test results (local, 2026-12-28, after merging `main` with PRs #15, #16, #18 and #19): backend 388 passed, ruff clean, no missing migrations, OpenAPI current; Flutter 3.50.4 analyze 0 issues, 700 tests passed. With the bot opponents (app only, backend unchanged): analyze 0 issues, 716 passed (645 unit and widget, 71 golden).
 
-Known limitations: needs a public server, Telegram sign-in and other learners before it is useful outside testing. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.
+Known limitations: needs a public server, Telegram sign-in and other learners before rated duels are useful outside testing; bot duels work without them. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.
