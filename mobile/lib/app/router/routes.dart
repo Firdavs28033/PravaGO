@@ -21,6 +21,13 @@ abstract final class Routes {
   static const marathon = '/learn/marathon';
   static const saved = '/learn/saved';
   static const search = '/learn/search';
+  static const keywords = '/learn/keywords';
+
+  /// Full-screen keyword memorising run; `group` limits it to one topic.
+  static const keywordDrillPath = '/keywords/drill';
+  static String keywordDrill(String? group) => group == null
+      ? keywordDrillPath
+      : '$keywordDrillPath?group=${Uri.encodeQueryComponent(group)}';
 
   /// Duel lobby and rating table (inside the Profil tab).
   static const duels = '/profile/duels';

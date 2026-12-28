@@ -132,6 +132,7 @@ void main() {
       Routes.tickets,
       Routes.mistakes,
       Routes.signs,
+      Routes.keywords,
       Routes.marathon,
       Routes.saved,
       Routes.search,
@@ -156,6 +157,29 @@ void main() {
         await scrollThrough(tester);
         expect(tester.takeException(), isNull, reason: 'tab $i');
       }
+    });
+
+    testWidgets('200% text: memorising keywords (${lang.code})', (
+      tester,
+    ) async {
+      await open(tester, lang, Routes.keywordDrill(null));
+      final reveal = find.byKey(const ValueKey('keyword-reveal'));
+      final remembered = find.byKey(const ValueKey('keyword-remembered'));
+      var cards = 0;
+      while (reveal.evaluate().isNotEmpty) {
+        await scrollThrough(tester);
+        await tester.tap(reveal);
+        await tester.pump();
+        await scrollThrough(tester);
+        expect(tester.takeException(), isNull, reason: 'card $cards');
+        await tester.tap(remembered);
+        await tester.pump();
+        cards++;
+      }
+      expect(cards, greaterThan(0));
+      await settle(tester);
+      await scrollThrough(tester);
+      expect(tester.takeException(), isNull, reason: 'finished');
     });
 
     testWidgets('200% text: practice question, answer and result '

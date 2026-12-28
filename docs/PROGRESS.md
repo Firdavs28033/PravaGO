@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (rated duels).
+Last updated: 2026-12-28 (rated duels, keywords section and app improvements merged).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -14,8 +14,9 @@ Last updated: 2026-12-28 (rated duels).
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
-| 7 (part) | Rated duels, requested early by the PO | 🔎 In review. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
-| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 merged (PR #15); stages 2–4 in review |
+| 7 (part) | Rated duels, requested early by the PO | ✅ Merged (PR #17), with bot opponents. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
+| 5b++ | Keywords section ("Kalit soʻzlar") | ✅ Merged (PR #14, `f7295dd`). No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
+| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | ✅ All four stages merged (PR #15 `3ca16e4`, PR #16 `45e5042`, PR #18 `489aa4e`, PR #19 `2ebee9e`); not checked on a real phone yet |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -27,9 +28,9 @@ Last updated: 2026-12-28 (rated duels).
 | Stage | Content | Status |
 |---|---|---|
 | 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | ✅ Merged (PR #15, `3ca16e4`) |
-| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | 🔎 In review (PR #16) |
-| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | 🔎 In review (PR #18) |
-| 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | 🔎 In review: 254 of 297 signs, none reviewed by an instructor |
+| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | ✅ Merged (PR #16, `45e5042`) |
+| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | ✅ Merged (PR #18, `489aa4e`) |
+| 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | ✅ Merged (PR #19, `2ebee9e`): 254 of 297 signs, none reviewed by an instructor |
 
 Stage 1 test results (local, 2026-12-28): backend 340 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 605 tests passed (full run: 600 of 604; the other 4 were the Profil goldens showing the new rows, regenerated; 1 golden test added after it).
 
@@ -211,6 +212,18 @@ Known limitations:
 | App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
 | On a phone; two phones at once; load test of polling | ⏳ Not done | |
 
-Test results (local, 2026-12-28, after merging `main` with PRs #15, #16, #18 and #19): backend 388 passed, ruff clean, no missing migrations, OpenAPI current; Flutter 3.50.4 analyze 0 issues, 700 tests passed. With the bot opponents (app only, backend unchanged): analyze 0 issues, 716 passed (645 unit and widget, 71 golden).
+Test results (local, 2026-12-28, after merging `main` with PRs #15, #16, #18 and #19): backend 388 passed, ruff clean, no missing migrations, OpenAPI current; Flutter 3.50.4 analyze 0 issues, 700 tests passed. With the bot opponents (app only, backend unchanged): analyze 0 issues, 716 passed (645 unit and widget, 71 golden). After merging `main` with PR #14: analyze 0 issues, 741 passed.
 
 Known limitations: needs a public server, Telegram sign-in and other learners before rated duels are useful outside testing; bot duels work without them. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.
+
+## Keywords section (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 53 cards in 3 languages, each with its rule clause | ✅ | `mobile/test/unit/keywords_test.dart` |
+| Topic filter, memorising mode, progress kept on the device, offline | ✅ | `mobile/test/widget/keywords_flow_test.dart` |
+| Hidden in production until an instructor approves the cards | ✅ | same file |
+| Instructor check; human review of the Uzbek Cyrillic and Russian texts | ⏳ Not done | `KEYWORDS.md` |
+| Phone run | ⏳ Not done | |
+
+Test results (local, 2026-12-28): Flutter 3.50.4, analyze 0 issues, 704 of 704 tests passed after merging `main` with PRs #13, #15, #16, #18 and #19 (25 new, 4 of them goldens; 6 open the section and run the memorising mode with 200 % text on a 320 dp phone in three languages). The backend is unchanged and its tests were not run. Security: the section reads one bundled file, sends nothing over the network and stores only card ids.
