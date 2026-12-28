@@ -108,6 +108,35 @@ void main() {
     expect((record.correct, record.unanswered), (correct, 0));
     expect(record.passed, isTrue);
     expect(record.endReason, ExamEndReason.submitted);
+
+    // The two mistakes are listed and open their review.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('exam-wrong-12')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Xato savollar'), findsOneWidget);
+    expect(find.byKey(const ValueKey('exam-wrong-5')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey &&
+            '${(w.key! as ValueKey).value}'.startsWith('exam-wrong-'),
+      ),
+      findsNWidgets(2),
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('exam-wrong-12')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('exam-wrong-12')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<AnswerOption>(find.byType(AnswerOption))
+          .map((o) => o.state),
+      containsAll([AnswerState.correct, AnswerState.wrong]),
+    );
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
     expect(find.text('$correct / 20 toʻgʻri · kerak: 18'), findsOneWidget);
     expect(find.text('Imtihondan oʻtdingiz'), findsOneWidget);
   });

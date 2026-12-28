@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — topic progress on Home and wrong questions in the exam result (2026-12-28)
+- Home: a "Mavzular" card under "Bugungi vazifa" with an overall progress ring and the percentage of every topic; tapping a topic starts its test. The readiness card is unchanged (`docs/STATISTICS.md`).
+- Exam result: a "Xato savollar" list; each entry opens the answer review.
+
+### Removed
+- Home: the outdated "Ilova ishlab chiqilmoqda" notice.
+
 ### Added — practice effects and clear progress (2026-12-28)
 - Practice: a light vibration after a correct answer (Profil → Sozlamalar → "Tebranish", on by default) and a short sideways shake of the chosen option after a wrong one. No shake with reduced motion; neither happens in the exam, so it reveals nothing.
 - Profil → "Progressni tozalash": after a confirmation erases answers, exam results, study plans and the marathon run. Saved questions and settings stay. Signed in, the account and the other devices are cleared through sync; a guest's reset stays on the device and never touches an account.

@@ -178,11 +178,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.';
 
   @override
-  String get foundationNoticeTitle => 'Ilova ishlab chiqilmoqda';
-
-  @override
-  String get foundationNoticeBody =>
-      'Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.';
+  String get homeOverallProgress => 'Umumiy progress';
 
   @override
   String get learnTitle => 'Oʻqish';
@@ -718,6 +714,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get examPerQuestion => 'Savollar boʻyicha natija';
+
+  @override
+  String get examWrongTitle => 'Xato savollar';
 
   @override
   String get examSimulationNote =>
@@ -1573,11 +1572,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
       'Кунлик вазифалар ўқув режангиз тузилгач шу ерда пайдо бўлади.';
 
   @override
-  String get foundationNoticeTitle => 'Илова ишлаб чиқилмоқда';
-
-  @override
-  String get foundationNoticeBody =>
-      'Тестлар, билетлар ва имтиҳон симулятори текширилган контент улангандан сўнг очилади.';
+  String get homeOverallProgress => 'Умумий прогресс';
 
   @override
   String get learnTitle => 'Ўқиш';
@@ -2111,6 +2106,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get examPerQuestion => 'Саволлар бўйича натижа';
+
+  @override
+  String get examWrongTitle => 'Хато саволлар';
 
   @override
   String get examSimulationNote =>
