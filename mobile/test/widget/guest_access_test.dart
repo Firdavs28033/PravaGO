@@ -116,6 +116,8 @@ void main() {
       Routes.saved,
       Routes.search,
       Routes.signs,
+      Routes.keywords,
+      Routes.keywordDrill(null),
     ]) {
       await go(tester, location);
       expect(find.byType(LockedScreen), findsOneWidget, reason: location);
