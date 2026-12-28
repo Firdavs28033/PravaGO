@@ -1411,6 +1411,30 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get sceneRouteLaneLeft => 'Chap boʻlak';
+
+  @override
+  String get lockedTitle => 'Hisobga kiring';
+
+  @override
+  String lockedBody(int topics, int tickets) {
+    return 'Hisobsiz dastlabki $topics ta mavzu va $tickets ta bilet ochiq. Qolgan barcha boʻlimlar Profil orqali hisobga kirganingizdan keyin ochiladi. Natijalaringiz saqlanib qoladi.';
+  }
+
+  @override
+  String get lockedAction => 'Profilga oʻtish';
+
+  @override
+  String get lockedLabel => 'Hisobga kirish kerak';
+
+  @override
+  String lockedSemantics(String title) {
+    return '$title, hisobga kirish kerak';
+  }
+
+  @override
+  String profileGuestLimitedHint(int topics, int tickets) {
+    return 'Hozir $topics ta mavzu va $tickets ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2815,4 +2839,28 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get sceneRouteLaneLeft => 'Чап бўлак';
+
+  @override
+  String get lockedTitle => 'Ҳисобга киринг';
+
+  @override
+  String lockedBody(int topics, int tickets) {
+    return 'Ҳисобсиз дастлабки $topics та мавзу ва $tickets та билет очиқ. Қолган барча бўлимлар Профил орқали ҳисобга кирганингиздан кейин очилади. Натижаларингиз сақланиб қолади.';
+  }
+
+  @override
+  String get lockedAction => 'Профилга ўтиш';
+
+  @override
+  String get lockedLabel => 'Ҳисобга кириш керак';
+
+  @override
+  String lockedSemantics(String title) {
+    return '$title, ҳисобга кириш керак';
+  }
+
+  @override
+  String profileGuestLimitedHint(int topics, int tickets) {
+    return 'Ҳозир $topics та мавзу ва $tickets та билет очиқ. Ҳисобга кирсангиз, барча бўлимлар очилади ва натижаларингиз бошқа қурилмаларда ҳам сақланади.';
+  }
 }

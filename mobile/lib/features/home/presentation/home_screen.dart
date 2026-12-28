@@ -14,6 +14,7 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import '../../learning/domain/learning_snapshot.dart';
 import '../../learning/presentation/learning_providers.dart';
 import '../../learning/presentation/plan_screen.dart';
@@ -190,13 +191,14 @@ class _ReadinessCard extends StatelessWidget {
   );
 }
 
-class _FeatureGrid extends StatelessWidget {
+class _FeatureGrid extends ConsumerWidget {
   const _FeatureGrid({required this.l});
 
   final AppLocalizations l;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final examLocked = ref.watch(guestAccessProvider).isLocked(Routes.exam);
     final c = context.colors.primary;
     final tiles = [
       FeatureTile(
@@ -221,6 +223,7 @@ class _FeatureGrid extends StatelessWidget {
         title: l.featureExam,
         subtitle: l.featureExamDesc,
         soon: false,
+        locked: examLocked,
         onTap: () => context.go(Routes.exam),
       ),
       FeatureTile(

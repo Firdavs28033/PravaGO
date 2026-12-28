@@ -410,5 +410,11 @@
   "sceneRouteRoad2": "2-я дорога",
   "sceneRouteLaneRight": "Правая полоса",
   "sceneRouteLaneMiddle": "Средняя полоса",
-  "sceneRouteLaneLeft": "Левая полоса"
+  "sceneRouteLaneLeft": "Левая полоса",
+  "lockedTitle": "Войдите в аккаунт",
+  "lockedBody": "Без аккаунта открыты первые темы ({topics}) и билеты ({tickets}). Остальные разделы откроются после входа через Профиль. Ваши результаты сохранятся.",
+  "lockedAction": "Перейти в Профиль",
+  "lockedLabel": "Нужен вход в аккаунт",
+  "lockedSemantics": "{title}, нужен вход в аккаунт",
+  "profileGuestLimitedHint": "Сейчас открыты темы ({topics}) и билеты ({tickets}). Войдите в аккаунт, чтобы открыть все разделы и сохранять результаты на других устройствах."
 }

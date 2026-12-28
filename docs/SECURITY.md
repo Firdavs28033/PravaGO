@@ -55,6 +55,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 ## 8. Mobile-specific (MASVS)
 - Release builds: R8/ProGuard obfuscation, `debuggable=false`, no logging of sensitive data, `android:allowBackup` restricted for token storage.
 - Content pack: certificate chain, signature, SHA-256, channel, `minimum_app_version`, monotonic `pack_version` (rollback protection), expiry and revocation checked before use.
+- The guest limits (`GuestAccess`, PRD D-13) are a product rule enforced in the app only: the content pack is on the device, so a modified app can open everything. Anything of value on the server (sync, rated play, purchases) must keep checking the account itself.
 - No WebViews loading remote content in MVP.
 - Root/jailbreak detection: informational only (do not block learning), but disables purchases restore anomalies flags server-side.
 - Certificate pinning: evaluated in Phase 10 (risk: bricking on rotation; mitigate with backup pins).
@@ -92,6 +93,7 @@ The AI items apply when AI is switched on; the MVP ships without AI (PO decision
 - [ ] No secrets in repo/history (gitleaks clean); secrets in a secret manager; release keystore outside Git.
 - [ ] HTTPS-only builds (cleartext check in CI passes); `manage.py check --deploy` clean.
 - [x] Auth: Telegram login (state single use, binding, ID token checks), JWT expiry, refresh rotation + reuse detection tested (Phase 5).
+- [ ] Telegram login works on a real phone against the public server. Without it the guest limits (on in staging and production builds) lock everyone out of most of the app.
 - [x] Authorization matrix tests for every endpoint × role: 0 failures; IDOR tests pass (Phase 5; cross-user sync/export tests).
 - [ ] Rate limits on login, AI and sync endpoints active; AI spend caps configured. (Login and sync limits: done in Phase 5.)
 - [ ] Content packs signed; tamper, rollback, expiry and revocation tests pass; beta build refuses synthetic packs. (Tests: done, including downloaded packs in Phase 5b. Open: the offline root-key ceremony.)

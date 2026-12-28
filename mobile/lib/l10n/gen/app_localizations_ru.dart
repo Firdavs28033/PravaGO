@@ -1407,4 +1407,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sceneRouteLaneLeft => 'Левая полоса';
+
+  @override
+  String get lockedTitle => 'Войдите в аккаунт';
+
+  @override
+  String lockedBody(int topics, int tickets) {
+    return 'Без аккаунта открыты первые темы ($topics) и билеты ($tickets). Остальные разделы откроются после входа через Профиль. Ваши результаты сохранятся.';
+  }
+
+  @override
+  String get lockedAction => 'Перейти в Профиль';
+
+  @override
+  String get lockedLabel => 'Нужен вход в аккаунт';
+
+  @override
+  String lockedSemantics(String title) {
+    return '$title, нужен вход в аккаунт';
+  }
+
+  @override
+  String profileGuestLimitedHint(int topics, int tickets) {
+    return 'Сейчас открыты темы ($topics) и билеты ($tickets). Войдите в аккаунт, чтобы открыть все разделы и сохранять результаты на других устройствах.';
+  }
 }

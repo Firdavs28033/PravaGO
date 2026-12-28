@@ -11,7 +11,11 @@ enum Flavor { dev, staging, prod }
 /// (docs/SECURITY.md §16).
 @immutable
 class AppConfig {
-  AppConfig({required this.flavor, required this.apiBaseUrl}) {
+  AppConfig({
+    required this.flavor,
+    required this.apiBaseUrl,
+    this.limitsGuests = true,
+  }) {
     final uri = Uri.parse(apiBaseUrl);
     if (flavor != Flavor.dev && uri.scheme != 'https') {
       throw ArgumentError.value(
@@ -29,6 +33,7 @@ class AppConfig {
       'PRAVAGO_API_BASE_URL',
       defaultValue: 'http://10.0.2.2:8000/api/v1/',
     ),
+    limitsGuests: const bool.fromEnvironment('PRAVAGO_GUEST_LIMITS'),
   );
 
   /// No staging or production server exists yet (no paid infrastructure is
@@ -45,6 +50,12 @@ class AppConfig {
 
   final Flavor flavor;
   final String apiBaseUrl;
+
+  /// Without an account only a few topics and tickets are open
+  /// (`GuestAccess`). Off in dev builds unless they are built with
+  /// `--dart-define=PRAVAGO_GUEST_LIMITS=true`: signing in needs a public
+  /// server, which does not exist yet, so testers would be locked out.
+  final bool limitsGuests;
 
   bool get isDev => flavor == Flavor.dev;
 

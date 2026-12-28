@@ -56,7 +56,7 @@ PO decision D-07 (2026-12-11): **free closed beta first, Premium before the comm
 | # | Feature | Phase | Notes |
 |---|---|---|---|
 | 1 | Onboarding + short knowledge assessment | 2/4 | 10–15 question placement quiz, licence category (B / A1 at start), language choice, goal date. |
-| 2 | **Offline guest access** (priority, D-05) + optional registration | 2/5 | Guest progress stored locally, migrated to an account on sign-up (SMS OTP in Phase 5). |
+| 2 | **Limited guest access** (D-13) + Telegram sign-in for everything else | 2/5 | A guest tries 3 topics and 3 tickets offline; guest progress is stored locally and moved to the account on sign-in. |
 | 3 | Topic-based tests | 2 | |
 | 4 | Tickets ("Biletlar") | 2 | Ticket sets built from original/licensed content; never labelled "official" (D-DS-4). |
 | 5 | Examination simulator | 3 | Per-category, versioned `ExamConfig` (B and A1 verified — see `LEGAL_REFERENCES.md`). |
@@ -122,9 +122,9 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 ### 5.1 Onboarding and accounts
 - **FR-ONB-1** First launch asks for interface language (uz-Latn, uz-Cyrl, ru); can be changed later without restart.
 - **FR-ONB-2** User can start as a guest with no personal data collected.
-- **FR-ONB-3** Optional placement quiz (≤ 15 questions) seeds topic mastery.
+- **FR-ONB-3** (signed-in learners, D-13) Optional placement quiz (≤ 15 questions) seeds topic mastery.
 - **FR-ONB-4** User may set a target exam date; the 14-day plan adapts to it.
-- **FR-AUTH-1** Registration by phone number + SMS OTP, implemented in Phase 5 (D-05); the app is fully usable as an offline guest before that. SMS vendor still to be chosen. Email/password is not offered in MVP.
+- **FR-AUTH-1** Registration by phone number + SMS OTP, replaced by the Telegram login on 2026-12-17 (`TELEGRAM_LOGIN.md`). The full app needs an account (D-13, FR-OFF-2). Email/password is not offered in MVP.
 - **FR-AUTH-2** Guest data is merged into the new account on first sign-in, idempotently.
 - **FR-AUTH-3** User can delete their account and all personal data from inside the app (store requirement).
 
@@ -149,7 +149,9 @@ Requirement IDs are referenced by tests in `docs/TEST_PLAN.md`.
 
 ### 5.3a Minimal offline learning before registration (P0)
 - **FR-OFF-1** The APK bundles an approved, signed **starter content pack** (original/licensed text content for every topic, ≥ 1 B and ≥ 1 A1 practice set, signs encyclopedia text and vector signs, exam configs). Size budget: ≤ 8 MB compressed. Heavy media download later on Wi-Fi or on demand.
-- **FR-OFF-2** Without network and without an account, a guest can: choose language and category; take topic tests, tickets, marathon and the exam simulator; review mistakes and saved questions; use the daily review queue and 14-day plan; see basic statistics and the readiness estimate; browse signs and read reviewed explanations; search offline.
+- **FR-OFF-2** (changed 2026-12-28, D-13) **Without an account** a guest can, offline: choose language and category; take the first 3 topics and the first 3 tickets of the category with their reviewed explanations; see their own statistics and the readiness estimate; change settings. Everything else opens after signing in from Profil.
+- **FR-OFF-2a** **Signed in**, the whole app works without network: all topic tests and tickets, marathon, exam simulator, mistakes, saved questions, daily review, 14-day plan, signs and search. Only the sign-in itself needs network. An expired session never interrupts a running test.
+- **FR-OFF-2b** The rule lives in one place (`GuestAccess`); a new screen is locked for guests until it is listed there. Dev builds have no guest limits unless built with `--dart-define=PRAVAGO_GUEST_LIMITS=true`, because signing in needs a public server that does not exist yet.
 - **FR-OFF-3** Requires network: AI Mentor (cached answers stay readable offline), account/sync, Arena, purchases, full media packs, content updates.
 - **FR-OFF-4** A newer pack replaces the starter pack when online; the starter pack follows the same signature, version and expiry rules (ARCHITECTURE §4.3.1). If the bundled pack is expired and the device has never been online, learning continues with the "may be outdated" banner.
 
@@ -215,6 +217,7 @@ Reference low-end device: Android 8.1+ (API 27), 2 GB RAM, quad-core ARM Cortex-
 | D-10 | ✅ Django Admin for content management; driving school dashboard deferred. |
 | D-11 | ✅ PravaGO stays the working brand. |
 | D-12 | ✅ Proposed Premium prices 29 900 / 59 900 / 89 900 UZS for 1 / 3 / 6 months (final before Phase 8). |
+| D-13 | ✅ 2026-12-28: the full app needs signing in through Profil; a guest keeps a part of it (replaces the full guest access of D-05). The PO chose "a part stays open": a few topics and tickets. The numbers (3 and 3) and open statistics are our default. |
 | D-M3 | ✅ No advertising in MVP. |
 | D-M4, D-M5 | ⏸ Deferred until beta metrics are available. |
 

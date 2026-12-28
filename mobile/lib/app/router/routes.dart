@@ -8,7 +8,7 @@ abstract final class Routes {
   static const stats = '/stats';
   static const profile = '/profile';
 
-  /// Full-screen phone + SMS code sign-in.
+  /// Full-screen Telegram sign-in.
   static const signIn = '/sign-in';
 
   // Learn hub sub-pages (inside the tab shell).
@@ -21,6 +21,9 @@ abstract final class Routes {
   static const marathon = '/learn/marathon';
   static const saved = '/learn/saved';
   static const search = '/learn/search';
+
+  /// Shown to a guest instead of a section that needs an account.
+  static const locked = '/learn/locked';
 
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';

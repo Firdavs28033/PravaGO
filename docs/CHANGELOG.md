@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed — signing in opens the full app (2026-12-28)
+- PO decision: a guest keeps the first 3 topics and the first 3 tickets of the category (plus own statistics and settings); every other section opens after signing in from Profil. Locked items show a lock and lead to a short explanation with a button to Profil. Guest results are kept and move to the account.
+- Signed in, everything keeps working offline; a session that ends never interrupts a running test. New guests skip the starting test after onboarding.
+- On in staging and production builds, off in dev builds until a public server exists (`--dart-define=PRAVAGO_GUEST_LIMITS=true` turns it on).
+
 ### Added — road signs with search (2026-12-28)
 - Yoʻl belgilari: search by name or number, the number on every tile and on the sign's page, a heading for additional plates, and a page that explains why there are no signs yet.
 - 254 of the 297 signs of YHQ Annex 1 as our own drawings with texts in three languages, ready to import. 43 are left out because their official picture is not confirmed. **None is checked by an instructor yet**, so they go into dev packs only (`docs/ROAD_SIGNS.md`).

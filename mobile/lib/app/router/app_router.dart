@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/account/domain/guest_access.dart';
+import '../../features/account/presentation/guest_access_provider.dart';
+import '../../features/account/presentation/locked_screen.dart';
 import '../../features/account/presentation/sign_in_screen.dart';
 import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
@@ -23,6 +26,7 @@ import '../../features/shell/presentation/app_shell.dart';
 import '../../features/signs/presentation/signs_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
+import '../providers.dart';
 import 'routes.dart';
 
 /// Extra top-level routes injected by an entrypoint. Only `main_dev.dart`
@@ -33,6 +37,13 @@ final extraRoutesProvider = Provider<List<RouteBase>>((ref) => const []);
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: Routes.splash,
+    redirect: (context, state) {
+      final location = state.uri.toString();
+      return GuestAccess.isAlwaysOpen(location) ||
+              !ref.read(appConfigProvider).limitsGuests
+          ? null
+          : guestRedirect(ref, location);
+    },
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -125,6 +136,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'search',
                     builder: (context, state) => const SearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'locked',
+                    builder: (context, state) => const LockedScreen(),
                   ),
                   GoRoute(
                     path: 'signs',

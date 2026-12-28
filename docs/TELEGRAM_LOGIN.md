@@ -3,8 +3,8 @@
 Learners sign in with **"Log In With Telegram"**, Telegram's official, free
 OpenID Connect login (https://core.telegram.org/bots/telegram-login). The PO
 decided on 2026-12-17 that there is no SMS provider: Telegram confirms the
-user and shares their verified phone number. Guests can keep using the app
-offline without an account.
+user and shares their verified phone number. Without an account only
+3 topics and 3 tickets are open (`PRD.md` D-13, FR-OFF-2).
 
 ## 1. Flow
 

@@ -410,5 +410,11 @@
   "sceneRouteRoad2": "2-йўл",
   "sceneRouteLaneRight": "Ўнг бўлак",
   "sceneRouteLaneMiddle": "Ўрта бўлак",
-  "sceneRouteLaneLeft": "Чап бўлак"
+  "sceneRouteLaneLeft": "Чап бўлак",
+  "lockedTitle": "Ҳисобга киринг",
+  "lockedBody": "Ҳисобсиз дастлабки {topics} та мавзу ва {tickets} та билет очиқ. Қолган барча бўлимлар Профил орқали ҳисобга кирганингиздан кейин очилади. Натижаларингиз сақланиб қолади.",
+  "lockedAction": "Профилга ўтиш",
+  "lockedLabel": "Ҳисобга кириш керак",
+  "lockedSemantics": "{title}, ҳисобга кириш керак",
+  "profileGuestLimitedHint": "Ҳозир {topics} та мавзу ва {tickets} та билет очиқ. Ҳисобга кирсангиз, барча бўлимлар очилади ва натижаларингиз бошқа қурилмаларда ҳам сақланади."
 }

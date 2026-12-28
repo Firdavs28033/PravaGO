@@ -891,5 +891,38 @@
   "sceneRouteRoad2": "2-yoʻl",
   "sceneRouteLaneRight": "Oʻng boʻlak",
   "sceneRouteLaneMiddle": "Oʻrta boʻlak",
-  "sceneRouteLaneLeft": "Chap boʻlak"
+  "sceneRouteLaneLeft": "Chap boʻlak",
+  "lockedTitle": "Hisobga kiring",
+  "lockedBody": "Hisobsiz dastlabki {topics} ta mavzu va {tickets} ta bilet ochiq. Qolgan barcha boʻlimlar Profil orqali hisobga kirganingizdan keyin ochiladi. Natijalaringiz saqlanib qoladi.",
+  "@lockedBody": {
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "tickets": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedAction": "Profilga oʻtish",
+  "lockedLabel": "Hisobga kirish kerak",
+  "lockedSemantics": "{title}, hisobga kirish kerak",
+  "@lockedSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGuestLimitedHint": "Hozir {topics} ta mavzu va {tickets} ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.",
+  "@profileGuestLimitedHint": {
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "tickets": {
+        "type": "int"
+      }
+    }
+  }
 }

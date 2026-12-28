@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/providers.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
@@ -9,6 +10,7 @@ import '../../../core/widgets/icon_chip.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/account_providers.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 import 'widgets/choice_card.dart';
@@ -111,7 +113,14 @@ class CategoryScreen extends ConsumerWidget {
                       ? null
                       : () async {
                           await controller.completeOnboarding();
-                          if (context.mounted) context.go(Routes.placement);
+                          // The starting test needs an account; a new guest
+                          // goes to Home instead of a lock.
+                          final guest =
+                              ref.read(appConfigProvider).limitsGuests &&
+                              await ref.read(authControllerProvider.future) ==
+                                  null;
+                          if (!context.mounted) return;
+                          context.go(guest ? Routes.home : Routes.placement);
                         },
                   child: Text(l.continueAction),
                 ),

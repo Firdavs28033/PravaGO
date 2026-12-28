@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/readiness_ring.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import '../../practice/data/attempts_repository.dart';
 import '../../practice/domain/content.dart';
 import '../../practice/presentation/practice_providers.dart';
@@ -26,6 +28,7 @@ class HomeTopics extends ConsumerWidget {
     final topics = ref.watch(topicsProvider).value ?? const <TopicInfo>[];
     final total = topics.fold(0, (s, t) => s + t.questionCount);
     if (total == 0) return const SizedBox.shrink();
+    final access = ref.watch(guestAccessProvider);
     final progress = ref.watch(topicProgressProvider).value ?? const {};
     // A smaller new pack may hold fewer questions than were once answered.
     int correctIn(TopicInfo t) => (progress[t.id] ?? TopicProgress.zero).correct
@@ -74,7 +77,11 @@ class HomeTopics extends ConsumerWidget {
               ),
               const SizedBox(height: PgSpace.md),
               for (final t in topics)
-                _TopicRow(topic: t, ratio: _ratio(correctIn(t), t)),
+                _TopicRow(
+                  topic: t,
+                  ratio: _ratio(correctIn(t), t),
+                  locked: access.isTopicLocked(t.id),
+                ),
             ],
           ),
         ),
@@ -87,23 +94,29 @@ class HomeTopics extends ConsumerWidget {
 }
 
 class _TopicRow extends StatelessWidget {
-  const _TopicRow({required this.topic, required this.ratio});
+  const _TopicRow({
+    required this.topic,
+    required this.ratio,
+    required this.locked,
+  });
 
   final TopicInfo topic;
   final double ratio;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
     final percent = '${(ratio * 100).round()}%';
+    void start() => startTopicTest(context, topic, locked: locked);
     return Semantics(
       label: topic.name,
-      value: percent,
+      value: locked ? AppLocalizations.of(context).lockedLabel : percent,
       button: true,
       excludeSemantics: true,
-      onTap: () => startTopicTest(context, topic),
+      onTap: start,
       child: InkWell(
         key: ValueKey('home-topic-${topic.id}'),
-        onTap: () => startTopicTest(context, topic),
+        onTap: start,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: PgSize.touch),
           child: Padding(
@@ -121,7 +134,10 @@ class _TopicRow extends StatelessWidget {
                       child: Text(topic.name, style: context.text.bodyMedium),
                     ),
                     const SizedBox(width: PgSpace.md),
-                    Text(percent, style: context.text.labelLarge),
+                    if (locked)
+                      const LockMark()
+                    else
+                      Text(percent, style: context.text.labelLarge),
                   ],
                 ),
                 const SizedBox(height: PgSpace.xs),

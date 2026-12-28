@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/icon_chip.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import '../data/attempts_repository.dart';
 import '../domain/content.dart';
 import 'practice_providers.dart';
@@ -18,11 +20,16 @@ import 'widgets/content_gate.dart';
 const _lengths = [10, 20];
 
 /// Asks how long the test should be (FR-T-1), unless the topic is so small
-/// that there is nothing to choose.
-Future<void> startTopicTest(BuildContext context, TopicInfo topic) async {
+/// that there is nothing to choose. A [locked] topic goes straight to the
+/// router, which shows the sign-in hint.
+Future<void> startTopicTest(
+  BuildContext context,
+  TopicInfo topic, {
+  bool locked = false,
+}) async {
   final options = [
     for (final n in _lengths)
-      if (n < topic.questionCount) n,
+      if (!locked && n < topic.questionCount) n,
   ];
   int? limit;
   if (options.isNotEmpty) {
@@ -82,6 +89,7 @@ class TopicsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final topics = ref.watch(topicsProvider).value ?? const [];
+    final access = ref.watch(guestAccessProvider);
     final progress = ref.watch(topicProgressProvider).value ?? const {};
     return Scaffold(
       appBar: AppBar(title: Text(l.topicsTitle)),
@@ -93,12 +101,13 @@ class TopicsScreen extends ConsumerWidget {
             separatorBuilder: (_, _) => const SizedBox(height: PgSpace.sm),
             itemBuilder: (context, i) {
               final t = topics[i];
+              final locked = access.isTopicLocked(t.id);
               final p = progress[t.id] ?? TopicProgress.zero;
               final ratio = t.questionCount == 0
                   ? 0.0
                   : p.correct / t.questionCount;
               return PgCard(
-                onTap: () => startTopicTest(context, t),
+                onTap: () => startTopicTest(context, t, locked: locked),
                 child: Row(
                   children: [
                     IconChip(
@@ -129,10 +138,13 @@ class TopicsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: PgSpace.md),
-                    Text(
-                      '${(ratio * 100).round()}%',
-                      style: context.text.labelLarge,
-                    ),
+                    if (locked)
+                      Semantics(label: l.lockedLabel, child: const LockMark())
+                    else
+                      Text(
+                        '${(ratio * 100).round()}%',
+                        style: context.text.labelLarge,
+                      ),
                   ],
                 ),
               );

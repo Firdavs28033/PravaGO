@@ -2561,6 +2561,42 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Chap boʻlak'**
   String get sceneRouteLaneLeft;
+
+  /// No description provided for @lockedTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kiring'**
+  String get lockedTitle;
+
+  /// No description provided for @lockedBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobsiz dastlabki {topics} ta mavzu va {tickets} ta bilet ochiq. Qolgan barcha boʻlimlar Profil orqali hisobga kirganingizdan keyin ochiladi. Natijalaringiz saqlanib qoladi.'**
+  String lockedBody(int topics, int tickets);
+
+  /// No description provided for @lockedAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profilga oʻtish'**
+  String get lockedAction;
+
+  /// No description provided for @lockedLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kirish kerak'**
+  String get lockedLabel;
+
+  /// No description provided for @lockedSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{title}, hisobga kirish kerak'**
+  String lockedSemantics(String title);
+
+  /// No description provided for @profileGuestLimitedHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir {topics} ta mavzu va {tickets} ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.'**
+  String profileGuestLimitedHint(int topics, int tickets);
 }
 
 class _AppLocalizationsDelegate

@@ -192,7 +192,7 @@ Summary: **24 advantages** — P0: 12 (A1, A2, A4, A5, A14, A15, A19–A24) · P
 - **Acceptance:** automated contrast checks pass for all tokens; manual screen-reader pass of 10 core flows; no clipped text at 1.3×.
 
 ### A23. Privacy-first guest mode (P0)
-- **Description:** Full learning without an account or phone number; no ad ID; data deletion in-app.
+- **Description:** A trial (3 topics, 3 tickets) without an account or phone number; the rest after signing in (PO decision 2026-12-28); no ad ID; data deletion in-app.
 - **User benefit:** Start instantly; trust.
 - **Technical solution:** device-bound guest identity, data minimisation, deletion flow (SECURITY §6).
 - **Complexity:** S–M · **Ops cost:** 0 · **Monetization:** lower friction → more users.
