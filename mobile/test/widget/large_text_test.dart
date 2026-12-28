@@ -132,6 +132,8 @@ void main() {
       Routes.tickets,
       Routes.mistakes,
       Routes.signs,
+      Routes.keywords,
+      Routes.keywordDrillPath,
       Routes.marathon,
       Routes.saved,
       Routes.search,
