@@ -12,6 +12,9 @@ import 'package:pravago/core/widgets/answer_option.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/learning/domain/learning_engine.dart';
 import 'package:pravago/features/learning/presentation/learning_providers.dart';
+import 'package:pravago/features/practice/data/attempts_repository.dart';
+import 'package:pravago/features/practice/domain/content.dart';
+import 'package:pravago/features/practice/presentation/practice_providers.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 
 import '../helpers/pump_app.dart';
@@ -202,12 +205,67 @@ void main() {
     await startExam(tester, answer: 20);
     await finishExam(tester);
     await snap(tester, 'exam_result_light');
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('exam-wrong-12')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await snap(tester, 'exam_result_wrong_light');
   });
 
   testWidgets('exam stopped by mistakes light', (tester) async {
     await startExam(tester, answer: 8, wrongAt: {2, 5, 7});
     await snap(tester, 'exam_result_mistakes_light');
   });
+
+  for (final theme in [ThemeModeSetting.light, ThemeModeSetting.dark]) {
+    testWidgets('home topics ${theme.name}', (tester) async {
+      setScreen(tester);
+      final attempts = MemoryAttemptsRepository();
+      await pumpApp(
+        tester,
+        attempts: attempts,
+        settings: AppSettings(
+          onboardingDone: true,
+          category: LicenceCategory.b,
+          themeMode: theme,
+        ),
+        config: AppConfig.dev(),
+        location: Routes.home,
+      );
+      await settle(tester);
+      final container = containerOf(tester);
+      final topics = container.read(topicsProvider).value!;
+      for (final (t, topic) in topics.indexed) {
+        for (var i = 0; i < topic.questionCount * (9 - t) ~/ 10; i++) {
+          await attempts.record(
+            AttemptRecord(
+              clientEventId: 'a$t-$i',
+              sessionId: 's',
+              mode: PracticeMode.topic,
+              sourceId: topic.id,
+              questionId: 'q$t-$i',
+              revisionId: 'r$t-$i',
+              topicId: topic.id,
+              selectedOptionId: 'o',
+              isCorrect: true,
+              packVersion: 1,
+              responseMs: 1000,
+              answeredAt: testNow,
+            ),
+          );
+        }
+      }
+      container.invalidate(topicProgressProvider);
+      await settle(tester);
+      final last = find.byKey(ValueKey('home-topic-${topics[5].id}'));
+      await tester.scrollUntilVisible(last, 200);
+      await tester.ensureVisible(last);
+      await tester.pumpAndSettle();
+      await snap(tester, 'home_topics_${theme.name}');
+    });
+  }
 
   for (final (i, name) in [(0, 'overview'), (1, 'topics'), (2, 'trend')]) {
     testWidgets('stats $name light', (tester) async {

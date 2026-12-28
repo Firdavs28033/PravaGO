@@ -14,7 +14,7 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
-| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 in review; stages 2–4 not started |
+| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1: PR #15, merge approved by the PO; stage 2 in review; stages 3–4 not started |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -25,12 +25,14 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 
 | Stage | Content | Status |
 |---|---|---|
-| 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | 🔎 In review |
-| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | ⏸ Not started |
+| 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | PR #15, merge approved by the PO |
+| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | 🔎 In review |
 | 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | ⏸ Not started |
 | 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | ⏸ Not started |
 
 Stage 1 test results (local, 2026-12-28): backend 340 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 605 tests passed (full run: 600 of 604; the other 4 were the Profil goldens showing the new rows, regenerated; 1 golden test added after it).
+
+Stage 2 test results (local, 2026-12-28): Flutter analyze 0 issues. Full run: 599 of 606 passed; the other 7 were 6 goldens of the changed screens and a test that expected no percentage on Home. The goldens were regenerated, the test now expects 0 % before any answer, 2 golden tests were added, and all of these passed when re-run. No backend change.
 
 Stage 1 limitations: vibration not felt on a real phone yet; clearing an account is tested against the real server code and, on the app side, a fake server, not with a signed-in phone; a signed-in device that is offline clears the server at its next sync.
 

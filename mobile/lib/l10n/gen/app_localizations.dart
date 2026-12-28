@@ -402,17 +402,11 @@ abstract class AppLocalizations {
   /// **'Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.'**
   String get dailyTaskEmpty;
 
-  /// No description provided for @foundationNoticeTitle.
+  /// No description provided for @homeOverallProgress.
   ///
   /// In uz, this message translates to:
-  /// **'Ilova ishlab chiqilmoqda'**
-  String get foundationNoticeTitle;
-
-  /// No description provided for @foundationNoticeBody.
-  ///
-  /// In uz, this message translates to:
-  /// **'Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.'**
-  String get foundationNoticeBody;
+  /// **'Umumiy progress'**
+  String get homeOverallProgress;
 
   /// No description provided for @learnTitle.
   ///
@@ -1355,6 +1349,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Savollar boʻyicha natija'**
   String get examPerQuestion;
+
+  /// No description provided for @examWrongTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xato savollar'**
+  String get examWrongTitle;
 
   /// No description provided for @examSimulationNote.
   ///

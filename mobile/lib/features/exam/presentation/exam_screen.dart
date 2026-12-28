@@ -15,6 +15,7 @@ import '../../../core/widgets/answer_option.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/readiness_ring.dart';
 import '../../../core/widgets/responsive.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../practice/data/attempts_repository.dart';
 import '../../practice/domain/content.dart';
@@ -667,6 +668,16 @@ class _ExamResultView extends StatelessWidget {
               ],
             ),
           ),
+          if (r.incorrect > 0) ...[
+            SectionHeader(l.examWrongTitle),
+            for (final (i, o) in r.perQuestion.indexed)
+              if (o.outcome == Outcome.incorrect)
+                _WrongQuestion(
+                  number: i + 1,
+                  outcome: o,
+                  onTap: () => _review(context, o),
+                ),
+          ],
           const SizedBox(height: PgSpace.md),
           Text(
             l.examSimulationNote,
@@ -683,6 +694,45 @@ class _ExamResultView extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One wrong question on the result screen; opens its answer review.
+class _WrongQuestion extends StatelessWidget {
+  const _WrongQuestion({
+    required this.number,
+    required this.outcome,
+    required this.onTap,
+  });
+
+  final int number;
+  final QuestionOutcome outcome;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: PgSpace.sm),
+    child: PgCard(
+      key: ValueKey('exam-wrong-$number'),
+      padding: const EdgeInsets.all(PgSpace.md),
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(Icons.cancel_rounded, color: context.pg.errorText, size: 20),
+          const SizedBox(width: PgSpace.sm),
+          Expanded(
+            child: Text(
+              '$number. ${outcome.question.stem}',
+              style: context.text.bodyMedium,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: PgSpace.sm),
+          Icon(Icons.chevron_right_rounded, color: context.pg.mutedText),
+        ],
+      ),
+    ),
+  );
 }
 
 class _OutcomeChip extends StatelessWidget {

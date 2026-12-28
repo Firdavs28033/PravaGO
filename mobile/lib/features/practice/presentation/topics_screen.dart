@@ -19,7 +19,7 @@ const _lengths = [10, 20];
 
 /// Asks how long the test should be (FR-T-1), unless the topic is so small
 /// that there is nothing to choose.
-Future<void> _start(BuildContext context, TopicInfo topic) async {
+Future<void> startTopicTest(BuildContext context, TopicInfo topic) async {
   final options = [
     for (final n in _lengths)
       if (n < topic.questionCount) n,
@@ -98,7 +98,7 @@ class TopicsScreen extends ConsumerWidget {
                   ? 0.0
                   : p.correct / t.questionCount;
               return PgCard(
-                onTap: () => _start(context, t),
+                onTap: () => startTopicTest(context, t),
                 child: Row(
                   children: [
                     IconChip(

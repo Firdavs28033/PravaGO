@@ -20,6 +20,7 @@ import '../../learning/presentation/plan_screen.dart';
 import '../../learning/presentation/plan_texts.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../stats/presentation/stats_providers.dart';
+import 'home_topics.dart';
 
 /// Home dashboard. Readiness is the learning estimate from
 /// [learningStatsProvider] (always labelled as such, D-DS-3); features that
@@ -109,39 +110,7 @@ class HomeScreen extends ConsumerWidget {
                     _DailyTaskCard(
                       snapshot: ref.watch(learningSnapshotProvider).value,
                     ),
-                    const SizedBox(height: PgSpace.lg),
-                    PgCard(
-                      color: context.colors.primary.withValues(alpha: 0.08),
-                      borderColor: context.colors.primary.withValues(
-                        alpha: 0.25,
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.construction_rounded,
-                            color: context.colors.primary,
-                          ),
-                          const SizedBox(width: PgSpace.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l.foundationNoticeTitle,
-                                  style: context.text.titleSmall,
-                                ),
-                                const SizedBox(height: PgSpace.xs),
-                                Text(
-                                  l.foundationNoticeBody,
-                                  style: context.text.bodyMedium,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    const HomeTopics(),
                   ],
                 ),
               ),
