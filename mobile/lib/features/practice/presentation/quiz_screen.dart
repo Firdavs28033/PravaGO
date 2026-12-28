@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,7 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/readiness_ring.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../settings/presentation/settings_controller.dart';
 import '../domain/content.dart';
 import 'practice_providers.dart';
 import 'practice_session.dart';
@@ -82,6 +84,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   void _onChange() {
     if (_session?.finished ?? false) invalidateProgress(ref);
     setState(() {});
+  }
+
+  void _answer(String choiceId) {
+    final s = _session!;
+    if (s.answered) return;
+    if (s.current.correct.id == choiceId &&
+        ref.read(settingsControllerProvider).haptics) {
+      unawaited(HapticFeedback.lightImpact());
+    }
+    unawaited(s.answer(choiceId));
   }
 
   void _restart() {
@@ -207,6 +219,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             AsyncData() => _QuestionView(
               key: ValueKey('q-$_run'),
               session: session!,
+              onAnswer: _answer,
             ),
             AsyncError(:final error) => EmptyState(
               icon: Icons.error_outline_rounded,
@@ -222,9 +235,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 }
 
 class _QuestionView extends StatelessWidget {
-  const _QuestionView({super.key, required this.session});
+  const _QuestionView({
+    super.key,
+    required this.session,
+    required this.onAnswer,
+  });
 
   final PracticeSession session;
+  final ValueChanged<String> onAnswer;
 
   @override
   Widget build(BuildContext context) {
@@ -266,12 +284,15 @@ class _QuestionView extends StatelessWidget {
                         Text(q.stem, style: context.text.titleMedium),
                         const SizedBox(height: PgSpace.md),
                         for (final c in q.choices)
-                          AnswerOption(
-                            key: ValueKey(c.id),
-                            text: c.text,
-                            state: stateOf(c),
-                            selected: c.id == selected,
-                            onTap: answered ? null : () => session.answer(c.id),
+                          PgShake(
+                            active: stateOf(c) == AnswerState.wrong,
+                            child: AnswerOption(
+                              key: ValueKey(c.id),
+                              text: c.text,
+                              state: stateOf(c),
+                              selected: c.id == selected,
+                              onTap: answered ? null : () => onAnswer(c.id),
+                            ),
                           ),
                       ],
                     ),

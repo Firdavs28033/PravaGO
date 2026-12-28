@@ -1,6 +1,7 @@
 @Tags(['golden'])
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pravago/app/config/app_config.dart';
 import 'package:pravago/app/router/routes.dart';
@@ -65,6 +66,34 @@ void main() {
       });
     });
   }
+
+  testWidgets('clear progress: settings row and confirmation', (tester) async {
+    setScreen(tester);
+    await pumpApp(
+      tester,
+      settings: const AppSettings(
+        onboardingDone: true,
+        category: LicenceCategory.b,
+        themeMode: ThemeModeSetting.light,
+      ),
+      config: AppConfig.prod(),
+      location: Routes.profile,
+    );
+    final row = find.byKey(const ValueKey('settings-reset-progress'));
+    await tester.scrollUntilVisible(row, 200);
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(PravaGoAppFinder.type),
+      matchesGoldenFile('goldens/profile_settings_light.png'),
+    );
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(PravaGoAppFinder.type),
+      matchesGoldenFile('goldens/profile_reset_light.png'),
+    );
+  });
 
   for (final lang in [AppLanguage.uzCyrillic, AppLanguage.russian]) {
     for (final (name, route) in [

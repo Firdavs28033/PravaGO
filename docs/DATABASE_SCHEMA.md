@@ -274,6 +274,8 @@ The batch request itself also carries an `Idempotency-Key`; its response is cach
 
 **Phase 5b:** saved questions are `learning_user_setting` rows with the key `saved.<question uuid>` (removal = `deleted`), so they need no new table. A marathon is the set of attempts with `mode='marathon'` and the run id as `source_id`; the current run id is a device-local key.
 
+**Clear progress (2026-12-28):** `learning_user_setting` with the key `progress.reset`; its `updated_at` is the cut-off. Covered `learning_attempt` and `learning_exam_session` rows are deleted and their `sync_ingested_event.payload` becomes `{}`; the event id and hash stay for idempotency. No new table or migration.
+
 ### `learning_srs_card`
 PK (user_id, question_id); ease_factor numeric(4,2), interval_days int, repetitions int, due_at timestamptz, last_quality smallint, lapses int.
 

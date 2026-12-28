@@ -391,3 +391,74 @@ def test_mvp_practice_modes_are_accepted(learner, content, mode):
     event["payload"]["mode"] = mode
     event["payload_sha256"] = payload_sha256(event["payload"])
     assert post_sync(client, [event]).json()["accepted"] == 1
+
+
+# --- Clear progress --------------------------------------------------------------------
+
+
+def _reset(at):
+    return _setting("", at, key="progress.reset")
+
+
+def _at(event, when):
+    event["payload"]["answered_at"] = when
+    event["payload_sha256"] = payload_sha256(event["payload"])
+    return event
+
+
+def test_reset_erases_older_answers_and_exams_only(learner, content):
+    client, _ = learner
+    old = _at(attempt_event(content[0]), "2026-12-15T10:00:00Z")
+    new = _at(attempt_event(content[1]), "2026-12-15T12:00:00Z")
+    plan = _setting('{"minutes":30}', "2026-12-15T09:00:00Z")
+    post_sync(client, [old, _exam(), new, plan])
+    assert post_sync(client, [_reset("2026-12-15T11:00:00Z")]).json()["accepted"] == 1
+    assert [str(a.event.client_event_id) for a in Attempt.objects.all()] == [new["client_event_id"]]
+    assert not ExamSessionRecord.objects.exists()
+    # Another device pulls only what is left, across page borders.
+    events, _ = _pull_all(client)
+    assert [e["type"] for e in events] == ["attempt", "setting", "setting"]
+    # The erased answer itself is gone from the event log too.
+    assert SyncEvent.objects.get(client_event_id=old["client_event_id"]).payload == {}
+
+
+def test_answers_from_before_the_reset_never_come_back(learner, content):
+    client, _ = learner
+    old = _at(attempt_event(content[0]), "2026-12-15T10:00:00Z")
+    late = _at(attempt_event(content[1]), "2026-12-15T10:30:00Z")
+    # Answers and the reset in one batch, whatever their order.
+    post_sync(client, [_reset("2026-12-15T11:00:00Z"), old])
+    assert not Attempt.objects.exists()
+    # A retry is a duplicate; an offline device's late upload is accepted and dropped.
+    statuses = [x["status"] for x in post_sync(client, [old, late]).json()["results"]]
+    assert statuses == ["duplicate", "accepted"]
+    assert not Attempt.objects.exists()
+    assert client.get("/api/v1/progress/summary").json()["answers"] == 0
+
+
+def test_reset_of_one_learner_leaves_others_alone(make_learner, content):
+    a, _ = make_learner()
+    b, _ = make_learner()
+    post_sync(a, [_at(attempt_event(content[0]), "2026-12-15T10:00:00Z")])
+    post_sync(b, [_reset("2026-12-15T11:00:00Z")])
+    assert Attempt.objects.count() == 1
+
+
+def test_guest_reset_does_not_erase_the_account_on_merge(make_learner, content):
+    from apps.learning.services.sync import pull, reassign_to
+
+    account, _ = make_learner()
+    guest, _ = make_learner()
+    post_sync(account, [_at(attempt_event(content[0]), "2026-12-15T10:00:00Z")])
+    post_sync(guest, [_reset("2026-12-15T11:00:00Z")])
+    account_user = SyncEvent.objects.get(event_type="attempt").user
+    reassign_to(SyncEvent.objects.get(event_type="setting").user, account_user)
+    assert Attempt.objects.filter(user=account_user).count() == 1
+    assert [e["type"] for e in pull(account_user, 0, 10)["events"]] == ["attempt"]
+
+
+@pytest.mark.parametrize(("value", "deleted"), [("x", False), ("", True)])
+def test_reset_has_no_value(learner, value, deleted):
+    client, _ = learner
+    ev = _setting(value, "2026-12-15T11:00:00Z", key="progress.reset", deleted=deleted)
+    assert post_sync(client, [ev]).json()["results"][0]["code"] == "invalid_payload"
