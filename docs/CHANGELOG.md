@@ -25,6 +25,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Removed
 - Home: the outdated "Ilova ishlab chiqilmoqda" notice.
 
+### Added — keywords section (2026-12-28)
+- Oʻqish → Kalit soʻzlar: 53 memory cards with a short key, meaning, memory hook and rule clause, filtered by 7 topics, in three languages, offline; a memorising mode where forgotten cards come back (`docs/KEYWORDS.md`).
+- The cards are compared with the rules text but not checked by an instructor, so staging and production hide the section.
+
 ### Added — practice effects and clear progress (2026-12-28)
 - Practice: a light vibration after a correct answer (Profil → Sozlamalar → "Tebranish", on by default) and a short sideways shake of the chosen option after a wrong one. No shake with reduced motion; neither happens in the exam, so it reveals nothing.
 - Profil → "Progressni tozalash": after a confirmation erases answers, exam results, study plans and the marathon run. Saved questions and settings stay. Signed in, the account and the other devices are cleared through sync; a guest's reset stays on the device and never touches an account.

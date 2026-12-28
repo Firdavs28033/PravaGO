@@ -15,6 +15,7 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
 | 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 merged (PR #15); stages 2–4 in review |
+| 5b++ | Keywords section ("Kalit soʻzlar") | 🟡 Built, awaiting PO review of the design and texts. No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -195,3 +196,15 @@ Known limitations:
 | Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
+
+## Keywords section (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 53 cards in 3 languages, each with its rule clause | ✅ | `mobile/test/unit/keywords_test.dart` |
+| Topic filter, memorising mode, progress kept on the device, offline | ✅ | `mobile/test/widget/keywords_flow_test.dart` |
+| Hidden in production until an instructor approves the cards | ✅ | same file |
+| Instructor check; human review of the Uzbek Cyrillic and Russian texts | ⏳ Not done | `KEYWORDS.md` |
+| Phone run | ⏳ Not done | |
+
+Test results (local, 2026-12-28): Flutter analyze 0 issues, 624 tests passed after merging `main` with PR #13 and PR #15 (19 new, 4 of them goldens). The backend is unchanged and its tests were not run. Security: the section reads one bundled file, sends nothing over the network and stores only card ids.

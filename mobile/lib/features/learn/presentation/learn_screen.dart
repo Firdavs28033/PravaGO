@@ -12,6 +12,7 @@ import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../keywords/presentation/keywords_providers.dart';
 import '../../learning/domain/learning_snapshot.dart';
 import '../../learning/presentation/learning_providers.dart';
 
@@ -25,6 +26,7 @@ class LearnScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(learningSnapshotProvider).value;
+    final hasKeywords = ref.watch(keywordDeckProvider).value != null;
     void practice(String mode, String id, String title) =>
         context.push(Routes.practice(mode, id, title: title));
     // (key, icon, colour, title, subtitle, action)
@@ -112,6 +114,14 @@ class LearnScreen extends ConsumerWidget {
         l.learnSignsDesc,
         Routes.signs,
       ),
+      if (hasKeywords)
+        (
+          Icons.key_rounded,
+          PgColors.violet,
+          l.learnKeywords,
+          l.learnKeywordsDesc,
+          Routes.keywords,
+        ),
       (
         Icons.replay_rounded,
         context.pg.accent,

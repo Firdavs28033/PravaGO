@@ -45,6 +45,7 @@ flutter:
     - assets/brand/
     - assets/fonts/OFL.txt
     - assets/licences/
+    - assets/keywords/
     # Signed [SYNTHETIC] starter pack: bundled in the dev flavour only.
     - path: assets/content/dev/
       flavors:

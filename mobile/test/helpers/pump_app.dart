@@ -22,6 +22,8 @@ import 'package:pravago/features/dev_gallery/dev_routes.dart';
 import 'package:pravago/features/exam/data/exam_history_repository.dart';
 import 'package:pravago/features/exam/presentation/exam_providers.dart';
 import 'package:pravago/features/exam/presentation/exam_screen.dart';
+import 'package:pravago/features/keywords/data/keywords_repository.dart';
+import 'package:pravago/features/keywords/presentation/keywords_providers.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/learning/presentation/learning_providers.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
@@ -152,6 +154,7 @@ Future<FakeSettingsRepository> pumpApp(
   PlanRepository? plans,
   SavedQuestionsRepository? saved,
   MarathonRepository? marathon,
+  KnownKeywordsRepository? keywords,
   ContentUpdater? updater,
   DateTime Function()? now,
   Dio? api,
@@ -192,6 +195,9 @@ Future<FakeSettingsRepository> pumpApp(
         ),
         marathonRepositoryProvider.overrideWithValue(
           marathon ?? MemoryMarathonRepository(),
+        ),
+        knownKeywordsRepositoryProvider.overrideWithValue(
+          keywords ?? MemoryKnownKeywordsRepository(),
         ),
         contentUpdaterProvider.overrideWithValue(
           updater ?? FakeContentUpdater(),

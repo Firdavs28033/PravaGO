@@ -1112,6 +1112,70 @@ class AppLocalizationsUz extends AppLocalizations {
   String get learnSavedDesc => 'Oʻzingiz belgilagan savollar';
 
   @override
+  String get learnKeywords => 'Kalit soʻzlar';
+
+  @override
+  String get learnKeywordsDesc => 'Raqam va qoidalarni oson eslab qolish';
+
+  @override
+  String get keywordsTitle => 'Kalit soʻzlar';
+
+  @override
+  String get keywordsAll => 'Hammasi';
+
+  @override
+  String keywordsProgress(int known, int total) {
+    return '$total tadan $known tasi yodlandi';
+  }
+
+  @override
+  String get keywordsStart => 'Yodlashni boshlash';
+
+  @override
+  String get keywordsRepeatAll => 'Hammasini takrorlash';
+
+  @override
+  String get keywordsKnown => 'Yodlandi';
+
+  @override
+  String keywordsClause(String numbers) {
+    return 'YHQ, $numbers-band';
+  }
+
+  @override
+  String keywordsAnnex(String numbers) {
+    return 'YHQ, $numbers-ilova';
+  }
+
+  @override
+  String keywordsReviewNote(String date) {
+    return 'Yoʻl harakati qoidalari matni ($date tahriri) bilan solishtirilgan. Instruktor hali tekshirmagan';
+  }
+
+  @override
+  String get keywordsDrillTitle => 'Yodlash';
+
+  @override
+  String get keywordsRecallHint => 'Kalitini eslang, keyin javobni oching';
+
+  @override
+  String get keywordsReveal => 'Javobni koʻrsatish';
+
+  @override
+  String get keywordsAgain => 'Yana takrorlash';
+
+  @override
+  String get keywordsRemembered => 'Esladim';
+
+  @override
+  String get keywordsDoneTitle => 'Barakalla!';
+
+  @override
+  String keywordsDoneBody(int count) {
+    return '$count ta kalit soʻzni esladingiz. Ertaga yana bir marta takrorlang.';
+  }
+
+  @override
   String get topicLengthTitle => 'Nechta savol yechasiz?';
 
   @override
@@ -2515,6 +2579,70 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get learnSavedDesc => 'Ўзингиз белгилаган саволлар';
+
+  @override
+  String get learnKeywords => 'Калит сўзлар';
+
+  @override
+  String get learnKeywordsDesc => 'Рақам ва қоидаларни осон эслаб қолиш';
+
+  @override
+  String get keywordsTitle => 'Калит сўзлар';
+
+  @override
+  String get keywordsAll => 'Ҳаммаси';
+
+  @override
+  String keywordsProgress(int known, int total) {
+    return '$total тадан $known таси ёдланди';
+  }
+
+  @override
+  String get keywordsStart => 'Ёдлашни бошлаш';
+
+  @override
+  String get keywordsRepeatAll => 'Ҳаммасини такрорлаш';
+
+  @override
+  String get keywordsKnown => 'Ёдланди';
+
+  @override
+  String keywordsClause(String numbers) {
+    return 'ЙҲҚ, $numbers-банд';
+  }
+
+  @override
+  String keywordsAnnex(String numbers) {
+    return 'ЙҲҚ, $numbers-илова';
+  }
+
+  @override
+  String keywordsReviewNote(String date) {
+    return 'Йўл ҳаракати қоидалари матни ($date таҳрири) билан солиштирилган. Инструктор ҳали текширмаган';
+  }
+
+  @override
+  String get keywordsDrillTitle => 'Ёдлаш';
+
+  @override
+  String get keywordsRecallHint => 'Калитини эсланг, кейин жавобни очинг';
+
+  @override
+  String get keywordsReveal => 'Жавобни кўрсатиш';
+
+  @override
+  String get keywordsAgain => 'Яна такрорлаш';
+
+  @override
+  String get keywordsRemembered => 'Эсладим';
+
+  @override
+  String get keywordsDoneTitle => 'Баракалла!';
+
+  @override
+  String keywordsDoneBody(int count) {
+    return '$count та калит сўзни эсладингиз. Эртага яна бир марта такрорланг.';
+  }
 
   @override
   String get topicLengthTitle => 'Нечта савол ечасиз?';
