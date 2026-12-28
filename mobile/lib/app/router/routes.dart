@@ -22,6 +22,16 @@ abstract final class Routes {
   static const saved = '/learn/saved';
   static const search = '/learn/search';
 
+  /// Duel lobby and rating table (inside the Profil tab).
+  static const duels = '/profile/duels';
+  static const duelLeaderboard = '/profile/duels/leaderboard';
+
+  /// Full-screen duel: a new one, or `/duel?id=…` to continue or look at one.
+  static const duelPath = '/duel';
+  static String duel([String? id]) => id == null
+      ? duelPath
+      : Uri(path: duelPath, queryParameters: {'id': id}).toString();
+
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';
 

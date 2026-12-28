@@ -21,7 +21,7 @@ import '../../practice/domain/content.dart';
 import '../../practice/presentation/practice_providers.dart';
 import '../../practice/presentation/widgets/content_gate.dart';
 import '../../practice/presentation/widgets/question_image.dart';
-import '../../practice/presentation/widgets/question_visual.dart';
+import '../../practice/presentation/widgets/question_review_sheet.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/exam_history_repository.dart';
@@ -531,7 +531,8 @@ class _ExamResultView extends StatelessWidget {
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
-        builder: (context) => _ReviewSheet(outcome: o),
+        builder: (context) =>
+            QuestionReviewSheet(question: o.question, selectedId: o.selectedId),
       );
 
   @override
@@ -750,54 +751,6 @@ class _OutcomeChip extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ReviewSheet extends StatelessWidget {
-  const _ReviewSheet({required this.outcome});
-
-  final QuestionOutcome outcome;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final q = outcome.question;
-    AnswerState stateOf(AnswerChoice c) {
-      if (c.isCorrect) return AnswerState.correct;
-      if (c.id == outcome.selectedId) return AnswerState.wrong;
-      return AnswerState.neutral;
-    }
-
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          PgSpace.screen,
-          0,
-          PgSpace.screen,
-          PgSpace.xl,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Nothing is animated during the exam itself, only in this review.
-            if (q.animation != null)
-              QuestionVisual(question: q, answered: true),
-            Text(q.stem, style: context.text.titleMedium),
-            const SizedBox(height: PgSpace.md),
-            for (final c in q.choices)
-              AnswerOption(
-                text: c.text,
-                state: stateOf(c),
-                selected: c.id == outcome.selectedId,
-              ),
-            const SizedBox(height: PgSpace.sm),
-            Text(l.quizExplanation, style: context.text.labelLarge),
-            const SizedBox(height: PgSpace.xs),
-            Text(q.explanation, style: context.text.bodyMedium),
-          ],
         ),
       ),
     );
