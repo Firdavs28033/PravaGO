@@ -77,7 +77,7 @@ Known limits of this permission:
 - AI must state uncertainty instead of guessing; it must never fabricate laws, articles, fines or sign numbers.
 
 ## 7. Artwork
-- Traffic signs: drawn in-house as vectors following official specifications.
+- Traffic signs: drawn in-house as vectors following official specifications. A sign whose official picture we cannot confirm is left out, and only signs ticked as reviewed leave the dev channel (`docs/ROAD_SIGNS.md`).
 - 3D cars and scenes: original commissions or licensed stock with commercial rights; no manufacturer logos or identifiable trade dress.
 - Licence records kept for every asset.
 

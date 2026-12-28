@@ -485,6 +485,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signGroupOther => 'Другие знаки';
 
   @override
+  String get signGroupAdditional => 'Знаки дополнительной информации';
+
+  @override
+  String get signsSearchHint => 'Название или номер знака';
+
+  @override
+  String get signsEmptyTitle => 'Знаков пока нет';
+
+  @override
+  String get signsEmptyBody =>
+      'Они загрузятся с новым набором вопросов: Профиль → Проверить обновления.';
+
+  @override
   String quizProgress(int current, int total) {
     return '$current / $total';
   }

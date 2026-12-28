@@ -487,6 +487,19 @@ class AppLocalizationsUz extends AppLocalizations {
   String get signGroupOther => 'Boshqa belgilar';
 
   @override
+  String get signGroupAdditional => 'Qoʻshimcha axborot belgilari';
+
+  @override
+  String get signsSearchHint => 'Belgi nomi yoki raqami';
+
+  @override
+  String get signsEmptyTitle => 'Belgilar hali yoʻq';
+
+  @override
+  String get signsEmptyBody =>
+      'Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.';
+
+  @override
   String quizProgress(int current, int total) {
     return '$current / $total';
   }
@@ -1878,6 +1891,19 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get signGroupOther => 'Бошқа белгилар';
+
+  @override
+  String get signGroupAdditional => 'Қўшимча ахборот белгилари';
+
+  @override
+  String get signsSearchHint => 'Белги номи ёки рақами';
+
+  @override
+  String get signsEmptyTitle => 'Белгилар ҳали йўқ';
+
+  @override
+  String get signsEmptyBody =>
+      'Улар янги саволлар тўплами билан юкланади: Профил → Янгиланишни текшириш.';
 
   @override
   String quizProgress(int current, int total) {

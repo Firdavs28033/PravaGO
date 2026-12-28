@@ -35,7 +35,7 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 
 Deliberately **not** added in Phase 1: Freezed (no complex models yet), cupertino_icons, google_fonts (Inter is bundled; no runtime font downloads), package_info_plus (version is a constant checked against pubspec by a test), Lottie/Rive (CustomPainter is enough for now).
 
-Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/assets/fonts/OFL.txt`, registered in the in-app licence page).
+Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/assets/fonts/OFL.txt`, registered in the in-app licence page). Road-sign pictograms: Material Design Icons 7.4.47 (Apache-2.0, `mobile/assets/licences/`, same page), Temaki 5.13.0 and Maki 8.2.0 (CC0); see `docs/ROAD_SIGNS.md`. fonttools 4 is needed only to redraw the signs; neither the app nor the backend uses it.
 
 ## Backend (`backend/requirements/`)
 

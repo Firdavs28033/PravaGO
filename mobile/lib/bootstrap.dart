@@ -22,6 +22,10 @@ Future<void> bootstrap(
   LicenseRegistry.addLicense(() async* {
     final ofl = await rootBundle.loadString('assets/fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(const ['Inter'], ofl);
+    final icons = await rootBundle.loadString(
+      'assets/licences/material-design-icons.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const ['Material Design Icons'], icons);
   });
   final db = AppDatabase();
   final settings = await SettingsRepository(db).load();
