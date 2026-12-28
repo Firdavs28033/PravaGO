@@ -12,6 +12,7 @@ import 'package:pravago/features/exam/data/exam_history_repository.dart';
 import 'package:pravago/features/exam/domain/exam_session.dart';
 import 'package:pravago/features/learning/data/plan_repository.dart';
 import 'package:pravago/features/practice/data/attempts_repository.dart';
+import 'package:pravago/features/practice/data/saved_questions_repository.dart';
 import 'package:pravago/features/practice/domain/content.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 
@@ -227,6 +228,96 @@ void main() {
     // d2 changed the plan later, so both devices end with 30 minutes.
     expect((await plan1.load(LicenceCategory.b))!.dailyMinutes, 30);
     expect((await plan2.load(LicenceCategory.b))!.dailyMinutes, 30);
+  });
+
+  group('progress reset', () {
+    final resetAt = DateTime.utc(2026, 12, 15, 11);
+
+    test('clears this device and, through sync, the other one', () async {
+      final d1 = Device(server);
+      final d2 = Device(server);
+      await d1.signIn(server);
+      await d2.signIn(server);
+      final plan1 = DriftPlanRepository(d1.db, clock: () => DateTime.utc(2026));
+      await plan1.save(
+        LicenceCategory.b,
+        const PlanSettings(startDay: 20000, dailyMinutes: 15),
+      );
+      final saved = DriftSavedQuestionsRepository(d1.db);
+      await saved.setSaved('q1', saved: true);
+      await d1.answer('a1', 'q1');
+      await d1.sync.run();
+      await d2.sync.run();
+      await d2.answer('a2', 'q2'); // offline, before the reset
+
+      await d1.store.resetProgress(resetAt, everywhere: true);
+      expect(await d1.attemptIds(), isEmpty);
+      expect(await plan1.load(LicenceCategory.b), isNull);
+      expect(await saved.ids(), ['q1']);
+
+      await d1.sync.run();
+      await d2.sync.run();
+      expect(await d2.attemptIds(), isEmpty);
+      expect(await DriftPlanRepository(d2.db).load(LicenceCategory.b), isNull);
+      expect(await DriftSavedQuestionsRepository(d2.db).ids(), ['q1']);
+
+      // The fake server still returns a2: it must not come back here.
+      await d1.sync.run();
+      expect(await d1.attemptIds(), isEmpty);
+    });
+
+    test('answers given after the reset are kept', () async {
+      final d1 = Device(server);
+      final d2 = Device(server);
+      await d1.signIn(server);
+      await d2.signIn(server);
+      await d1.store.resetProgress(
+        DateTime.utc(2026, 12, 15, 10, 5),
+        everywhere: true,
+      );
+      await d2.answer('a4', 'q1'); // 10:04, erased
+      await d2.answer('a6', 'q2'); // 10:06, kept
+      await d1.sync.run();
+      await d2.sync.run();
+      await d1.sync.run();
+      expect(await d1.attemptIds(), {'a6'});
+      expect(await d2.attemptIds(), {'a6'});
+    });
+
+    test('covers answers dated after "now" (clock set back)', () async {
+      final d = Device(server);
+      await d.answer('a9', 'q1');
+      await d.store.resetProgress(DateTime.utc(2026), everywhere: true);
+      final pending = await d.store.pendingSettings(10);
+      expect(
+        pending.single.updatedAt.toUtc(),
+        DateTime.utc(2026, 12, 15, 10, 9),
+      );
+    });
+
+    test("a guest's reset never erases an account", () async {
+      final other = Device(server);
+      await other.signIn(server);
+      await other.answer('a1', 'q1');
+      await other.sync.run();
+
+      final d = Device(server);
+      await d.answer('a2', 'q2');
+      await d.store.resetProgress(resetAt, everywhere: false);
+      expect(await d.attemptIds(), isEmpty);
+      expect(await d.store.pendingCount(), 0);
+      await d.signIn(server);
+      await d.sync.run();
+      expect(await d.attemptIds(), {'a1'});
+    });
+
+    test('a reset not uploaded before sign-out is dropped', () async {
+      final d = Device(server);
+      await d.answer('a1', 'q1');
+      await d.store.resetProgress(resetAt, everywhere: true);
+      await d.store.reset();
+      expect(await d.store.pendingCount(), 0);
+    });
   });
 
   test('sign-out revokes on the server and forgets the session', () async {

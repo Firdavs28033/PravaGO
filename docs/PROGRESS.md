@@ -15,11 +15,25 @@ Last updated: 2026-12-28 (rated duels).
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
 | 7 (part) | Rated duels, requested early by the PO | 🔎 In review. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
+| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 merged (PR #15, `3ca16e4`); later stages have their own PRs |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
 | 9 | Driving school administration | ⏸ Deferred (D-10) |
 | 10 | Security, performance and release preparation | ⏸ Not started |
+
+## Phase 5c detail — app improvements (plan approved by the PO on 2026-12-28)
+
+| Stage | Content | Status |
+|---|---|---|
+| 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | 🔎 In review |
+| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | ⏸ Not started |
+| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | ⏸ Not started |
+| 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | ⏸ Not started |
+
+Stage 1 test results (local, 2026-12-28): backend 340 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 605 tests passed (full run: 600 of 604; the other 4 were the Profil goldens showing the new rows, regenerated; 1 golden test added after it).
+
+Stage 1 limitations: vibration not felt on a real phone yet; clearing an account is tested against the real server code and, on the app side, a fake server, not with a signed-in phone; a signed-in device that is offline clears the server at its next sync.
 
 ## Phase 0 detail
 
@@ -185,5 +199,7 @@ Known limitations:
 | App: search, countdown, play, reconnect, resign, result, review, table; 200 % text in 3 languages | ✅ | `mobile/test/widget/duel_flow_test.dart`, 7 new goldens |
 | App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
 | On a phone; two phones at once; load test of polling | ⏳ Not done | |
+
+Test results (local, 2026-12-28, after merging PR #15): backend 382 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 626 tests passed over several runs (560 unit and widget, 66 golden). The first full run had 5 failures, all caused by the new Duel entry in Profil: 4 Profil goldens (regenerated) and one settings test that needed to scroll further; those were re-run after the fix.
 
 Known limitations: needs a public server, Telegram sign-in and other learners before it is useful outside testing. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.

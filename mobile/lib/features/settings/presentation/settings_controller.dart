@@ -32,6 +32,8 @@ class SettingsController extends Notifier<AppSettings> {
       _update(state.copyWith(themeMode: m));
   Future<void> setReducedMotion({required bool value}) =>
       _update(state.copyWith(reducedMotion: value));
+  Future<void> setHaptics({required bool value}) =>
+      _update(state.copyWith(haptics: value));
   Future<void> setCategory(LicenceCategory c) =>
       _update(state.copyWith(category: c));
   Future<void> completeOnboarding() =>

@@ -309,6 +309,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsReducedMotionHint => 'Для слабых устройств и удобства';
 
   @override
+  String get settingsHaptics => 'Вибрация';
+
+  @override
+  String get settingsHapticsHint =>
+      'Лёгкая вибрация после верного ответа в тренировке';
+
+  @override
+  String get resetProgress => 'Сбросить прогресс';
+
+  @override
+  String get resetProgressHint => 'Ответы, экзамены и план обучения';
+
+  @override
+  String get resetProgressTitle => 'Сбросить прогресс?';
+
+  @override
+  String get resetProgressBody =>
+      'Все ответы, результаты экзаменов и план обучения будут удалены с этого устройства. Сохранённые вопросы и настройки останутся. Отменить это нельзя.';
+
+  @override
+  String get resetProgressBodyAccount =>
+      'Все ответы, результаты экзаменов и план обучения будут удалены из аккаунта и со всех ваших устройств. Сохранённые вопросы и настройки останутся. Отменить это нельзя.';
+
+  @override
+  String get resetProgressConfirm => 'Сбросить';
+
+  @override
+  String get resetProgressDone => 'Прогресс сброшен';
+
+  @override
   String get settingsCategory => 'Категория';
 
   @override

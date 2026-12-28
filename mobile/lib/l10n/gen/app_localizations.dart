@@ -660,6 +660,60 @@ abstract class AppLocalizations {
   /// **'Kuchsiz qurilmalar va qulaylik uchun'**
   String get settingsReducedMotionHint;
 
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tebranish'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsHapticsHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mashqda toʻgʻri javobdan keyin yengil tebranish'**
+  String get settingsHapticsHint;
+
+  /// No description provided for @resetProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'Progressni tozalash'**
+  String get resetProgress;
+
+  /// No description provided for @resetProgressHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblar, imtihonlar va oʻquv rejasi'**
+  String get resetProgressHint;
+
+  /// No description provided for @resetProgressTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Progress tozalansinmi?'**
+  String get resetProgressTitle;
+
+  /// No description provided for @resetProgressBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha javoblar, imtihon natijalari va oʻquv rejasi shu qurilmadan oʻchiriladi. Saqlangan savollar va sozlamalar qoladi. Buni ortga qaytarib boʻlmaydi.'**
+  String get resetProgressBody;
+
+  /// No description provided for @resetProgressBodyAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha javoblar, imtihon natijalari va oʻquv rejasi hisobingizdan va barcha qurilmalaringizdan oʻchiriladi. Saqlangan savollar va sozlamalar qoladi. Buni ortga qaytarib boʻlmaydi.'**
+  String get resetProgressBodyAccount;
+
+  /// No description provided for @resetProgressConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalash'**
+  String get resetProgressConfirm;
+
+  /// No description provided for @resetProgressDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Progress tozalandi'**
+  String get resetProgressDone;
+
   /// No description provided for @settingsCategory.
   ///
   /// In uz, this message translates to:

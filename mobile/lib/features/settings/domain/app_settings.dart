@@ -45,6 +45,7 @@ class AppSettings {
     this.language = AppLanguage.uzLatin,
     this.themeMode = ThemeModeSetting.system,
     this.reducedMotion = false,
+    this.haptics = true,
     this.onboardingDone = false,
     this.category,
   });
@@ -52,6 +53,9 @@ class AppSettings {
   final AppLanguage language;
   final ThemeModeSetting themeMode;
   final bool reducedMotion;
+
+  /// Light vibration after a correct answer in practice.
+  final bool haptics;
   final bool onboardingDone;
   final LicenceCategory? category;
 
@@ -59,12 +63,14 @@ class AppSettings {
     AppLanguage? language,
     ThemeModeSetting? themeMode,
     bool? reducedMotion,
+    bool? haptics,
     bool? onboardingDone,
     LicenceCategory? category,
   }) => AppSettings(
     language: language ?? this.language,
     themeMode: themeMode ?? this.themeMode,
     reducedMotion: reducedMotion ?? this.reducedMotion,
+    haptics: haptics ?? this.haptics,
     onboardingDone: onboardingDone ?? this.onboardingDone,
     category: category ?? this.category,
   );
@@ -75,12 +81,19 @@ class AppSettings {
       other.language == language &&
       other.themeMode == themeMode &&
       other.reducedMotion == reducedMotion &&
+      other.haptics == haptics &&
       other.onboardingDone == onboardingDone &&
       other.category == category;
 
   @override
-  int get hashCode =>
-      Object.hash(language, themeMode, reducedMotion, onboardingDone, category);
+  int get hashCode => Object.hash(
+    language,
+    themeMode,
+    reducedMotion,
+    haptics,
+    onboardingDone,
+    category,
+  );
 }
 
 /// Mirrors Material's ThemeMode without depending on the Material package in

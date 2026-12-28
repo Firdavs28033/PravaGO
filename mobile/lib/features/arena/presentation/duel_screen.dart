@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +22,7 @@ import '../../practice/domain/content.dart';
 import '../../practice/presentation/widgets/content_gate.dart';
 import '../../practice/presentation/widgets/question_review_sheet.dart';
 import '../../practice/presentation/widgets/question_visual.dart';
+import '../../settings/presentation/settings_controller.dart';
 import '../domain/duel.dart';
 import 'arena_providers.dart';
 import 'duel_lobby_screen.dart';
@@ -358,19 +360,26 @@ class _Countdown extends StatelessWidget {
   }
 }
 
-class _Play extends StatelessWidget {
+class _Play extends ConsumerWidget {
   const _Play({required this.runner});
 
   final DuelRunner runner;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final q = runner.question!;
     final selected = runner.selectedId;
     AnswerState stateOf(AnswerChoice c) {
       if (selected == null) return AnswerState.neutral;
       if (c.isCorrect) return AnswerState.correct;
       return c.id == selected ? AnswerState.wrong : AnswerState.neutral;
+    }
+
+    void answer(AnswerChoice c) {
+      if (c.isCorrect && ref.read(settingsControllerProvider).haptics) {
+        unawaited(HapticFeedback.lightImpact());
+      }
+      runner.answer(c.id);
     }
 
     return Column(
@@ -391,14 +400,15 @@ class _Play extends StatelessWidget {
                       Text(q.stem, style: context.text.titleMedium),
                       const SizedBox(height: PgSpace.md),
                       for (final c in q.choices)
-                        AnswerOption(
-                          key: ValueKey(c.id),
-                          text: c.text,
-                          state: stateOf(c),
-                          selected: c.id == selected,
-                          onTap: selected == null
-                              ? () => runner.answer(c.id)
-                              : null,
+                        PgShake(
+                          active: stateOf(c) == AnswerState.wrong,
+                          child: AnswerOption(
+                            key: ValueKey(c.id),
+                            text: c.text,
+                            state: stateOf(c),
+                            selected: c.id == selected,
+                            onTap: selected == null ? () => answer(c) : null,
+                          ),
                         ),
                     ],
                   ),

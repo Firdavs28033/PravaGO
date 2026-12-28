@@ -215,6 +215,30 @@ class ProfileScreen extends ConsumerWidget {
                     value: s.reducedMotion,
                     onChanged: (v) => c.setReducedMotion(value: v),
                   ),
+                  SwitchListTile(
+                    key: const ValueKey('settings-haptics'),
+                    secondary: IconChip(
+                      icon: Icons.vibration_rounded,
+                      color: context.pg.accent,
+                    ),
+                    title: Text(l.settingsHaptics),
+                    subtitle: Text(l.settingsHapticsHint),
+                    value: s.haptics,
+                    onChanged: (v) => c.setHaptics(value: v),
+                  ),
+                  ListTile(
+                    key: const ValueKey('settings-reset-progress'),
+                    leading: IconChip(
+                      icon: Icons.restart_alt_rounded,
+                      color: context.colors.error,
+                    ),
+                    title: Text(
+                      l.resetProgress,
+                      style: TextStyle(color: context.colors.error),
+                    ),
+                    subtitle: Text(l.resetProgressHint),
+                    onTap: () => _resetProgress(context, ref),
+                  ),
                 ],
               ),
             ),
@@ -251,6 +275,41 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  static Future<void> _resetProgress(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final signedIn = ref.read(authControllerProvider).value != null;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(l.resetProgressTitle),
+        content: Text(
+          signedIn ? l.resetProgressBodyAccount : l.resetProgressBody,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(d).pop(false),
+            child: Text(l.cancelAction),
+          ),
+          FilledButton(
+            key: const ValueKey('reset-progress-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.colors.error,
+            ),
+            onPressed: () => Navigator.of(d).pop(true),
+            child: Text(l.resetProgressConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(syncControllerProvider.notifier).resetProgress();
+    messenger.showSnackBar(SnackBar(content: Text(l.resetProgressDone)));
   }
 
   static String _languageName(AppLocalizations l, AppLanguage v) => switch (v) {

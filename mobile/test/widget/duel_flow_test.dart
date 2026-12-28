@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pravago/app/router/routes.dart';
 import 'package:pravago/core/widgets/answer_option.dart';
+import 'package:pravago/core/widgets/motion.dart';
 import 'package:pravago/features/settings/domain/app_settings.dart';
 
 import '../helpers/duel_app.dart';
@@ -88,6 +90,37 @@ void main() {
 
     await tap(tester, find.text('2'));
     expect(find.text('Izoh'), findsOneWidget); // explanation of question 2
+    await close(tester);
+  });
+
+  testWidgets('a right answer vibrates, a wrong one shakes', (tester) async {
+    setScreen(tester);
+    var vibrations = 0;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') vibrations++;
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    final (_, arena) = await pumpDuelApp(
+      tester,
+      location: Routes.duel(),
+      prepare: (a) => a.opponentJoins(),
+    );
+    final right = {for (final q in arena.questions) q.correct};
+    bool shaking() =>
+        tester.widgetList<PgShake>(find.byType(PgShake)).any((s) => s.active);
+
+    await tapAnswer(tester, right, correct: true);
+    expect(vibrations, 1);
+    expect(shaking(), isFalse);
+    await settleDuel(tester, const Duration(milliseconds: 150));
+    await tapAnswer(tester, right, correct: false);
+    expect(vibrations, 1);
+    expect(shaking(), isTrue);
+    await settleDuel(tester, const Duration(milliseconds: 150));
     await close(tester);
   });
 

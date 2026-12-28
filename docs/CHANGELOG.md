@@ -7,8 +7,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Added — rated duels (2026-12-28)
 - Two learners answer the same 10 questions in 5 minutes; the server matches them by rating, scores the duel and moves both Elo ratings. Live duels show both scores; without a live opponent a learner plays at once and the opponent can follow within 48 hours. Rating table, history and answer review (`docs/DUELS.md`).
 - Backend app `arena`, `/api/v1/arena/*`, commands `settle_duels` (cron) and `duel_dev_opponent` (development only). Duels are part of the personal-data export and of account erasure.
-- App: "Duel" in Profil. Needs a Telegram account and a connection; everything else stays offline.
+- App: "Duel" in Profil. Answers vibrate and shake as in practice. Needs a Telegram account and a connection; everything else stays offline.
 - Other players see a generated nickname, never the Telegram name or number.
+
+### Added — practice effects and clear progress (2026-12-28)
+- Practice: a light vibration after a correct answer (Profil → Sozlamalar → "Tebranish", on by default) and a short sideways shake of the chosen option after a wrong one. No shake with reduced motion; neither happens in the exam, so it reveals nothing.
+- Profil → "Progressni tozalash": after a confirmation erases answers, exam results, study plans and the marathon run. Saved questions and settings stay. Signed in, the account and the other devices are cleared through sync; a guest's reset stays on the device and never touches an account.
+- Sync: new setting key `progress.reset` (`docs/API_SPECIFICATION.md` §2.3). **Update the server before the app:** an older server rejects it and keeps the history.
 
 ### Added — animated explanations (2026-12-28)
 - After an answer the question's picture is replaced by an animated scene that starts by itself: pause, seek, replay, direction chips, and a switch back to the original picture. In the exam it is only in the answer review. Questions without an animation, the design, scoring and saved attempts are unchanged. Works offline (`docs/QUESTION_ANIMATIONS.md`).

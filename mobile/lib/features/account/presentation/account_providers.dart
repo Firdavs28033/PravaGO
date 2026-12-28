@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -152,6 +154,17 @@ class SyncController extends Notifier<SyncStatus> {
         await ref.read(authControllerProvider.notifier).markSignedOut();
       }
     }
+  }
+
+  /// Profil → "Progressni tozalash". Signed in, the account and the learner's
+  /// other devices are cleared too (at once, or at the next sync if offline).
+  Future<void> resetProgress() async {
+    final signedIn = (await ref.read(authControllerProvider.future)) != null;
+    await ref
+        .read(syncStoreProvider)
+        .resetProgress(ref.read(nowProvider)(), everywhere: signedIn);
+    _refreshLearningData();
+    if (signedIn) unawaited(syncNow());
   }
 
   void _refreshLearningData() {
