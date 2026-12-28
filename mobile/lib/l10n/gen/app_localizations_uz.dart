@@ -311,6 +311,36 @@ class AppLocalizationsUz extends AppLocalizations {
       'Kuchsiz qurilmalar va qulaylik uchun';
 
   @override
+  String get settingsHaptics => 'Tebranish';
+
+  @override
+  String get settingsHapticsHint =>
+      'Mashqda toʻgʻri javobdan keyin yengil tebranish';
+
+  @override
+  String get resetProgress => 'Progressni tozalash';
+
+  @override
+  String get resetProgressHint => 'Javoblar, imtihonlar va oʻquv rejasi';
+
+  @override
+  String get resetProgressTitle => 'Progress tozalansinmi?';
+
+  @override
+  String get resetProgressBody =>
+      'Barcha javoblar, imtihon natijalari va oʻquv rejasi shu qurilmadan oʻchiriladi. Saqlangan savollar va sozlamalar qoladi. Buni ortga qaytarib boʻlmaydi.';
+
+  @override
+  String get resetProgressBodyAccount =>
+      'Barcha javoblar, imtihon natijalari va oʻquv rejasi hisobingizdan va barcha qurilmalaringizdan oʻchiriladi. Saqlangan savollar va sozlamalar qoladi. Buni ortga qaytarib boʻlmaydi.';
+
+  @override
+  String get resetProgressConfirm => 'Tozalash';
+
+  @override
+  String get resetProgressDone => 'Progress tozalandi';
+
+  @override
   String get settingsCategory => 'Toifa';
 
   @override
@@ -1737,6 +1767,36 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get settingsReducedMotionHint => 'Кучсиз қурилмалар ва қулайлик учун';
+
+  @override
+  String get settingsHaptics => 'Тебраниш';
+
+  @override
+  String get settingsHapticsHint =>
+      'Машқда тўғри жавобдан кейин енгил тебраниш';
+
+  @override
+  String get resetProgress => 'Прогрессни тозалаш';
+
+  @override
+  String get resetProgressHint => 'Жавоблар, имтиҳонлар ва ўқув режаси';
+
+  @override
+  String get resetProgressTitle => 'Прогресс тозалансинми?';
+
+  @override
+  String get resetProgressBody =>
+      'Барча жавоблар, имтиҳон натижалари ва ўқув режаси шу қурилмадан ўчирилади. Сақланган саволлар ва созламалар қолади. Буни ортга қайтариб бўлмайди.';
+
+  @override
+  String get resetProgressBodyAccount =>
+      'Барча жавоблар, имтиҳон натижалари ва ўқув режаси ҳисобингиздан ва барча қурилмаларингиздан ўчирилади. Сақланган саволлар ва созламалар қолади. Буни ортга қайтариб бўлмайди.';
+
+  @override
+  String get resetProgressConfirm => 'Тозалаш';
+
+  @override
+  String get resetProgressDone => 'Прогресс тозаланди';
 
   @override
   String get settingsCategory => 'Тоифа';

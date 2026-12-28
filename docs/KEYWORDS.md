@@ -15,4 +15,4 @@ Requested by the Product Owner on 2026-12-28: a section with keywords in an easy
 - When the rules change, check every card that cites the changed clause and update `rules.edition`.
 
 ## Data
-Ids of memorised cards are kept in the local key-value table (`keywords.known`). They are not synced, and they do not affect readiness or statistics.
+Ids of memorised cards are kept in the local key-value table (`keywords.known`). They are not synced, and they do not affect readiness or statistics. Profil → "Progressni tozalash" does not clear them: its confirmation lists what it erases, and keywords are not in that list.
