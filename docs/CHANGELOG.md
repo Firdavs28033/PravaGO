@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — rated duels (2026-12-28)
+- Two learners answer the same 10 questions in 5 minutes; the server matches them by rating, scores the duel and moves both Elo ratings. Live duels show both scores; without a live opponent a learner plays at once and the opponent can follow within 48 hours. Rating table, history and answer review (`docs/DUELS.md`).
+- Backend app `arena`, `/api/v1/arena/*`, commands `settle_duels` (cron) and `duel_dev_opponent` (development only). Duels are part of the personal-data export and of account erasure.
+- App: "Duel" in Profil. Needs a Telegram account and a connection; everything else stays offline.
+- Other players see a generated nickname, never the Telegram name or number.
+
 ### Added — animated explanations (2026-12-28)
 - After an answer the question's picture is replaced by an animated scene that starts by itself: pause, seek, replay, direction chips, and a switch back to the original picture. In the exam it is only in the answer review. Questions without an animation, the design, scoring and saved attempts are unchanged. Works offline (`docs/QUESTION_ANIMATIONS.md`).
 - `build_content_pack --animations`: scenes are matched by permanent question code and left out when the question or its right answer has changed. Dev channel only.

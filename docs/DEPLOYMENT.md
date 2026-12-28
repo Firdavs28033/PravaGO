@@ -37,7 +37,7 @@ Required (start-up fails without them): `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOS
 
 Content updates: `CONTENT_PACK_ROOT` (persistent directory with the signed packs, default `backend/packs`), `CONTENT_CHANNELS` (comma-separated, default `production`; staging `staging`). Publishing steps: `CONTENT_PACKS.md`.
 
-Scheduled jobs (cron or systemd timers on the VPS; Celery arrives in Phase 6): `python manage.py purge_deleted_accounts` daily; `python manage.py send_study_reminders` hourly (no-op while push is disabled).
+Scheduled jobs (cron or systemd timers on the VPS; Celery arrives in Phase 6): `python manage.py purge_deleted_accounts` daily; `python manage.py settle_duels` every 5 minutes; `python manage.py send_study_reminders` hourly (no-op while push is disabled).
 
 Database role: the application role should have only INSERT/SELECT on `audit_event` (the table also has an UPDATE/DELETE-blocking trigger).
 

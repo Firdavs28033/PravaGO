@@ -102,7 +102,7 @@ Full classification with complexity, ops cost and dependencies: `FEATURE_MATRIX.
 | 3. Journey | Daily objectives (inside plan) | Original road-style map, routes, checkpoints, final mock exam — **no locks** | — |
 | 4. Traffic Lab (`INTERACTIVE_SIMULATOR.md`) | — | Intersections, lights, signs, controller gestures, driving order, replay; instructor-reviewed | — |
 | 5. Drive (practical) | — | — | ✅ O-11: lightweight 2.5D drills with Flame first; full 3D a separate post-launch module |
-| 6. Arena | — | XP, achievements, leaderboards, async friend challenges, server validation | Real-time 1v1, rooms, tournaments |
+| 6. Arena | — | **Rated 1v1 duels with a rating table (built 2026-12-28, PO request, `DUELS.md`)**, XP, achievements, regional leaderboards, async friend challenges | Rooms, tournaments |
 | 7. Practice modes | Topic tests, tickets, simulator, marathon, mistakes, saved, 5-minute | Difficult, confusing/trap, similar comparison, flashcards, exam replay, daily challenges | — |
 | 8. Knowledge Center | Signs, verified legislation, search, manual rule-update check | Markings, gestures, speeds, distances, dimensions, cheat sheets, automated update monitoring | Fines, first aid (medical review), original video lessons |
 | 9. Intelligence | Basic stats free, readiness | Advanced analytics (Premium) | — |

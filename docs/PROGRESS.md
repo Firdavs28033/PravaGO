@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (animated explanations).
+Last updated: 2026-12-28 (rated duels).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -13,7 +13,8 @@ Last updated: 2026-12-28 (animated explanations).
 | 5b | MVP completion without AI | ✅ Merged (PR #8, `86a0d3b`) |
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
-| 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | 🔎 In review. Tested locally; not tried on a phone yet |
+| 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
+| 7 (part) | Rated duels, requested early by the PO | 🔎 In review. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -171,3 +172,18 @@ Known limitations:
 | Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
+
+## Rated duels (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Matchmaking by rating; no shared seat under simultaneous searches | ✅ | `backend/apps/arena/tests/test_duels.py` (real PostgreSQL, 6 threads) |
+| Server decides questions, clock, score and rating | ✅ | same file: wrong position, changed answer, foreign option, client score, late answer, strangers |
+| Elo rating, preliminary phase, floor | ✅ | `test_rating.py` |
+| Play without a live opponent (48 h), expiry, no discarding of bad runs | ✅ | `test_duels.py` |
+| Account erasure and export include duels | ✅ | `test_duels.py` |
+| App: search, countdown, play, reconnect, resign, result, review, table; 200 % text in 3 languages | ✅ | `mobile/test/widget/duel_flow_test.dart`, 7 new goldens |
+| App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
+| On a phone; two phones at once; load test of polling | ⏳ Not done | |
+
+Known limitations: needs a public server, Telegram sign-in and other learners before it is useful outside testing. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.
