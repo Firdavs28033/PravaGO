@@ -5,6 +5,8 @@ import '../../features/account/presentation/sign_in_screen.dart';
 import '../../features/exam/presentation/exam_intro_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/keywords/presentation/keyword_drill_screen.dart';
+import '../../features/keywords/presentation/keywords_screen.dart';
 import '../../features/learn/presentation/learn_screen.dart';
 import '../../features/learning/presentation/placement_intro_screen.dart';
 import '../../features/learning/presentation/plan_screen.dart';
@@ -62,6 +64,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           title: state.uri.queryParameters['title'] ?? '',
           limit: int.tryParse(state.uri.queryParameters['n'] ?? ''),
         ),
+      ),
+      GoRoute(
+        path: Routes.keywordDrillPath,
+        builder: (context, state) =>
+            KeywordDrillScreen(group: state.uri.queryParameters['group']),
       ),
       GoRoute(
         path: Routes.signIn,
@@ -125,6 +132,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'search',
                     builder: (context, state) => const SearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'keywords',
+                    builder: (context, state) => const KeywordsScreen(),
                   ),
                   GoRoute(
                     path: 'signs',

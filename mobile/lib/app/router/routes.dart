@@ -21,6 +21,13 @@ abstract final class Routes {
   static const marathon = '/learn/marathon';
   static const saved = '/learn/saved';
   static const search = '/learn/search';
+  static const keywords = '/learn/keywords';
+
+  /// Full-screen keyword memorising run; `group` limits it to one topic.
+  static const keywordDrillPath = '/keywords/drill';
+  static String keywordDrill(String? group) => group == null
+      ? keywordDrillPath
+      : '$keywordDrillPath?group=${Uri.encodeQueryComponent(group)}';
 
   /// Full-screen starting test intro (after onboarding, or from the hub).
   static const placement = '/placement';

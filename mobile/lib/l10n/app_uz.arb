@@ -713,6 +713,62 @@
   "learnMarathonDesc": "Barcha savollar ketma-ket",
   "learnSaved": "Saqlangan savollar",
   "learnSavedDesc": "Oʻzingiz belgilagan savollar",
+  "learnKeywords": "Kalit soʻzlar",
+  "learnKeywordsDesc": "Raqam va qoidalarni oson eslab qolish",
+  "keywordsTitle": "Kalit soʻzlar",
+  "keywordsAll": "Hammasi",
+  "keywordsProgress": "{total} tadan {known} tasi yodlandi",
+  "@keywordsProgress": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "keywordsStart": "Yodlashni boshlash",
+  "keywordsRepeatAll": "Hammasini takrorlash",
+  "keywordsKnown": "Yodlandi",
+  "keywordsClause": "YHQ, {numbers}-band",
+  "@keywordsClause": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "keywordsAnnex": "YHQ, {numbers}-ilova",
+  "@keywordsAnnex": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "keywordsReviewNote": "Yoʻl harakati qoidalari matni ({date} tahriri) bilan solishtirilgan. Instruktor hali tekshirmagan",
+  "@keywordsReviewNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "keywordsDrillTitle": "Yodlash",
+  "keywordsRecallHint": "Kalitini eslang, keyin javobni oching",
+  "keywordsReveal": "Javobni koʻrsatish",
+  "keywordsAgain": "Yana takrorlash",
+  "keywordsRemembered": "Esladim",
+  "keywordsDoneTitle": "Barakalla!",
+  "keywordsDoneBody": "{count} ta kalit soʻzni esladingiz. Ertaga yana bir marta takrorlang.",
+  "@keywordsDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "topicLengthTitle": "Nechta savol yechasiz?",
   "topicLengthCount": "{count} ta savol",
   "@topicLengthCount": {

@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (app improvements, stage 1).
+Last updated: 2026-12-28 (app improvements, stages 1–4 merged).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -14,7 +14,8 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 | 5b+ | Partner question bank import | ✅ Import tooling merged (PR #9, `69f9cbe`). The questions are unreviewed drafts, compared with the Traffic Rules text (PR #10, `385abd6`) but not checked by an instructor, and are not in the repository. The PO chose the 1,205 matching questions for the beta; the private preview pack tooling is merged (PR #11, `519ce9b`) |
 | 5b++ | Animated explanations for 103 questions | ✅ Merged (PR #12, `66a5a4b`); the signed pack with the animations is private and has not been tried on a phone yet. See `QUESTION_ANIMATIONS.md` |
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
-| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 merged (PR #15); stages 2–4 in review |
+| 5b++ | Keywords section ("Kalit soʻzlar") | 🟡 Built, awaiting PO review of the design and texts. No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
+| 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | ✅ All four stages merged (PR #15 `3ca16e4`, PR #16 `45e5042`, PR #18 `489aa4e`, PR #19 `2ebee9e`); not checked on a real phone yet |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -26,9 +27,9 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 | Stage | Content | Status |
 |---|---|---|
 | 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | ✅ Merged (PR #15, `3ca16e4`) |
-| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | 🔎 In review (PR #16) |
-| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | 🔎 In review (PR #18) |
-| 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | 🔎 In review: 254 of 297 signs, none reviewed by an instructor |
+| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | ✅ Merged (PR #16, `45e5042`) |
+| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | ✅ Merged (PR #18, `489aa4e`) |
+| 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | ✅ Merged (PR #19, `2ebee9e`): 254 of 297 signs, none reviewed by an instructor |
 
 Stage 1 test results (local, 2026-12-28): backend 340 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 605 tests passed (full run: 600 of 604; the other 4 were the Profil goldens showing the new rows, regenerated; 1 golden test added after it).
 
@@ -195,3 +196,15 @@ Known limitations:
 | Comparison with the Traffic Rules text | ✅ Desk check with AI help, one pass; not an instructor check: 1,205 confirmed, 54 conflict, 126 unconfirmed of 1,385. PO decisions on the 180 listed items pending | `QUESTION_BANK_IMPORT.md` |
 | Alt text for 864 images, Uzbek Cyrillic and Russian review, topics confirmed | ⏳ Not done | |
 | Instructor review and approval | ⏳ Not done; required before any item is published | `CONTENT_POLICY.md` §4 |
+
+## Keywords section (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 53 cards in 3 languages, each with its rule clause | ✅ | `mobile/test/unit/keywords_test.dart` |
+| Topic filter, memorising mode, progress kept on the device, offline | ✅ | `mobile/test/widget/keywords_flow_test.dart` |
+| Hidden in production until an instructor approves the cards | ✅ | same file |
+| Instructor check; human review of the Uzbek Cyrillic and Russian texts | ⏳ Not done | `KEYWORDS.md` |
+| Phone run | ⏳ Not done | |
+
+Test results (local, 2026-12-28): Flutter 3.50.4, analyze 0 issues, 704 of 704 tests passed after merging `main` with PRs #13, #15, #16, #18 and #19 (25 new, 4 of them goldens; 6 open the section and run the memorising mode with 200 % text on a 320 dp phone in three languages). The backend is unchanged and its tests were not run. Security: the section reads one bundled file, sends nothing over the network and stores only card ids.

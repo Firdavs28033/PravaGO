@@ -1106,6 +1106,70 @@ class AppLocalizationsRu extends AppLocalizations {
   String get learnSavedDesc => 'Вопросы, которые вы отметили';
 
   @override
+  String get learnKeywords => 'Ключевые слова';
+
+  @override
+  String get learnKeywordsDesc => 'Легко запомнить числа и правила';
+
+  @override
+  String get keywordsTitle => 'Ключевые слова';
+
+  @override
+  String get keywordsAll => 'Все';
+
+  @override
+  String keywordsProgress(int known, int total) {
+    return 'Выучено: $known из $total';
+  }
+
+  @override
+  String get keywordsStart => 'Начать запоминание';
+
+  @override
+  String get keywordsRepeatAll => 'Повторить все';
+
+  @override
+  String get keywordsKnown => 'Выучено';
+
+  @override
+  String keywordsClause(String numbers) {
+    return 'ПДД, п. $numbers';
+  }
+
+  @override
+  String keywordsAnnex(String numbers) {
+    return 'ПДД, прил. $numbers';
+  }
+
+  @override
+  String keywordsReviewNote(String date) {
+    return 'Сверено с текстом правил дорожного движения (редакция $date). Инструктор ещё не проверял';
+  }
+
+  @override
+  String get keywordsDrillTitle => 'Запоминание';
+
+  @override
+  String get keywordsRecallHint => 'Вспомните ключ, потом откройте ответ';
+
+  @override
+  String get keywordsReveal => 'Показать ответ';
+
+  @override
+  String get keywordsAgain => 'Повторить ещё';
+
+  @override
+  String get keywordsRemembered => 'Вспомнил(а)';
+
+  @override
+  String get keywordsDoneTitle => 'Отлично!';
+
+  @override
+  String keywordsDoneBody(int count) {
+    return 'Вы вспомнили ключевые слова: $count. Повторите их завтра ещё раз.';
+  }
+
+  @override
   String get topicLengthTitle => 'Сколько вопросов решать?';
 
   @override

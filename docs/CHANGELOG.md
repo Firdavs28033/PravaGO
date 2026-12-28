@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — keywords section (2026-12-28)
+- Oʻqish → Kalit soʻzlar: 53 memory cards with a short key, meaning, memory hook and rule clause, filtered by 7 topics, in three languages, offline; a memorising mode where forgotten cards come back (`docs/KEYWORDS.md`).
+- The cards are compared with the rules text but not checked by an instructor, so staging and production hide the section.
+
 ### Added — road signs with search (2026-12-28)
 - Yoʻl belgilari: search by name or number, the number on every tile and on the sign's page, a heading for additional plates, and a page that explains why there are no signs yet.
 - 254 of the 297 signs of YHQ Annex 1 as our own drawings with texts in three languages, ready to import. 43 are left out because their official picture is not confirmed. **None is checked by an instructor yet**, so they go into dev packs only (`docs/ROAD_SIGNS.md`).
