@@ -343,6 +343,13 @@ def _import_data(
             [Issue("publish_not_allowed", "Only synthetic fixtures may be auto-published")]
         )
 
+    # Read before the media rows change: a new drawing keeps its storage key.
+    sign_state = {
+        s.code: _sign_state(s)
+        for s in Sign.objects.filter(
+            code__in=[sg["code"] for sg in data.get("signs", [])]
+        ).select_related("media")
+    }
     result = ImportResult(warnings=[i for i in issues if i.severity == "warning"])
     media_by_key = {}
     for key, m in media_index.items():
@@ -385,7 +392,8 @@ def _import_data(
         result.questions += 1
 
     for order, sg in enumerate(data.get("signs", [])):
-        _upsert(
+        before = sign_state.get(sg["code"])
+        sign, _ = _upsert(
             Sign,
             ids,
             code=sg["code"],
@@ -402,6 +410,9 @@ def _import_data(
                 "sort_order": order,
             },
         )
+        if sign.reviewed and before != _sign_state(sign):
+            sign.reviewed = False  # the instructor approved something else
+            sign.save(update_fields=["reviewed"])
         result.signs += 1
 
     for t in data.get("tickets", []):
@@ -425,6 +436,14 @@ def _import_data(
             )
         result.tickets += 1
     return result
+
+
+def _sign_state(s: Sign) -> tuple:
+    """What an instructor approves: the meaning, the texts and the picture."""
+    return (
+        s.group, s.name_uz_latn, s.name_uz_cyrl, s.name_ru, s.description_uz_latn,
+        s.description_uz_cyrl, s.description_ru, s.media.sha256,
+    )  # fmt: skip
 
 
 def _validate_sign(sg: dict, *, source: Source | None, media_index: dict) -> list[Issue]:

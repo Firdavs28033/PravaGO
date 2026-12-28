@@ -15,7 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from django.db import transaction
-from django.db.models import Max, Prefetch
+from django.db.models import Max, Prefetch, Q
 from django.utils import timezone
 
 from ..models import (
@@ -418,6 +418,8 @@ def build_pack(
     else:
         items = _published_items()
         tickets = tickets.filter(status=Question.Status.PUBLISHED)
+    if channel != Channel.DEV:
+        signs = signs.filter(Q(reviewed=True) | Q(source__kind="synthetic"))
     signs = list(signs)
     if not items:
         raise PackBuildRefused("No published questions" if not preview else "Nothing to preview")
@@ -426,7 +428,7 @@ def build_pack(
     )
     contains_unreviewed = any(
         not q.is_synthetic and review_level(q, rev) != "instructor" for q, rev in items
-    )
+    ) or any(not s.reviewed and s.source.kind != "synthetic" for s in signs)
     animations = None if animations_file is None else load_animations(animations_file)
     if animations is not None:
         if channel != Channel.DEV:

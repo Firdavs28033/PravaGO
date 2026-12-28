@@ -978,6 +978,30 @@ abstract class AppLocalizations {
   /// **'Boshqa belgilar'**
   String get signGroupOther;
 
+  /// No description provided for @signGroupAdditional.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoʻshimcha axborot belgilari'**
+  String get signGroupAdditional;
+
+  /// No description provided for @signsSearchHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgi nomi yoki raqami'**
+  String get signsSearchHint;
+
+  /// No description provided for @signsEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilar hali yoʻq'**
+  String get signsEmptyTitle;
+
+  /// No description provided for @signsEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.'**
+  String get signsEmptyBody;
+
   /// No description provided for @quizProgress.
   ///
   /// In uz, this message translates to:

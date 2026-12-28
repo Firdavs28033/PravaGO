@@ -219,6 +219,10 @@
   "signGroupInformation": "Axborot belgilari",
   "signGroupService": "Servis belgilari",
   "signGroupOther": "Boshqa belgilar",
+  "signGroupAdditional": "Qoʻshimcha axborot belgilari",
+  "signsSearchHint": "Belgi nomi yoki raqami",
+  "signsEmptyTitle": "Belgilar hali yoʻq",
+  "signsEmptyBody": "Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.",
   "quizProgress": "{current} / {total}",
   "@quizProgress": {
     "placeholders": {
