@@ -29,6 +29,15 @@ class SyntheticBadge extends StatelessWidget {
   );
 }
 
+/// Marks something that opens after signing in.
+class LockMark extends StatelessWidget {
+  const LockMark({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      Icon(Icons.lock_rounded, size: 20, color: context.pg.mutedText);
+}
+
 class _Pill extends StatelessWidget {
   const _Pill({
     required this.label,

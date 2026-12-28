@@ -8,7 +8,8 @@ import 'icon_chip.dart';
 import 'pg_card.dart';
 
 /// Dashboard / hub tile. When [soon] is true the tile is visibly disabled,
-/// shows a "Tez kunda" badge and announces that to screen readers.
+/// shows a "Tez kunda" badge and announces that to screen readers. A [locked]
+/// tile needs an account: it stays tappable and leads to the sign-in hint.
 class FeatureTile extends StatelessWidget {
   const FeatureTile({
     super.key,
@@ -17,6 +18,7 @@ class FeatureTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.soon = true,
+    this.locked = false,
     this.onTap,
     this.layout = Axis.vertical,
   });
@@ -26,6 +28,7 @@ class FeatureTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool soon;
+  final bool locked;
   final VoidCallback? onTap;
   final Axis layout;
 
@@ -61,6 +64,7 @@ class FeatureTile extends StatelessWidget {
                   IconChip(icon: icon, color: color),
                   const Spacer(),
                   if (soon) const SoonBadge(),
+                  if (locked) const LockMark(),
                 ],
               ),
               const SizedBox(height: PgSpace.md),
@@ -76,12 +80,20 @@ class FeatureTile extends StatelessWidget {
                 const SizedBox(width: PgSpace.sm),
                 const SoonBadge(),
               ],
+              if (locked) ...[
+                const SizedBox(width: PgSpace.sm),
+                const LockMark(),
+              ],
             ],
           );
     return Semantics(
       button: !soon,
       enabled: !soon,
-      label: soon ? l.featureSoonSemantics(title) : title,
+      label: soon
+          ? l.featureSoonSemantics(title)
+          : locked
+          ? l.lockedSemantics(title)
+          : title,
       excludeSemantics: true,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: PgSize.touch),

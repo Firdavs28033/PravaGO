@@ -139,6 +139,7 @@ void main() {
       Routes.plan,
       Routes.placement,
       Routes.exam,
+      Routes.locked,
     ]) {
       testWidgets('200% text: $route (${lang.code})', (tester) async {
         await open(tester, lang, route);

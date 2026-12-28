@@ -129,7 +129,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Classification proposed by engineering; 
 
 | Feature | Pri | Phase | Cx | Ops | Depends on |
 |---|---|---|---|---|---|
-| Offline guest mode, 3 languages, light/dark, accessibility | P0 | 1–2 | M | 0 | — |
+| Limited guest mode (3 topics, 3 tickets), full offline use when signed in, 3 languages, light/dark, accessibility | P0 | 1–2 | M | 0 | — |
 | Accounts (SMS OTP) + sync | P0 | 5 | L | $$ (SMS) | SMS vendor (O-01) |
 | Premium passes (non-renewing, 14/30/60 d, Model B) | P1 | 8 | L | store fees | Store accounts (O-06b) |
 | Referral (Premium days, not cash; YD offers "30 000 soʻmgacha" — S) | P1 | 8 | M | 0 | Anti-fraud |

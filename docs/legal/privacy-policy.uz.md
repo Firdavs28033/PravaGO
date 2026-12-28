@@ -8,7 +8,7 @@ Shaxsiy maʼlumotlaringiz operatori: [tashkilot yoki tadbirkorning toʻliq nomi,
 PravaGO — haydovchilik nazariyasini oʻrgatuvchi mustaqil ilova. U davlat organi yoki rasmiy imtihon markazi emas.
 
 ## 2. Hisobsiz foydalanish
-Ilovadan mehmon sifatida foydalanish mumkin. Bunda javoblaringiz, natijalaringiz va sozlamalaringiz faqat telefoningizda saqlanadi va bizga yuborilmaydi.
+Ilovaning bir qismidan (bir nechta mavzu va bilet) mehmon sifatida foydalanish mumkin, qolgan boʻlimlar uchun hisobga kirish kerak. Mehmon sifatida foydalanganingizda javoblaringiz, natijalaringiz va sozlamalaringiz faqat telefoningizda saqlanadi va bizga yuborilmaydi.
 
 Ilova internet borida savollar bazasining yangi versiyasini tekshiradi. Bu soʻrovda ilova versiyasi yuboriladi; har qanday internet soʻrovi kabi server IP manzilingizni koʻradi.
 

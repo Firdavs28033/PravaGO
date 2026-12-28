@@ -948,6 +948,39 @@
   "sceneRouteLaneRight": "Oʻng boʻlak",
   "sceneRouteLaneMiddle": "Oʻrta boʻlak",
   "sceneRouteLaneLeft": "Chap boʻlak",
+  "lockedTitle": "Hisobga kiring",
+  "lockedBody": "Hisobsiz dastlabki {topics} ta mavzu va {tickets} ta bilet ochiq. Qolgan barcha boʻlimlar Profil orqali hisobga kirganingizdan keyin ochiladi. Natijalaringiz saqlanib qoladi.",
+  "@lockedBody": {
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "tickets": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedAction": "Profilga oʻtish",
+  "lockedLabel": "Hisobga kirish kerak",
+  "lockedSemantics": "{title}, hisobga kirish kerak",
+  "@lockedSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGuestLimitedHint": "Hozir {topics} ta mavzu va {tickets} ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.",
+  "@profileGuestLimitedHint": {
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "tickets": {
+        "type": "int"
+      }
+    }
+  },
   "duelTitle": "Duel",
   "duelEntryDesc": "Boshqa oʻquvchi bilan bellashing, reytingingizni oshiring",
   "duelSignInTitle": "Reytingli duel uchun hisob kerak",
@@ -1010,7 +1043,7 @@
   "duelRetry": "Qayta urinish",
   "duelBotPlay": "Bot bilan oʻynash",
   "duelBotPick": "Bot darajasini tanlang",
-  "duelBotNote": "Bot — kompyuter raqib. Hisob ham, internet ham kerak emas, reyting oʻzgarmaydi.",
+  "duelBotNote": "Bot — kompyuter raqib. Internet kerak emas, reyting oʻzgarmaydi.",
   "duelBotEasy": "Oson",
   "duelBotMedium": "Oʻrta",
   "duelBotHard": "Qiyin",

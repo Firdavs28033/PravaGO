@@ -5,10 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import 'practice_providers.dart';
 import 'widgets/content_gate.dart';
 
@@ -23,6 +25,7 @@ class TicketsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final tickets = ref.watch(ticketsProvider).value ?? const [];
+    final access = ref.watch(guestAccessProvider);
     final best = ref.watch(bestTicketScoresProvider).value ?? const {};
     return Scaffold(
       appBar: AppBar(title: Text(l.ticketsTitle)),
@@ -64,12 +67,18 @@ class TicketsScreen extends ConsumerWidget {
                               : context.pg.success,
                         ),
                         const Spacer(),
-                        Text(
-                          '${t.questionCount}',
-                          style: context.text.labelMedium?.copyWith(
-                            color: context.pg.mutedText,
+                        if (access.isTicketLocked(t.id))
+                          Semantics(
+                            label: l.lockedLabel,
+                            child: const LockMark(),
+                          )
+                        else
+                          Text(
+                            '${t.questionCount}',
+                            style: context.text.labelMedium?.copyWith(
+                              color: context.pg.mutedText,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                     const SizedBox(height: PgSpace.sm),

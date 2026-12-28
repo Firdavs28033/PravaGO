@@ -180,7 +180,7 @@ void main() {
     await pumpApp(
       tester,
       config: AppConfig.prod(),
-      location: Routes.saved,
+      location: Routes.topics,
       updater: updater,
     );
     await settle(tester);

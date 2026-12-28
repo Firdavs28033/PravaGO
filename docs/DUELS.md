@@ -6,7 +6,7 @@ PO request 2026-12-28: a competitive, rated duel mode that works like online che
 - Two learners get the same 10 questions in the same order and 5 minutes each. Each goes at their own pace.
 - More correct answers win. With equal scores the faster player wins; less than 2 seconds apart, or both without a correct answer, is a draw.
 - Unanswered questions count as not correct. Resigning against an opponent loses at once.
-- Needs a Telegram account and a connection. Guests see why and can sign in, or play a bot (§2.1).
+- Needs a Telegram account and a connection. The whole section, bots included, opens after signing in from Profil (`PRD.md` D-13). In builds without guest limits (dev) a guest still sees the sign-in page and can play a bot.
 - Duel answers do not enter practice statistics, mistakes or the readiness estimate: answers given against the clock would distort them. After the duel every question can be reviewed with its explanation.
 
 ## 2. Finding an opponent
@@ -20,7 +20,7 @@ This keeps the mode usable with few learners. Every opponent found by the search
 PO request 2026-12-28: a learner without an opponent can play a bot. "Bot bilan oʻynash" is in the lobby, on the sign-in and no-connection pages, and on the search screen next to "play now". A real opponent who turns up while the bot's level is being chosen comes first.
 
 - The opponent is always shown as "Bot" with its level and a robot icon.
-- Played entirely on the phone (`mobile/lib/features/arena/domain/bot_duel.dart`): no account, server or connection. Same rules and clock as §1, with questions of the learner's category from the installed pack.
+- Played entirely on the phone (`mobile/lib/features/arena/domain/bot_duel.dart`): no server or connection. The guest limits decide who may open it (§1). Same rules and clock as §1, with questions of the learner's category from the installed pack.
 - **Never rated** and not kept in the history: the phone runs the duel, so its result cannot be trusted for a rating, and an easy bot would let anyone collect points.
 - The bot's answers and times are drawn before the start, so the learner's play does not influence them. When the learner finishes first, the result comes at once.
 

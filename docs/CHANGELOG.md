@@ -4,12 +4,18 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed — signing in opens the full app (2026-12-28)
+- Applies to the new keywords and duel sections too, bot duels included.
+- PO decision: a guest keeps the first 3 topics and the first 3 tickets of the category (plus own statistics and settings); every other section opens after signing in from Profil. Locked items show a lock and lead to a short explanation with a button to Profil. Guest results are kept and move to the account.
+- Signed in, everything keeps working offline; a session that ends never interrupts a running test. New guests skip the starting test after onboarding.
+- On in staging and production builds, off in dev builds until a public server exists (`--dart-define=PRAVAGO_GUEST_LIMITS=true` turns it on).
+
 ### Added — rated duels (2026-12-28)
 - Two learners answer the same 10 questions in 5 minutes; the server matches them by rating, scores the duel and moves both Elo ratings. Live duels show both scores; without a live opponent a learner plays at once and the opponent can follow within 48 hours. Rating table, history and answer review (`docs/DUELS.md`).
 - Backend app `arena`, `/api/v1/arena/*`, commands `settle_duels` (cron) and `duel_dev_opponent` (development only). Duels are part of the personal-data export and of account erasure.
 - App: "Duel" in Profil. Answers vibrate and shake as in practice. Needs a Telegram account and a connection; everything else stays offline.
 - Other players see a generated nickname, never the Telegram name or number.
-- Bot opponents in three levels, always labelled as bots: played on the phone without an account or connection, never rated (`docs/DUELS.md` §2.1).
+- Bot opponents in three levels, always labelled as bots: played on the phone without a connection, never rated (`docs/DUELS.md` §2.1).
 
 ### Added — keywords section (2026-12-28)
 - Oʻqish → Kalit soʻzlar: 53 memory cards with a short key, meaning, memory hook and rule clause, filtered by 7 topics, in three languages, offline; a memorising mode where forgotten cards come back (`docs/KEYWORDS.md`).

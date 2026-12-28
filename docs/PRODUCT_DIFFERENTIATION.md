@@ -16,13 +16,13 @@ These are **hypotheses**; no superiority claim is made until beta measurements c
 | Learning effectiveness | SRS + forgetting curve, explainable plans, mistake classification | +20 pp median mastery after 14 days; plan task completion ≥ 60 % |
 | UI/UX quality | Approved PravaGO design, uncluttered home (§3), Material 3 | Beta SUS score ≥ 80 |
 | AI capabilities | Grounded mentor: option-by-option explanations with rule citations, follow-ups, personalised context; admits uncertainty | 0 fabricated citations in eval set; ≥ 95 % instructor-judged correct |
-| Offline functionality | Full learning offline (guest mode), signed content packs | All P0 learning features pass airplane-mode tests |
+| Offline functionality | Full learning offline once signed in, signed content packs | All P0 learning features pass airplane-mode tests |
 | Performance | Low-end-first engineering | Cold start ≤ 3 s, no jank > 32 ms on 2 GB device |
 | Accessibility | WCAG 2.2 AA, text scale 200 %, screen readers, reduced motion | AA audit passed |
 | Content accuracy | Original/licensed content, four-eyes review, rule versioning, lex.uz update monitoring | Every question cites a clause; update reviewed ≤ 14 days after an amendment |
 | Personalization | Plans for 14/30 days, adaptive selection, Journey routes without locks | ≥ 70 % of beta users with a plan |
 | Pricing transparency | Short non-renewing passes, real prices, no fake timers/discounts | 0 dark patterns (checklist in MONETIZATION §7) |
-| User privacy | Guest mode with no personal data, data minimisation, deletion in-app, hosting in UZ | Store data-safety: no tracking, no ads ID |
+| User privacy | Trial without personal data (guest), data minimisation, deletion in-app, hosting in UZ | Store data-safety: no tracking, no ads ID |
 | Interactive learning | Traffic Lab reviewed by instructors | ≥ 40 scenarios at commercial launch |
 
 ## 3. Information architecture (keeps the approved four tabs, avoids an overcrowded home)

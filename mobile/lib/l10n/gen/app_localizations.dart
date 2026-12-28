@@ -2670,6 +2670,42 @@ abstract class AppLocalizations {
   /// **'Chap boʻlak'**
   String get sceneRouteLaneLeft;
 
+  /// No description provided for @lockedTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kiring'**
+  String get lockedTitle;
+
+  /// No description provided for @lockedBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobsiz dastlabki {topics} ta mavzu va {tickets} ta bilet ochiq. Qolgan barcha boʻlimlar Profil orqali hisobga kirganingizdan keyin ochiladi. Natijalaringiz saqlanib qoladi.'**
+  String lockedBody(int topics, int tickets);
+
+  /// No description provided for @lockedAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profilga oʻtish'**
+  String get lockedAction;
+
+  /// No description provided for @lockedLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobga kirish kerak'**
+  String get lockedLabel;
+
+  /// No description provided for @lockedSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{title}, hisobga kirish kerak'**
+  String lockedSemantics(String title);
+
+  /// No description provided for @profileGuestLimitedHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir {topics} ta mavzu va {tickets} ta bilet ochiq. Hisobga kirsangiz, barcha boʻlimlar ochiladi va natijalaringiz boshqa qurilmalarda ham saqlanadi.'**
+  String profileGuestLimitedHint(int topics, int tickets);
+
   /// No description provided for @duelTitle.
   ///
   /// In uz, this message translates to:
@@ -2997,7 +3033,7 @@ abstract class AppLocalizations {
   /// No description provided for @duelBotNote.
   ///
   /// In uz, this message translates to:
-  /// **'Bot — kompyuter raqib. Hisob ham, internet ham kerak emas, reyting oʻzgarmaydi.'**
+  /// **'Bot — kompyuter raqib. Internet kerak emas, reyting oʻzgarmaydi.'**
   String get duelBotNote;
 
   /// No description provided for @duelBotEasy.

@@ -15,8 +15,10 @@ import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../account/domain/auth_models.dart';
+import '../../account/domain/guest_access.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/account_section.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import '../../practice/presentation/widgets/content_update.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
@@ -30,6 +32,7 @@ class ProfileScreen extends ConsumerWidget {
     final s = ref.watch(settingsControllerProvider);
     final c = ref.read(settingsControllerProvider.notifier);
     final config = ref.watch(appConfigProvider);
+    final access = ref.watch(guestAccessProvider);
     final session = ref.watch(authControllerProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.profileTitle)),
@@ -68,7 +71,12 @@ class ProfileScreen extends ConsumerWidget {
                         const SizedBox(height: PgSpace.xs),
                         Text(
                           session == null
-                              ? l.profileGuestHint
+                              ? access.limited
+                                    ? l.profileGuestLimitedHint(
+                                        GuestAccess.freeTopics,
+                                        GuestAccess.freeTickets,
+                                      )
+                                    : l.profileGuestHint
                               : l.accountSection,
                           style: context.text.bodySmall?.copyWith(
                             color: context.pg.mutedText,
@@ -136,6 +144,7 @@ class ProfileScreen extends ConsumerWidget {
               subtitle: l.duelEntryDesc,
               layout: Axis.horizontal,
               soon: false,
+              locked: access.isLocked(Routes.duels),
               onTap: () => context.go(Routes.duels),
             ),
             SectionHeader(l.learnTitle),
@@ -148,7 +157,9 @@ class ProfileScreen extends ConsumerWidget {
                   color: context.colors.primary,
                 ),
                 title: Text(l.profilePlanEntry),
-                trailing: const Icon(Icons.chevron_right_rounded),
+                trailing: access.isLocked(Routes.plan)
+                    ? Semantics(label: l.lockedLabel, child: const LockMark())
+                    : const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.go(Routes.plan),
               ),
             ),

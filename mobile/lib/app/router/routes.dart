@@ -8,7 +8,7 @@ abstract final class Routes {
   static const stats = '/stats';
   static const profile = '/profile';
 
-  /// Full-screen phone + SMS code sign-in.
+  /// Full-screen Telegram sign-in.
   static const signIn = '/sign-in';
 
   // Learn hub sub-pages (inside the tab shell).
@@ -28,6 +28,9 @@ abstract final class Routes {
   static String keywordDrill(String? group) => group == null
       ? keywordDrillPath
       : '$keywordDrillPath?group=${Uri.encodeQueryComponent(group)}';
+
+  /// Shown to a guest instead of a section that needs an account.
+  static const locked = '/learn/locked';
 
   /// Duel lobby and rating table (inside the Profil tab).
   static const duels = '/profile/duels';

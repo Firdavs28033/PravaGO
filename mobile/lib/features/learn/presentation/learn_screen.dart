@@ -12,6 +12,7 @@ import '../../../core/widgets/pg_card.dart';
 import '../../../core/widgets/responsive.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../account/presentation/guest_access_provider.dart';
 import '../../keywords/presentation/keywords_providers.dart';
 import '../../learning/domain/learning_snapshot.dart';
 import '../../learning/presentation/learning_providers.dart';
@@ -26,10 +27,11 @@ class LearnScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(learningSnapshotProvider).value;
+    final access = ref.watch(guestAccessProvider);
     final hasKeywords = ref.watch(keywordDeckProvider).value != null;
     void practice(String mode, String id, String title) =>
         context.push(Routes.practice(mode, id, title: title));
-    // (key, icon, colour, title, subtitle, action)
+    // (key, icon, colour, title, subtitle, action); all of them need an account
     final smart = <(String, IconData, Color, String, String, VoidCallback)>[
       (
         'learn-plan',
@@ -179,6 +181,7 @@ class LearnScreen extends ConsumerWidget {
                 subtitle: desc,
                 layout: Axis.horizontal,
                 soon: false,
+                locked: access.limited,
                 onTap: onTap,
               ),
               const SizedBox(height: PgSpace.md),
@@ -237,6 +240,7 @@ class LearnScreen extends ConsumerWidget {
                 subtitle: desc,
                 layout: Axis.horizontal,
                 soon: route == null,
+                locked: route != null && access.isLocked(route),
                 onTap: route == null ? null : () => context.go(route),
               ),
               const SizedBox(height: PgSpace.md),

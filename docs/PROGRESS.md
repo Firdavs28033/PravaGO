@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (rated duels, keywords section and app improvements merged).
+Last updated: 2026-12-28 (signing in opens the full app).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -17,11 +17,20 @@ Last updated: 2026-12-28 (rated duels, keywords section and app improvements mer
 | 7 (part) | Rated duels, requested early by the PO | ✅ Merged (PR #17), with bot opponents. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
 | 5b++ | Keywords section ("Kalit soʻzlar") | ✅ Merged (PR #14, `f7295dd`). No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
 | 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | ✅ All four stages merged (PR #15 `3ca16e4`, PR #16 `45e5042`, PR #18 `489aa4e`, PR #19 `2ebee9e`); not checked on a real phone yet |
+| 5d | Signing in opens the full app; limited guest access | ✅ Merged (PR #20); off in dev builds, not tried on a phone |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
 | 9 | Driving school administration | ⏸ Deferred (D-10) |
 | 10 | Security, performance and release preparation | ⏸ Not started |
+
+## Phase 5d detail — signing in for the full app (PO decision 2026-12-28)
+
+A guest keeps the first 3 topics and first 3 tickets, own statistics and settings; the rest opens after signing in from Profil (`PRD.md` D-13, FR-OFF-2). On in staging and production builds, off in dev builds until a public server exists.
+
+Test results (local, 2026-12-28): Flutter analyze 0 issues. First full run (golden, unit and widget tests): 5 failures, all expected from the new rule: 4 Profil goldens with the guest text, and a test that opened a now locked screen in a production build. The goldens were regenerated (Home, Oʻqish and Profil show locks), the test now uses an open screen, 7 guest goldens and 3 large-text tests were added, and every golden test and both changed widget files passed when re-run. No backend change. After merging main (keywords, duels; both locked for guests, bot duels included): 680 unit and widget tests passed; 77 of 82 goldens passed and the other 5 (4 Profil goldens with the locked duel tile, the bot level sheet with its shorter text) were regenerated and passed.
+
+Known limitations: not tried on a phone; a real Telegram login on a phone has never been run, and it needs the public server. Until both work, a staging or production build locks almost everything. The rule is enforced in the app only (`SECURITY.md` §8). The App Store and Google Play rules on mandatory sign-in must be checked before submission.
 
 ## Phase 5c detail — app improvements (plan approved by the PO on 2026-12-28)
 

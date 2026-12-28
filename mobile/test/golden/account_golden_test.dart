@@ -27,6 +27,8 @@ void main() {
     String route, {
     bool signedIn = false,
     bool telegramUnavailable = false,
+    AppConfig? config,
+    AppLanguage language = AppLanguage.uzLatin,
   }) async {
     setScreen(tester);
     final server = FakeApi()..telegramUnavailable = telegramUnavailable;
@@ -47,8 +49,9 @@ void main() {
         onboardingDone: true,
         category: LicenceCategory.b,
         themeMode: theme,
+        language: language,
       ),
-      config: AppConfig.prod(),
+      config: config ?? AppConfig.prod(),
       location: route,
       api: server.dio(),
       tokens: MemoryTokenStore(session),
@@ -96,4 +99,27 @@ void main() {
       matchesGoldenFile('goldens/sign_in_unavailable_light.png'),
     );
   });
+
+  // Guest limits with real pack content: the dev flavour, limits on.
+  final limited = AppConfig(
+    flavor: Flavor.dev,
+    apiBaseUrl: 'http://10.0.2.2:8000/api/v1/',
+  );
+  for (final (name, route, theme, language) in [
+    ('home', Routes.home, ThemeModeSetting.light, AppLanguage.uzLatin),
+    ('learn', Routes.learn, ThemeModeSetting.light, AppLanguage.uzLatin),
+    ('topics', Routes.topics, ThemeModeSetting.light, AppLanguage.uzLatin),
+    ('tickets', Routes.tickets, ThemeModeSetting.light, AppLanguage.uzLatin),
+    ('locked', Routes.exam, ThemeModeSetting.light, AppLanguage.uzLatin),
+    ('locked_dark', Routes.exam, ThemeModeSetting.dark, AppLanguage.uzLatin),
+    ('locked_ru', Routes.exam, ThemeModeSetting.light, AppLanguage.russian),
+  ]) {
+    testWidgets('guest $name', (tester) async {
+      await pump(tester, theme, route, config: limited, language: language);
+      await expectLater(
+        find.byType(PravaGoAppFinder.type),
+        matchesGoldenFile('goldens/guest_$name.png'),
+      );
+    });
+  }
 }
