@@ -85,6 +85,15 @@ abstract final class PgRadius {
   static const full = 999.0;
 }
 
+/// Upper limits for the system text size, only where larger text cannot fit
+/// on a small phone. Body text always follows the system setting.
+abstract final class PgTextScale {
+  static const navigation = 1.0;
+  static const compact = 1.15;
+  static const control = 1.3;
+  static const title = 1.5;
+}
+
 abstract final class PgSize {
   /// Minimum touch target (NFR-A11Y-1).
   static const touch = 48.0;

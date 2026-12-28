@@ -12,7 +12,7 @@ All numbers are computed on the device from the local `attempts` and `exam_sessi
 | Distinct answered | Questions answered at least once. |
 | Topic mastery (`Mavzular`) | For each topic: questions whose **latest** answer was correct ÷ questions in the topic (from the pack). "Hali javob yoʻq" when no question was answered. |
 | Overall progress (Home, `Umumiy progress`) | Questions of the category whose **latest** answer was correct ÷ all its questions in the pack. Plain progress, not the readiness estimate. |
-| Weekly activity (`Dinamika`) | Answers per **local calendar day** for the last 7 days, oldest first, ending today; labels follow the real weekdays. |
+| Weekly activity (`Dinamika`) | Answers per **local calendar day** for the last 7 days, oldest first, ending today; labels follow the real weekdays. Each bar shows its number; a day without answers shows none. |
 | Daily accuracy | Correct ÷ answers for each of those days; empty bar on days without answers. |
 | Exam history | Finished simulations of the selected category, newest first: result, date, time used, time-out flag, score. Each record stores the exam config code and version (`theory_b@1`) and the pack version. |
 

@@ -11,12 +11,17 @@ class PgBarChart extends StatelessWidget {
     super.key,
     required this.values,
     required this.labels,
+    this.valueLabels,
     this.height = 140,
     this.semanticLabel,
-  }) : assert(values.length == labels.length);
+  }) : assert(values.length == labels.length),
+       assert(valueLabels == null || valueLabels.length == values.length);
 
   final List<double> values;
   final List<String> labels;
+
+  /// Text above each bar (e.g. `12` or `80%`); empty = no text.
+  final List<String>? valueLabels;
   final double height;
   final String? semanticLabel;
 
@@ -40,6 +45,21 @@ class PgBarChart extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
+                      if (valueLabels != null) ...[
+                        // Scaled down rather than cut in narrow columns.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: ExcludeSemantics(
+                            child: Text(
+                              valueLabels![i],
+                              style: context.text.labelSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: PgSpace.xs),
+                      ],
                       Expanded(
                         child: Align(
                           alignment: Alignment.bottomCenter,
@@ -68,10 +88,13 @@ class PgBarChart extends StatelessWidget {
                       ),
                       const SizedBox(height: PgSpace.xs),
                       ExcludeSemantics(
-                        child: Text(
-                          labels[i],
-                          style: context.text.labelSmall?.copyWith(
-                            color: context.pg.mutedText,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            labels[i],
+                            style: context.text.labelSmall?.copyWith(
+                              color: context.pg.mutedText,
+                            ),
                           ),
                         ),
                       ),

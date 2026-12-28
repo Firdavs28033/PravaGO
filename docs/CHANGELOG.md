@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — numbers on the statistics charts (2026-12-28)
+- Statistika → Dinamika: every bar shows its value (answers per day, accuracy in %). A day without answers stays empty.
+
+### Fixed — large system text on small phones (2026-12-28)
+- No cut or overflowing content at 320 × 568 dp with 200 % text: splash, tickets, statistics tabs and ring, study plan, placement test, empty states, exam buttons and result. Tested in three languages (`test/widget/large_text_test.dart`). The normal text size looks as before.
+
+### Changed
+- Flutter 3.50.3 → 3.50.4 (Dart 3.14.4).
+
 ### Added — topic progress on Home and wrong questions in the exam result (2026-12-28)
 - Home: a "Mavzular" card under "Bugungi vazifa" with an overall progress ring and the percentage of every topic; tapping a topic starts its test. The readiness card is unchanged (`docs/STATISTICS.md`).
 - Exam result: a "Xato savollar" list; each entry opens the answer review.

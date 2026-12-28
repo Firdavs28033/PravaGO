@@ -13,6 +13,9 @@ import 'practice_providers.dart';
 import 'widgets/content_gate.dart';
 
 /// Tickets for the selected licence category, with the best score so far.
+const double _tileHeight = 132;
+const double _tileTextHeight = 72;
+
 class TicketsScreen extends ConsumerWidget {
   const TicketsScreen({super.key});
 
@@ -27,9 +30,13 @@ class TicketsScreen extends ConsumerWidget {
         child: MaxWidth(
           child: GridView.builder(
             padding: const EdgeInsets.all(PgSpace.screen),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 220,
-              mainAxisExtent: 132,
+              // Only the text part of the tile grows with the system font.
+              mainAxisExtent:
+                  _tileHeight -
+                  _tileTextHeight +
+                  MediaQuery.textScalerOf(context).scale(_tileTextHeight),
               crossAxisSpacing: PgSpace.md,
               mainAxisSpacing: PgSpace.md,
             ),

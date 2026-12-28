@@ -25,14 +25,18 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 
 | Stage | Content | Status |
 |---|---|---|
-| 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | PR #15, merge approved by the PO |
-| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | 🔎 In review |
-| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | ⏸ Not started |
+| 1 | Vibration and its setting, shake on a wrong answer, clear progress (device and server) | ✅ Merged (PR #15, `3ca16e4`) |
+| 2 | Home: overall ring and topic percentages, stale "in development" card removed; exam result: list of wrong questions | 🔎 In review (PR #16) |
+| 3 | Numbers on the statistics bars, 200 % text test on a small screen, Flutter 3.50.4 | 🔎 In review |
 | 4 | Traffic signs: search and the signs of Annex 1 with our own drawings (the real question pack has no signs yet) | ⏸ Not started |
 
 Stage 1 test results (local, 2026-12-28): backend 340 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 605 tests passed (full run: 600 of 604; the other 4 were the Profil goldens showing the new rows, regenerated; 1 golden test added after it).
 
 Stage 2 test results (local, 2026-12-28): Flutter analyze 0 issues. Full run: 599 of 606 passed; the other 7 were 6 goldens of the changed screens and a test that expected no percentage on Home. The goldens were regenerated, the test now expects 0 % before any answer, 2 golden tests were added, and all of these passed when re-run. No backend change.
+
+Stage 3 test results (local, Flutter 3.50.4, 2026-12-28): Flutter analyze 0 issues; 670 of 670 tests passed after the statistics golden was regenerated for the new numbers. 60 of these tests are new: every main screen, a practice question, the exam and its result at 320 × 568 dp with 200 % text in three languages. They found overflows on the splash, tickets, statistics, plan, placement, empty-state and exam-result screens; all are fixed. No backend change.
+
+Stage 3 limitations: with 200 % text, titles, the bottom bar, the exam timer and the exam buttons grow less than body text (`PgTextScale`), because full size does not fit 320 dp; long screen titles are still shortened with "…". Not checked on a real phone.
 
 Stage 1 limitations: vibration not felt on a real phone yet; clearing an account is tested against the real server code and, on the app side, a fake server, not with a signed-in phone; a signed-in device that is offline clears the server at its next sync.
 
