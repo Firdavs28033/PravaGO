@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28 (app improvements, stage 1).
+Last updated: 2026-12-28 (rated duels).
 
 | Phase | Name | Status |
 |---|---|---|
@@ -16,6 +16,7 @@ Last updated: 2026-12-28 (app improvements, stage 1).
 | 5b++ | Exam ends at the mistake limit (B: 3rd, A1: 5th) | ✅ Merged (PR #13, `f805629`); not tried on a phone yet |
 | 5c | App improvements from the PO's 2026-12-27 brief (4 stages) | 🔎 Stage 1 merged (PR #15); stages 2–4 in review |
 | 5b++ | Keywords section ("Kalit soʻzlar") | 🟡 Built, awaiting PO review of the design and texts. No instructor check, so hidden in staging and production; not run on a phone yet (`KEYWORDS.md`) |
+| 7 (part) | Rated duels, requested early by the PO | 🔎 In review. Tested locally, including the app code against a running server; not tried on a phone. Real players need a public server |
 | 6 | AI instructor and verified knowledge base | ⏸ Deferred until after the MVP (PO decision 2026-12-27); work kept in unmerged PR #7 |
 | 7 | Interactive traffic scenarios and gamification | ⏸ Not started |
 | 8 | Premium billing and monetization | ⏸ Not started |
@@ -208,3 +209,20 @@ Known limitations:
 | Phone run | ⏳ Not done | |
 
 Test results (local, 2026-12-28): Flutter analyze 0 issues, 624 tests passed after merging `main` with PR #13 and PR #15 (19 new, 4 of them goldens). The backend is unchanged and its tests were not run. Security: the section reads one bundled file, sends nothing over the network and stores only card ids.
+
+## Rated duels (2026-12-28)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Matchmaking by rating; no shared seat under simultaneous searches | ✅ | `backend/apps/arena/tests/test_duels.py` (real PostgreSQL, 6 threads) |
+| Server decides questions, clock, score and rating | ✅ | same file: wrong position, changed answer, foreign option, client score, late answer, strangers |
+| Elo rating, preliminary phase, floor | ✅ | `test_rating.py` |
+| Play without a live opponent (48 h), expiry, no discarding of bad runs | ✅ | `test_duels.py` |
+| Account erasure and export include duels | ✅ | `test_duels.py` |
+| App: search, countdown, play, reconnect, resign, result, review, table; 200 % text in 3 languages | ✅ | `mobile/test/widget/duel_flow_test.dart`, 7 new goldens |
+| App code against the real server | ✅ One full live duel against `duel_dev_opponent`, run by hand on a local machine | not part of CI |
+| On a phone; two phones at once; load test of polling | ⏳ Not done | |
+
+Test results (local, 2026-12-28, after merging PR #15): backend 382 passed, ruff clean, no missing migrations; Flutter analyze 0 issues, 626 tests passed over several runs (560 unit and widget, 66 golden). The first full run had 5 failures, all caused by the new Duel entry in Profil: 4 Profil goldens (regenerated) and one settings test that needed to scroll further; those were re-run after the fix.
+
+Known limitations: needs a public server, Telegram sign-in and other learners before it is useful outside testing. The right answers are in the offline pack, so a modified app can cheat (`DUELS.md` §6). No friend invitations, no push message when a waiting duel is finished.

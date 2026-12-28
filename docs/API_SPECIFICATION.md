@@ -109,6 +109,21 @@ Response shape (`200`):
 ### 2.9 Operational
 `GET /health/live`, `GET /health/ready` (no internal details exposed publicly), `GET /schema` (non-production only).
 
+### 2.10 Arena: rated duels (learner)
+Rules and state fields: `DUELS.md`. Another player's duel answers `404`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/arena/me` | Nickname, rating, record, rank, duel in progress |
+| POST | `/arena/me/nickname` | Draw another generated nickname |
+| GET | `/arena/leaderboard` | Top 50 and own rank |
+| GET | `/arena/duels` | Last 20 duels |
+| POST | `/arena/duels` | `{channel, pack_version}`: search, or the duel already in progress. `409 content_not_supported` |
+| GET | `/arena/duels/{id}` | Poll the state |
+| POST | `/arena/duels/{id}/start` | Play now without waiting. `409 too_many_open_duels` |
+| POST | `/arena/duels/{id}/answers` | `{position, option_id}`; safe to repeat. `409 already_answered`, `wrong_position`, `not_started` |
+| POST | `/arena/duels/{id}/resign` | Resign, or cancel a search (`204`) |
+
 ## 3. Rate limits (initial defaults, configurable)
 
 | Scope | Limit |
@@ -120,4 +135,6 @@ Response shape (`200`):
 | `/sync/events` | 60/min per user |
 | `/content/packs/latest`, `/content/packs/revocations` | 300/min per IP |
 | `/content/packs/…/file` | 600/hour per IP |
+| `POST /arena/duels` | 30/min per user |
+| `/arena/me/nickname` | 30/hour per user |
 | default authenticated | 300/min per user |

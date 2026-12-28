@@ -8,6 +8,7 @@ urlpatterns = [
     path("api/v1/", include("apps.accounts.urls")),
     path("api/v1/", include("apps.content.urls")),
     path("api/v1/", include("apps.learning.urls")),
+    path("api/v1/", include("apps.arena.urls")),
 ]
 
 # OpenAPI schema: outside production only (docs/API_SPECIFICATION.md §2.9).

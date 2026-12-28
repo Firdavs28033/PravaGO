@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.content",
     "apps.learning",
+    "apps.arena",
     "apps.notifications",
 ]
 
@@ -138,6 +139,9 @@ RATE_LIMITS = {
     # Per IP: mobile operators put many learners behind one address.
     "content": env("RATE_CONTENT_IP", default="300/min"),
     "content_download": env("RATE_CONTENT_DOWNLOAD_IP", default="600/hour"),
+    # Starting duels and drawing nicknames; polling a duel uses "user".
+    "duel_search": env("RATE_DUEL_SEARCH", default="30/min"),
+    "duel_nickname": "30/hour",
     "deletion_reauth": "5/hour",
     "export": "10/hour",
 }

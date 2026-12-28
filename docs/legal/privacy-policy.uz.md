@@ -16,6 +16,7 @@ Ilova internet borida savollar bazasining yangi versiyasini tekshiradi. Bu soʻr
 | Maʼlumot | Nima uchun |
 |---|---|
 | Telegram bergan identifikator va ism | hisobingizni tanish |
+| Duel natijalari, javoblari, reyting va ilova tanlagan taxallus | duel oʻtkazish va reyting jadvali; boshqa oʻyinchilar faqat taxallus, reyting va duel natijasini koʻradi |
 | Telefon raqami (faqat Telegramda ruxsat bersangiz) | hisobni tanish va tiklash |
 | Til, telefon platformasi, ilova versiyasi, oxirgi kirish vaqti | ilova ishlashi va xavfsizlik |
 | Javoblar, imtihon natijalari, javob vaqti, oʻquv rejasi, saqlangan savollar | natijalarni qurilmalaringiz oʻrtasida sinxronlash, statistika va shaxsiy reja |

@@ -35,6 +35,7 @@ Status: **Phase 0, v0.2** (2026-12-11). Baselines: OWASP **MASVS v2 (L1, with se
 - Redis-backed limits per IP, user, device and phone (see API_SPECIFICATION §3).
 - Login abuse: per-IP limits on starting and completing Telegram logins; single-use, short-lived states. No SMS, so no SMS pumping cost.
 - App integrity: Google Play Integrity API and Apple App Attest for guest creation, AI and leaderboard submissions (Phase 10).
+- Duel scores, clocks and ratings are computed on the server; other players see a generated nickname, never a name or number (`DUELS.md`).
 - Leaderboards accept only server-computed XP; client-submitted scores are never trusted.
 
 ## 6. Data protection and privacy

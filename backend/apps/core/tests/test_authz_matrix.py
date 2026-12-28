@@ -62,6 +62,15 @@ MATRIX: dict[tuple[str, str], dict[str, bool]] = {
     ("sync/events", "POST"): LEARNER,
     ("sync/state", "GET"): LEARNER,
     ("progress/summary", "GET"): LEARNER,
+    ("arena/me", "GET"): LEARNER,
+    ("arena/me/nickname", "POST"): LEARNER,
+    ("arena/leaderboard", "GET"): LEARNER,
+    ("arena/duels", "GET"): LEARNER,
+    ("arena/duels", "POST"): LEARNER,
+    ("arena/duels/<uuid:duel_id>", "GET"): LEARNER,
+    ("arena/duels/<uuid:duel_id>/start", "POST"): LEARNER,
+    ("arena/duels/<uuid:duel_id>/answers", "POST"): LEARNER,
+    ("arena/duels/<uuid:duel_id>/resign", "POST"): LEARNER,
 }
 
 
@@ -149,6 +158,7 @@ def test_authz_matrix(clients, role):
         if path == "sync/events":
             kwargs["HTTP_IDEMPOTENCY_KEY"] = uuid.uuid4().hex
         url = path.replace("<str:channel>", "dev").replace("<int:pack_version>", "1")
+        url = url.replace("<uuid:duel_id>", str(uuid.uuid4()))
         resp = getattr(client, method.lower())(f"/api/v1/{url}", **kwargs)
         denied = resp.status_code in (401, 403)
         if allowed and denied:

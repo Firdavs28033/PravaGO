@@ -2669,6 +2669,318 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Chap boʻlak'**
   String get sceneRouteLaneLeft;
+
+  /// No description provided for @duelTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Duel'**
+  String get duelTitle;
+
+  /// No description provided for @duelEntryDesc.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa oʻquvchi bilan bellashing, reytingingizni oshiring'**
+  String get duelEntryDesc;
+
+  /// No description provided for @duelSignInTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Duel uchun hisob kerak'**
+  String get duelSignInTitle;
+
+  /// No description provided for @duelSignInBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reyting hisobingizga bogʻlanadi. Boshqa oʻyinchilar ismingizni ham, raqamingizni ham koʻrmaydi, faqat taxallusingizni koʻradi.'**
+  String get duelSignInBody;
+
+  /// No description provided for @duelRating.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reyting'**
+  String get duelRating;
+
+  /// No description provided for @duelProvisional.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dastlabki reyting: birinchi 10 ta duelda tezroq oʻzgaradi'**
+  String get duelProvisional;
+
+  /// No description provided for @duelRank.
+  ///
+  /// In uz, this message translates to:
+  /// **'{rank}-oʻrin'**
+  String duelRank(int rank);
+
+  /// No description provided for @duelWins.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gʻalaba'**
+  String get duelWins;
+
+  /// No description provided for @duelDraws.
+  ///
+  /// In uz, this message translates to:
+  /// **'Durang'**
+  String get duelDraws;
+
+  /// No description provided for @duelLosses.
+  ///
+  /// In uz, this message translates to:
+  /// **'Magʻlubiyat'**
+  String get duelLosses;
+
+  /// No description provided for @duelChangeNickname.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa taxallus tanlash'**
+  String get duelChangeNickname;
+
+  /// No description provided for @duelStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib topish'**
+  String get duelStart;
+
+  /// No description provided for @duelContinue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Duelni davom ettirish'**
+  String get duelContinue;
+
+  /// No description provided for @duelRules.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikkalangizga bir xil 10 ta savol va 5 daqiqa beriladi. Koʻproq toʻgʻri javob bergan yutadi, teng boʻlsa tezroq tugatgan.'**
+  String get duelRules;
+
+  /// No description provided for @duelHistory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi duellar'**
+  String get duelHistory;
+
+  /// No description provided for @duelHistoryEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali duel oʻynamagansiz.'**
+  String get duelHistoryEmpty;
+
+  /// No description provided for @duelLeaderboard.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reyting jadvali'**
+  String get duelLeaderboard;
+
+  /// No description provided for @duelLeaderboardEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jadvalga kirish uchun kamida {count} ta reytingli duel oʻynash kerak. Hozircha hech kim yoʻq.'**
+  String duelLeaderboardEmpty(int count);
+
+  /// No description provided for @duelLeaderboardNotYet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jadvalga kirish uchun yana {count} ta reytingli duel oʻynang.'**
+  String duelLeaderboardNotYet(int count);
+
+  /// No description provided for @duelGames.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta duel'**
+  String duelGames(int count);
+
+  /// No description provided for @duelSearching.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib qidirilmoqda'**
+  String get duelSearching;
+
+  /// No description provided for @duelSearchingBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reytingi sizga yaqin oʻyinchini qidiryapmiz.'**
+  String get duelSearchingBody;
+
+  /// No description provided for @duelNobody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir bu yerda raqib yoʻq. Savollarga hoziroq javob bersangiz, 48 soat ichida raqib xuddi shu savollarni ishlaydi va natija oʻshanda chiqadi.'**
+  String get duelNobody;
+
+  /// No description provided for @duelPlayNow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir oʻynash'**
+  String get duelPlayNow;
+
+  /// No description provided for @duelYou.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz'**
+  String get duelYou;
+
+  /// No description provided for @duelOpponent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib'**
+  String get duelOpponent;
+
+  /// No description provided for @duelOpponentUnknown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib kutilmoqda'**
+  String get duelOpponentUnknown;
+
+  /// No description provided for @duelOpponentDeleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻchirilgan hisob'**
+  String get duelOpponentDeleted;
+
+  /// No description provided for @duelStartsIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlanishiga {seconds} soniya'**
+  String duelStartsIn(int seconds);
+
+  /// No description provided for @duelTimeLeft.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qolgan vaqt: {time}'**
+  String duelTimeLeft(String time);
+
+  /// No description provided for @duelScoreSemantics.
+  ///
+  /// In uz, this message translates to:
+  /// **'{name}: {answered} ta javob, {correct} tasi toʻgʻri'**
+  String duelScoreSemantics(String name, int answered, int correct);
+
+  /// No description provided for @duelReconnecting.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aloqa uzildi, qayta ulanmoqda. Vaqt ketmoqda.'**
+  String get duelReconnecting;
+
+  /// No description provided for @duelWaitLive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib hali oʻynayapti'**
+  String get duelWaitLive;
+
+  /// No description provided for @duelWaitOpen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblaringiz saqlandi'**
+  String get duelWaitOpen;
+
+  /// No description provided for @duelWaitOpenBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'48 soat ichida raqib topilsa, natija va reyting duellar roʻyxatida chiqadi. Topilmasa, reytingingiz oʻzgarmaydi.'**
+  String get duelWaitOpenBody;
+
+  /// No description provided for @duelWin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gʻalaba!'**
+  String get duelWin;
+
+  /// No description provided for @duelDraw.
+  ///
+  /// In uz, this message translates to:
+  /// **'Durang'**
+  String get duelDraw;
+
+  /// No description provided for @duelLoss.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu safar raqib yutdi'**
+  String get duelLoss;
+
+  /// No description provided for @duelExpired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib topilmadi, reyting oʻzgarmadi'**
+  String get duelExpired;
+
+  /// No description provided for @duelNotRatedFast.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblar juda tez berilgani uchun bu duel reytingga hisoblanmadi.'**
+  String get duelNotRatedFast;
+
+  /// No description provided for @duelNotRated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu duel reytingga hisoblanmadi.'**
+  String get duelNotRated;
+
+  /// No description provided for @duelOpponentResigned.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib taslim boʻldi'**
+  String get duelOpponentResigned;
+
+  /// No description provided for @duelRatingChange.
+  ///
+  /// In uz, this message translates to:
+  /// **'Reyting: {before} → {after}'**
+  String duelRatingChange(int before, int after);
+
+  /// No description provided for @duelReview.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar'**
+  String get duelReview;
+
+  /// No description provided for @duelAgain.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yana duel'**
+  String get duelAgain;
+
+  /// No description provided for @duelLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taslim boʻlasizmi?'**
+  String get duelLeaveTitle;
+
+  /// No description provided for @duelLeaveBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir chiqsangiz, duelda yutqazgan boʻlasiz va reytingingiz kamayadi.'**
+  String get duelLeaveBody;
+
+  /// No description provided for @duelLeaveAloneBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir chiqsangiz, shu paytgacha bergan javoblaringiz yakuniy natija boʻlib qoladi.'**
+  String get duelLeaveAloneBody;
+
+  /// No description provided for @duelLeaveConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqish'**
+  String get duelLeaveConfirm;
+
+  /// No description provided for @duelErrTooMany.
+  ///
+  /// In uz, this message translates to:
+  /// **'5 ta duelingiz raqib kutmoqda. Avval ulardan biri tugashi kerak.'**
+  String get duelErrTooMany;
+
+  /// No description provided for @duelErrContent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savollar toʻplamingiz server bilan mos emas. Profil boʻlimida yangilanishni tekshiring.'**
+  String get duelErrContent;
+
+  /// No description provided for @duelRetry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta urinish'**
+  String get duelRetry;
 }
 
 class _AppLocalizationsDelegate
