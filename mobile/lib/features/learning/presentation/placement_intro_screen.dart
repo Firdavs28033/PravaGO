@@ -30,52 +30,69 @@ class PlacementIntroScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Spacer(),
-                Center(
-                  child: IconChip(
-                    icon: Icons.assignment_turned_in_rounded,
-                    color: context.colors.primary,
-                    size: 88,
-                  ),
-                ),
-                const SizedBox(height: PgSpace.xxl),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l.learnPlacement,
-                    textAlign: TextAlign.center,
-                    style: context.text.headlineMedium,
-                  ),
-                ),
-                const SizedBox(height: PgSpace.sm),
-                Text(
-                  l.learnPlacementDesc,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium?.copyWith(
-                    color: context.pg.mutedText,
-                  ),
-                ),
-                const SizedBox(height: PgSpace.xxl),
-                for (final (icon, color, text) in rows)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: PgSpace.sm),
-                    child: PgCard(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: PgSpace.lg,
-                        vertical: PgSpace.md,
-                      ),
-                      child: Row(
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Icon(icon, color: color),
-                          const SizedBox(width: PgSpace.md),
-                          Expanded(
-                            child: Text(text, style: context.text.bodyMedium),
+                          Center(
+                            child: IconChip(
+                              icon: Icons.assignment_turned_in_rounded,
+                              color: context.colors.primary,
+                              size: 88,
+                            ),
                           ),
+                          const SizedBox(height: PgSpace.xxl),
+                          Semantics(
+                            header: true,
+                            child: MediaQuery.withClampedTextScaling(
+                              maxScaleFactor: PgTextScale.title,
+                              child: Text(
+                                l.learnPlacement,
+                                textAlign: TextAlign.center,
+                                style: context.text.headlineMedium,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: PgSpace.sm),
+                          Text(
+                            l.learnPlacementDesc,
+                            textAlign: TextAlign.center,
+                            style: context.text.bodyMedium?.copyWith(
+                              color: context.pg.mutedText,
+                            ),
+                          ),
+                          const SizedBox(height: PgSpace.xxl),
+                          for (final (icon, color, text) in rows)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: PgSpace.sm,
+                              ),
+                              child: PgCard(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: PgSpace.lg,
+                                  vertical: PgSpace.md,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(icon, color: color),
+                                    const SizedBox(width: PgSpace.md),
+                                    Expanded(
+                                      child: Text(
+                                        text,
+                                        style: context.text.bodyMedium,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                     ),
                   ),
-                const Spacer(),
+                ),
                 FilledButton(
                   key: const ValueKey('placement-start'),
                   onPressed: () => context.go(

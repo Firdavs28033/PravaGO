@@ -6,7 +6,7 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 
 | Tool | Version | Where pinned |
 |---|---|---|
-| Flutter / Dart | 3.50.3 / 3.14.3 (stable) | `mobile/pubspec.yaml` (`environment`), CI `FLUTTER_VERSION` |
+| Flutter / Dart | 3.50.4 / 3.14.4 (stable) | `mobile/pubspec.yaml` (`environment`), CI `FLUTTER_VERSION` |
 | Java (Android build) | Temurin 17 | `.github/workflows/mobile.yml` |
 | Android Gradle Plugin / Kotlin | 9.3.1 / 2.4.20 | `mobile/android/settings.gradle.kts` (Flutter template defaults) |
 | Python | 3.13 | `backend/Dockerfile`, CI |
@@ -35,7 +35,7 @@ Direct dependencies are pinned to exact versions. Lock files (`mobile/pubspec.lo
 
 Deliberately **not** added in Phase 1: Freezed (no complex models yet), cupertino_icons, google_fonts (Inter is bundled; no runtime font downloads), package_info_plus (version is a constant checked against pubspec by a test), Lottie/Rive (CustomPainter is enough for now).
 
-Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/assets/fonts/OFL.txt`, registered in the in-app licence page).
+Assets: Inter v4 TTF (400/500/600/700) from Google Fonts, SIL OFL 1.1 (`mobile/assets/fonts/OFL.txt`, registered in the in-app licence page). Road-sign pictograms: Material Design Icons 7.4.47 (Apache-2.0, `mobile/assets/licences/`, same page), Temaki 5.13.0 and Maki 8.2.0 (CC0); see `docs/ROAD_SIGNS.md`. fonttools 4 is needed only to redraw the signs; neither the app nor the backend uses it.
 
 ## Backend (`backend/requirements/`)
 

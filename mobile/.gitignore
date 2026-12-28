@@ -47,5 +47,5 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Diff images of failed golden tests
-/test/golden/failures/
+# Golden test diffs
+test/**/failures/

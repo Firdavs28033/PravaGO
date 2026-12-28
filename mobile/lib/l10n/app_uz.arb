@@ -75,8 +75,7 @@
   "featureMentorDesc": "Savol va tushuntirish",
   "dailyTaskTitle": "Bugungi vazifa",
   "dailyTaskEmpty": "Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.",
-  "foundationNoticeTitle": "Ilova ishlab chiqilmoqda",
-  "foundationNoticeBody": "Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.",
+  "homeOverallProgress": "Umumiy progress",
   "learnTitle": "Oʻqish",
   "learnSubtitle": "Mavzular, yoʻl belgilari va interaktiv mashqlar",
   "learnTopics": "Mavzular boʻyicha testlar",
@@ -220,6 +219,10 @@
   "signGroupInformation": "Axborot belgilari",
   "signGroupService": "Servis belgilari",
   "signGroupOther": "Boshqa belgilar",
+  "signGroupAdditional": "Qoʻshimcha axborot belgilari",
+  "signsSearchHint": "Belgi nomi yoki raqami",
+  "signsEmptyTitle": "Belgilar hali yoʻq",
+  "signsEmptyBody": "Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.",
   "quizProgress": "{current} / {total}",
   "@quizProgress": {
     "placeholders": {
@@ -415,6 +418,7 @@
     }
   },
   "examPerQuestion": "Savollar boʻyicha natija",
+  "examWrongTitle": "Xato savollar",
   "examSimulationNote": "Bu mashq natijasi, rasmiy imtihon natijasi emas.",
   "examReviewAnswers": "Javoblarni koʻrish",
   "examHistoryTitle": "Imtihonlar tarixi",

@@ -38,7 +38,13 @@ void main() {
     setScreen(tester);
     await pumpApp(tester, location: Routes.home);
     expect(find.text('Hali baholanmagan'), findsOneWidget);
-    expect(find.textContaining('%'), findsNothing);
+    // Nothing answered yet: topic progress is a true 0 %, never more.
+    expect(
+      tester
+          .widgetList<Text>(find.textContaining('%', skipOffstage: false))
+          .map((t) => t.data),
+      everyElement('0%'),
+    );
     // Readiness is always worded as a learning estimate (D-DS-3).
     expect(
       find.text('Taxminiy oʻquv bahosi — imtihondan oʻtish kafolati emas'),

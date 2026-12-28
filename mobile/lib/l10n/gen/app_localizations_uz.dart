@@ -178,11 +178,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Kunlik vazifalar oʻquv rejangiz tuzilgach shu yerda paydo boʻladi.';
 
   @override
-  String get foundationNoticeTitle => 'Ilova ishlab chiqilmoqda';
-
-  @override
-  String get foundationNoticeBody =>
-      'Testlar, biletlar va imtihon simulyatori tekshirilgan kontent ulangandan soʻng ochiladi.';
+  String get homeOverallProgress => 'Umumiy progress';
 
   @override
   String get learnTitle => 'Oʻqish';
@@ -491,6 +487,19 @@ class AppLocalizationsUz extends AppLocalizations {
   String get signGroupOther => 'Boshqa belgilar';
 
   @override
+  String get signGroupAdditional => 'Qoʻshimcha axborot belgilari';
+
+  @override
+  String get signsSearchHint => 'Belgi nomi yoki raqami';
+
+  @override
+  String get signsEmptyTitle => 'Belgilar hali yoʻq';
+
+  @override
+  String get signsEmptyBody =>
+      'Ular yangi savollar toʻplami bilan yuklanadi: Profil → Yangilanishni tekshirish.';
+
+  @override
   String quizProgress(int current, int total) {
     return '$current / $total';
   }
@@ -718,6 +727,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get examPerQuestion => 'Savollar boʻyicha natija';
+
+  @override
+  String get examWrongTitle => 'Xato savollar';
 
   @override
   String get examSimulationNote =>
@@ -1758,11 +1770,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
       'Кунлик вазифалар ўқув режангиз тузилгач шу ерда пайдо бўлади.';
 
   @override
-  String get foundationNoticeTitle => 'Илова ишлаб чиқилмоқда';
-
-  @override
-  String get foundationNoticeBody =>
-      'Тестлар, билетлар ва имтиҳон симулятори текширилган контент улангандан сўнг очилади.';
+  String get homeOverallProgress => 'Умумий прогресс';
 
   @override
   String get learnTitle => 'Ўқиш';
@@ -2070,6 +2078,19 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get signGroupOther => 'Бошқа белгилар';
 
   @override
+  String get signGroupAdditional => 'Қўшимча ахборот белгилари';
+
+  @override
+  String get signsSearchHint => 'Белги номи ёки рақами';
+
+  @override
+  String get signsEmptyTitle => 'Белгилар ҳали йўқ';
+
+  @override
+  String get signsEmptyBody =>
+      'Улар янги саволлар тўплами билан юкланади: Профил → Янгиланишни текшириш.';
+
+  @override
   String quizProgress(int current, int total) {
     return '$current / $total';
   }
@@ -2296,6 +2317,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get examPerQuestion => 'Саволлар бўйича натижа';
+
+  @override
+  String get examWrongTitle => 'Хато саволлар';
 
   @override
   String get examSimulationNote =>

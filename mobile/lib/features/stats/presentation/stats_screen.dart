@@ -29,12 +29,17 @@ class StatsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final stats = ref.watch(learningStatsProvider);
     final data = stats.value ?? _empty;
+    final largeText =
+        MediaQuery.textScalerOf(context).scale(1) > PgTextScale.control;
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.statsTitle),
           bottom: TabBar(
+            // Large text scrolls instead of being cut.
+            isScrollable: largeText,
+            tabAlignment: largeText ? TabAlignment.start : null,
             tabs: [
               Tab(text: l.statsTabOverview),
               Tab(text: l.statsTabTopics),
@@ -316,6 +321,7 @@ class _Trend extends StatelessWidget {
           child: PgBarChart(
             values: [for (final v in stats.daily) peak == 0 ? 0.0 : v / peak],
             labels: labels,
+            valueLabels: [for (final v in stats.daily) v == 0 ? '' : '$v'],
             semanticLabel: '${l.statsWeekly}: $total',
           ),
         ),
@@ -324,6 +330,9 @@ class _Trend extends StatelessWidget {
           child: PgBarChart(
             values: [for (final v in stats.dailyAccuracy) v ?? 0.0],
             labels: labels,
+            valueLabels: [
+              for (final v in stats.dailyAccuracy) v == null ? '' : _pct(v),
+            ],
             semanticLabel: [
               for (var i = 0; i < 7; i++)
                 '${labels[i]} ${stats.dailyAccuracy[i] == null ? '—' : _pct(stats.dailyAccuracy[i]!)}',

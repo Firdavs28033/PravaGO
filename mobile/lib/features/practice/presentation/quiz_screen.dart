@@ -192,9 +192,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       session.total,
                     ),
                     excludeSemantics: true,
-                    child: Text(
-                      l.quizProgress(session.index + 1, session.total),
-                      style: context.text.labelLarge,
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: PgTextScale.control,
+                      child: Text(
+                        l.quizProgress(session.index + 1, session.total),
+                        style: context.text.labelLarge,
+                      ),
                     ),
                   ),
                 ),

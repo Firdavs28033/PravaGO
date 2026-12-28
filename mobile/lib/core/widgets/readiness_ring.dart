@@ -44,32 +44,35 @@ class ReadinessRing extends StatelessWidget {
                 stroke: size * 0.09,
               ),
               child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FittedBox(
-                      child: Text(
-                        label,
-                        style: context.text.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontSize: size * 0.22,
-                        ),
-                      ),
-                    ),
-                    if (caption != null)
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: size * 0.1),
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: PgTextScale.compact,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      FittedBox(
                         child: Text(
-                          caption!,
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.text.labelSmall?.copyWith(
-                            color: context.pg.mutedText,
+                          label,
+                          style: context.text.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontSize: size * 0.22,
                           ),
                         ),
                       ),
-                  ],
+                      if (caption != null)
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: size * 0.1),
+                          child: Text(
+                            caption!,
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.labelSmall?.copyWith(
+                              color: context.pg.mutedText,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

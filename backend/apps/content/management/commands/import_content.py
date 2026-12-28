@@ -46,5 +46,5 @@ class Command(BaseCommand):
                 self.stderr.write(f"warning [{w.code}] {w.message}")
         self.stdout.write(
             f"Imported {result.questions} questions, {result.tickets} tickets, "
-            f"{result.media} media assets."
+            f"{result.signs} signs, {result.media} media assets."
         )

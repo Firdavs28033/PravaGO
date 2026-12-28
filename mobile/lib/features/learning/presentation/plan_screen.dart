@@ -131,26 +131,39 @@ class _PlanSetupState extends ConsumerState<_PlanSetup> {
         ),
         SectionHeader(l.planExamDate),
         PgCard(
-          child: Row(
+          // The buttons move to their own line when the text is large.
+          child: OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.end,
             children: [
-              IconChip(icon: Icons.event_rounded, color: context.pg.info),
-              const SizedBox(width: PgSpace.md),
-              Expanded(
-                child: Text(
-                  _exam == null
-                      ? l.planExamDateNone
-                      : MaterialLocalizations.of(context)
-                            .formatMediumDate(_exam!),
-                  key: ValueKey('plan-exam-$loc'),
-                  style: context.text.titleSmall,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconChip(icon: Icons.event_rounded, color: context.pg.info),
+                  const SizedBox(width: PgSpace.md),
+                  Flexible(
+                    child: Text(
+                      _exam == null
+                          ? l.planExamDateNone
+                          : MaterialLocalizations.of(context)
+                                .formatMediumDate(_exam!),
+                      key: ValueKey('plan-exam-$loc'),
+                      style: context.text.titleSmall,
+                    ),
+                  ),
+                ],
               ),
-              if (_exam != null)
-                TextButton(
-                  onPressed: () => setState(() => _exam = null),
-                  child: Text(l.planClearDate),
-                ),
-              TextButton(onPressed: _pickDate, child: Text(l.planPickDate)),
+              Wrap(
+                alignment: WrapAlignment.end,
+                children: [
+                  if (_exam != null)
+                    TextButton(
+                      onPressed: () => setState(() => _exam = null),
+                      child: Text(l.planClearDate),
+                    ),
+                  TextButton(onPressed: _pickDate, child: Text(l.planPickDate)),
+                ],
+              ),
             ],
           ),
         ),

@@ -18,7 +18,7 @@ Inspected on 2026-12-11. Only what was actually checked is listed.
 | Node.js / npm | ✅ | 22.23.5 / 10.9.9 | Tooling only |
 | Java (OpenJDK) | ✅ | 21.0.13 | Android Gradle builds |
 | Gradle | ✅ | 8.14.3 in /opt | Android |
-| **Flutter / Dart SDK** | ✅ installed in Phase 1 | **3.50.3 / Dart 3.14.3** (stable) in `/opt/flutter` | Mobile. Pinned in CI (`FLUTTER_VERSION`). |
+| **Flutter / Dart SDK** | ✅ installed in Phase 1 | **3.50.4 / Dart 3.14.4** (stable) in `/opt/flutter` | Mobile. Pinned in CI (`FLUTTER_VERSION`). |
 | **Android SDK** | ❌ not installable here | — | `dl.google.com` is blocked by the container's network allow-list (verified in Phase 1). APKs are built on GitHub Actions Linux runners instead. |
 | Xcode / iOS toolchain | ❌ not possible (Linux) | — | iOS builds require macOS (GitHub macOS runners or a Mac). |
 | Hardware | 4 vCPU, 15 GB RAM | — | — |
