@@ -51,6 +51,9 @@ PLAN_KEY = re.compile(r"^learning\.plan\.[A-Za-z0-9]{1,8}$")
 # One setting per saved (bookmarked) question. The question must exist, so
 # the number of keys per learner is bounded by the question bank.
 SAVED_PREFIX = "saved."
+# "Clear progress": the setting's ``updated_at`` is the cut-off. Answers and
+# exams up to it are erased here and on every device that pulls the setting.
+RESET_KEY = "progress.reset"
 EARLIEST = datetime(2024, 1, 1, tzinfo=UTC)
 MAX_RESPONSE_MS = 3_600_000
 
@@ -285,7 +288,10 @@ def _validate_setting(p: dict, now: datetime, ctx: _Context) -> tuple[str, str, 
     key = _str(p["key"], 64)
     if not isinstance(p["deleted"], bool):
         raise Rejected("invalid_payload")
-    if not PLAN_KEY.match(key):
+    if key == RESET_KEY:
+        if p["value"] != "" or p["deleted"]:
+            raise Rejected("invalid_payload")
+    elif not PLAN_KEY.match(key):
         qid = _saved_question_id(key)
         if qid is None:
             raise Rejected("invalid_payload")
@@ -316,6 +322,32 @@ def apply_setting(user, event: SyncEvent, p: dict, now: datetime, ctx: _Context)
         current.value, current.deleted = value, deleted
         current.updated_at, current.event = updated, event
         current.save(update_fields=["value", "deleted", "updated_at", "event"])
+
+
+def _purge_reset(user) -> None:
+    """Erase the answers and exams covered by the learner's last reset.
+
+    Their ``SyncEvent`` rows stay with an empty payload, so a device that
+    retries an old upload gets ``duplicate`` instead of restoring the data.
+    """
+    cutoff = (
+        UserSetting.objects.filter(user=user, key=RESET_KEY)
+        .values_list("updated_at", flat=True)
+        .first()
+    )
+    if cutoff is None:
+        return
+    attempts = Attempt.objects.filter(user=user, answered_at__lte=cutoff)
+    exams = ExamSessionRecord.objects.filter(user=user, finished_at__lte=cutoff)
+    event_ids = [
+        *attempts.values_list("event_id", flat=True),
+        *exams.values_list("event_id", flat=True),
+    ]
+    if not event_ids:
+        return
+    attempts.delete()
+    exams.delete()
+    SyncEvent.objects.filter(id__in=event_ids).update(payload={})
 
 
 def _build(etype: str, p: dict, now: datetime, ctx: _Context):
@@ -433,6 +465,7 @@ def ingest_batch(user, device, events: list) -> list[EventResult]:
             for i, _ev, _c in new:
                 results[i] = _ingest_one(user, device, cursor, events[i], now)
         cursor.save(update_fields=["last_seq"])
+        _purge_reset(user)
     return results  # type: ignore[return-value]
 
 
@@ -483,6 +516,7 @@ def _ingest_one(user, device, cursor: SyncCursor, raw, now: datetime) -> EventRe
 def pull(user, since: int, limit: int) -> dict:
     rows = list(
         SyncEvent.objects.filter(user=user, user_seq__gt=since)
+        .exclude(payload={})  # erased by a progress reset
         .select_related("attempt")
         .order_by("user_seq")[: limit + 1]
     )
@@ -531,7 +565,12 @@ def reassign_to(guest, account) -> int:
             }
             s_event = s.event
             s.delete()
+            if s.key == RESET_KEY:
+                # The guest's reset must not erase the account's own history.
+                SyncEvent.objects.filter(id=s_event.id).update(payload={})
+                continue
             apply_setting(account, s_event, payload, timezone.now() + timedelta(days=1))
+        _purge_reset(account)
         cursor.save(update_fields=["last_seq"])
     return moved
 

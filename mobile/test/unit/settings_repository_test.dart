@@ -28,6 +28,7 @@ void main() {
       language: AppLanguage.uzCyrillic,
       themeMode: ThemeModeSetting.dark,
       reducedMotion: true,
+      haptics: false,
       onboardingDone: true,
       category: LicenceCategory.a1,
     );

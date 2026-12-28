@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added — practice effects and clear progress (2026-12-28)
+- Practice: a light vibration after a correct answer (Profil → Sozlamalar → "Tebranish", on by default) and a short sideways shake of the chosen option after a wrong one. No shake with reduced motion; neither happens in the exam, so it reveals nothing.
+- Profil → "Progressni tozalash": after a confirmation erases answers, exam results, study plans and the marathon run. Saved questions and settings stay. Signed in, the account and the other devices are cleared through sync; a guest's reset stays on the device and never touches an account.
+- Sync: new setting key `progress.reset` (`docs/API_SPECIFICATION.md` §2.3). **Update the server before the app:** an older server rejects it and keeps the history.
+
 ### Added — animated explanations (2026-12-28)
 - After an answer the question's picture is replaced by an animated scene that starts by itself: pause, seek, replay, direction chips, and a switch back to the original picture. In the exam it is only in the answer review. Questions without an animation, the design, scoring and saved attempts are unchanged. Works offline (`docs/QUESTION_ANIMATIONS.md`).
 - `build_content_pack --animations`: scenes are matched by permanent question code and left out when the question or its right answer has changed. Dev channel only.
